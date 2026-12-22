@@ -1268,60 +1268,107 @@
     .reset-check-row:hover { border-color: var(--danger); background: var(--danger-soft); }
     .reset-check-row input[type="checkbox"] { width: 19px; height: 19px; accent-color: var(--danger); flex-shrink: 0; }
 
-    /* Interactive First-Time Onboarding Guide Overlay */
+    /* Interactive Tab-Switching Spotlight Onboarding Tour */
     .guide-backdrop {
       position: fixed; inset: 0; z-index: 120;
-      background: rgba(10, 15, 28, 0.82);
-      display: flex; align-items: center; justify-content: center;
-      padding: 16px; cursor: pointer;
+      background: transparent;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .tour-spotlight {
+      position: fixed;
+      z-index: 121;
+      border-radius: 18px;
+      border: 3px solid #38bdf8;
+      box-shadow: 0 0 0 9999px rgba(9, 14, 26, 0.76), 0 0 22px rgba(56, 189, 248, 0.85);
+      pointer-events: none;
+      transition: top 0.34s cubic-bezier(0.34, 1.25, 0.64, 1),
+                  left 0.34s cubic-bezier(0.34, 1.25, 0.64, 1),
+                  width 0.34s cubic-bezier(0.34, 1.25, 0.64, 1),
+                  height 0.34s cubic-bezier(0.34, 1.25, 0.64, 1),
+                  border-radius 0.25s ease;
+    }
+    @keyframes tourRingPulse {
+      0%, 100% { box-shadow: 0 0 0 9999px rgba(9, 14, 26, 0.76), 0 0 0 0 rgba(56, 189, 248, 0.8); }
+      50%      { box-shadow: 0 0 0 9999px rgba(9, 14, 26, 0.76), 0 0 0 9px rgba(56, 189, 248, 0); }
+    }
+    .tour-spotlight.pulse {
+      animation: tourRingPulse 1.7s ease-in-out infinite;
+    }
+    .tour-spotlight.no-target {
+      top: 50% !important; left: 50% !important;
+      width: 0 !important; height: 0 !important;
+      border: none !important;
+      animation: none !important;
+      box-shadow: 0 0 0 9999px rgba(9, 14, 26, 0.80) !important;
     }
     .guide-card {
-      width: 100%; max-width: 450px;
+      position: fixed;
+      z-index: 122;
+      width: calc(100vw - 24px);
+      max-width: 420px;
       background: var(--bg-surface); color: var(--text-main);
       border: 2px solid var(--sky); border-bottom: 5px solid var(--sky-lip);
-      border-radius: 28px; padding: 24px 20px 20px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
-      text-align: center; animation: popIn 0.3s var(--spring);
-      position: relative;
+      border-radius: 24px; padding: 16px 16px 14px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48);
+      text-align: right;
+      animation: popIn 0.26s var(--spring);
+      transition: top 0.3s ease, left 0.3s ease;
+      max-height: 54vh;
+      overflow-y: auto;
+    }
+    .guide-head-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 8px; flex-wrap: wrap;
     }
     .guide-step-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 12px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 999px;
       background: var(--sky-soft); color: var(--sky);
-      font-size: 0.76rem; font-weight: 900; margin-bottom: 12px;
+      font-size: 0.73rem; font-weight: 900;
     }
-    .guide-icon-circle {
-      width: 78px; height: 78px; margin: 0 auto 12px;
-      border-radius: 24px; background: var(--hero-bg);
-      display: grid; place-items: center; font-size: 38px;
-      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.3);
+    .guide-tab-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary);
+      font-size: 0.72rem; font-weight: 900;
     }
-    .guide-title { font-size: 1.18rem; font-weight: 900; margin-bottom: 8px; }
-    .guide-desc { font-size: 0.88rem; font-weight: 700; color: var(--text-muted); line-height: 1.8; margin-bottom: 14px; }
+    .guide-title-row {
+      display: flex; align-items: center; gap: 9px; margin-bottom: 6px;
+    }
+    .guide-ico-sm {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: var(--hero-bg); display: grid; place-items: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .guide-title { font-size: 1rem; font-weight: 900; line-height: 1.35; }
+    .guide-desc {
+      font-size: 0.83rem; font-weight: 700; color: var(--text-muted);
+      line-height: 1.75; margin-bottom: 10px;
+    }
     .guide-tap-hint {
-      font-size: 0.76rem; font-weight: 900; color: var(--primary);
-      background: var(--primary-soft); border-radius: 12px;
-      padding: 7px 12px; margin-bottom: 14px; display: inline-block;
+      font-size: 0.73rem; font-weight: 900; color: var(--primary);
+      background: var(--primary-soft); border-radius: 10px;
+      padding: 5px 10px; margin-bottom: 10px; text-align: center;
     }
     .guide-dots {
-      display: flex; justify-content: center; gap: 6px; margin-bottom: 15px;
+      display: flex; justify-content: center; gap: 5px; margin-bottom: 11px;
     }
     .guide-dot {
-      width: 9px; height: 9px; border-radius: 99px;
-      background: var(--border-lip); transition: all 0.25s;
+      width: 7px; height: 7px; border-radius: 99px;
+      background: var(--border-lip); transition: all 0.22s;
     }
-    .guide-dot.active { width: 24px; background: var(--sky); }
+    .guide-dot.active { width: 20px; background: var(--sky); }
     .guide-footer {
-      border-top: 1.5px dashed var(--border-soft); padding-top: 13px;
-      display: flex; flex-direction: column; gap: 11px; cursor: default;
+      border-top: 1.5px dashed var(--border-soft); padding-top: 10px;
+      display: flex; flex-direction: column; gap: 9px; cursor: default;
     }
     .guide-dont-show {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      font-size: 0.8rem; font-weight: 800; color: var(--text-main); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.78rem; font-weight: 800; color: var(--text-main); cursor: pointer;
     }
     .guide-dont-show input { width: 17px; height: 17px; accent-color: var(--sky); }
-    .guide-actions { display: flex; gap: 8px; }
-
+    .guide-actions { display: flex; gap: 7px; }
   </style>
 </head>
 <body>
@@ -1400,7 +1447,7 @@
           <!-- Student topbar: ONLY Streak & Coins (Theme & Logout moved to Profile -> Settings!) -->
           <div id="studentTopStats" style="display:flex; align-items:center; gap:6px;">
             <button type="button" id="topStreakBtn" class="stat-pill streak-pill" onclick="openStreakPage()" title="مشاهده صفحه زنجیره تمرین روزانه"><span id="topStreakIco">🔥</span> <span id="topStreak">۰</span></button>
-            <button type="button" class="stat-pill coin-pill" onclick="openShopShortcut()" title="ورود به فروشگاه سکه">🪙 <span id="topCoins">۰</span></button>
+            <button type="button" id="topCoinsBtn" class="stat-pill coin-pill" onclick="openShopShortcut()" title="ورود به فروشگاه سکه">🪙 <span id="topCoins">۰</span></button>
           </div>
           <!-- Teacher topbar controls -->
           <div id="teacherTopActions" class="hidden" style="display:flex; align-items:center; gap:6px;">
@@ -4536,6 +4583,7 @@
       // Don't disrupt open modals
       const pm = document.getElementById('profileModal');
       const am = document.getElementById('actionModal');
+      if (typeof onboardingActive !== 'undefined' && onboardingActive) return false;
       if ((pm && !pm.classList.contains('hidden')) || (am && !am.classList.contains('hidden'))) {
         return false;
       }
@@ -4747,6 +4795,7 @@
       // Non-blocking background sync triggered on tab switches, filters, & navigation
       smartSync(force = false) {
         if (!this.isConfigured() || !currentSession) return;
+        if (typeof onboardingActive !== 'undefined' && onboardingActive) return;
         if (activeStage && activeStage.mode === 'main_exam_run' && !activeStage.finished) return;
         if (this.pushTimer) {
           clearTimeout(this.pushTimer);
@@ -4907,42 +4956,91 @@
     const GUIDE_HIDE_PREFIX = 'marefat_hide_guide_';
     const ONBOARDING_SLIDES = [
       {
-        ico: '🏠',
-        title: 'خوش اومدی به آکادمی هوشمند اکبری!',
-        desc: 'اینجا صفحه «خانه» توست! اول از همه تکالیف معلمت را می‌بینی و درست زیر آن کتاب‌های درسی و فصل‌هایی که معلم برایت باز کرده قرار دارند.'
-      },
-      {
+        tab: 'home',
+        tabLabel: '🏠 تب خانه',
+        selector: '#topStreakBtn',
         ico: '🔥',
-        title: 'زنجیره تمرین روزانه و یخ محافظ (🧊)',
-        desc: 'بالای صفحه روی آرم آتیش (🔥) بزن! هر روز با ۱ تمرین، زنجیره‌ات زیاد می‌شود و به ازای هر روز زنجیره، +۱٪ سکه و تجربه بیشتر می‌گیری! اگر یخ محافظ داشته باشی و روزی یادت برود، زنجیره‌ات صفر نمی‌شود.'
+        title: 'زنجیره تمرین روزانه (آتیش بالای صفحه)',
+        desc: 'اگه روی این آرم آتیش (🔥) بزنی، صفحه زنجیره باز می‌شه! هر روز با ۱ تمرین، زنجیره‌ات بیشتر می‌شه و به ازای هر روز، +۱٪ سکه و تجربه اضافه می‌گیری. اونجا می‌تونی یخ محافظ (🧊) بخری تا اگه یک روز یادت رفت، زنجیره‌ات صفر نشه!'
       },
       {
-        ico: '🗂️',
-        title: 'درس‌نامه جیبی، فلش‌کارت و تمرین هوشمند',
-        desc: 'در هر فصل می‌توانی اول نکات کلیدی دسته‌بندی‌شده و فلش‌کارت‌های ورق‌زدنی را مرور کنی؛ بعد در بخش تمرین، تعداد سوال و سطح دشواری (آسان، متوسط، چالشی) را خودت انتخاب کنی و توضیحات کامل گام‌به‌گام بگیری!'
+        tab: 'home',
+        tabLabel: '🏠 تب خانه',
+        selector: '#topCoinsBtn',
+        ico: '🪙',
+        title: 'سکه‌های تو و ورود سریع به فروشگاه',
+        desc: 'هر وقت روی سکه‌هات (🪙) بزنی، مستقیم می‌ری توی فروشگاه! با سکه‌هایی که از تمرین و آزمون می‌گیری می‌تونی برای کاراکترت چهره، مو، عینک، لباس، پس‌زمینه انیمیشنی و فونت خاص اسمت بخری.'
       },
       {
+        tab: 'home',
+        tabLabel: '🏠 تب خانه',
+        selector: '[data-tour="home-assignments"]',
+        ico: '📌',
+        title: 'تکالیف معلم (همیشه اول صفحه)',
+        desc: 'تکالیفی که معلم برات می‌ذاره اول از همه اینجا نمایش داده می‌شن! روی دکمه «شروع» هر تکلیف بزنی، سوالات همون درس و فصل باز می‌شه و با تحویلش ۴۰ سکه و ۷۰ تجربه جایزه ویژه می‌گیری.'
+      },
+      {
+        tab: 'home',
+        tabLabel: '🏠 تب خانه',
+        selector: '[data-tour="home-quick-actions"]',
         ico: '⚡',
-        title: 'شبیه‌ساز امتحان، کاربرگ PDF و دفترچه اشتباهات',
-        desc: 'در شبیه‌ساز می‌توانی آنلاین امتحان بدهی یا کاربرگ PDF چاپ کنی. هر سوالی را اشتباه بزنی خودکار وارد «📒 دفترچه اشتباهات» می‌شود تا با ۲ بار پاسخ درست، تسویه شود و سکه جایزه بگیری!'
+        title: '۴ میانبر سریع یادگیری',
+        desc: 'روی «درس‌نامه جیبی» بزنی نکات و فلش‌کارت میاد؛ روی «شبیه‌ساز امتحان» بزنی امتحان آزمایشی یا کاربرگ PDF می‌سازی؛ روی «دفترچه اشتباهات» بزنی غلط‌هات رو ۲ بار درست جواب می‌دی تا پاک بشن و سکه بگیری!'
       },
       {
+        tab: 'home',
+        tabLabel: '🏠 تب خانه',
+        selector: '[data-tour="home-books"]',
+        ico: '📚',
+        title: 'کتاب‌های درسی و فصل‌های باز',
+        desc: 'اینجا کتابت رو انتخاب کن! هر فصلی که معلم باز کرده دو دکمه داره: روی «درس‌نامه» بزنی نکات کلیدی دسته‌بندی‌شده و فلش‌کارت ورق‌زدنی میاد؛ روی «تمرین» بزنی می‌تونی سطح دشواری و تعداد سوال رو خودت انتخاب کنی و توضیح گام‌به‌گام بگیری.'
+      },
+      {
+        tab: 'exam',
+        tabLabel: '🎯 تب آزمون اصلی',
+        selector: '[data-tour="exam-join-card"]',
         ico: '🎯',
-        title: 'آزمون اصلی کلاس و بخش اعتراضات',
-        desc: 'وقتی معلم کد ۳ رقمی آزمون اصلی را اعلام کرد، از تب «🎯 آزمون اصلی» وارد شو. اگر روی نمره سوالی اعتراض داشتی، از کارنامه اعتراض بفرست و پاسخ معلم را همین‌جا ببین.'
+        title: 'ورود به آزمون اصلی کلاس و اعتراضات',
+        desc: 'ببین! الان خود سایت اومد تب «🎯 آزمون اصلی». هر وقت معلم کد ۳ رقمی آزمون رو اعلام کرد، اینجا وارد می‌کنی و آزمون قفل‌شده شروع می‌شه. پایین همین صفحه هم پاسخ معلم به اعتراض‌هات رو می‌بینی.'
       },
       {
+        tab: 'report',
+        tabLabel: '📊 تب کارنامه',
+        selector: '[data-tour="report-list-card"]',
         ico: '📊',
         title: 'کارنامه‌ها، نمودار پیشرفت و جواب جزئی‌تر',
-        desc: 'در تب «📊 کارنامه» نمودار پیشرفت خودت را ببین، روی فلش هر کارنامه بزن تا سوالاتت باز شوند و با دکمه «🔍 جواب جزئی‌تر» توضیح کامل هر سوال را یاد بگیر.'
+        desc: 'الان رفتیم تب «📊 کارنامه»! بالای صفحه نمودار پیشرفت و گزارش برای پدر و مادرت هست. اینجا روی فلش هر کارنامه بزنی سوالاتت باز می‌شن؛ روی هر سوال بزنی می‌تونی دکمه «🔍 جواب جزئی‌تر» رو بزنی یا «⚠️ اعتراض به نمره» بفرستی.'
       },
       {
-        ico: '👤',
-        title: 'ساخت کاراکتر، فروشگاه سکه و ۷ سپر رنک',
-        desc: 'با کلیک روی سکه‌ها (🪙) به فروشگاه برو و چهره، مو، عینک، لباس، پس‌زمینه انیمیشنی و فونت خاص اسمت را بخر! در تب «🏆 امتیازات» هم با هم‌کلاسی‌هایت رقابت کن.'
+        tab: 'leaderboard',
+        tabLabel: '🏆 تب امتیازات',
+        selector: '[data-tour="leaderboard-card"]',
+        ico: '🏆',
+        title: 'جدول امتیازات و رقابت با هم‌کلاسی‌ها',
+        desc: 'الان اومدیم تب «🏆 امتیازات»! رتبه‌بندی کلاس رو بر اساس تجربه، سکه یا زنجیره می‌بینی. اگه روی اسم یا کارت هر هم‌کلاسی بزنی، پروفایل، سپر رنک و بیوگرافیش برات باز می‌شه!'
+      },
+      {
+        tab: 'profile',
+        subTab: 'shop',
+        tabLabel: '👤 تب پروفایل',
+        selector: '[data-tour="profile-subtabs"]',
+        ico: '🛍️',
+        title: 'پروفایل، فروشگاه کاراکتر و ۷ سپر رنک',
+        desc: 'الان اومدیم تب «👤 پروفایل»! روی «🛍️ فروشگاه» بزنی کاراکتر، پس‌زمینه متحرک و فونت اسمت رو می‌خری؛ روی «🛡️ ۷ رنک» بزنی می‌بینی چقدر تجربه تا سپر بعدی مونده!'
+      },
+      {
+        tab: 'profile',
+        subTab: 'settings',
+        tabLabel: '⚙️ تنظیمات پروفایل',
+        selector: '[data-tour="guide-setting-row"]',
+        ico: '⚙️',
+        title: 'خاموش یا روشن کردن راهنما در تنظیمات',
+        desc: 'الان رفتیم بخش «⚙️ تنظیمات»! اگه نخوای این راهنما دوباره موقع ورود باز بشه، یا همین تیک پایین رو بزن یا هر وقت خواستی بیا اینجا و دکمه «راهنمای شروع هنگام ورود» رو خاموش کن. موفق باشی قهرمان! 🌟'
       }
     ];
     let onboardingStep = 0;
+    let onboardingActive = false;
+    let onboardingOpenedFromSettings = false;
 
     function isStudentGuideHidden(student) {
       if (!student) return true;
@@ -4958,27 +5056,90 @@
       DataService.save(DB);
     }
 
-    function openOnboardingGuide(startAt = 0) {
+    function openOnboardingGuide(startAt = 0, fromSettings = false) {
       const student = getCurrentStudent();
       if (!student) return;
-      onboardingStep = startAt;
-      renderOnboardingOverlay();
+      onboardingActive = true;
+      onboardingOpenedFromSettings = !!fromSettings;
+      onboardingStep = Math.max(0, Math.min(startAt, ONBOARDING_SLIDES.length - 1));
       document.getElementById('onboardingOverlay').classList.remove('hidden');
+      showOnboardingStep(onboardingStep);
     }
 
-    function renderOnboardingOverlay() {
+    function showOnboardingStep(stepIdx) {
+      if (!onboardingActive) return;
       const student = getCurrentStudent();
-      const slide = ONBOARDING_SLIDES[onboardingStep] || ONBOARDING_SLIDES[0];
+      if (!student) { closeOnboardingGuide(true); return; }
+
+      const slide = ONBOARDING_SLIDES[stepIdx] || ONBOARDING_SLIDES[0];
+
+      // Navigate live app to the slide's tab & subTab so the student sees the real UI!
+      activeStage = null;
+      editingBio = false;
+      if (slide.tab) studentTab = slide.tab;
+      if (slide.subTab) profileSubTab = slide.subTab;
+      renderStudentView();
+
+      // Scroll target element into view gently before positioning spotlight
+      const targetEl = slide.selector ? document.querySelector(slide.selector) : null;
+      if (targetEl && !targetEl.closest('.topbar') && !targetEl.closest('.bottom-nav')) {
+        try { targetEl.scrollIntoView({ behavior: 'instant', block: 'center' }); } catch (e) { targetEl.scrollIntoView(); }
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      requestAnimationFrame(() => {
+        if (!onboardingActive) return;
+        renderOnboardingOverlay(slide, targetEl);
+      });
+    }
+
+    function renderOnboardingOverlay(slide, targetEl) {
+      const student = getCurrentStudent();
+      const overlay = document.getElementById('onboardingOverlay');
+      if (!overlay) return;
+
+      const isFirst = onboardingStep <= 0;
       const isLast = onboardingStep >= ONBOARDING_SLIDES.length - 1;
       const isChecked = isStudentGuideHidden(student);
 
-      document.getElementById('onboardingOverlay').innerHTML = `
-        <div class="guide-card">
-          <div class="guide-step-badge">🧭 راهنمای سایت • مرحله ${toFaNum(onboardingStep + 1)} از ${toFaNum(ONBOARDING_SLIDES.length)}</div>
-          <div class="guide-icon-circle">${slide.ico}</div>
-          <div class="guide-title">${escapeHtml(slide.title)}</div>
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      let spotStyle = '';
+      let spotCls = 'tour-spotlight pulse';
+      let spotRect = null;
+
+      if (targetEl) {
+        const r = targetEl.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0) {
+          const pad = 6;
+          // Clamp tall cards so spotlight shows the top/header of the section & leaves room for tooltip
+          const clampedTop = Math.max(6, r.top - pad);
+          const maxH = Math.min(r.height + pad * 2, Math.max(130, vh * 0.40));
+          const clampedHeight = Math.min(maxH, vh - clampedTop - 12);
+          const clampedLeft = Math.max(6, r.left - pad);
+          const clampedWidth = Math.min(r.width + pad * 2, vw - clampedLeft - 6);
+          spotRect = { top: clampedTop, left: clampedLeft, width: clampedWidth, height: clampedHeight, bottom: clampedTop + clampedHeight };
+          spotStyle = `top:${spotRect.top}px; left:${spotRect.left}px; width:${spotRect.width}px; height:${spotRect.height}px;`;
+        }
+      }
+      if (!spotRect) {
+        spotCls = 'tour-spotlight no-target';
+      }
+
+      overlay.innerHTML = `
+        <div id="tourSpotlight" class="${spotCls}" style="${spotStyle}"></div>
+        <div id="tourTooltip" class="guide-card" style="left:50%; transform:translateX(-50%); top:16px;">
+          <div class="guide-head-row">
+            <span class="guide-step-badge">🧭 مرحله ${toFaNum(onboardingStep + 1)} از ${toFaNum(ONBOARDING_SLIDES.length)}</span>
+            <span class="guide-tab-pill">${escapeHtml(slide.tabLabel || '')}</span>
+          </div>
+          <div class="guide-title-row">
+            <div class="guide-ico-sm">${slide.ico}</div>
+            <div class="guide-title">${escapeHtml(slide.title)}</div>
+          </div>
           <div class="guide-desc">${escapeHtml(slide.desc)}</div>
-          <div class="guide-tap-hint">${isLast ? 'برای شروع کار با سایت روی صفحه ضربه بزن 🎉' : 'برای دیدن راهنمای بعدی روی صفحه ضربه بزن 👆'}</div>
+          <div class="guide-tap-hint">${isLast ? 'برای پایان راهنما و شروع کار روی صفحه ضربه بزن 🎉' : 'برای رفتن به بخش بعدی، هر جای صفحه ضربه بزن 👆'}</div>
 
           <div class="guide-dots">
             ${ONBOARDING_SLIDES.map((_, i) => `<span class="guide-dot ${i === onboardingStep ? 'active' : ''}"></span>`).join('')}
@@ -4987,15 +5148,39 @@
           <div class="guide-footer" onclick="event.stopPropagation()">
             <label class="guide-dont-show">
               <input type="checkbox" id="guideDontShowChk" ${isChecked ? 'checked' : ''} onchange="toggleGuideDontShowFromModal(this.checked)" />
-              <span>دیگر راهنما را به من نشان نده</span>
+              <span>دیگر راهنما را هنگام ورود نشان نده</span>
             </label>
             <div class="guide-actions">
-              <button type="button" class="btn-outline" style="flex:1;" onclick="closeOnboardingGuide()">رد کردن راهنما</button>
-              <button type="button" class="btn-primary" style="flex:1.2; padding:10px 14px; font-size:0.88rem;" onclick="advanceOnboardingGuide()">${isLast ? 'شروع کنیم! 🚀' : 'بعدی ←'}</button>
+              <button type="button" class="btn-outline" style="padding:8px 11px; font-size:0.78rem;" onclick="closeOnboardingGuide()">رد کردن</button>
+              ${!isFirst ? `<button type="button" class="btn-outline" style="padding:8px 11px; font-size:0.78rem;" onclick="prevOnboardingGuide()">→ قبلی</button>` : ''}
+              <button type="button" class="btn-primary" style="flex:1; padding:9px 12px; font-size:0.84rem;" onclick="advanceOnboardingGuide()">${isLast ? 'شروع کنیم! 🚀' : 'بعدی ←'}</button>
             </div>
           </div>
         </div>
       `;
+
+      // Smartly position tooltip below or above the spotlight so it never hides the target!
+      const tip = document.getElementById('tourTooltip');
+      if (tip) {
+        const tipH = tip.offsetHeight || 260;
+        let tipTop;
+        if (!spotRect) {
+          tipTop = Math.max(14, Math.round((vh - tipH) / 2));
+        } else {
+          const spaceBelow = vh - spotRect.bottom - 14;
+          const spaceAbove = spotRect.top - 14;
+          if (spaceBelow >= tipH) {
+            tipTop = spotRect.bottom + 12;
+          } else if (spaceAbove >= tipH) {
+            tipTop = spotRect.top - tipH - 12;
+          } else if (spaceBelow >= spaceAbove) {
+            tipTop = Math.max(10, Math.min(vh - tipH - 10, spotRect.bottom + 10));
+          } else {
+            tipTop = Math.max(10, spotRect.top - tipH - 10);
+          }
+        }
+        tip.style.top = Math.max(10, Math.min(vh - tipH - 10, Math.round(tipTop))) + 'px';
+      }
     }
 
     function toggleGuideDontShowFromModal(checked) {
@@ -5005,25 +5190,51 @@
       setStudentGuideHidden(student, checked);
     }
 
+    function prevOnboardingGuide() {
+      if (!onboardingActive || onboardingStep <= 0) return;
+      SoundFX.whoosh();
+      onboardingStep--;
+      showOnboardingStep(onboardingStep);
+    }
+
     function advanceOnboardingGuide() {
+      if (!onboardingActive) return;
       SoundFX.whoosh();
       if (onboardingStep + 1 < ONBOARDING_SLIDES.length) {
         onboardingStep++;
-        renderOnboardingOverlay();
+        showOnboardingStep(onboardingStep);
       } else {
         closeOnboardingGuide();
       }
     }
 
-    function closeOnboardingGuide() {
-      SoundFX.click();
+    function closeOnboardingGuide(silent = false) {
+      if (!silent) SoundFX.click();
       const chk = document.getElementById('guideDontShowChk');
       const student = getCurrentStudent();
       if (chk && student) {
         setStudentGuideHidden(student, chk.checked);
       }
-      document.getElementById('onboardingOverlay').classList.add('hidden');
+      onboardingActive = false;
+      const ov = document.getElementById('onboardingOverlay');
+      if (ov) {
+        ov.classList.add('hidden');
+        ov.innerHTML = '';
+      }
+      if (currentSession?.role === 'student') {
+        studentTab = onboardingOpenedFromSettings ? 'profile' : 'home';
+        if (onboardingOpenedFromSettings) profileSubTab = 'settings';
+        renderStudentView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
+
+    window.addEventListener('resize', () => {
+      if (onboardingActive) {
+        const slide = ONBOARDING_SLIDES[onboardingStep];
+        if (slide) renderOnboardingOverlay(slide, slide.selector ? document.querySelector(slide.selector) : null);
+      }
+    });
 
     /* ===== DETAILED EXPLANATION LOOKUP FOR REPORT CARDS ===== */
     function resolveDetailedExp(detailItem) {
@@ -5430,10 +5641,6 @@
         activeStage.selectedOpt = null;
         activeStage.typedVal = '';
         renderStudentView();
-        const stObj = getCurrentStudent();
-        if (stObj && !isStudentGuideHidden(stObj)) {
-          setTimeout(() => openOnboardingGuide(0), 260);
-        }
       } else {
         finishPracticeSession();
       }
@@ -6772,6 +6979,7 @@
       if (streakClockInterval) { clearInterval(streakClockInterval); streakClockInterval = null; }
       if (mainExamTimerInterval) { clearInterval(mainExamTimerInterval); mainExamTimerInterval = null; }
       document.body.classList.remove('exam-locked-ui');
+      if (typeof onboardingActive !== 'undefined' && onboardingActive) closeOnboardingGuide(true);
       activeStage = null;
       SoundFX.whoosh();
       currentSession = null; editingBio = false;
@@ -6814,6 +7022,10 @@
           }
         }
         renderStudentView();
+        const stObj = getCurrentStudent();
+        if (stObj && !isStudentGuideHidden(stObj)) {
+          setTimeout(() => openOnboardingGuide(0, false), 220);
+        }
       } else {
         document.body.classList.add('teacher-mode');
         document.getElementById('studentBottomNav').classList.add('hidden');
@@ -6903,7 +7115,7 @@
           </div>
         </div>
 
-        <div class="grid-4" style="margin-bottom:16px;">
+        <div class="grid-4" data-tour="home-quick-actions" style="margin-bottom:16px;">
           <button class="action-tile" onclick="openLessonNotes(selectedSubject, 0)">
             <div class="action-icon" style="background:var(--sky-soft);">🗂️</div>
             <div><h4>درس‌نامه جیبی</h4><p>فلش‌کارت سریع</p></div>
@@ -6922,7 +7134,7 @@
           </button>
         </div>
 
-        <div class="card">
+        <div class="card" data-tour="home-assignments">
           <div class="card-header">
             <div class="card-title">📌 تکالیف من (کلاس ${escapeHtml(teacher.className)})</div>
             <span class="badge-tag badge-phase">پاداش ویژه: ۴۰ 🪙 + ۷۰ XP</span>
@@ -6949,7 +7161,7 @@
             : `<p class="section-sub">فعلاً تکلیف جدیدی ثبت نشده است.</p>`}
         </div>
 
-        <div class="card">
+        <div class="card" data-tour="home-books">
           <div class="card-header">
             <div class="card-title">📚 کتاب‌های درسی من</div>
             <span class="badge-tag badge-open">همگام با پنل معلم</span>
@@ -6983,7 +7195,7 @@
     function renderStudentExamTab(student, teacher) {
       const activeRooms = (teacher.examRooms || []).filter(r => r.active);
       return `
-        <div class="card" style="text-align:center; padding:26px 16px;">
+        <div class="card" data-tour="exam-join-card" style="text-align:center; padding:26px 16px;">
           <div style="font-size:44px; margin-bottom:6px; animation: floatSoft 3s ease-in-out infinite;">🎯</div>
           <h2 style="font-size:1.18rem; font-weight:900; margin-bottom:6px;">اتاق آزمون اصلی کلاس ${escapeHtml(teacher.className)}</h2>
           <p class="section-sub" style="max-width:440px; margin:0 auto 18px;">
@@ -7144,7 +7356,7 @@
           <div class="chart-shell">${buildProgressChartSvg(chartPts, 'پیشرفت من')}</div>
         </div>
 
-        <div class="card">
+        <div class="card" data-tour="report-list-card">
           <div class="card-header">
             <div>
               <div class="card-title">🧾 کارنامه‌های من (${toFaNum(filteredReports.length)})</div>
@@ -7270,7 +7482,7 @@
       }).join('');
 
       return `
-        <div class="card">
+        <div class="card" data-tour="leaderboard-card">
           <div class="card-header">
             <div>
               <div class="card-title">🏆 جدول امتیازات کلاس ${escapeHtml(teacher.className)}</div>
@@ -7520,7 +7732,7 @@
               </label>
             </div>
 
-            <div class="setting-row">
+            <div class="setting-row" data-tour="guide-setting-row">
               <div class="setting-info">
                 <h4>🧭 راهنمای شروع هنگام ورود</h4>
                 <p>اگر غیرفعال باشد، هنگام ورود به سایت راهنمای معرفی بخش‌ها نمایش داده نمی‌شود</p>
@@ -7531,7 +7743,7 @@
               </label>
             </div>
 
-            <button type="button" class="btn-outline" style="width:100%; margin-top:4px;" onclick="openOnboardingGuide(0)">📖 مشاهده دوباره راهنمای سایت</button>
+            <button type="button" class="btn-outline" style="width:100%; margin-top:4px;" onclick="openOnboardingGuide(0, true)">📖 مشاهده دوباره راهنمای تعاملی سایت</button>
 
           </div>
         `;
@@ -7566,7 +7778,7 @@
           </div>
         </div>
 
-        <div id="profileSubSectionAnchor" class="sub-tabs-3">
+        <div id="profileSubSectionAnchor" data-tour="profile-subtabs" class="sub-tabs-3">
           <button class="pill-tab ${profileSubTab === 'shop' ? 'active' : ''}" style="justify-content:center;" onclick="SoundFX.whoosh(); profileSubTab='shop'; renderStudentView();">🛍️ فروشگاه</button>
           <button class="pill-tab ${profileSubTab === 'ranks' ? 'active' : ''}" style="justify-content:center;" onclick="SoundFX.whoosh(); profileSubTab='ranks'; renderStudentView();">🛡️ ۷ رنک</button>
           <button class="pill-tab ${profileSubTab === 'settings' ? 'active' : ''}" style="justify-content:center;" onclick="SoundFX.whoosh(); profileSubTab='settings'; renderStudentView();">⚙️ تنظیمات</button>
