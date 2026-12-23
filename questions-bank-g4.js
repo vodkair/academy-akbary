@@ -1,5 +1,5 @@
 /* =====================================================================
-   AKBARI ACADEMY (questions-bank-g4.js) — GRADE 4 INFINITE QUESTION BANK ENGINE
+   AKBARI ACADEMY (v6.1) — COMPLETE INFINITE 4TH-GRADE QUESTION BANK + INFINITE FLASHCARDS
    5 Books • 76 Chapters/Lessons • 1,434+ Extracted & Upgraded Questions
    + 25+ Infinite Procedural Grade-4 Math Generators + Non-Math Generators
    + Infinite Variation Synthesizer + Auto Pocket Notes & Flip Flashcards
@@ -1782,6 +1782,102 @@ function genMathChallengingBonus(type) {
     return shuffle(result);
   }
 
+
+  /* ===== INFINITE FLASHCARD GENERATOR FOR SINGLE OR MULTIPLE CHAPTERS ===== */
+  function generateFlashcardsForChapters(subjectId, chapterNums, count = 12, excludeQuestions = []) {
+    const chList = (chapterNums || []).filter(n => n > 0);
+    if (!chList.length) return [];
+    const target = Math.max(4, Math.min(50, Number(count) || 12));
+    const usedQ = new Set((excludeQuestions || []).map(x => stripHtml(String(x || '')).slice(0, 70)));
+    const cards = [];
+
+    const pushCard = (qTxt, aTxt, tag = '') => {
+      const qClean = String(qTxt || '').trim();
+      const aClean = String(aTxt || '').trim();
+      if (!qClean || !aClean) return false;
+      const sig = stripHtml(qClean).slice(0, 70);
+      if (usedQ.has(sig)) return false;
+      usedQ.add(sig);
+      cards.push({ q: qClean, a: aClean, tag });
+      return true;
+    };
+
+    // 1. First, pull curated base flashcards from selected chapters (if not already seen)
+    for (const ch of shuffle(chList)) {
+      const nf = getChapterNotesAndFlashcards(subjectId, ch);
+      if (nf && Array.isArray(nf.flashcards)) {
+        for (const fc of shuffle(nf.flashcards)) {
+          if (cards.length >= Math.min(target, 6)) break;
+          pushCard(fc.q, fc.a, `درس/فصل ${toFa(ch)}`);
+        }
+      }
+    }
+
+    // 2. For Math: procedurally generate infinite fresh flashcards directly from math generators!
+    if (subjectId === 'math') {
+      const freshQs = generateForChapters('math', chList, target + 8, 'all', '');
+      for (const q of freshQs) {
+        if (cards.length >= target) break;
+        const ansText = q.type === 'mcq'
+          ? (q.options && q.options[q.ans] !== undefined ? q.options[q.ans] : '')
+          : ((q.accepted && q.accepted[0]) || '');
+        const backHtml = `<strong>پاسخ:</strong> ${ansText}${q.exp ? `<br><span style="font-size:0.86em; opacity:0.9;">💡 ${q.exp}</span>` : ''}`;
+        pushCard(q.stem, backHtml, q.topic || 'تمرین ریاضی');
+      }
+      return shuffle(cards);
+    }
+
+    // 3. For Non-Math: convert all static questions + infinite variations + reverse concept cards!
+    const allPool = [];
+    for (const ch of chList) {
+      const sb = STATIC_BANKS[`${subjectId}_${ch}`];
+      if (!sb) continue;
+      for (const q of (sb.mc || [])) {
+        allPool.push({ ch, kind: 'direct', q: q.prompt, a: `<strong>${q.answer}</strong>${q.explanation ? `<br><span style="font-size:0.86em; opacity:0.9;">💡 ${q.explanation}</span>` : ''}`, tag: q.topic || `درس ${toFa(ch)}` });
+        if (q.shortQ && q.answer && String(q.answer).length <= 65) {
+          allPool.push({ ch, kind: 'quick', q: `نکته‌ی کلیدی درباره‌ی «${q.shortQ}» چیست؟`, a: `<strong>${q.answer}</strong>${q.explanation ? `<br><span style="font-size:0.86em; opacity:0.9;">${q.explanation}</span>` : ''}`, tag: `مرور سریع • درس ${toFa(ch)}` });
+        }
+      }
+      for (const q of (sb.fill || [])) {
+        allPool.push({ ch, kind: 'fill', q: `جای خالی را کامل کن:<br>${q.prompt}`, a: `<strong>${q.answer}</strong>${q.explanation ? `<br><span style="font-size:0.86em; opacity:0.9;">💡 ${q.explanation}</span>` : ''}`, tag: q.topic || `جای‌خالی • درس ${toFa(ch)}` });
+      }
+      for (const q of (sb.tf || [])) {
+        const tfAns = String(q.answer) === 'true' ? '✅ صحیح (درست)' : '❌ غلط (نادرست)';
+        allPool.push({ ch, kind: 'tf', q: `صحیح یا غلط؟<br>${q.prompt}`, a: `<strong>${tfAns}</strong>${q.explanation ? `<br><span style="font-size:0.86em; opacity:0.9;">💡 ${q.explanation}</span>` : ''}`, tag: `صحیح/غلط • درس ${toFa(ch)}` });
+      }
+      for (const q of (sb.desc || [])) {
+        allPool.push({ ch, kind: 'desc', q: q.prompt, a: `${q.answer}${q.explanation && q.explanation !== q.answer ? `<br><span style="font-size:0.86em; opacity:0.9;">💡 ${q.explanation}</span>` : ''}`, tag: q.topic || `تشریحی • درس ${toFa(ch)}` });
+      }
+    }
+
+    for (const item of shuffle(allPool)) {
+      if (cards.length >= target) break;
+      pushCard(item.q, item.a, item.tag);
+    }
+
+    // 4. If user has flipped through all base variations, synthesize fresh procedural/variant flashcards endlessly!
+    let guard = 0;
+    while (cards.length < target && guard < target * 4) {
+      guard++;
+      const fresh = generateForChapters(subjectId, chList, Math.min(8, target - cards.length + 2), 'all', '');
+      for (const q of fresh) {
+        if (cards.length >= target) break;
+        const ansText = q.type === 'mcq'
+          ? (q.options && q.options[q.ans] !== undefined ? q.options[q.ans] : '')
+          : ((q.accepted && q.accepted[0]) || '');
+        const backHtml = `<strong>${ansText}</strong>${q.exp ? `<br><span style="font-size:0.86em; opacity:0.9;">💡 ${q.exp}</span>` : ''}`;
+        // Allow re-cycling with fresh framing if pool exhausted
+        if (!pushCard(q.stem, backHtml, q.topic || 'مرور بی‌نهایت')) {
+          if (guard > target * 2) {
+            cards.push({ q: q.stem, a: backHtml, tag: 'مرور تقویتی ♾️' });
+          }
+        }
+      }
+    }
+
+    return shuffle(cards);
+  }
+
   function countChapterBase(subjectId, chapterNum) {
     if (subjectId === 'math') return 999;
     const sb = STATIC_BANKS[`${subjectId}_${chapterNum}`];
@@ -1807,6 +1903,7 @@ function genMathChallengingBonus(type) {
     totalStaticQuestions: Object.values(STATIC_BANKS).reduce((sum, sb) => sum + (sb.mc?.length || 0) + (sb.fill?.length || 0) + (sb.tf?.length || 0) + (sb.desc?.length || 0), 0),
     generateForChapters,
     getChapterNotesAndFlashcards,
+    generateFlashcardsForChapters,
     countChapterBase,
     findStaticQuestionById
   };

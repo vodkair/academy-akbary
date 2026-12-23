@@ -797,7 +797,17 @@
     .switch input:checked + .slider::before { transform: translateX(23px); }
 
     /* Teacher Panel */
-    .teacher-nav { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
+    .teacher-nav {
+      position: sticky; top: 61px; z-index: 35;
+      display: flex; gap: 7px; overflow-x: auto;
+      padding: 9px 6px 10px; margin: -6px -6px 14px;
+      background: var(--bg-app);
+      border-bottom: 2px solid var(--border-soft);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.05);
+    }
+    .stat-card.clickable { cursor: pointer; transition: transform 0.18s var(--spring), border-color 0.18s; }
+    .stat-card.clickable:hover { transform: translateY(-2px); border-color: var(--teacher-accent); }
+    .stat-card.clickable:active { transform: translateY(1px); }
     .stat-card { background: var(--bg-surface); border: 2px solid var(--border-soft); border-bottom: 4px solid var(--border-lip); border-radius: 18px; padding: 14px; }
     .stat-card .s-label { font-size: 0.76rem; color: var(--text-muted); font-weight: 700; }
     .stat-card .s-val { font-size: 1.38rem; font-weight: 900; margin-top: 4px; }
@@ -840,16 +850,17 @@
     }
     .modal-close:hover { transform: scale(1.1) rotate(90deg); }
 
-    /* Toast */
+    /* Toast (Always at bottom of screen) */
     .toast {
-      position: fixed; top: 76px; left: 50%;
-      transform: translateX(-50%) translateY(-18px) scale(0.95);
-      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
-      font-size: 0.83rem; font-weight: 800; z-index: 99; opacity: 0; pointer-events: none;
-      transition: all 0.28s var(--spring); box-shadow: 0 12px 28px rgba(0,0,0,0.32);
-      border: 1.5px solid rgba(255,255,255,0.14); white-space: nowrap; max-width: 92vw;
+      position: fixed; bottom: calc(var(--nav-height) + 14px); top: auto; left: 50%;
+      transform: translateX(-50%) translateY(22px) scale(0.95);
+      background: #0f172a; color: #fff; padding: 11px 20px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 800; z-index: 150; opacity: 0; pointer-events: none;
+      transition: transform 0.26s var(--spring), opacity 0.22s ease; box-shadow: 0 12px 28px rgba(0,0,0,0.38);
+      border: 1.5px solid rgba(255,255,255,0.16); white-space: nowrap; max-width: 92vw;
       overflow: hidden; text-overflow: ellipsis;
     }
+    body.teacher-mode .toast, body.auth-mode .toast { bottom: 22px; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
 
     .parent-summary {
@@ -888,40 +899,45 @@
       margin-top: 2px;
     }
 
-    /* 3D Flip Flashcard */
+    /* Crisp Non-Blurry Flip Flashcard (Settles at transform:none -> 100% sharp text on mobile!) */
     .fc-scene {
-      perspective: 1100px; width: 100%; max-width: 520px; margin: 14px auto;
+      width: 100%; max-width: 540px; margin: 12px auto;
     }
     .fc-card {
-      width: 100%; min-height: 230px; position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.6s cubic-bezier(0.34, 1.36, 0.64, 1);
-      cursor: pointer;
-    }
-    .fc-card.flipped { transform: rotateY(180deg); }
-    .fc-face {
-      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-      border-radius: 24px; padding: 24px 20px;
+      width: 100%; min-height: 225px; position: relative;
+      border-radius: 24px; padding: 48px 20px 38px;
       display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
       border: 2px solid var(--border-soft); border-bottom: 5px solid var(--border-lip);
-      box-shadow: var(--shadow-md);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer; user-select: none;
+      transition: transform 0.15s ease-in-out, border-color 0.2s ease, background-color 0.2s ease;
     }
-    .fc-front {
-      background: linear-gradient(145deg, var(--bg-surface) 0%, var(--bg-card-inner) 100%);
+    .fc-card.is-back {
+      background: var(--primary-soft);
+      border-color: rgba(22, 163, 74, 0.55);
+      border-bottom-color: var(--primary-lip);
     }
-    .fc-back {
-      background: linear-gradient(145deg, rgba(22, 163, 74, 0.14) 0%, var(--bg-surface) 100%);
-      border-color: rgba(22, 163, 74, 0.45);
-      transform: rotateY(180deg);
+    .fc-card.flipping {
+      transform: scaleX(0.02);
     }
     .fc-tag {
-      position: absolute; top: 13px; right: 14px;
-      font-size: 0.72rem; font-weight: 900; padding: 3px 10px; border-radius: 99px;
+      position: absolute; top: 12px; right: 14px;
+      font-size: 0.74rem; font-weight: 900; padding: 3px 10px; border-radius: 99px;
       background: var(--sky-soft); color: var(--sky);
     }
-    .fc-back .fc-tag { background: var(--primary-soft); color: var(--primary); }
-    .fc-text { font-size: 1.05rem; font-weight: 900; line-height: 1.75; }
-    .fc-hint { position: absolute; bottom: 12px; font-size: 0.73rem; color: var(--text-muted); font-weight: 700; }
+    .fc-card.is-back .fc-tag { background: var(--bg-surface); color: var(--primary); border: 1.5px solid rgba(22, 163, 74, 0.35); }
+    .fc-subtag {
+      position: absolute; top: 12px; left: 14px;
+      font-size: 0.7rem; font-weight: 800; padding: 3px 9px; border-radius: 99px;
+      background: var(--bg-surface-2); color: var(--text-muted);
+    }
+    .fc-text {
+      font-size: 1.04rem; font-weight: 900; line-height: 1.85;
+      color: var(--text-main); width: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+    .fc-hint { position: absolute; bottom: 11px; font-size: 0.74rem; color: var(--text-muted); font-weight: 800; }
 
     /* Quiz Question & Options */
     .q-box {
@@ -964,18 +980,18 @@
     .explain-box.bad { background: var(--danger-soft); border: 2px solid rgba(239, 68, 68, 0.35); }
     .explain-title { font-size: 0.93rem; font-weight: 900; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
 
-    /* Difficulty Cards */
-    .diff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 16px; }
-    @media (max-width: 560px) { .diff-grid { grid-template-columns: 1fr; } }
+    /* Compact Difficulty Cards (Always 3 compact columns — never eats half the screen!) */
+    .diff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 8px 0 12px; }
     .diff-card {
-      border: 2px solid var(--border-soft); border-bottom: 4px solid var(--border-lip);
-      border-radius: 18px; padding: 14px 12px; background: var(--bg-card-inner);
-      text-align: center; cursor: pointer; transition: all 0.2s var(--spring);
+      border: 2px solid var(--border-soft); border-bottom: 3.5px solid var(--border-lip);
+      border-radius: 14px; padding: 8px 6px; background: var(--bg-card-inner);
+      text-align: center; cursor: pointer; transition: all 0.18s var(--spring);
     }
-    .diff-card:hover { transform: translateY(-3px); border-color: var(--sky); }
+    .diff-card:hover { transform: translateY(-2px); border-color: var(--sky); }
     .diff-card.active { border-color: var(--primary); background: var(--primary-soft); }
-    .diff-card h4 { font-size: 0.94rem; font-weight: 900; margin: 4px 0; }
-    .diff-card p { font-size: 0.74rem; color: var(--text-muted); font-weight: 700; }
+    .diff-card .d-ico { font-size: 19px; line-height: 1.1; }
+    .diff-card h4 { font-size: 0.82rem; font-weight: 900; margin: 2px 0 1px; }
+    .diff-card p { font-size: 0.67rem; color: var(--text-muted); font-weight: 700; line-height: 1.35; }
 
     /* Mistakes Settlement Dots */
     .settle-dots { display: inline-flex; align-items: center; gap: 5px; }
@@ -1326,9 +1342,184 @@
     .guide-dont-show input { width: 17px; height: 17px; accent-color: var(--sky); }
     .guide-actions { display: flex; gap: 7px; }
 
+  
+    /* Collapsible Smart Parent Summary */
+    .parent-summary-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; user-select: none;
+    }
+    .parent-chevron {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: var(--bg-surface); border: 1.5px solid rgba(22, 163, 74, 0.4);
+      color: var(--primary); display: grid; place-items: center;
+      font-size: 0.85rem; font-weight: 900; flex-shrink: 0;
+      transition: transform 0.22s var(--spring), background 0.2s;
+    }
+    .parent-summary.expanded .parent-chevron { transform: rotate(180deg); background: var(--primary); color: #fff; }
+    .parent-details-box {
+      margin-top: 12px; padding-top: 12px;
+      border-top: 1.5px dashed rgba(22, 163, 74, 0.35);
+      display: flex; flex-direction: column; gap: 9px;
+      animation: popIn 0.24s var(--spring);
+    }
+    .parent-subj-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
+    }
+    @media (max-width: 480px) { .parent-subj-grid { grid-template-columns: 1fr; } }
+    .parent-subj-item {
+      background: var(--bg-surface); border: 1.5px solid var(--border-soft);
+      border-radius: 12px; padding: 8px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 0.78rem; font-weight: 800;
+    }
+
+    /* Leaderboard Non-Scrolling 3-Column Mode Tabs + Subject Popover Dropdown */
+    .lb-mode-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px;
+    }
+    .lb-mode-btn {
+      border: 2px solid var(--border-soft); border-bottom-width: 3.5px;
+      background: var(--bg-surface); color: var(--text-muted);
+      padding: 8px 4px; border-radius: 13px;
+      font-size: 0.74rem; font-weight: 900; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+      text-align: center; line-height: 1.25; white-space: nowrap;
+      transition: all 0.18s var(--spring);
+    }
+    @media (max-width: 380px) { .lb-mode-btn { font-size: 0.68rem; padding: 7px 3px; } }
+    .lb-mode-btn.active {
+      background: var(--sky); border-color: var(--sky); border-bottom-color: var(--sky-lip); color: #fff;
+    }
+    .lb-subj-dd-wrap { position: relative; margin-bottom: 12px; display: inline-block; width: 100%; }
+    .lb-subj-dd-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 13px; border-radius: 13px;
+      border: 2px solid var(--border-soft); border-bottom-width: 3.5px;
+      background: var(--bg-card-inner); color: var(--text-main);
+      font-size: 0.84rem; font-weight: 900; cursor: pointer;
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .lb-subj-dd-btn:hover, .lb-subj-dd-btn.open { border-color: var(--sky); background: var(--sky-soft); }
+    .lb-subj-dd-arrow { transition: transform 0.2s ease; font-size: 0.85rem; }
+    .lb-subj-dd-btn.open .lb-subj-dd-arrow { transform: rotate(180deg); }
+    .lb-subj-dd-menu {
+      position: absolute; top: calc(100% + 6px); right: 0; left: 0; z-index: 30;
+      background: var(--bg-surface); border: 2px solid var(--sky);
+      border-radius: 16px; padding: 6px;
+      box-shadow: var(--shadow-md);
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px;
+      animation: popIn 0.18s var(--spring);
+    }
+    .lb-subj-dd-item {
+      border: 1.5px solid var(--border-soft); background: var(--bg-card-inner);
+      color: var(--text-main); border-radius: 11px; padding: 8px 10px;
+      font-size: 0.8rem; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; gap: 6px; text-align: right;
+      transition: all 0.15s ease;
+    }
+    .lb-subj-dd-item:hover { border-color: var(--sky); background: var(--sky-soft); }
+    .lb-subj-dd-item.active { background: var(--sky); border-color: var(--sky); color: #fff; }
+
+    /* Multi-Chapter Checkbox Picker */
+    .ch-picker-box {
+      border: 1.5px solid var(--border-soft); border-radius: 15px;
+      background: var(--bg-card-inner); padding: 10px; margin-bottom: 12px;
+    }
+    .ch-picker-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 8px; flex-wrap: wrap;
+    }
+    .ch-picker-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 6px; max-height: 185px; overflow-y: auto; padding-left: 2px;
+    }
+    .ch-check-item {
+      display: flex; align-items: center; gap: 7px;
+      padding: 7px 9px; border-radius: 11px;
+      border: 1.5px solid var(--border-soft); background: var(--bg-surface);
+      font-size: 0.77rem; font-weight: 800; cursor: pointer;
+      transition: border-color 0.16s, background 0.16s;
+    }
+    .ch-check-item:hover { border-color: var(--sky); }
+    .ch-check-item.checked { border-color: var(--primary); background: var(--primary-soft); color: var(--text-main); }
+    .ch-check-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary); flex-shrink: 0; }
+    .q-slider-row {
+      display: flex; align-items: center; gap: 10px; margin: 6px 0 10px;
+    }
+    .q-slider-row input[type="range"] { flex: 1; accent-color: var(--primary); height: 7px; cursor: pointer; }
+    .q-slider-badge {
+      min-width: 68px; text-align: center; padding: 4px 9px; border-radius: 10px;
+      background: var(--primary-soft); color: var(--primary); font-size: 0.84rem; font-weight: 900;
+    }
+
+  
+    /* Class Bulletin Board (Student Home Banner & Teacher Card) */
+    .bulletin-banner {
+      border-radius: 20px; padding: 13px 16px; margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(249, 115, 22, 0.13));
+      border: 2px solid rgba(245, 158, 11, 0.55);
+      border-bottom: 4px solid rgba(217, 119, 6, 0.55);
+      box-shadow: var(--shadow-sm);
+      animation: popIn 0.32s var(--spring);
+    }
+    .bulletin-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap; margin-bottom: 5px;
+    }
+    .bulletin-title {
+      font-size: 0.88rem; font-weight: 900; color: #b45309;
+      display: flex; align-items: center; gap: 6px;
+    }
+    [data-theme="dark"] .bulletin-title { color: #fbbf24; }
+    .bulletin-time {
+      font-size: 0.72rem; font-weight: 800; color: var(--text-muted);
+      background: var(--bg-surface); padding: 2px 8px; border-radius: 99px;
+      border: 1px solid var(--border-soft);
+    }
+    .bulletin-body {
+      font-size: 0.9rem; font-weight: 800; color: var(--text-main);
+      line-height: 1.75; white-space: pre-line; word-break: break-word;
+    }
+
+    /* Live Online Presence Monitor (Teacher Panel) */
+    @keyframes livePulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.75); }
+      50%      { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+    }
+    .live-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #22c55e; display: inline-block; flex-shrink: 0;
+      animation: livePulseDot 1.6s ease-in-out infinite;
+    }
+    .live-dot.off { background: #94a3b8; animation: none; }
+    .online-stu-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 11px;
+      padding: 11px 13px; border-radius: 16px; margin-bottom: 8px;
+      background: var(--bg-card-inner);
+      border: 2px solid rgba(34, 197, 94, 0.35);
+      border-right: 4px solid #22c55e;
+      transition: transform 0.16s var(--spring), border-color 0.16s;
+    }
+    .online-stu-card:hover { transform: translateX(-2px); border-color: var(--sky); }
+    .online-stu-card.cat-exam { border-right-color: var(--danger); border-color: rgba(239, 68, 68, 0.38); background: var(--danger-soft); }
+    .online-stu-card.cat-study { border-right-color: var(--sky); border-color: rgba(14, 165, 233, 0.38); }
+    .online-stu-card.offline-card { border-right-color: var(--border-lip); border-color: var(--border-soft); opacity: 0.78; }
+    .online-stu-main { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .online-av { width: 42px; height: 42px; border: 2px solid #22c55e; flex-shrink: 0; }
+    .offline-card .online-av { border-color: var(--border-lip); }
+    .online-activity-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      margin-top: 3px; padding: 3px 9px; border-radius: 10px;
+      font-size: 0.77rem; font-weight: 800;
+      background: var(--bg-surface); border: 1.5px solid var(--border-soft);
+      color: var(--text-main); max-width: 100%; line-height: 1.45;
+    }
+    .online-stu-card.cat-exam .online-activity-pill { border-color: rgba(239, 68, 68, 0.45); color: var(--danger); }
+    .online-stu-card.cat-study .online-activity-pill { border-color: rgba(14, 165, 233, 0.45); color: var(--sky); }
+
   </style>
 </head>
-<body>
+<body class="auth-mode">
   <div id="toast" class="toast"></div>
 
   <!-- ================= AUTH VIEW ================= -->
@@ -1357,14 +1548,7 @@
         </div>
         <button type="submit" class="btn-primary" id="studentLoginBtn">🚀 ورود به کلاس من</button>
 
-        <div class="quick-demo-box">
-          <div>کدهای آماده برای تست سریع:</div>
-          <div class="demo-chips">
-            <button type="button" class="demo-chip" onclick="SoundFX.click(); fillStudentCode('1522')">کیان اردبیلیان (۱۵۲۲)</button>
-            <button type="button" class="demo-chip" onclick="SoundFX.click(); fillStudentCode('6419')">پرهام رضایی (۶۴۱۹)</button>
-            <button type="button" class="demo-chip" onclick="SoundFX.click(); fillStudentCode('9024')">امیر حسین بیات ۴/۲ (۹۰۲۴)</button>
-          </div>
-        </div>
+
       </form>
 
       <!-- Teacher Auth -->
@@ -1376,13 +1560,7 @@
           </div>
           <button type="submit" class="btn-primary btn-teacher" id="teacherLoginBtn">🔐 ورود به داشبورد معلم</button>
 
-          <div class="quick-demo-box">
-            <div>تست جداسازی چندمعلمه:</div>
-            <div class="demo-chips">
-              <button type="button" class="demo-chip" onclick="SoundFX.click(); fillTeacherCode('7401')">آقای حسین اکبری - مدیر (۷۴۰۱)</button>
-              <button type="button" class="demo-chip" onclick="SoundFX.click(); fillTeacherCode('2026')">خانم قاسمی - کلاس ۴/۲ (۲۰۲۶)</button>
-            </div>
-          </div>
+
         </form>
       </div>
     </div>
@@ -2369,6 +2547,59 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
+
+    /* ===== EXACT JALALI <-> GREGORIAN CALENDAR CONVERTER (FOR ASSIGNMENT DEADLINES) ===== */
+    const JALALI_MONTH_NAMES = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+    function gregorianToJalali(gy, gm, gd) {
+      const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+      const gy2 = gm > 2 ? gy + 1 : gy;
+      let days = 355666 + (365 * gy) + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) + gd + g_d_m[gm - 1];
+      let jy = -1595 + (33 * Math.floor(days / 12053));
+      days %= 12053;
+      jy += 4 * Math.floor(days / 1461);
+      days %= 1461;
+      if (days > 365) { jy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
+      const jm = days < 186 ? 1 + Math.floor(days / 31) : 7 + Math.floor((days - 186) / 30);
+      const jd = 1 + (days < 186 ? days % 31 : (days - 186) % 30);
+      return { jy, jm, jd };
+    }
+    function jalaliToGregorian(jy, jm, jd) {
+      let y = jy + 1595;
+      let days = -355668 + (365 * y) + (Math.floor(y / 33) * 8) + Math.floor(((y % 33) + 3) / 4) + jd + (jm < 7 ? (jm - 1) * 31 : ((jm - 7) * 30) + 186);
+      let gy = 400 * Math.floor(days / 146097);
+      days %= 146097;
+      if (days > 36524) {
+        days -= 1;
+        gy += 100 * Math.floor(days / 36524);
+        days %= 36524;
+        if (days >= 365) days += 1;
+      }
+      gy += 4 * Math.floor(days / 1461);
+      days %= 1461;
+      if (days > 365) { gy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
+      let gd = days + 1;
+      const isLeap = (gy % 4 === 0 && gy % 100 !== 0) || (gy % 400 === 0);
+      const sal_a = [0, 31, isLeap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      let gm = 1;
+      for (; gm <= 12; gm++) {
+        if (gd <= sal_a[gm]) break;
+        gd -= sal_a[gm];
+      }
+      return { gy, gm, gd };
+    }
+    function getDefaultTomorrowJalali() {
+      const tom = new Date(Date.now() + 86400000);
+      return gregorianToJalali(tom.getFullYear(), tom.getMonth() + 1, tom.getDate());
+    }
+    function formatJalaliDeadline(jy, jm, jd, hh, mm) {
+      const pad2 = n => String(n).padStart(2, '0');
+      const mName = JALALI_MONTH_NAMES[jm - 1] || '';
+      return `${toFaNum(jd)} ${mName} ${toFaNum(jy)} ساعت ${toFaNum(pad2(hh))}:${toFaNum(pad2(mm))}`;
+    }
+    function isAssignmentExpired(asg) {
+      return !!(asg && asg.dueTimestamp && Date.now() > Number(asg.dueTimestamp));
+    }
+
     const JALALI_MONTHS = ['مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند', 'فروردین', 'اردیبهشت', 'خرداد'];
 
     function getCurrentJalaliMonth() {
@@ -3196,7 +3427,9 @@
       if (needFromBank > 0) {
         if (bank) {
           let chNums = [];
-          if (room.chapterIdx !== undefined && room.chapterIdx !== null && room.chapterIdx !== 'all') {
+          if (Array.isArray(room.chapterIdxs) && room.chapterIdxs.length > 0) {
+            chNums = room.chapterIdxs.map(i => Number(i) + 1);
+          } else if (room.chapterIdx !== undefined && room.chapterIdx !== null && room.chapterIdx !== 'all') {
             chNums = [Number(room.chapterIdx) + 1];
           } else {
             locks.forEach((open, i) => { if (open === true) chNums.push(i + 1); });
@@ -3247,6 +3480,7 @@
           roomCode: room.code,
           roomTitle: room.title,
           subjectId: room.subject || 'science',
+          chapterIdxs: Array.isArray(room.chapterIdxs) ? room.chapterIdxs.slice() : [],
           questions: qs,
           answers: new Array(qs.length).fill(null),
           idx: 0,
@@ -3312,7 +3546,7 @@
 
     async function confirmSubmitMainExam(btn = null) {
       if (!activeStage || activeStage.mode !== 'main_exam_run' || activeStage.finished) return;
-      if (activeStage.answers.filter(a => a === null || String(a).trim() === '').length === 0 && btn) { setBtnLoading(btn, true, 'در حال ثبت نهایی آزمون...'); await new Promise(r => setTimeout(r, 100)); }
+      if (activeStage.answers.filter(a => a === null || String(a).trim() === '').length === 0 && btn) { setBtnLoading(btn, true, 'در حال ثبت نهایی آزمون...');  }
       const unanswered = activeStage.answers.filter(a => a === null || String(a).trim() === '').length;
       if (unanswered > 0) {
         SoundFX.click();
@@ -3463,6 +3697,7 @@
     });
 
     document.addEventListener('click', (ev) => {
+      if (lbSubjectMenuOpen && !ev.target.closest('.lb-subj-dd-wrap')) { lbSubjectMenuOpen = false; if (currentSession?.role === 'student' && studentTab === 'leaderboard') renderStudentView(); }
       if (!currentSession) return;
       const hit = ev.target && ev.target.closest && ev.target.closest('.pill-tab, .action-tile, .report-acc-head, .tg-stat-item.clickable');
       if (hit) CloudSync.smartSync();
@@ -3934,7 +4169,7 @@
     async function submitStudentAppeal(e, reportIdx) {
       e.preventDefault();
       setBtnLoading(document.getElementById('submitAppealBtn'), true, 'در حال ارسال اعتراض...');
-      await new Promise(r => setTimeout(r, 70));
+      
       const student = getCurrentStudent();
       const teacher = getCurrentTeacher();
       const rep = (student?.reports || [])[reportIdx];
@@ -3977,7 +4212,7 @@
       ap.teacherReply = replyText;
       ap.status = 'replied';
       ap.repliedAt = getCurrentJalaliDateStr();
-      if (btn) { setBtnLoading(btn, true, 'در حال ارسال...'); await new Promise(r => setTimeout(r, 60)); }
+      if (btn) { setBtnLoading(btn, true, 'در حال ارسال...');  }
       DataService.save(DB);
       SoundFX.unlock();
       renderTeacherView();
@@ -4222,6 +4457,10 @@
       lastPullTs: 0,
       lastDbFingerprint: '',
       pushTimer: null,
+      retryTimer: null,
+      retryCount: 0,
+      maxRetries: 5,
+      dirtyPushMode: null,
       inFlightPull: null,
       inFlightPush: null,
       pendingExamSubmission: null,
@@ -4256,8 +4495,24 @@
         pill.classList.add(state);
         if (state === 'syncing') pill.textContent = '🔄 همگام‌سازی...';
         else if (state === 'online') pill.textContent = '🟢 آنلاین';
-        else if (state === 'error') pill.textContent = '🔴 خطای اتصال';
+        else if (state === 'error') pill.textContent = '🔁 تلاش مجدد...';
         else pill.textContent = '☁️ آفلاین';
+      },
+
+      scheduleRetry(mode = 'auto') {
+        if (!this.isConfigured()) return;
+        this.dirtyPushMode = (this.dirtyPushMode === 'full' || mode === 'full') ? 'full' : mode;
+        if (this.retryCount >= this.maxRetries) return;
+        const delays = [2500, 5000, 10000, 18000, 30000];
+        const waitMs = delays[Math.min(this.retryCount, delays.length - 1)];
+        this.retryCount++;
+        clearTimeout(this.retryTimer);
+        this.retryTimer = setTimeout(() => {
+          this.retryTimer = null;
+          if (this.dirtyPushMode && navigator.onLine !== false) {
+            this.pushNow(this.dirtyPushMode);
+          }
+        }, waitMs);
       },
 
       async ping(customUrl = null) {
@@ -4274,13 +4529,15 @@
       async pull(silent = false, force = false) {
         if (!this.isConfigured()) return false;
         if (this.inFlightPull) return this.inFlightPull;
-        if (!force && Date.now() - this.lastPullTs < 2200) return true;
+        if (!force && Date.now() - this.lastPullTs < 2500) return true;
 
         this.inFlightPull = (async () => {
-          if (this.pushTimer) {
-            clearTimeout(this.pushTimer);
-            this.pushTimer = null;
-            await this.pushNow('auto');
+          // If we have unsynced local changes, push them FIRST so cloud doesn't overwrite fresh edits!
+          if (this.dirtyPushMode || this.pushTimer) {
+            const pMode = this.dirtyPushMode || 'auto';
+            clearTimeout(this.pushTimer); this.pushTimer = null;
+            const pushedOk = await this.pushNow(pMode);
+            if (!pushedOk) return false;
           } else if (this.inFlightPush) {
             await this.inFlightPush;
           }
@@ -4294,7 +4551,7 @@
               const remoteStudents = data.db.students || [];
               let changed = false;
               if (remoteTeachers.length > 0 || remoteStudents.length > 0) {
-                const normalized = DataService.normalize({ version: 7, teachers: remoteTeachers, students: remoteStudents });
+                const normalized = DataService.normalize({ version: 8, teachers: remoteTeachers, students: remoteStudents });
                 const nextFp = computeDbFingerprint(normalized);
                 if (nextFp !== this.lastDbFingerprint) {
                   changed = true;
@@ -4312,6 +4569,8 @@
               if (changed && isSafeToRerenderBackground()) {
                 if (currentSession.role === 'student') renderStudentView();
                 else renderTeacherView();
+              } else if (currentSession?.role === 'teacher' && typeof LivePresence !== 'undefined') {
+                LivePresence.patchTeacherOnlineDom();
               }
               return true;
             }
@@ -4319,7 +4578,7 @@
             return false;
           } catch (err) {
             this.updatePill('error');
-            if (!silent) showToast('⚠️ خطا در دریافت از گوگل شیت (حالت آفلاین فعال است).');
+            if (!silent) showToast('⚠️ همگام‌سازی ناموفق بود؛ به زودی خودکار دوباره تلاش می‌شود.');
             return false;
           } finally {
             this.inFlightPull = null;
@@ -4330,16 +4589,22 @@
 
       schedulePush(mode = 'auto') {
         if (!this.isConfigured()) return;
-        this.lastDbFingerprint = computeDbFingerprint(DB);
+        this.dirtyPushMode = (this.dirtyPushMode === 'full' || mode === 'full') ? 'full' : mode;
+        this.retryCount = 0;
+        clearTimeout(this.retryTimer); this.retryTimer = null;
         clearTimeout(this.pushTimer);
         this.pushTimer = setTimeout(() => {
           this.pushTimer = null;
-          this.pushNow(mode);
-        }, 250);
+          this.pushNow(this.dirtyPushMode || mode);
+        }, 320);
       },
 
       async pushNow(mode = 'auto') {
         if (!this.isConfigured()) return false;
+        if (this.inFlightPush) {
+          this.dirtyPushMode = (this.dirtyPushMode === 'full' || mode === 'full') ? 'full' : mode;
+          return this.inFlightPush;
+        }
         if (this.pushTimer) { clearTimeout(this.pushTimer); this.pushTimer = null; }
         this.updatePill('syncing');
 
@@ -4349,6 +4614,7 @@
             if (mode === 'full') {
               payload = { action: 'sync_full', db: DB };
             } else if (!currentSession) {
+              this.dirtyPushMode = null;
               this.updatePill('online');
               return false;
             } else if (currentSession.role === 'student') {
@@ -4379,11 +4645,14 @@
               method: 'POST',
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify(payload)
-            }, 12000);
+            }, 10000);
             const data = await res.json();
             if (data && data.ok) {
               this.pendingExamSubmission = null;
               this.pendingNewAppeal = null;
+              this.dirtyPushMode = null;
+              this.retryCount = 0;
+              clearTimeout(this.retryTimer); this.retryTimer = null;
               this.lastDbFingerprint = computeDbFingerprint(DB);
               this.lastPullTs = Date.now();
               this.lastSyncAt = new Date().toLocaleTimeString('fa-IR');
@@ -4391,9 +4660,11 @@
               return true;
             }
             this.updatePill('error');
+            this.scheduleRetry(mode);
             return false;
           } catch (err) {
             this.updatePill('error');
+            this.scheduleRetry(mode);
             return false;
           } finally {
             this.inFlightPush = null;
@@ -4407,7 +4678,7 @@
         const ok = await this.pushNow('full');
         if (!silent) {
           if (ok) showToast('☁️ کل دیتابیس با موفقیت روی گوگل شیت ذخیره شد!');
-          else showToast('❌ ارسال به گوگل شیت ناموفق بود.');
+          else showToast('🔁 ارسال ناموفق بود — سیستم به صورت خودکار دوباره تلاش می‌کند.');
         }
         return ok;
       },
@@ -4416,15 +4687,373 @@
         if (!this.isConfigured() || !currentSession) return;
         if (typeof onboardingActive !== 'undefined' && onboardingActive) return;
         if (activeStage && activeStage.mode === 'main_exam_run' && !activeStage.finished) return;
-        if (this.pushTimer) {
-          clearTimeout(this.pushTimer);
-          this.pushTimer = null;
-          this.pushNow('auto');
+        if (this.dirtyPushMode || this.pushTimer) {
+          const m = this.dirtyPushMode || 'auto';
+          clearTimeout(this.pushTimer); this.pushTimer = null;
+          this.retryCount = 0;
+          this.pushNow(m);
           return;
         }
         this.pull(true, force);
       }
     };
+
+
+    /* =====================================================================
+       CLASS BULLETIN BOARD + REAL-TIME LIVE ONLINE PRESENCE ENGINE
+       ===================================================================== */
+    let teacherOnlineFilter = 'all'; // 'all' | 'exam' | 'study' | 'browse'
+
+    function handleSaveClassAnnouncement(e) {
+      e.preventDefault();
+      const teacher = getCurrentTeacher();
+      if (!teacher) return;
+      const inp = document.getElementById('classAnnouncementInput');
+      const txt = inp ? inp.value.trim() : '';
+      if (!txt) {
+        SoundFX.error();
+        showToast('⚠️ لطفاً متن اطلاعیه را بنویسید (یا دکمه پاک کردن را بزنید).');
+        return;
+      }
+      const timeStr = new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+      teacher.announcement = {
+        text: txt,
+        updatedAt: `${getCurrentJalaliDateStr()} ساعت ${timeStr}`
+      };
+      DataService.save(DB);
+      SoundFX.unlock();
+      renderTeacherView();
+      showToast('📢 اطلاعیه روی صفحه خانه همه دانش‌آموزان کلاس منتشر شد!');
+    }
+
+    function clearClassAnnouncement() {
+      const teacher = getCurrentTeacher();
+      if (!teacher) return;
+      teacher.announcement = { text: '', updatedAt: '' };
+      DataService.save(DB);
+      SoundFX.whoosh();
+      renderTeacherView();
+      showToast('🗑️ اطلاعیه تابلو اعلانات پاک شد.');
+    }
+
+    function describeCurrentStudentActivity() {
+      const s = activeStage;
+      if (s) {
+        const subj = SUBJECTS.find(x => x.id === s.subjectId) || SUBJECTS[0];
+        const chSummary = Array.isArray(s.selectedChapters) && s.selectedChapters.length
+          ? formatChaptersSummary(subj, s.selectedChapters)
+          : (typeof s.chapterIdx === 'number' ? (subj.chapters[s.chapterIdx] || `فصل ${toFaNum(s.chapterIdx + 1)}`) : '');
+
+        if (s.mode === 'main_exam_run') {
+          if (s.finished) return { icon: '🏆', category: 'exam', text: `اتمام آزمون اصلی «${s.roomTitle}»` };
+          return { icon: '🎯', category: 'exam', text: `در حال آزمون اصلی «${s.roomTitle}» (سوال ${toFaNum((s.idx || 0) + 1)} از ${toFaNum((s.questions || []).length)})` };
+        }
+        if (s.mode === 'sim_run') {
+          if (s.finished) return { icon: '🏁', category: 'exam', text: `اتمام شبیه‌ساز ${subj.name}` };
+          const chPart = chSummary ? ` (${chSummary})` : '';
+          return { icon: '⚡', category: 'exam', text: `در حال شبیه‌ساز ${subj.name}${chPart} — سوال ${toFaNum((s.idx || 0) + 1)} از ${toFaNum((s.questions || []).length)}` };
+        }
+        if (s.mode === 'sim_setup') {
+          return { icon: '⚡', category: 'exam', text: `تنظیمات شبیه‌ساز امتحان ${subj.name}` };
+        }
+        if (s.mode === 'practice') {
+          if (s.finished) return { icon: '✅', category: 'study', text: `اتمام تمرین ${subj.name}` };
+          const chPart = chSummary ? ` (${chSummary})` : '';
+          return { icon: '📝', category: 'study', text: `در حال تمرین ${subj.name}${chPart} — سوال ${toFaNum((s.idx || 0) + 1)} از ${toFaNum((s.questions || []).length)}` };
+        }
+        if (s.mode === 'practice_setup') {
+          const chPart = chSummary ? ` (${chSummary})` : '';
+          return { icon: '📝', category: 'study', text: `انتخاب سوالات تمرین ${subj.name}${chPart}` };
+        }
+        if (s.mode === 'notes') {
+          const chPart = chSummary ? ` (${chSummary})` : '';
+          if (s.subTab === 'flashcards') return { icon: '🃏', category: 'study', text: `در حال مرور فلش‌کارت ${subj.name}${chPart}` };
+          return { icon: '📘', category: 'study', text: `در حال مطالعه درس‌نامه ${subj.name}${chPart}` };
+        }
+        if (s.mode === 'mistakes_list' || s.mode === 'mistakes_drill') {
+          return { icon: '📒', category: 'study', text: 'در حال مرور دفترچه اشتباهات' };
+        }
+        if (s.mode === 'streak_hub') {
+          return { icon: '🔥', category: 'browse', text: 'در صفحه زنجیره تمرین روزانه' };
+        }
+        if (s.mode === 'report_q_review') {
+          return { icon: '🔍', category: 'study', text: 'در حال بررسی سوالات کارنامه' };
+        }
+      }
+
+      if (studentTab === 'home') {
+        const curSubj = SUBJECTS.find(x => x.id === selectedSubject) || SUBJECTS[0];
+        return { icon: '🏠', category: 'browse', text: `در صفحه خانه (مشاهده کتاب ${curSubj.name})` };
+      }
+      if (studentTab === 'exam') return { icon: '🎯', category: 'exam', text: 'در صفحه ورود به آزمون اصلی' };
+      if (studentTab === 'report') return { icon: '📊', category: 'browse', text: 'در حال مشاهده کارنامه‌ها و پیشرفت' };
+      if (studentTab === 'leaderboard') return { icon: '🏆', category: 'browse', text: 'در حال مشاهده جدول امتیازات' };
+      if (studentTab === 'profile') {
+        if (profileSubTab === 'shop') return { icon: '🛍️', category: 'browse', text: 'در فروشگاه کاراکتر و سکه' };
+        if (profileSubTab === 'ranks') return { icon: '🛡️', category: 'browse', text: 'در حال مشاهده مسیر ۷ سپر رنک' };
+        if (profileSubTab === 'settings') return { icon: '⚙️', category: 'browse', text: 'در تنظیمات پروفایل' };
+        return { icon: '👤', category: 'browse', text: 'در پروفایل شخصی' };
+      }
+      return { icon: '🎓', category: 'browse', text: 'آنلاین در سایت' };
+    }
+
+    function formatRelativeSeen(ts) {
+      if (!ts) return 'ثبت نشده';
+      const diffSec = Math.max(0, Math.floor((Date.now() - Number(ts)) / 1000));
+      if (diffSec < 22) return 'همین الان';
+      if (diffSec < 60) return `${toFaNum(diffSec)} ثانیه پیش`;
+      const mins = Math.floor(diffSec / 60);
+      if (mins < 60) return `${toFaNum(mins)} دقیقه پیش`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `${toFaNum(hrs)} ساعت پیش`;
+      return `${toFaNum(Math.floor(hrs / 24))} روز پیش`;
+    }
+
+    function isStudentOnlineNow(st) {
+      if (!st || !st.liveStatus || st.liveStatus.offline) return false;
+      const at = Number(st.liveStatus.at || 0);
+      return at > 0 && (Date.now() - at) < 75000; // 75s live window
+    }
+
+    const LivePresence = {
+      studentTimer: null,
+      teacherTimer: null,
+      lastSentAt: 0,
+      lastSentText: '',
+      inFlightBeat: false,
+
+      start() {
+        this.stop();
+        if (!currentSession) return;
+        if (currentSession.role === 'student') {
+          this.reportStudentActivity(true);
+          this.studentTimer = setInterval(() => {
+            if (!document.hidden && currentSession?.role === 'student') {
+              this.reportStudentActivity(false);
+            }
+          }, 25000);
+        } else if (currentSession.role === 'teacher') {
+          this.teacherTimer = setInterval(() => {
+            if (!document.hidden && currentSession?.role === 'teacher' && (teacherTab === 'overview' || teacherTab === 'online')) {
+              this.refreshTeacherOnline(true);
+            }
+          }, 12000);
+        }
+      },
+
+      stop() {
+        if (this.studentTimer) { clearInterval(this.studentTimer); this.studentTimer = null; }
+        if (this.teacherTimer) { clearInterval(this.teacherTimer); this.teacherTimer = null; }
+      },
+
+      reportStudentActivity(forceImmediate = false) {
+        if (currentSession?.role !== 'student') return;
+        const st = getCurrentStudent();
+        if (!st) return;
+        const act = describeCurrentStudentActivity();
+        const now = Date.now();
+        st.liveStatus = {
+          at: now,
+          text: act.text,
+          icon: act.icon,
+          category: act.category,
+          offline: false
+        };
+        try { localStorage.setItem(DB_KEY, JSON.stringify(DB)); } catch (e) {}
+
+        const textChanged = act.text !== this.lastSentText;
+        const elapsed = now - this.lastSentAt;
+        if (!CloudSync.isConfigured() || navigator.onLine === false) return;
+        if (!forceImmediate && !textChanged && elapsed < 22000) return;
+        if (textChanged && elapsed < 3500 && !forceImmediate) return;
+        if (this.inFlightBeat || CloudSync.inFlightPush || CloudSync.pushTimer) return;
+
+        this.lastSentAt = now;
+        this.lastSentText = act.text;
+        this.inFlightBeat = true;
+
+        fetchWithTimeout(CloudSync.getUrl(), {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'sync_student',
+            student: st,
+            teacherId: st.classId
+          })
+        }, 8000).then(r => r.json()).then(d => {
+          if (d && d.ok) CloudSync.lastDbFingerprint = computeDbFingerprint(DB);
+        }).catch(() => {}).finally(() => {
+          this.inFlightBeat = false;
+        });
+      },
+
+      markStudentOfflineBeacon() {
+        if (currentSession?.role !== 'student') return;
+        const st = getCurrentStudent();
+        if (!st) return;
+        const prevText = (st.liveStatus && st.liveStatus.text) || '';
+        st.liveStatus = {
+          at: Date.now(),
+          text: prevText,
+          icon: '⚪',
+          category: 'offline',
+          offline: true
+        };
+        try { localStorage.setItem(DB_KEY, JSON.stringify(DB)); } catch (e) {}
+        if (CloudSync.isConfigured() && navigator.sendBeacon) {
+          try {
+            const payload = JSON.stringify({ action: 'sync_student', student: st, teacherId: st.classId });
+            navigator.sendBeacon(CloudSync.getUrl(), new Blob([payload], { type: 'text/plain;charset=utf-8' }));
+          } catch (e) {}
+        }
+      },
+
+      async refreshTeacherOnline(silent = false) {
+        if (currentSession?.role !== 'teacher') return;
+        if (CloudSync.isConfigured()) {
+          await CloudSync.pull(silent, true);
+        }
+        this.patchTeacherOnlineDom();
+      },
+
+      patchTeacherOnlineDom() {
+        if (currentSession?.role !== 'teacher') return;
+        const teacher = getCurrentTeacher();
+        if (!teacher) return;
+        const myStudents = DB.students.filter(s => s.classId === teacher.id);
+        const onlineList = myStudents.filter(isStudentOnlineNow).sort((a, b) => (b.liveStatus?.at || 0) - (a.liveStatus?.at || 0));
+
+        const navCount = document.getElementById('liveOnlineCountNav');
+        if (navCount) navCount.textContent = toFaNum(onlineList.length);
+
+        const ovCount = document.getElementById('liveOnlineOvCount');
+        if (ovCount) ovCount.textContent = `${toFaNum(onlineList.length)} نفر آنلاین`;
+
+        const ovBody = document.getElementById('liveOnlineOverviewBody');
+        if (ovBody) ovBody.innerHTML = buildOnlineCardsHtml(onlineList, true);
+
+        const tabBody = document.getElementById('liveOnlineTabBody');
+        if (tabBody) tabBody.innerHTML = buildTeacherOnlineFullBody(myStudents);
+      }
+    };
+
+    window.addEventListener('pagehide', () => {
+      if (currentSession?.role === 'student') LivePresence.markStudentOfflineBeacon();
+    });
+
+    function buildOnlineCardsHtml(onlineStudents, compact = false) {
+      if (!onlineStudents.length) {
+        return `<div style="text-align:center; padding:16px 8px; color:var(--text-muted); font-size:0.83rem; font-weight:700;">
+          در حال حاضر هیچ دانش‌آموزی از این کلاس آنلاین نیست. (لیست هر ۱۲ ثانیه خودکار بروزرسانی می‌شود)
+        </div>`;
+      }
+      const list = compact ? onlineStudents.slice(0, 6) : onlineStudents;
+      return list.map(st => {
+        const ls = st.liveStatus || {};
+        const catCls = ls.category === 'exam' ? 'cat-exam' : (ls.category === 'study' ? 'cat-study' : '');
+        return `
+          <div class="online-stu-card ${catCls}" style="cursor:pointer;" onclick="openProfileModal('${st.id}')">
+            <div class="online-stu-main">
+              <span class="live-dot" title="آنلاین"></span>
+              ${renderAvatar(st.avatarConfig, 'online-av')}
+              <div style="min-width:0; flex:1;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+                  <strong style="font-size:0.9rem;">${escapeHtml(st.name)}</strong>
+                  <span style="font-size:0.71rem; color:var(--text-muted); font-weight:800;">🟢 ${formatRelativeSeen(ls.at)}</span>
+                </div>
+                <div class="online-activity-pill">
+                  <span>${ls.icon || '🎓'}</span>
+                  <span>${escapeHtml(ls.text || 'آنلاین در سایت')}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('') + (compact && onlineStudents.length > 6
+        ? `<div style="text-align:center; margin-top:8px;"><button class="mini-btn" onclick="setTeacherTab('online')">مشاهده همه ${toFaNum(onlineStudents.length)} دانش‌آموز آنلاین ←</button></div>`
+        : '');
+    }
+
+    function buildTeacherOnlineFullBody(myStudents) {
+      const onlineAll = myStudents.filter(isStudentOnlineNow).sort((a, b) => (b.liveStatus?.at || 0) - (a.liveStatus?.at || 0));
+      const offlineAll = myStudents.filter(st => !isStudentOnlineNow(st)).sort((a, b) => (b.liveStatus?.at || 0) - (a.liveStatus?.at || 0));
+
+      const filteredOnline = teacherOnlineFilter === 'all'
+        ? onlineAll
+        : onlineAll.filter(st => (st.liveStatus?.category || 'browse') === teacherOnlineFilter);
+
+      const examCnt = onlineAll.filter(st => st.liveStatus?.category === 'exam').length;
+      const studyCnt = onlineAll.filter(st => st.liveStatus?.category === 'study').length;
+      const browseCnt = onlineAll.length - examCnt - studyCnt;
+
+      return `
+        <div class="grid-4" style="margin-bottom:14px;">
+          <div class="stat-card" style="padding:11px; text-align:center;">
+            <div class="s-label">کل آنلاین‌ها</div>
+            <div class="s-val" style="color:var(--primary); font-size:1.2rem;">🟢 ${toFaNum(onlineAll.length)}</div>
+          </div>
+          <div class="stat-card" style="padding:11px; text-align:center;">
+            <div class="s-label">در حال آزمون</div>
+            <div class="s-val" style="color:var(--danger); font-size:1.2rem;">🎯 ${toFaNum(examCnt)}</div>
+          </div>
+          <div class="stat-card" style="padding:11px; text-align:center;">
+            <div class="s-label">تمرین و مطالعه</div>
+            <div class="s-val" style="color:var(--sky); font-size:1.2rem;">📝 ${toFaNum(studyCnt)}</div>
+          </div>
+          <div class="stat-card" style="padding:11px; text-align:center;">
+            <div class="s-label">سایر بخش‌ها</div>
+            <div class="s-val" style="font-size:1.2rem;">🏠 ${toFaNum(browseCnt)}</div>
+          </div>
+        </div>
+
+        <div class="subject-pills" style="margin-bottom:12px;">
+          <button class="pill-tab ${teacherOnlineFilter === 'all' ? 'active' : ''}" onclick="SoundFX.click(); teacherOnlineFilter='all'; LivePresence.patchTeacherOnlineDom();">🟢 همه آنلاین‌ها (${toFaNum(onlineAll.length)})</button>
+          <button class="pill-tab ${teacherOnlineFilter === 'exam' ? 'active' : ''}" onclick="SoundFX.click(); teacherOnlineFilter='exam'; LivePresence.patchTeacherOnlineDom();">🎯 در حال آزمون (${toFaNum(examCnt)})</button>
+          <button class="pill-tab ${teacherOnlineFilter === 'study' ? 'active' : ''}" onclick="SoundFX.click(); teacherOnlineFilter='study'; LivePresence.patchTeacherOnlineDom();">📝 تمرین و مطالعه (${toFaNum(studyCnt)})</button>
+          <button class="pill-tab ${teacherOnlineFilter === 'browse' ? 'active' : ''}" onclick="SoundFX.click(); teacherOnlineFilter='browse'; LivePresence.patchTeacherOnlineDom();">🏠 سایر بخش‌ها (${toFaNum(browseCnt)})</button>
+        </div>
+
+        <div style="margin-bottom:18px;">
+          ${buildOnlineCardsHtml(filteredOnline, false)}
+        </div>
+
+        <div style="border-top:2px dashed var(--border-soft); padding-top:14px;">
+          <div style="font-size:0.9rem; font-weight:900; margin-bottom:10px; color:var(--text-muted);">⚪ دانش‌آموزان آفلاین (${toFaNum(offlineAll.length)} نفر)</div>
+          ${offlineAll.map(st => {
+            const ls = st.liveStatus;
+            const seenTxt = ls && ls.at ? `آخرین حضور: ${formatRelativeSeen(ls.at)}${ls.text ? ` • آخرین فعالیت: ${escapeHtml(ls.text)}` : ''}` : 'هنوز وارد سایت نشده است';
+            return `
+              <div class="online-stu-card offline-card" style="cursor:pointer;" onclick="openProfileModal('${st.id}')">
+                <div class="online-stu-main">
+                  <span class="live-dot off"></span>
+                  ${renderAvatar(st.avatarConfig, 'online-av')}
+                  <div style="min-width:0; flex:1;">
+                    <strong style="font-size:0.87rem;">${escapeHtml(st.name)}</strong>
+                    <div class="section-sub" style="margin-top:2px;">${seenTxt}</div>
+                  </div>
+                </div>
+                <span class="badge-tag badge-lock">آفلاین</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderTeacherOnlineTab(teacher, myStudents) {
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title"><span class="live-dot"></span> رصد زنده دانش‌آموزان آنلاین کلاس ${escapeHtml(teacher.className)}</div>
+              <div class="section-sub">در لحظه ببینید کدام دانش‌آموزان در سایت هستند و مشغول چه آزمون یا تمرینی‌اند (بروزرسانی خودکار هر ۱۲ ثانیه)</div>
+            </div>
+            <button type="button" class="btn-outline" onclick="runWithBtnLoader(this, 'در حال بروزرسانی...', () => LivePresence.refreshTeacherOnline(false))">🔄 بروزرسانی لحظه‌ای</button>
+          </div>
+          <div id="liveOnlineTabBody">${buildTeacherOnlineFullBody(myStudents)}</div>
+        </div>
+      `;
+    }
 
     async function manualCloudRefresh() {
       SoundFX.click();
@@ -4799,13 +5428,12 @@
         : 'توضیح تکمیلی برای این سوال ثبت نشده است.';
     }
 
-    /* ===== PRACTICE SETUP (INFINITE QUESTIONS + DIFFICULTY + COUNT) ===== */
-    function openPracticeSetup(subjectId, chapterIdx) {
+    /* ===== PRACTICE SETUP (MULTI-CHAPTER + INFINITE QUESTIONS UP TO 50) ===== */
+    function openPracticeSetup(subjectId, chapterInput) {
       SoundFX.whoosh();
-      const chNum = Number(chapterIdx) + 1;
+      const chIdxs = Array.isArray(chapterInput) ? chapterInput.map(Number) : [Number(chapterInput || 0)];
       const bank = getCurrentInfiniteBank();
-      const baseCnt = bank ? bank.countChapterBase(subjectId, chNum) : 1;
-      if (baseCnt === 0) {
+      if (bank && chIdxs.length === 1 && bank.countChapterBase(subjectId, chIdxs[0] + 1) === 0) {
         SoundFX.error();
         showToast('این بخش درس آزاد است و آزمون ثابت ندارد.');
         return;
@@ -4813,7 +5441,8 @@
       activeStage = {
         mode: 'practice_setup',
         subjectId,
-        chapterIdx,
+        chapterIdx: chIdxs[0],
+        selectedChapters: chIdxs,
         diff: 'all',
         qCount: 10
       };
@@ -4821,16 +5450,96 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function getPracticeFilteredQuestions(subjectId, chapterIdx, diff = 'all', qCount = 10) {
-      const chNum = Number(chapterIdx) + 1;
-      const targetCnt = qCount && qCount > 0 ? qCount : 15;
+    function toggleStageChapter(chIdx) {
+      if (!activeStage) return;
+      SoundFX.click();
+      if (!Array.isArray(activeStage.selectedChapters)) {
+        activeStage.selectedChapters = [Number(activeStage.chapterIdx || 0)];
+      }
+      const pos = activeStage.selectedChapters.indexOf(chIdx);
+      if (pos !== -1) {
+        if (activeStage.selectedChapters.length === 1) {
+          showToast('حداقل یک درس یا فصل باید انتخاب شده باشد.');
+          return;
+        }
+        activeStage.selectedChapters.splice(pos, 1);
+      } else {
+        activeStage.selectedChapters.push(chIdx);
+        activeStage.selectedChapters.sort((a, b) => a - b);
+      }
+      activeStage.chapterIdx = activeStage.selectedChapters[0];
+      if (activeStage.mode === 'notes') {
+        activeStage.flashcardsList = buildInfiniteFlashcardsBatch(activeStage.subjectId, activeStage.selectedChapters, 12, []);
+        activeStage.cardIdx = 0;
+        activeStage.flipped = false;
+      }
+      renderStudentView();
+    }
+
+    function selectAllOpenStageChapters(teacher) {
+      if (!activeStage || !teacher) return;
+      SoundFX.click();
+      const subj = SUBJECTS.find(s => s.id === activeStage.subjectId) || SUBJECTS[0];
+      const locks = (teacher.chapterLocks && teacher.chapterLocks[subj.id]) || [];
+      const openIdxs = [];
+      subj.chapters.forEach((t, i) => { if (locks[i] === true && !t.includes('درس آزاد')) openIdxs.push(i); });
+      if (!openIdxs.length) return;
+      activeStage.selectedChapters = openIdxs;
+      activeStage.chapterIdx = openIdxs[0];
+      if (activeStage.mode === 'notes') {
+        activeStage.flashcardsList = buildInfiniteFlashcardsBatch(activeStage.subjectId, activeStage.selectedChapters, 14, []);
+        activeStage.cardIdx = 0;
+        activeStage.flipped = false;
+      }
+      renderStudentView();
+    }
+
+    function buildInfiniteFlashcardsBatch(subjectId, chapterIdxs, count = 12, excludeQs = []) {
+      const chNums = (chapterIdxs && chapterIdxs.length ? chapterIdxs : [0]).map(i => Number(i) + 1);
+      const bank = getCurrentInfiniteBank();
+      if (bank && typeof bank.generateFlashcardsForChapters === 'function') {
+        const generated = bank.generateFlashcardsForChapters(subjectId, chNums, count, excludeQs);
+        if (generated && generated.length) return generated;
+      }
+      const fallback = [];
+      chNums.forEach(n => {
+        const c = getChapterContent(subjectId, n - 1);
+        (c.flashcards || []).forEach(fc => fallback.push({ ...fc, tag: `فصل ${toFaNum(n)}` }));
+      });
+      return fallback;
+    }
+
+    function loadMoreInfiniteFlashcards(jumpToNew = false) {
+      if (!activeStage || activeStage.mode !== 'notes') return;
+      const existing = activeStage.flashcardsList || [];
+      const exclude = existing.slice(-40).map(c => c.q);
+      const more = buildInfiniteFlashcardsBatch(activeStage.subjectId, activeStage.selectedChapters, 10, exclude);
+      if (!more.length) return;
+      const oldLen = existing.length;
+      activeStage.flashcardsList = [...existing, ...more];
+      if (jumpToNew) {
+        activeStage.cardIdx = oldLen;
+        activeStage.flipped = false;
+      }
+      SoundFX.unlock();
+      renderStudentView();
+      if (!jumpToNew) showToast(`♾️ ${toFaNum(more.length)} فلش‌کارت جدید ساخته شد!`);
+    }
+
+    function getPracticeFilteredQuestions(subjectId, chapterInput, diff = 'all', qCount = 10) {
+      const chIdxs = Array.isArray(chapterInput) ? chapterInput.map(Number) : [Number(chapterInput || 0)];
+      const chNums = chIdxs.map(i => i + 1);
+      const targetCnt = Math.min(50, Math.max(1, Number(qCount) || 10));
       const bank = getCurrentInfiniteBank();
       if (bank) {
-        const gen = bank.generateForChapters(subjectId, [chNum], targetCnt, diff || 'all', currentSession?.id || '');
+        const gen = bank.generateForChapters(subjectId, chNums, targetCnt, diff || 'all', currentSession?.id || '');
         if (gen.length) return gen;
       }
-      const content = getChapterContent(subjectId, chapterIdx);
-      let pool = (content.questions || []).map(q => ({ ...q, subjectId, chapterIdx }));
+      let pool = [];
+      chIdxs.forEach(ci => {
+        const content = getChapterContent(subjectId, ci);
+        (content.questions || []).forEach(q => pool.push({ ...q, subjectId, chapterIdx: ci }));
+      });
       if (diff && diff !== 'all') {
         const exact = pool.filter(q => q.diff === diff);
         if (exact.length > 0) pool = exact;
@@ -4839,7 +5548,7 @@
         const j = Math.floor(Math.random() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
       }
-      return qCount && qCount > 0 && qCount < pool.length ? pool.slice(0, qCount) : pool;
+      return targetCnt < pool.length ? pool.slice(0, targetCnt) : pool;
     }
 
     /* ===== TEACHER: SELECTIVE DATA RESET MODAL ===== */
@@ -4892,9 +5601,6 @@
       if (!Object.values(opts).some(Boolean)) {
         SoundFX.error(); showToast('⚠️ لطفاً حداقل یک مورد را برای صفر کردن انتخاب کنید.'); return;
       }
-      const btn = document.getElementById('confirmResetBtn');
-      setBtnLoading(btn, true, 'در حال صفر کردن و همگام‌سازی...');
-      await new Promise(r => setTimeout(r, 80));
       const teacher = getCurrentTeacher();
       DB.students.filter(s => s.classId === teacher.id).forEach(st => {
         if (opts.coins) st.coins = 50;
@@ -4914,11 +5620,10 @@
         teacher.appeals = [];
       }
       DataService.save(DB);
-      if (CloudSync.isConfigured()) await CloudSync.pushNow('auto');
       SoundFX.unlock();
       closeActionModal(false);
       renderTeacherView();
-      showToast('✅ موارد انتخاب‌شده برای معلم و دانش‌آموزان صفر و همگام‌سازی شد!');
+      showToast('✅ موارد انتخاب‌شده فوری صفر شد (در حال همگام‌سازی ابری...)');
     }
 
     /* ===== TEACHER: EDIT OWN PANEL CODE + ADMIN AUDIT LOG ===== */
@@ -4960,9 +5665,6 @@
       if (newCode === teacher.code) { closeActionModal(); return; }
       const dup = DB.teachers.some(t => t.id !== teacher.id && t.code === newCode) || DB.students.some(s => s.code === newCode);
       if (dup) { SoundFX.error(); showToast('⚠️ این کد قبلاً در سیستم ثبت شده؛ کد دیگری انتخاب کنید.'); return; }
-      const btn = document.getElementById('saveTeacherCodeBtn');
-      setBtnLoading(btn, true, 'در حال ذخیره کد جدید...');
-      await new Promise(r => setTimeout(r, 70));
       const oldCode = teacher.code;
       teacher.code = newCode;
       if (!Array.isArray(teacher.codeHistory)) teacher.codeHistory = [];
@@ -4971,11 +5673,10 @@
         changedAt: getCurrentJalaliDateStr() + ' - ' + new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' })
       });
       DataService.save(DB);
-      if (CloudSync.isConfigured()) await CloudSync.pushNow('auto');
       SoundFX.unlock();
       closeActionModal(false);
       renderTeacherView();
-      showToast(`✅ کد پنل شما به ${newCode} تغییر یافت!`);
+      showToast(`✅ کد پنل شما فوری به ${newCode} تغییر یافت!`);
     }
 
     function updateAsgChaptersDropdown(subjectId) {
@@ -4997,15 +5698,18 @@
       CloudSync.smartSync();
     }
 
-    // --- 1. POCKET LESSON NOTES & 3D FLASHCARDS ---
-    function openLessonNotes(subjectId, chapterIdx) {
+    // --- 1. POCKET LESSON NOTES & INFINITE CRISP FLASHCARDS ---
+    function openLessonNotes(subjectId, chapterInput) {
       SoundFX.whoosh();
-      const content = getChapterContent(subjectId, chapterIdx);
+      const chIdxs = Array.isArray(chapterInput) ? chapterInput.map(Number) : [Number(chapterInput || 0)];
+      const cards = buildInfiniteFlashcardsBatch(subjectId, chIdxs, 12, []);
       activeStage = {
         mode: 'notes',
         subjectId,
-        chapterIdx,
+        chapterIdx: chIdxs[0],
+        selectedChapters: chIdxs,
         subTab: 'notes', // 'notes' | 'flashcards'
+        flashcardsList: cards,
         cardIdx: 0,
         flipped: false,
         seenCards: new Set([0]),
@@ -5017,19 +5721,47 @@
 
     function flipFlashcard() {
       if (!activeStage || activeStage.mode !== 'notes') return;
+      const cardEl = document.getElementById('activeFlashcard');
       SoundFX.whoosh();
       activeStage.flipped = !activeStage.flipped;
-      const cardEl = document.getElementById('activeFlashcard');
-      if (cardEl) cardEl.classList.toggle('flipped', activeStage.flipped);
+      if (!cardEl) { renderStudentView(); return; }
+      cardEl.classList.add('flipping');
+      setTimeout(() => {
+        if (!activeStage || activeStage.mode !== 'notes') return;
+        const el = document.getElementById('activeFlashcard');
+        const curCard = (activeStage.flashcardsList || [])[activeStage.cardIdx];
+        if (!el || !curCard) { renderStudentView(); return; }
+        const total = activeStage.flashcardsList.length;
+        el.classList.toggle('is-back', activeStage.flipped);
+        el.innerHTML = `
+          <span class="fc-tag">${activeStage.flipped ? '✅ پاسخ کلیدی' : `❓ پرسش ${toFaNum(activeStage.cardIdx + 1)} از ${toFaNum(total)}`}</span>
+          ${curCard.tag ? `<span class="fc-subtag">${escapeHtml(curCard.tag)}</span>` : ''}
+          <div class="fc-text">${renderRichHtml(activeStage.flipped ? curCard.a : curCard.q)}</div>
+          <span class="fc-hint">${activeStage.flipped ? 'دوباره ضربه بزن تا برگردد 🔄' : 'برای دیدن پاسخ روی کارت ضربه بزن 👆'}</span>
+        `;
+        requestAnimationFrame(() => el.classList.remove('flipping'));
+      }, 135);
     }
 
     function stepFlashcard(delta) {
       if (!activeStage || activeStage.mode !== 'notes') return;
-      const content = getChapterContent(activeStage.subjectId, activeStage.chapterIdx);
-      const total = (content.flashcards || []).length;
-      if (!total) return;
+      const list = activeStage.flashcardsList || [];
+      if (!list.length) return;
+      const nextIdx = activeStage.cardIdx + delta;
+      if (delta > 0 && nextIdx >= list.length) {
+        // Infinite flashcards: auto-generate a fresh batch seamlessly when advancing past the last card!
+        loadMoreInfiniteFlashcards(true);
+        return;
+      }
+      if (nextIdx < 0) {
+        SoundFX.click();
+        activeStage.cardIdx = 0;
+        activeStage.flipped = false;
+        renderStudentView();
+        return;
+      }
       SoundFX.click();
-      activeStage.cardIdx = (activeStage.cardIdx + delta + total) % total;
+      activeStage.cardIdx = nextIdx;
       activeStage.flipped = false;
       activeStage.seenCards.add(activeStage.cardIdx);
       renderStudentView();
@@ -5060,18 +5792,20 @@
     }
 
     // --- 2. PRACTICE MODE (IMMEDIATE DETAILED EXPLANATION + ANTI-FARMING) ---
-    function startPracticeSession(subjectId, chapterIdx, assignmentId = null, diff = 'all', qCount = 10) {
-      const qs = getPracticeFilteredQuestions(subjectId, chapterIdx, diff, qCount);
+    function startPracticeSession(subjectId, chapterInput, assignmentId = null, diff = 'all', qCount = 10) {
+      const chIdxs = Array.isArray(chapterInput) ? chapterInput.map(Number) : [Number(chapterInput || 0)];
+      const qs = getPracticeFilteredQuestions(subjectId, chIdxs, diff, qCount);
       if (!qs.length) {
         SoundFX.error();
-        showToast('سوالی برای این فصل ثبت نشده است.');
+        showToast('سوالی برای درس‌های انتخابی ثبت نشده است.');
         return;
       }
       SoundFX.whoosh();
       activeStage = {
         mode: 'practice',
         subjectId,
-        chapterIdx,
+        chapterIdx: chIdxs[0],
+        selectedChapters: chIdxs,
         assignmentId,
         questions: qs,
         idx: 0,
@@ -5217,7 +5951,12 @@
     }
 
     function getSimulatorSelectedQuestions(teacher, subjectId, diff, qCount) {
-      const want = qCount && qCount > 0 ? qCount : 15;
+      const want = Math.min(50, Math.max(1, Number(qCount) || 10));
+      const selChs = (activeStage && activeStage.mode === 'sim_setup' && Array.isArray(activeStage.selectedChapters) && activeStage.selectedChapters.length)
+        ? activeStage.selectedChapters : null;
+      if (selChs) {
+        return getPracticeFilteredQuestions(subjectId, selChs, diff, want);
+      }
       const pool = collectUnlockedQuestions(teacher, subjectId, diff, want);
       return pool.slice(0, Math.min(pool.length, want));
     }
@@ -5287,7 +6026,7 @@
     async function startSimulatorRun(btn = null) {
       const targetBtn = btn || document.getElementById('startSimBtn');
       setBtnLoading(targetBtn, true, 'در حال آماده‌سازی آزمون...');
-      await new Promise(r => setTimeout(r, 100));
+      
       const teacher = getCurrentTeacher();
       const qs = getSimulatorSelectedQuestions(teacher, activeStage.subjectId, activeStage.diff, activeStage.qCount);
       if (!qs.length && targetBtn) setBtnLoading(targetBtn, false);
@@ -5298,9 +6037,11 @@
       }
       SoundFX.unlock();
       const totalSec = qs.length * (activeStage.diff === 'hard' ? 55 : activeStage.diff === 'medium' ? 45 : 40);
+      const simChs = Array.isArray(activeStage.selectedChapters) ? activeStage.selectedChapters.slice() : [];
       activeStage = {
         mode: 'sim_run',
         subjectId: activeStage.subjectId,
+        selectedChapters: simChs,
         diff: activeStage.diff,
         questions: qs,
         idx: 0,
@@ -5348,7 +6089,7 @@
 
     async function submitSimulatorExam(btn = null) {
       if (!activeStage || activeStage.mode !== 'sim_run' || activeStage.finished) return;
-      if (btn) { setBtnLoading(btn, true, 'در حال ثبت کارنامه...'); await new Promise(r => setTimeout(r, 80)); }
+      if (btn) { setBtnLoading(btn, true, 'در حال ثبت کارنامه...');  }
       clearInterval(simTimerInterval);
       const st = getCurrentStudent();
       ensureStudentPhase2Fields(st);
@@ -5564,13 +6305,39 @@
         return renderStreakHub(student);
       }
 
-      // 1. POCKET LESSON NOTES & 3D FLASHCARDS
+      // 1. POCKET LESSON NOTES & INFINITE CRISP FLASHCARDS (MULTI-CHAPTER!)
       if (s.mode === 'notes') {
         const subj = SUBJECTS.find(x => x.id === s.subjectId) || SUBJECTS[0];
-        const chTitle = subj.chapters[s.chapterIdx] || 'فصل انتخابی';
-        const content = getChapterContent(s.subjectId, s.chapterIdx);
-        const cards = content.flashcards || [];
+        const locks = (teacher.chapterLocks && teacher.chapterLocks[subj.id]) || [];
+        const selChs = Array.isArray(s.selectedChapters) && s.selectedChapters.length ? s.selectedChapters : [s.chapterIdx || 0];
+        const openChapters = subj.chapters.map((t, i) => ({ t, i })).filter(x => locks[x.i] === true && !x.t.includes('درس آزاد'));
+        const chSummary = formatChaptersSummary(subj, selChs);
+        const cards = s.flashcardsList || [];
         const curCard = cards[s.cardIdx];
+
+        const combinedNotesHtml = selChs.map(ci => {
+          const content = getChapterContent(s.subjectId, ci);
+          const cTitle = subj.chapters[ci] || `فصل ${toFaNum(ci + 1)}`;
+          const entriesHtml = (content.notes || []).map((entry, idx) => {
+            if (typeof entry === 'string') {
+              return `<div class="note-point"><span class="note-bullet">${toFaNum(idx + 1)}</span><span>${renderRichHtml(entry)}</span></div>`;
+            }
+            return `
+              <div class="note-topic-box">
+                <div class="note-topic-head">${escapeHtml(entry.heading || 'نکات کلیدی')}</div>
+                ${(entry.items || []).map((pt, pi) => `
+                  <div class="note-point" style="margin-bottom:${pi === entry.items.length - 1 ? '0' : '8px'}; background:var(--bg-surface);">
+                    <span class="note-bullet">${toFaNum(pi + 1)}</span>
+                    <span>${renderRichHtml(pt)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          }).join('');
+          return selChs.length > 1
+            ? `<div style="margin-bottom:14px;"><div class="badge-tag badge-open" style="margin-bottom:8px;">📖 ${escapeHtml(cTitle)}</div>${entriesHtml}</div>`
+            : entriesHtml;
+        }).join('');
 
         return `
           <div class="stage-topbar">
@@ -5581,77 +6348,78 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title">🗂️ درس‌نامه جیبی و فلش‌کارت</div>
-                <div class="section-sub">${escapeHtml(chTitle)}</div>
+                <div class="card-title">🗂️ درس‌نامه جیبی و فلش‌کارت بی‌نهایت ♾️</div>
+                <div class="section-sub">${escapeHtml(chSummary)}</div>
               </div>
-              <button class="mini-btn green" onclick="openPracticeSetup('${s.subjectId}', ${s.chapterIdx})">🚀 شروع تمرین</button>
+              <button class="mini-btn green" onclick="openPracticeSetup('${s.subjectId}', ${JSON.stringify(selChs)})">🚀 شروع تمرین</button>
             </div>
+
+            ${openChapters.length > 1 ? `
+              <div class="ch-picker-box">
+                <div class="ch-picker-head">
+                  <span style="font-size:0.79rem; font-weight:900;">📚 انتخاب درس‌ها/فصل‌ها (${toFaNum(selChs.length)} انتخاب‌شده):</span>
+                  <button type="button" class="mini-btn" onclick="selectAllOpenStageChapters(getCurrentTeacher())">انتخاب همه فصل‌های باز</button>
+                </div>
+                <div class="ch-picker-grid">
+                  ${openChapters.map(x => {
+                    const isSel = selChs.includes(x.i);
+                    return `
+                      <label class="ch-check-item ${isSel ? 'checked' : ''}" onclick="event.preventDefault(); toggleStageChapter(${x.i});">
+                        <input type="checkbox" ${isSel ? 'checked' : ''} readonly />
+                        <span>${escapeHtml(x.t)}</span>
+                      </label>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
 
             <div class="sub-tabs-3" style="grid-template-columns:1fr 1fr;">
               <button class="pill-tab ${s.subTab === 'notes' ? 'active' : ''}" style="justify-content:center;" onclick="SoundFX.whoosh(); activeStage.subTab='notes'; renderStudentView();">📘 نکات کلیدی جیبی</button>
-              <button class="pill-tab ${s.subTab === 'flashcards' ? 'active' : ''}" style="justify-content:center;" onclick="SoundFX.whoosh(); activeStage.subTab='flashcards'; renderStudentView();">🃏 فلش‌کارت ورق‌زدنی (${toFaNum(cards.length)})</button>
+              <button class="pill-tab ${s.subTab === 'flashcards' ? 'active' : ''}" style="justify-content:center;" onclick="SoundFX.whoosh(); activeStage.subTab='flashcards'; renderStudentView();">🃏 فلش‌کارت بی‌نهایت ♾️</button>
             </div>
 
             ${s.subTab === 'notes' ? `
-              <div>
-                ${(content.notes || []).map((entry, idx) => {
-                  if (typeof entry === 'string') {
-                    return `<div class="note-point"><span class="note-bullet">${toFaNum(idx + 1)}</span><span>${renderRichHtml(entry)}</span></div>`;
-                  }
-                  return `
-                    <div class="note-topic-box">
-                      <div class="note-topic-head">${escapeHtml(entry.heading || 'نکات کلیدی')}</div>
-                      ${(entry.items || []).map((pt, pi) => `
-                        <div class="note-point" style="margin-bottom:${pi === entry.items.length - 1 ? '0' : '8px'}; background:var(--bg-surface);">
-                          <span class="note-bullet">${toFaNum(pi + 1)}</span>
-                          <span>${renderRichHtml(pt)}</span>
-                        </div>
-                      `).join('')}
-                    </div>
-                  `;
-                }).join('')}
-              </div>
+              <div>${combinedNotesHtml}</div>
               <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
-                <button class="btn-primary" style="flex:1;" onclick="SoundFX.whoosh(); activeStage.subTab='flashcards'; renderStudentView();">🃏 رفتن به فلش‌کارت‌ها</button>
+                <button class="btn-primary" style="flex:1;" onclick="SoundFX.whoosh(); activeStage.subTab='flashcards'; renderStudentView();">🃏 رفتن به فلش‌کارت‌های بی‌نهایت</button>
               </div>
             ` : `
               ${curCard ? `
                 <div class="fc-scene">
-                  <div id="activeFlashcard" class="fc-card ${s.flipped ? 'flipped' : ''}" onclick="flipFlashcard()">
-                    <div class="fc-face fc-front">
-                      <span class="fc-tag">❓ پرسش (${toFaNum(s.cardIdx + 1)} از ${toFaNum(cards.length)})</span>
-                      <div class="fc-text">${escapeHtml(curCard.q)}</div>
-                      <span class="fc-hint">برای دیدن پاسخ روی کارت ضربه بزن 👆</span>
-                    </div>
-                    <div class="fc-face fc-back">
-                      <span class="fc-tag">✅ پاسخ کلیدی</span>
-                      <div class="fc-text">${escapeHtml(curCard.a)}</div>
-                      <span class="fc-hint">دوباره ضربه بزن تا برگردد 🔄</span>
-                    </div>
+                  <div id="activeFlashcard" class="fc-card ${s.flipped ? 'is-back' : ''}" onclick="flipFlashcard()">
+                    <span class="fc-tag">${s.flipped ? '✅ پاسخ کلیدی' : `❓ پرسش ${toFaNum(s.cardIdx + 1)} از ${toFaNum(cards.length)}`}</span>
+                    ${curCard.tag ? `<span class="fc-subtag">${escapeHtml(curCard.tag)}</span>` : ''}
+                    <div class="fc-text">${renderRichHtml(s.flipped ? curCard.a : curCard.q)}</div>
+                    <span class="fc-hint">${s.flipped ? 'دوباره ضربه بزن تا برگردد 🔄' : 'برای دیدن پاسخ روی کارت ضربه بزن 👆'}</span>
                   </div>
                 </div>
 
-                <div style="display:flex; justify-content:center; gap:10px; margin-top:12px;">
-                  <button class="btn-outline" onclick="stepFlashcard(-1)">→ کارت قبلی</button>
+                <div style="display:flex; justify-content:center; gap:8px; margin-top:12px; flex-wrap:wrap;">
+                  <button class="btn-outline" onclick="stepFlashcard(1)">→ کارت بعدی</button>
                   <button class="btn-outline" onclick="flipFlashcard()">🔄 برگرداندن</button>
-                  <button class="btn-outline" onclick="stepFlashcard(1)">کارت بعدی ←</button>
+                  <button class="btn-outline" ${s.cardIdx === 0 ? 'disabled' : ''} onclick="stepFlashcard(-1)">کارت قبلی ←</button>
                 </div>
 
-                <div style="margin-top:16px; text-align:center;">
+                <div style="margin-top:12px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+                  <button class="mini-btn" style="padding:8px 14px; font-size:0.8rem;" onclick="loadMoreInfiniteFlashcards(true)">♾️ ساخت کارت‌های جدیدتر</button>
                   ${s.rewardClaimed
                     ? `<span class="badge-tag badge-open">✓ مرور این درس ثبت شد!</span>`
-                    : `<button class="btn-primary" style="max-width:340px;" onclick="claimNotesReviewReward()">✨ مرور را تمام کردم (+۱۰ سکه و +۱۵ XP)</button>`}
+                    : `<button class="btn-primary" style="width:auto; padding:9px 16px; font-size:0.85rem;" onclick="claimNotesReviewReward()">✨ ثبت مرور (+۱۰ 🪙 +۱۵ XP)</button>`}
                 </div>
-              ` : '<p class="section-sub">فلش‌کارتی برای این فصل ثبت نشده است.</p>'}
+              ` : '<p class="section-sub">فلش‌کارتی برای این بخش ثبت نشده است.</p>'}
             `}
           </div>
         `;
       }
 
-      // 1.5 PRACTICE SETUP (CHOOSE DIFFICULTY & QUESTION COUNT — INFINITE BANK!)
+      // 1.5 PRACTICE SETUP (MULTI-CHAPTER + DIFFICULTY + UP TO 50 QUESTIONS!)
       if (s.mode === 'practice_setup') {
         const subj = SUBJECTS.find(x => x.id === s.subjectId) || SUBJECTS[0];
-        const chTitle = subj.chapters[s.chapterIdx] || 'فصل انتخابی';
+        const locks = (teacher.chapterLocks && teacher.chapterLocks[subj.id]) || [];
+        const selChs = Array.isArray(s.selectedChapters) && s.selectedChapters.length ? s.selectedChapters : [s.chapterIdx || 0];
+        const openChapters = subj.chapters.map((t, i) => ({ t, i })).filter(x => locks[x.i] === true && !x.t.includes('درس آزاد'));
+        const chSummary = formatChaptersSummary(subj, selChs);
         const isInf = !!getCurrentInfiniteBank();
         return `
           <div class="stage-topbar">
@@ -5663,11 +6431,31 @@
             <div class="card-header">
               <div>
                 <div class="card-title">🎯 تنظیمات تمرین هوشمند ${isInf ? '♾️' : ''}</div>
-                <div class="section-sub">${escapeHtml(chTitle)} • سطح دشواری و تعداد سوالات دلخواهت را انتخاب کن</div>
+                <div class="section-sub">${escapeHtml(chSummary)} • درس‌ها، سطح دشواری و تعداد سوال (تا ۵۰) را انتخاب کن</div>
               </div>
             </div>
 
-            <div class="form-label">۱. سطح دشواری سوالات:</div>
+            ${openChapters.length > 0 ? `
+              <div class="ch-picker-box">
+                <div class="ch-picker-head">
+                  <span style="font-size:0.8rem; font-weight:900;">۱. انتخاب درس‌ها / فصل‌های تمرین (${toFaNum(selChs.length)} انتخاب‌شده):</span>
+                  <button type="button" class="mini-btn" onclick="selectAllOpenStageChapters(getCurrentTeacher())">همه فصل‌های باز</button>
+                </div>
+                <div class="ch-picker-grid">
+                  ${openChapters.map(x => {
+                    const isSel = selChs.includes(x.i);
+                    return `
+                      <label class="ch-check-item ${isSel ? 'checked' : ''}" onclick="event.preventDefault(); toggleStageChapter(${x.i});">
+                        <input type="checkbox" ${isSel ? 'checked' : ''} readonly />
+                        <span>${escapeHtml(x.t)}</span>
+                      </label>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="form-label">۲. سطح دشواری سوالات:</div>
             <div class="subject-pills">
               ${[
                 { id: 'all',    lbl: '🌟 همه سطوح' },
@@ -5677,23 +6465,21 @@
               ].map(d => `<button type="button" class="pill-tab ${s.diff === d.id ? 'active' : ''}" onclick="SoundFX.click(); activeStage.diff='${d.id}'; renderStudentView();">${d.lbl}</button>`).join('')}
             </div>
 
-            <div class="form-label" style="margin-top:12px;">۲. تعداد سوالات تمرین:</div>
+            <div class="form-label" style="margin-top:10px;">۳. تعداد سوالات تمرین (۵ تا ۵۰ سوال):</div>
+            <div class="q-slider-row">
+              <input type="range" min="5" max="50" step="1" value="${s.qCount}" oninput="activeStage.qCount=Number(this.value); document.getElementById('pracQVal').textContent=toFaNum(this.value)+' سوال';" />
+              <span id="pracQVal" class="q-slider-badge">${toFaNum(s.qCount)} سوال</span>
+            </div>
             <div class="q-count-pills">
-              ${[
-                { v: 5,  lbl: '۵ سوال' },
-                { v: 10, lbl: '۱۰ سوال' },
-                { v: 15, lbl: '۱۵ سوال' },
-                { v: 20, lbl: '۲۰ سوال' },
-                { v: 30, lbl: '۳۰ سوال' }
-              ].map(opt => `<button type="button" class="pill-tab ${s.qCount === opt.v ? 'active' : ''}" onclick="SoundFX.click(); activeStage.qCount=${opt.v}; renderStudentView();">${opt.lbl}</button>`).join('')}
+              ${[5, 10, 15, 20, 30, 40, 50].map(v => `<button type="button" class="pill-tab ${s.qCount === v ? 'active' : ''}" style="padding:5px 11px; font-size:0.77rem;" onclick="SoundFX.click(); activeStage.qCount=${v}; renderStudentView();">${toFaNum(v)} سوال</button>`).join('')}
             </div>
 
             <div class="alert-box" style="background:var(--primary-soft); color:var(--primary);">
               <span>♾️</span>
-              <span>سوالات تازه و بدون تکرار (${toFaNum(s.qCount)} سوال) همراه با <strong>توضیح گام‌به‌گام و بسیار جزئی</strong> برای هر سوال!</span>
+              <span>سوالات تازه و بدون تکرار از <strong>${toFaNum(selChs.length)} درس انتخابی</strong> همراه با <strong>توضیح گام‌به‌گام و جزئی</strong>!</span>
             </div>
 
-            <button class="btn-primary" onclick="runWithBtnLoader(this, 'در حال ساخت سوالات تازه...', () => startPracticeSession('${s.subjectId}', ${s.chapterIdx}, null, '${s.diff}', ${s.qCount}))">🚀 شروع تمرین</button>
+            <button class="btn-primary" onclick="startPracticeSession('${s.subjectId}', ${JSON.stringify(selChs)}, null, '${s.diff}', ${s.qCount})">🚀 شروع تمرین</button>
           </div>
         `;
       }
@@ -5797,11 +6583,19 @@
         `;
       }
 
-      // 3. EXAM SIMULATOR SETUP
+      // 3. EXAM SIMULATOR SETUP (COMPACT DIFFICULTY + MULTI-CHAPTER + UP TO 50 QUESTIONS!)
       if (s.mode === 'sim_setup') {
+        const subj = SUBJECTS.find(x => x.id === s.subjectId) || SUBJECTS[0];
         const locksSim = (teacher.chapterLocks && teacher.chapterLocks[s.subjectId]) || [];
-        const openChCount = locksSim.filter(Boolean).length;
-        const availableCount = openChCount > 0 ? (getCurrentInfiniteBank(teacher?.grade) ? 999 : collectUnlockedQuestions(teacher, s.subjectId, s.diff, 20).length) : 0;
+        const openChapters = subj.chapters.map((t, i) => ({ t, i })).filter(x => locksSim[x.i] === true && !x.t.includes('درس آزاد'));
+        if (!Array.isArray(s.selectedChapters) || !s.selectedChapters.length || s.selectedChapters.some(ci => !locksSim[ci])) {
+          s.selectedChapters = openChapters.map(x => x.i);
+        }
+        const selChs = s.selectedChapters;
+        const availableCount = selChs.length > 0 ? (getCurrentInfiniteBank(teacher?.grade) ? 999 : collectUnlockedQuestions(teacher, s.subjectId, s.diff, 20).length) : 0;
+        const qVal = Math.min(50, Math.max(5, Number(s.qCount) || 10));
+        s.qCount = qVal;
+
         return `
           <div class="stage-topbar">
             <button class="btn-outline" onclick="exitActiveStage()">→ بازگشت</button>
@@ -5812,54 +6606,64 @@
             <div class="card-header">
               <div>
                 <div class="card-title">⚡ تنظیمات شبیه‌ساز امتحان</div>
-                <div class="section-sub">فقط از فصل‌هایی که معلم باز کرده سوال می‌آید و در پایان کارنامه رسمی ثبت می‌شود.</div>
+                <div class="section-sub">فصل‌های دلخواه را از بین فصل‌های باز انتخاب کن و تا ۵۰ سوال امتحان شبیه‌ساز یا PDF بساز.</div>
               </div>
             </div>
 
             <div class="form-label">۱. درس مورد نظر را انتخاب کن:</div>
             <div class="subject-pills" data-scroll-id="sim-subjects">
-              ${SUBJECTS.map(sub => `<button class="pill-tab ${s.subjectId === sub.id ? 'active' : ''}" onclick="SoundFX.click(); activeStage.subjectId='${sub.id}'; renderStudentView();">${sub.icon} ${sub.name}</button>`).join('')}
+              ${SUBJECTS.map(sub => `<button class="pill-tab ${s.subjectId === sub.id ? 'active' : ''}" onclick="SoundFX.click(); activeStage.subjectId='${sub.id}'; activeStage.selectedChapters=[]; renderStudentView();">${sub.icon} ${sub.name}</button>`).join('')}
             </div>
 
-            <div class="form-label" style="margin-top:12px;">۲. سطح دشواری امتحان:</div>
+            ${openChapters.length > 0 ? `
+              <div class="ch-picker-box">
+                <div class="ch-picker-head">
+                  <span style="font-size:0.79rem; font-weight:900;">۲. فصل‌های آزمون (${toFaNum(selChs.length)} از ${toFaNum(openChapters.length)} باز):</span>
+                  <button type="button" class="mini-btn" onclick="selectAllOpenStageChapters(getCurrentTeacher())">انتخاب همه</button>
+                </div>
+                <div class="ch-picker-grid">
+                  ${openChapters.map(x => {
+                    const isSel = selChs.includes(x.i);
+                    return `
+                      <label class="ch-check-item ${isSel ? 'checked' : ''}" onclick="event.preventDefault(); toggleStageChapter(${x.i});">
+                        <input type="checkbox" ${isSel ? 'checked' : ''} readonly />
+                        <span>${escapeHtml(x.t)}</span>
+                      </label>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : `<div class="alert-box alert-danger"><span>🔒</span><span>معلم هنوز فصلی از این درس را باز نکرده است.</span></div>`}
+
+            <div class="form-label" style="margin-top:6px;">۳. سطح دشواری امتحان:</div>
             <div class="diff-grid">
               <div class="diff-card ${s.diff === 'easy' ? 'active' : ''}" onclick="SoundFX.click(); activeStage.diff='easy'; renderStudentView();">
-                <div style="font-size:26px;">🌱</div>
+                <div class="d-ico">🌱</div>
                 <h4>آسان</h4>
-                <p>۵ سکه + ۱۰ XP هر سوال</p>
+                <p>۵ 🪙 + ۱۰ XP</p>
               </div>
               <div class="diff-card ${s.diff === 'medium' ? 'active' : ''}" onclick="SoundFX.click(); activeStage.diff='medium'; renderStudentView();">
-                <div style="font-size:26px;">⚡</div>
+                <div class="d-ico">⚡</div>
                 <h4>متوسط</h4>
-                <p>۸ سکه + ۱۵ XP هر سوال</p>
+                <p>۸ 🪙 + ۱۵ XP</p>
               </div>
               <div class="diff-card ${s.diff === 'hard' ? 'active' : ''}" onclick="SoundFX.click(); activeStage.diff='hard'; renderStudentView();">
-                <div style="font-size:26px;">🔥</div>
+                <div class="d-ico">🔥</div>
                 <h4>چالشی</h4>
-                <p>۱۲ سکه + ۲۲ XP + پاداش ویژه</p>
+                <p>۱۲ 🪙 + ۲۲ XP</p>
               </div>
             </div>
 
-            <div class="form-label" style="margin-top:8px;">۳. انتخاب تعداد سوالات:</div>
+            <div class="form-label" style="margin-top:6px;">۴. تعداد سوالات (۵ تا ۵۰ سوال):</div>
+            <div class="q-slider-row">
+              <input type="range" min="5" max="50" step="1" value="${qVal}" oninput="activeStage.qCount=Number(this.value); document.getElementById('simQVal').textContent=toFaNum(this.value)+' سوال';" />
+              <span id="simQVal" class="q-slider-badge">${toFaNum(qVal)} سوال</span>
+            </div>
             <div class="q-count-pills">
-              ${[
-                { v: 5,  lbl: '۵ سوال' },
-                { v: 10, lbl: '۱۰ سوال' },
-                { v: 15, lbl: '۱۵ سوال' },
-                { v: 20, lbl: '۲۰ سوال' },
-                { v: 30, lbl: '۳۰ سوال' }
-              ].map(opt => `<button type="button" class="pill-tab ${s.qCount === opt.v ? 'active' : ''}" onclick="SoundFX.click(); activeStage.qCount=${opt.v}; renderStudentView();">${opt.lbl}</button>`).join('')}
+              ${[5, 10, 15, 20, 30, 40, 50].map(v => `<button type="button" class="pill-tab ${qVal === v ? 'active' : ''}" style="padding:5px 11px; font-size:0.77rem;" onclick="SoundFX.click(); activeStage.qCount=${v}; renderStudentView();">${toFaNum(v)} سوال</button>`).join('')}
             </div>
 
-            <div class="alert-box" style="background:var(--sky-soft); color:var(--sky);">
-              <span>♾️</span>
-              <span>
-                سوالات انتخابی: <strong>${toFaNum(s.qCount || 10)} سوال تازه و بدون تکرار</strong> از ${toFaNum(openChCount)} فصل باز این درس
-                • پاداش روزانه: بار اول ۱۰۰٪، بار دوم ۵۰٪، بار سوم به بعد ۲۰٪
-              </span>
-            </div>
-
-            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px;">
               <button class="btn-primary" id="startSimBtn" style="flex:1.2; min-width:190px;" ${availableCount === 0 ? 'disabled' : ''} onclick="startSimulatorRun(this)">🚀 شروع شبیه‌ساز آنلاین</button>
               <button class="btn-outline" style="flex:1; min-width:190px; padding:12px 14px;" ${availableCount === 0 ? 'disabled' : ''} onclick="runWithBtnLoader(this, 'در حال ساخت PDF...', () => printSimulatorWorksheetPdf())">🖨️ خروجی PDF کاربرگ امتحانی</button>
             </div>
@@ -6349,6 +7153,9 @@
             while (t.chapterLocks[s.id].length < s.chapters.length) t.chapterLocks[s.id].push(false);
           });
           if (!Array.isArray(t.appeals)) t.appeals = [];
+          if (!t.announcement || typeof t.announcement !== 'object') t.announcement = { text: '', updatedAt: '' };
+          if (typeof t.announcement.text !== 'string') t.announcement.text = '';
+          if (typeof t.announcement.updatedAt !== 'string') t.announcement.updatedAt = '';
           if (!Array.isArray(t.examRooms)) t.examRooms = [];
           t.examRooms.forEach((r, idx) => {
             if (!r.id) r.id = 'room_' + t.id + '_' + r.code + '_' + idx;
@@ -6396,6 +7203,8 @@
     let selectedSubject = 'math';
     let lbMode = 'xp';
     let lbSubjectFilter = 'all';
+    let lbSubjectMenuOpen = false;
+    let parentSummaryExpanded = false;
     let profileSubTab = 'shop'; // 'shop' | 'ranks' | 'settings'
     let shopSection = 'avatars'; // 'avatars' | 'banners' | 'fonts'
     let shopPartCat = 'skin';
@@ -6550,7 +7359,7 @@
       if (!/^\d{4}$/.test(rawCode)) { SoundFX.error(); showAuthAlert('لطفاً یک کد ۴ رقمی معتبر وارد کن.', 'danger'); return; }
       setBtnLoading(btn, true, 'در حال ورود به کلاس...');
       try {
-        await new Promise(r => setTimeout(r, 80));
+        
         let student = DB.students.find(s => s.code === rawCode);
         if (!student && CloudSync.isConfigured()) {
           setBtnLoading(btn, true, 'در حال بررسی آنلاین...');
@@ -6583,7 +7392,7 @@
       const rawCode = toEnDigits(document.getElementById('teacherCodeInput').value);
       setBtnLoading(btn, true, 'در حال ورود به داشبورد...');
       try {
-        await new Promise(r => setTimeout(r, 80));
+        
         let teacher = DB.teachers.find(t => t.code === rawCode);
         if (!teacher && CloudSync.isConfigured()) {
           setBtnLoading(btn, true, 'در حال بررسی آنلاین...');
@@ -6604,6 +7413,10 @@
     }
 
     function logout() {
+      if (typeof LivePresence !== 'undefined') {
+        if (currentSession?.role === 'student') LivePresence.markStudentOfflineBeacon();
+        LivePresence.stop();
+      }
       if (typeof CloudSync !== 'undefined' && CloudSync.pushTimer) {
         clearTimeout(CloudSync.pushTimer); CloudSync.pushTimer = null; CloudSync.pushNow('auto');
       }
@@ -6617,6 +7430,7 @@
       currentSession = null; editingBio = false;
       localStorage.removeItem(SESSION_KEY);
       document.body.classList.remove('teacher-mode');
+      document.body.classList.add('auth-mode');
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('authView').classList.remove('hidden');
       document.getElementById('studentCodeInput').value = '';
@@ -6633,6 +7447,7 @@
 
     function enterApp() {
       syncActiveCurriculum();
+      document.body.classList.remove('auth-mode');
       document.getElementById('authView').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
       if (typeof CloudSync !== 'undefined') CloudSync.updatePill(CloudSync.status);
@@ -6648,6 +7463,7 @@
           const rm = t && (t.examRooms || []).find(r => r.id === persisted.roomId);
           if (rm && !(rm.submissions && rm.submissions[currentSession.id])) {
             startMainExamSession(rm, persisted);
+            if (typeof LivePresence !== 'undefined') LivePresence.start();
             showToast('🔄 آزمون نیمه‌تمام تو بازیابی شد!');
             return;
           } else {
@@ -6655,17 +7471,23 @@
           }
         }
         renderStudentView();
+        if (typeof LivePresence !== 'undefined') LivePresence.start();
         const stObj = getCurrentStudent();
         if (stObj && !isStudentGuideHidden(stObj)) {
           setTimeout(() => openOnboardingGuide(0, false), 220);
         }
       } else {
+        teacherTab = 'overview';
+        savedTabScrolls['teacher-nav'] = 0;
         document.body.classList.add('teacher-mode');
         document.getElementById('studentBottomNav').classList.add('hidden');
         document.getElementById('studentTopStats').classList.add('hidden');
         document.getElementById('teacherTopActions').classList.remove('hidden');
         document.getElementById('topBrandLogo').textContent = '👨‍🏫';
         renderTeacherView();
+        if (typeof LivePresence !== 'undefined') LivePresence.start();
+        const tNav = document.querySelector('.teacher-nav');
+        if (tNav) tNav.scrollLeft = 0;
       }
     }
 
@@ -6719,6 +7541,7 @@
       else if (studentTab === 'leaderboard') container.innerHTML = renderStudentLeaderboardTab(student, teacher);
       else if (studentTab === 'profile') container.innerHTML = renderStudentProfileTab(student, teacher);
       restoreTabScrolls();
+      if (typeof LivePresence !== 'undefined') LivePresence.reportStudentActivity(false);
     }
 
     function renderStudentHome(student, teacher) {
@@ -6726,7 +7549,19 @@
       const subj = SUBJECTS.find(s => s.id === selectedSubject) || SUBJECTS[0];
       const locks = (teacher.chapterLocks && teacher.chapterLocks[subj.id]) || [];
 
+      const annText = (teacher.announcement && teacher.announcement.text || '').trim();
+      const bulletinHtml = annText ? `
+        <div class="bulletin-banner">
+          <div class="bulletin-head">
+            <div class="bulletin-title">📢 تابلو اعلانات کلاس (${escapeHtml(teacher.name)})</div>
+            ${teacher.announcement.updatedAt ? `<span class="bulletin-time">🕒 ${escapeHtml(teacher.announcement.updatedAt)}</span>` : ''}
+          </div>
+          <div class="bulletin-body">${escapeHtml(annText)}</div>
+        </div>
+      ` : '';
+
       return `
+        ${bulletinHtml}
         <div class="student-hero ${getBannerClass(student.bannerTheme)}">
           <div class="hero-top">
             <div class="hero-user">
@@ -6777,19 +7612,24 @@
           ${teacher.assignments && teacher.assignments.length
             ? teacher.assignments.map(a => {
                 const subObj = SUBJECTS.find(s => s.id === (a.subject || 'math')) || SUBJECTS[0];
-                const chIdx = typeof a.chapterIdx === 'number' ? a.chapterIdx : 0;
-                const chName = subObj.chapters[chIdx] || 'فصل ۱';
+                const chIdxs = Array.isArray(a.chapterIdxs) && a.chapterIdxs.length ? a.chapterIdxs : [typeof a.chapterIdx === 'number' ? a.chapterIdx : 0];
+                const chName = formatChaptersSummary(subObj, chIdxs);
                 const diffLbl = a.diff === 'hard' ? 'چالشی' : a.diff === 'medium' ? 'متوسط' : a.diff === 'easy' ? 'آسان' : 'همه سطوح';
                 const cntLbl = a.qCount && a.qCount > 0 ? `${toFaNum(a.qCount)} سوال` : '۱۰ سوال';
+                const done = (student.completedAssignments || []).includes(a.id);
+                const expired = !done && isAssignmentExpired(a);
+                const chArg = JSON.stringify(chIdxs);
                 return `
-                  <div class="chapter-card" style="margin-bottom:8px;">
+                  <div class="chapter-card ${expired ? 'locked' : ''}" style="margin-bottom:8px;">
                     <div class="chapter-info">
                       <h4>📝 ${escapeHtml(a.title)}</h4>
                       <span>${subObj.icon} ${subObj.name} (${escapeHtml(chName)}) • سطح: ${diffLbl} • ${cntLbl} • مهلت: ${escapeHtml(a.due)}</span>
                     </div>
-                    ${(student.completedAssignments || []).includes(a.id)
+                    ${done
                       ? '<span class="badge-tag badge-open">تحویل شد ✓</span>'
-                      : `<button class="mini-btn green" onclick="runWithBtnLoader(this, 'شروع...', () => startPracticeSession('${a.subject || 'math'}', ${chIdx}, '${a.id}', '${a.diff || 'all'}', ${Number(a.qCount || 10)}))">شروع</button>`}
+                      : (expired
+                          ? '<span class="badge-tag grade-n">⏰ تایم تحویل گذشته</span>'
+                          : `<button class="mini-btn green" onclick="startPracticeSession('${a.subject || 'math'}', ${chArg}, '${a.id}', '${a.diff || 'all'}', ${Number(a.qCount || 10)})">شروع</button>`)}
                   </div>
                 `;
               }).join('')
@@ -6909,7 +7749,7 @@
       if (!code) return;
       setBtnLoading(btn, true, 'در حال ورود به آزمون...');
       try {
-        await new Promise(r => setTimeout(r, 90));
+        
         let teacher = getCurrentTeacher();
         let room = (teacher?.examRooms || []).find(r => r.code === code && r.active);
         if (!room && CloudSync.isConfigured()) {
@@ -6941,7 +7781,8 @@
       const avg = hasReports ? Math.round(filteredReports.reduce((a, b) => a + b.percent, 0) / filteredReports.length) : 0;
       const g = getDescriptiveGrade(avg);
 
-      let parentMsg = `هنوز آزمونی در این بخش ثبت نشده است. پس از انجام اولین شبیه‌ساز امتحان، تحلیل نقاط قوت و فصل‌های نیازمند مرور برای اولیا اینجا نمایش داده می‌شود.`;
+      let parentMsg = `هنوز آزمونی در این بخش ثبت نشده است. پس از انجام اولین شبیه‌ساز یا آزمون اصلی، تحلیل نقاط قوت و فصل‌های نیازمند مرور برای اولیا اینجا نمایش داده می‌شود.`;
+      let parentDetailsHtml = '';
       if (allReports.length > 0) {
         const bySubj = {};
         allReports.forEach(r => {
@@ -6949,29 +7790,86 @@
           if (!bySubj[sid]) bySubj[sid] = [];
           bySubj[sid].push(r.percent);
         });
-        const subjAvgs = Object.keys(bySubj).map(sid => ({
-          sid,
-          name: (SUBJECTS.find(x => x.id === sid) || { name: 'ریاضی' }).name,
-          avg: Math.round(bySubj[sid].reduce((a, b) => a + b, 0) / bySubj[sid].length)
-        })).sort((a, b) => b.avg - a.avg);
+        const subjAvgs = Object.keys(bySubj).map(sid => {
+          const sObj = SUBJECTS.find(x => x.id === sid) || { name: 'ریاضی', icon: '📘' };
+          return {
+            sid, icon: sObj.icon, name: sObj.name,
+            count: bySubj[sid].length,
+            avg: Math.round(bySubj[sid].reduce((a, b) => a + b, 0) / bySubj[sid].length)
+          };
+        }).sort((a, b) => b.avg - a.avg);
+
         const allAvg = Math.round(allReports.reduce((a, b) => a + b.percent, 0) / allReports.length);
         const best = subjAvgs[0];
         const weak = subjAvgs[subjAvgs.length - 1];
-        const mistTxt = (student.mistakesCount || 0) > 0
-          ? ` همچنین ${toFaNum(student.mistakesCount)} سوال در دفترچه اشتباهات آماده مرور شب امتحان است.`
+        const mainExamCnt = allReports.filter(r => r.isMainExam).length;
+        const simExamCnt = allReports.length - mainExamCnt;
+        const mistCount = student.mistakesCount || 0;
+        const mistTxt = mistCount > 0
+          ? ` همچنین ${toFaNum(mistCount)} سوال در دفترچه اشتباهات آماده مرور است.`
           : ' دفترچه اشتباهات او نیز کاملاً تمیز و بدون سوال غلط است!';
         parentMsg = `عملکرد کلی ${escapeHtml(student.name)} با میانگین ${toFaNum(allAvg)}٪ در سطح «${getDescriptiveGrade(allAvg).label}» قرار دارد. ` +
           (best ? `بیشترین تسلط در درس «${best.name}» (${toFaNum(best.avg)}٪)` : '') +
           (weak && weak.sid !== best.sid ? ` و بیشترین نیاز به تمرین در درس «${weak.name}» (${toFaNum(weak.avg)}٪) دیده می‌شود.` : ' ثبت شده است.') +
           mistTxt;
+
+        // Trend comparison (recent 3 vs earlier)
+        let trendText = 'روند آزمون‌ها پایدار است.';
+        if (allReports.length >= 2) {
+          const latest = allReports[0].percent;
+          const prev = allReports[1].percent;
+          if (latest > prev) trendText = `📈 رشد مثبت (+${toFaNum(latest - prev)}٪ نسبت به آزمون قبلی)!`;
+          else if (latest < prev) trendText = `📉 افت جزئی (${toFaNum(prev - latest)}٪ کمتر از آزمون قبلی — مرور دوباره پیشنهاد می‌شود).`;
+        }
+        const advice = weak && weak.avg < 80
+          ? `پیشنهاد مطالعه در منزل: روزانه ۱۰ تا ۱۵ دقیقه مرور «درس‌نامه جیبی و فلش‌کارت» درس ${weak.name} و حل ۱۰ سوال تمرین متوسط، میانگین این درس را به‌سرعت به سطح «خیلی خوب» می‌رساند.`
+          : `پیشنهاد مطالعه در منزل: تسلط دانش‌آموز بسیار عالی است! برای تثبیت یادگیری، حل سوالات سطح «چالشی» و حفظ زنجیره روزانه توصیه می‌شود.`;
+
+        parentDetailsHtml = `
+          <div class="parent-details-box">
+            <div style="font-size:0.8rem; font-weight:800; color:var(--text-main);">
+              📊 <strong>آمار دقیق فعالیت:</strong> ${toFaNum(allReports.length)} کارنامه (${toFaNum(mainExamCnt)} آزمون اصلی و ${toFaNum(simExamCnt)} شبیه‌ساز) • زنجیره تمرین روزانه: <strong>${toFaNum(student.streak || 0)} روز</strong> • تجربه کل: <strong>${toFaNum(student.xp)} XP</strong>
+            </div>
+            <div style="font-size:0.8rem; font-weight:800; color:var(--sky);">${trendText}</div>
+            <div>
+              <div style="font-size:0.78rem; font-weight:900; margin-bottom:6px; color:var(--text-main);">📚 میانگین عملکرد به تفکیک هر درس:</div>
+              <div class="parent-subj-grid">
+                ${subjAvgs.map(sa => {
+                  const dg = getDescriptiveGrade(sa.avg);
+                  return `
+                    <div class="parent-subj-item">
+                      <span>${sa.icon} ${sa.name} <small style="color:var(--text-muted);">(${toFaNum(sa.count)} آزمون)</small></span>
+                      <span class="badge-tag ${dg.cls}">${toFaNum(sa.avg)}٪ • ${dg.label}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+            <div style="background:var(--bg-surface); border:1.5px solid rgba(22,163,74,0.3); border-radius:12px; padding:9px 11px; font-size:0.79rem; font-weight:700; line-height:1.7;">
+              💡 ${advice}
+            </div>
+          </div>
+        `;
+      } else {
+        parentDetailsHtml = `
+          <div class="parent-details-box">
+            <div style="font-size:0.8rem; font-weight:700; line-height:1.7;">
+              💡 پس از شرکت دانش‌آموز در اولین آزمون اصلی یا شبیه‌ساز امتحان، در این بخش <strong>میانگین تک‌تک کتاب‌ها، روند رشد یا افت نمرات، وضعیت زنجیره مطالعه روزانه و برنامه پیشنهادی تمرین در منزل</strong> به‌صورت خودکار برای والدین نمایش داده می‌شود.
+            </div>
+          </div>
+        `;
       }
 
       const chartPts = buildStudentProgressPoints(student, studentReportSubject, 'all');
 
       return `
-        <div class="parent-summary">
-          <h4>👨‍👩‍👦 خلاصه هوشمند برای والدین</h4>
-          <p>${parentMsg}</p>
+        <div class="parent-summary ${parentSummaryExpanded ? 'expanded' : ''}">
+          <div class="parent-summary-head" onclick="SoundFX.click(); parentSummaryExpanded=!parentSummaryExpanded; renderStudentView();">
+            <h4 style="margin-bottom:0;">👨‍👩‍👦 خلاصه هوشمند برای والدین</h4>
+            <span class="parent-chevron" title="نمایش جزئیات بیشتر برای والدین">▾</span>
+          </div>
+          <p style="margin-top:6px;">${parentMsg}</p>
+          ${parentSummaryExpanded ? parentDetailsHtml : ''}
         </div>
 
         <div class="card">
@@ -7077,10 +7975,20 @@
         </div>
       ` : '';
 
+      const curLbSubjObj = lbSubjectFilter === 'all' ? null : SUBJECTS.find(s => s.id === lbSubjectFilter);
+      const curLbSubjLabel = curLbSubjObj ? `${curLbSubjObj.icon} ${curLbSubjObj.name}` : '🌟 کل دروس';
       const subjectFilterHtml = lbMode === 'xp' ? `
-        <div class="subject-pills" data-scroll-id="lb-subjects">
-          <button class="pill-tab ${lbSubjectFilter === 'all' ? 'active' : ''}" onclick="SoundFX.click(); lbSubjectFilter='all'; renderStudentView();">🌟 کل دروس</button>
-          ${SUBJECTS.map(s => `<button class="pill-tab ${lbSubjectFilter === s.id ? 'active' : ''}" onclick="SoundFX.click(); lbSubjectFilter='${s.id}'; renderStudentView();">${s.icon} ${s.name}</button>`).join('')}
+        <div class="lb-subj-dd-wrap">
+          <button type="button" class="lb-subj-dd-btn ${lbSubjectMenuOpen ? 'open' : ''}" onclick="event.stopPropagation(); SoundFX.click(); lbSubjectMenuOpen=!lbSubjectMenuOpen; renderStudentView();">
+            <span>📚 فیلتر درس: <strong>${curLbSubjLabel}</strong></span>
+            <span class="lb-subj-dd-arrow">▾</span>
+          </button>
+          ${lbSubjectMenuOpen ? `
+            <div class="lb-subj-dd-menu" onclick="event.stopPropagation()">
+              <button type="button" class="lb-subj-dd-item ${lbSubjectFilter === 'all' ? 'active' : ''}" onclick="SoundFX.click(); lbSubjectFilter='all'; lbSubjectMenuOpen=false; renderStudentView();">🌟 کل دروس</button>
+              ${SUBJECTS.map(s => `<button type="button" class="lb-subj-dd-item ${lbSubjectFilter === s.id ? 'active' : ''}" onclick="SoundFX.click(); lbSubjectFilter='${s.id}'; lbSubjectMenuOpen=false; renderStudentView();">${s.icon} ${s.name}</button>`).join('')}
+            </div>
+          ` : ''}
         </div>
       ` : '';
 
@@ -7120,10 +8028,10 @@
             </div>
           </div>
 
-          <div class="subject-pills" data-scroll-id="lb-modes">
-            <button class="pill-tab ${lbMode === 'xp' ? 'active' : ''}" onclick="SoundFX.whoosh(); lbMode='xp'; renderStudentView();">🏆 رنک و تجربه</button>
-            <button class="pill-tab ${lbMode === 'coins' ? 'active' : ''}" onclick="SoundFX.whoosh(); lbMode='coins'; renderStudentView();">🪙 برترین‌های سکه</button>
-            <button class="pill-tab ${lbMode === 'streak' ? 'active' : ''}" onclick="SoundFX.whoosh(); lbMode='streak'; renderStudentView();">🔥 پادشاهان زنجیره</button>
+          <div class="lb-mode-grid">
+            <button type="button" class="lb-mode-btn ${lbMode === 'xp' ? 'active' : ''}" onclick="SoundFX.whoosh(); lbMode='xp'; lbSubjectMenuOpen=false; renderStudentView();">🏆 رنک و تجربه</button>
+            <button type="button" class="lb-mode-btn ${lbMode === 'coins' ? 'active' : ''}" onclick="SoundFX.whoosh(); lbMode='coins'; lbSubjectMenuOpen=false; renderStudentView();">🪙 برترین سکه</button>
+            <button type="button" class="lb-mode-btn ${lbMode === 'streak' ? 'active' : ''}" onclick="SoundFX.whoosh(); lbMode='streak'; lbSubjectMenuOpen=false; renderStudentView();">🔥 زنجیره</button>
           </div>
 
           ${subjectFilterHtml}
@@ -7554,9 +8462,11 @@
       const myStudents = DB.students.filter(s => s.classId === teacher.id);
 
       captureTabScrolls();
+      const onlineNowCount = myStudents.filter(isStudentOnlineNow).length;
       const navHtml = `
         <div class="teacher-nav" data-scroll-id="teacher-nav">
           <button class="pill-tab ${teacherTab === 'overview' ? 'active' : ''}" onclick="setTeacherTab('overview')">📌 داشبورد</button>
+          <button class="pill-tab ${teacherTab === 'online' ? 'active' : ''}" onclick="setTeacherTab('online')"><span class="live-dot ${onlineNowCount === 0 ? 'off' : ''}" style="width:8px; height:8px;"></span> آنلاین‌ها (<span id="liveOnlineCountNav">${toFaNum(onlineNowCount)}</span>)</button>
           <button class="pill-tab ${teacherTab === 'students' ? 'active' : ''}" onclick="setTeacherTab('students')">👥 دانش‌آموزان (${toFaNum(myStudents.length)})</button>
           <button class="pill-tab ${teacherTab === 'chapters' ? 'active' : ''}" onclick="setTeacherTab('chapters')">🔓 دسترسی فصل‌ها</button>
           <button class="pill-tab ${teacherTab === 'exams' ? 'active' : ''}" onclick="setTeacherTab('exams')">🎯 آزمون اصلی و تکالیف</button>
@@ -7568,6 +8478,7 @@
 
       let bodyHtml = '';
       if (teacherTab === 'overview') bodyHtml = renderTeacherOverview(teacher, myStudents);
+      else if (teacherTab === 'online') bodyHtml = renderTeacherOnlineTab(teacher, myStudents);
       else if (teacherTab === 'students') bodyHtml = renderTeacherStudents(teacher, myStudents);
       else if (teacherTab === 'chapters') bodyHtml = renderTeacherChapters(teacher);
       else if (teacherTab === 'exams') bodyHtml = renderTeacherExams(teacher);
@@ -7586,9 +8497,13 @@
 
       return `
         <div class="grid-4" style="margin-bottom:16px;">
-          <div class="stat-card"><div class="s-label">دانش‌آموزان کلاس</div><div class="s-val">${toFaNum(myStudents.length)} نفر</div></div>
-          <div class="stat-card"><div class="s-label">میانگین تجربه</div><div class="s-val">${toFaNum(avgXp)}</div></div>
-          <div class="stat-card"><div class="s-label">فصل‌های باز</div><div class="s-val">${toFaNum(openChaptersCount)} فصل</div></div>
+          <div class="stat-card clickable" onclick="setTeacherTab('students')" title="ورود به لیست دانش‌آموزان کلاس">
+            <div class="s-label" style="display:flex; align-items:center; justify-content:space-between;">
+              <span>دانش‌آموزان کلاس</span>
+              <span style="font-size:0.74rem; color:var(--teacher-accent); font-weight:900;">مشاهده ←</span>
+            </div>
+            <div class="s-val">${toFaNum(myStudents.length)} نفر</div>
+          </div>
           <div class="stat-card">
             <div class="s-label" style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
               <span>کد پنل معلم</span>
@@ -7596,17 +8511,68 @@
             </div>
             <div class="s-val" style="direction:ltr; text-align:right;">${escapeHtml(teacher.code)}</div>
           </div>
+          <div class="stat-card clickable" onclick="setTeacherTab('chapters')" title="مدیریت قفل فصل‌ها">
+            <div class="s-label">فصل‌های باز</div>
+            <div class="s-val">${toFaNum(openChaptersCount)} فصل</div>
+          </div>
+          <div class="stat-card">
+            <div class="s-label">میانگین تجربه</div>
+            <div class="s-val">${toFaNum(avgXp)}</div>
+          </div>
         </div>
 
+        <!-- Class Bulletin Board Card -->
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">🧪 ابزار تست سریع (۷ سپر متحرک، پس‌زمینه‌های انیمیشنی و فونت‌های خاص)</div>
-              <div class="section-sub">با یک کلیک به بچه‌های کلاس امتیاز، سکه، سپرهای مختلف، فونت طلایی/آتیشی/یخی/نورانی و پس‌زمینه‌های انیمیشنی بدهید و تست کنید.</div>
+              <div class="card-title">📢 تابلو اعلانات کلاس ${escapeHtml(teacher.className)}</div>
+              <div class="section-sub">پیام مهمی بنویسید تا بلافاصله بالای صفحه خانه همه‌ی دانش‌آموزان کلاس نمایش داده شود.</div>
             </div>
+            ${(teacher.announcement && teacher.announcement.text)
+              ? `<span class="badge-tag badge-open">🟢 فعال روی خانه بچه‌ها</span>`
+              : `<span class="badge-tag badge-lock">خالی</span>`}
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:10px;">
-            <button class="btn-primary btn-teacher" style="width:auto;" onclick="simulateDemoScores()">🎲 شبیه‌سازی امتیاز و آیتم‌های آزمایشی</button>
+          <form onsubmit="handleSaveClassAnnouncement(event)">
+            <textarea id="classAnnouncementInput" class="input-field" rows="2" placeholder="مثلاً: فردا امتحان علوم فصل ۴ داریم؛ لطفاً درس‌نامه جیبی و فلش‌کارت‌ها را مرور کنید!">${escapeHtml((teacher.announcement && teacher.announcement.text) || '')}</textarea>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center;">
+              <button type="submit" class="btn-primary btn-teacher" style="width:auto; flex:1;">📢 انتشار روی صفحه خانه دانش‌آموزان</button>
+              ${(teacher.announcement && teacher.announcement.text)
+                ? `<button type="button" class="btn-outline" style="color:var(--danger); border-color:rgba(239,68,68,0.4);" onclick="clearClassAnnouncement()">🗑️ پاک کردن اطلاعیه</button>`
+                : ''}
+            </div>
+            ${(teacher.announcement && teacher.announcement.updatedAt)
+              ? `<div class="section-sub" style="margin-top:7px;">🕒 آخرین انتشار: <strong>${escapeHtml(teacher.announcement.updatedAt)}</strong></div>`
+              : ''}
+          </form>
+        </div>
+
+        <!-- Live Online Students Widget -->
+        ${(() => {
+          const onlineList = myStudents.filter(isStudentOnlineNow).sort((a, b) => (b.liveStatus?.at || 0) - (a.liveStatus?.at || 0));
+          return `
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title"><span class="live-dot ${onlineList.length === 0 ? 'off' : ''}"></span> دانش‌آموزان آنلاین همین لحظه</div>
+                  <div class="section-sub">ببینید چه کسانی الان در سایت هستند و مشغول چه کاری‌اند</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span id="liveOnlineOvCount" class="badge-tag ${onlineList.length > 0 ? 'badge-open' : 'badge-lock'}">${toFaNum(onlineList.length)} نفر آنلاین</span>
+                  <button type="button" class="mini-btn" onclick="runWithBtnLoader(this, '...', () => LivePresence.refreshTeacherOnline(false))">🔄 بروزرسانی</button>
+                  <button type="button" class="mini-btn green" onclick="setTeacherTab('online')">رصد کامل ←</button>
+                </div>
+              </div>
+              <div id="liveOnlineOverviewBody">${buildOnlineCardsHtml(onlineList, true)}</div>
+            </div>
+          `;
+        })()}
+
+        <div class="card">
+          <div class="card-header" style="margin-bottom:0;">
+            <div>
+              <div class="card-title">⚙️ مدیریت داده‌های کلاس ${escapeHtml(teacher.className)}</div>
+              <div class="section-sub">در صورت نیاز می‌توانید سکه، تجربه، کارنامه‌ها یا سایر اطلاعات کلاس را به صورت انتخابی صفر کنید.</div>
+            </div>
             <button class="btn-primary btn-danger" style="width:auto;" onclick="openResetDataModal()">🧹 صفر کردن اطلاعات</button>
           </div>
         </div>
@@ -7663,15 +8629,7 @@
           })()}
         </div>
 
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">🛡️ جداسازی چندمعلمه (Multi-Tenant)</div>
-            <span class="badge-tag badge-open">ایمن و فعال</span>
-          </div>
-          <p class="section-sub">
-            شما فقط دانش‌آموزان، کارنامه‌ها و آزمون‌های <strong>کلاس ${escapeHtml(teacher.className)} (${escapeHtml(teacher.school)})</strong> را می‌بینید.
-          </p>
-        </div>
+
       `;
     }
 
@@ -7970,29 +8928,156 @@
       showToast(isOpen ? 'فصل باز شد 🔓' : 'فصل قفل شد 🔒');
     }
 
+    function buildChapterCheckboxesHtml(prefix, subjectId, precheckedIdxs = [0]) {
+      const subj = SUBJECTS.find(s => s.id === subjectId) || SUBJECTS[0];
+      const set = new Set((precheckedIdxs || []).map(Number));
+      return subj.chapters.map((ch, idx) => {
+        const isFree = ch.includes('درس آزاد');
+        const checked = !isFree && set.has(idx);
+        return `
+          <label class="ch-check-item ${checked ? 'checked' : ''}" style="${isFree ? 'opacity:0.5;' : ''}">
+            <input type="checkbox" name="${prefix}Chapters" value="${idx}" ${checked ? 'checked' : ''} ${isFree ? 'disabled' : ''} onchange="this.closest('.ch-check-item').classList.toggle('checked', this.checked)" />
+            <span>${escapeHtml(ch)}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function updateRoomChaptersBox(subjectId) {
+      const box = document.getElementById('roomChaptersGrid');
+      if (box) box.innerHTML = buildChapterCheckboxesHtml('room', subjectId, [0]);
+    }
+
+    function updateAsgChaptersBox(subjectId) {
+      const box = document.getElementById('asgChaptersGrid');
+      if (box) box.innerHTML = buildChapterCheckboxesHtml('asg', subjectId, [0]);
+    }
+
+    function toggleAllCheckboxesInBox(gridId, checkAll) {
+      SoundFX.click();
+      document.querySelectorAll(`#${gridId} input[type="checkbox"]:not(:disabled)`).forEach(cb => {
+        cb.checked = !!checkAll;
+        cb.closest('.ch-check-item')?.classList.toggle('checked', !!checkAll);
+      });
+    }
+
+    function getCheckedChapterIdxs(gridId) {
+      return Array.from(document.querySelectorAll(`#${gridId} input[type="checkbox"]:checked`)).map(cb => Number(cb.value));
+    }
+
+    function formatChaptersSummary(subj, chapterIdxs, fallbackIdx = 0) {
+      const list = Array.isArray(chapterIdxs) && chapterIdxs.length ? chapterIdxs : [fallbackIdx];
+      if (list.length === 1) return subj.chapters[list[0]] || 'فصل ۱';
+      if (list.length <= 2) return list.map(i => subj.chapters[i] || `فصل ${toFaNum(i + 1)}`).join(' + ');
+      return `${toFaNum(list.length)} فصل/درس (${list.map(i => toFaNum(i + 1)).join('، ')})`;
+    }
+
+    function printAssignmentPdf(asgIdx) {
+      const teacher = getCurrentTeacher();
+      const asg = (teacher?.assignments || [])[asgIdx];
+      if (!teacher || !asg) return;
+      SoundFX.click();
+      const subj = SUBJECTS.find(s => s.id === (asg.subject || 'math')) || SUBJECTS[0];
+      const chIdxs = Array.isArray(asg.chapterIdxs) && asg.chapterIdxs.length ? asg.chapterIdxs : [Number(asg.chapterIdx || 0)];
+      const chNums = chIdxs.map(i => i + 1);
+      const qCnt = Math.min(50, Math.max(1, Number(asg.qCount || 10)));
+      const diff = asg.diff || 'all';
+      const bank = getCurrentInfiniteBank(teacher.grade);
+      const qs = bank
+        ? bank.generateForChapters(subj.id, chNums, qCnt, diff, '')
+        : getPracticeFilteredQuestions(subj.id, chIdxs[0], diff, qCnt);
+      if (!qs.length) { SoundFX.error(); showToast('سوالی برای این تکلیف پیدا نشد!'); return; }
+
+      const diffLabels = { all: 'همه سطوح', easy: 'آسان', medium: 'متوسط', hard: 'چالشی' };
+      const letters = ['الف', 'ب', 'ج', 'د'];
+      const chSummary = formatChaptersSummary(subj, chIdxs);
+
+      const qsHtml = qs.map((q, idx) => {
+        if (q.type === 'mcq') {
+          return `
+            <div style="margin-bottom:14px; padding:11px 14px; border:1.5px solid #cbd5e1; border-radius:12px; page-break-inside:avoid;">
+              <div style="font-weight:900; margin-bottom:7px;">${toFaNum(idx + 1)}) ${renderRichHtml(q.stem)}</div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px; font-size:0.85rem;">
+                ${q.options.map((o, oi) => `<div>☐ <strong>${letters[oi] || toFaNum(oi + 1)})</strong> ${renderRichHtml(o)}</div>`).join('')}
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div style="margin-bottom:14px; padding:11px 14px; border:1.5px solid #cbd5e1; border-radius:12px; page-break-inside:avoid;">
+            <div style="font-weight:900; margin-bottom:10px;">${toFaNum(idx + 1)}) ${renderRichHtml(q.stem)}</div>
+            <div style="border-bottom:1.5px dotted #64748b; height:22px; margin-bottom:8px;"></div>
+            <div style="border-bottom:1.5px dotted #64748b; height:18px;"></div>
+          </div>
+        `;
+      }).join('');
+
+      const body = `
+        <div style="text-align:center; font-size:0.9rem; font-weight:800; color:#475569; margin-bottom:6px;">باسمه تعالی</div>
+        <div class="pdf-header">
+          <div>
+            <h1>کاربرگ تکلیف: ${escapeHtml(asg.title)}</h1>
+            <p>${escapeHtml(teacher.school)} • پایه ${escapeHtml(teacher.grade)} (کلاس ${escapeHtml(teacher.className)}) • ${subj.name} (${escapeHtml(chSummary)})</p>
+          </div>
+          <div style="text-align:left;">
+            <p>آموزگار: <strong>${escapeHtml(teacher.name)}</strong></p>
+            <p>مهلت تحویل: ${escapeHtml(asg.due || '—')}</p>
+          </div>
+        </div>
+        <div class="meta-grid">
+          <div class="meta-box"><span>نام و نام خانوادگی دانش‌آموز</span><strong>....................................</strong></div>
+          <div class="meta-box"><span>سطح و تعداد سوالات</span><strong>${diffLabels[diff] || 'همه سطوح'} • ${toFaNum(qs.length)} سوال</strong></div>
+          <div class="meta-box"><span>ارزیابی معلم</span><strong>....................................</strong></div>
+        </div>
+        <div>${qsHtml}</div>
+        <div class="sign-row">
+          <span>موفق باشید 🌟</span>
+          <span>امضای آموزگار: ${escapeHtml(teacher.name)}</span>
+          <span>امضای ولی دانش‌آموز</span>
+        </div>
+      `;
+      openPrintablePdfWindow(`تکلیف ${asg.title} - ${subj.name}`, body);
+    }
+
     function renderTeacherExams(teacher) {
       const rooms = teacher.examRooms || [];
       const asgs = teacher.assignments || [];
       const myStudentsCount = DB.students.filter(s => s.classId === teacher.id).length;
+      const defDate = getDefaultTomorrowJalali();
 
       return `
         <div class="card">
           <div class="card-header">
             <div>
               <div class="card-title">🎯 ساخت اتاق آزمون اصلی زنده (کد ۳ رقمی اختصاصی کلاس)</div>
-              <div class="section-sub">دانش‌آموزان فقط ۱ بار و در حالت قفل ضدخروج می‌توانند شرکت کنند؛ سوالات از بانک درس یا سوالات اختصاصی شما می‌آید.</div>
+              <div class="section-sub">کتاب و فصل‌های دلخواه را تیک بزنید؛ دانش‌آموزان فقط ۱ بار و در حالت قفل ضدخروج شرکت می‌کنند.</div>
             </div>
           </div>
           <form onsubmit="handleCreateExamRoom(event)">
             <div class="grid-2" style="margin-bottom:10px;">
               <input type="text" id="roomTitleInput" class="input-field" placeholder="عنوان آزمون (مثلاً: آزمون میان‌ترم علوم)" required />
-              <select id="roomSubjectInput" class="input-field">
+              <select id="roomSubjectInput" class="input-field" onchange="updateRoomChaptersBox(this.value)">
                 ${SUBJECTS.map(s => `<option value="${s.id}">${s.icon} ${s.name}</option>`).join('')}
               </select>
             </div>
-            <div class="grid-3">
+
+            <div class="ch-picker-box">
+              <div class="ch-picker-head">
+                <span class="form-label" style="margin-bottom:0;">📚 انتخاب فصل‌ها / درس‌های آزمون (چندانتخابی):</span>
+                <div style="display:flex; gap:5px;">
+                  <button type="button" class="mini-btn" onclick="toggleAllCheckboxesInBox('roomChaptersGrid', true)">انتخاب همه</button>
+                  <button type="button" class="mini-btn" style="background:var(--bg-surface-2); color:var(--text-muted);" onclick="toggleAllCheckboxesInBox('roomChaptersGrid', false)">هیچ‌کدام</button>
+                </div>
+              </div>
+              <div id="roomChaptersGrid" class="ch-picker-grid">
+                ${buildChapterCheckboxesHtml('room', SUBJECTS[0].id, [0])}
+              </div>
+            </div>
+
+            <div class="grid-4" style="margin-bottom:6px;">
               <input type="text" inputmode="numeric" maxlength="3" id="roomCodeInput" class="input-field" placeholder="کد ۳ رقمی (مثلاً ۵۲۴)" required />
-              <input type="number" min="2" max="60" id="roomDurationInput" class="input-field" value="10" placeholder="مدت زمان (دقیقه)" required />
+              <input type="number" min="1" max="120" id="roomDurationInput" class="input-field" value="" placeholder="مدت زمان (دقیقه)" required />
+              <input type="number" min="1" max="50" id="roomQCountInput" class="input-field" value="15" placeholder="تعداد سوال (تا ۵۰)" required />
               <button type="submit" class="btn-primary btn-teacher">➕ ایجاد اتاق زنده</button>
             </div>
           </form>
@@ -8004,13 +9089,14 @@
             const subj = SUBJECTS.find(s => s.id === r.subject) || SUBJECTS[0];
             const subCount = Object.keys(r.submissions || {}).length;
             const customCnt = (r.customQuestions || []).length;
+            const chInfo = Array.isArray(r.chapterIdxs) && r.chapterIdxs.length ? ` • ${escapeHtml(formatChaptersSummary(subj, r.chapterIdxs))}` : '';
             return `
               <div class="room-card ${r.active ? 'active-room' : ''}">
                 <div class="room-card-top">
                   <div>
                     <h4 style="font-size:0.94rem; font-weight:900;">${subj.icon} ${escapeHtml(r.title)}</h4>
                     <div class="section-sub">
-                      ${r.active ? '🟢 فعال' : '🔴 بسته'} • مدت: ${toFaNum(r.durationMin || 10)} دقیقه • شرکت‌کنندگان: <strong>${toFaNum(subCount)} از ${toFaNum(myStudentsCount)}</strong>
+                      ${r.active ? '🟢 فعال' : '🔴 بسته'} • مدت: ${toFaNum(r.durationMin || 10)} دقیقه • ${toFaNum(r.questionCount || 10)} سوال${chInfo} • شرکت‌کنندگان: <strong>${toFaNum(subCount)} از ${toFaNum(myStudentsCount)}</strong>
                       ${customCnt > 0 ? `• ${toFaNum(customCnt)} سوال اختصاصی` : ''}
                     </div>
                   </div>
@@ -8032,34 +9118,74 @@
           <div class="card-header">
             <div>
               <div class="card-title">📝 تعریف تکلیف جدید برای کلاس ${escapeHtml(teacher.className)}</div>
-              <div class="section-sub">درس، فصل، سطح دشواری و تعداد سوالات تکلیف را مشخص کنید</div>
+              <div class="section-sub">کتاب، چند درس/فصل دلخواه، سطح دشواری، تعداد سوالات (تا ۵۰) و تاریخ دقیق مهلت تحویل را انتخاب کنید</div>
             </div>
           </div>
           <form onsubmit="handleAddAssignment(event)">
             <div class="grid-2" style="margin-bottom:10px;">
-              <input type="text" id="asgTitleInput" class="input-field" placeholder="عنوان تکلیف (مثلاً: تمرین کسرها)" required />
-              <input type="text" id="asgDueInput" class="input-field" placeholder="مهلت تحویل (مثلاً: پنجشنبه ساعت ۲۰)" required />
-            </div>
-            <div class="grid-4" style="margin-bottom:10px;">
-              <select id="asgSubjectInput" class="input-field" onchange="updateAsgChaptersDropdown(this.value)">
+              <input type="text" id="asgTitleInput" class="input-field" placeholder="عنوان تکلیف (مثلاً: تمرین کسرها و الگوها)" required />
+              <select id="asgSubjectInput" class="input-field" onchange="updateAsgChaptersBox(this.value)">
                 ${SUBJECTS.map(s => `<option value="${s.id}">${s.icon} ${s.name}</option>`).join('')}
               </select>
-              <select id="asgChapterInput" class="input-field">
-                ${SUBJECTS[0].chapters.map((ch, ci) => `<option value="${ci}">${escapeHtml(ch)}</option>`).join('')}
-              </select>
-              <select id="asgDiffInput" class="input-field">
-                <option value="all">🌟 همه سطوح</option>
-                <option value="easy">🌱 آسان</option>
-                <option value="medium">⚡ متوسط</option>
-                <option value="hard">🔥 چالشی</option>
-              </select>
-              <select id="asgCountInput" class="input-field">
-                <option value="5">۵ سوال</option>
-                <option value="10" selected>۱۰ سوال</option>
-                <option value="15">۱۵ سوال</option>
-                <option value="20">۲۰ سوال</option>
-              </select>
             </div>
+
+            <div class="ch-picker-box">
+              <div class="ch-picker-head">
+                <span class="form-label" style="margin-bottom:0;">📚 انتخاب درس‌ها / فصل‌های تکلیف (چندانتخابی):</span>
+                <div style="display:flex; gap:5px;">
+                  <button type="button" class="mini-btn" onclick="toggleAllCheckboxesInBox('asgChaptersGrid', true)">انتخاب همه</button>
+                  <button type="button" class="mini-btn" style="background:var(--bg-surface-2); color:var(--text-muted);" onclick="toggleAllCheckboxesInBox('asgChaptersGrid', false)">هیچ‌کدام</button>
+                </div>
+              </div>
+              <div id="asgChaptersGrid" class="ch-picker-grid">
+                ${buildChapterCheckboxesHtml('asg', SUBJECTS[0].id, [0])}
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:10px;">
+              <div>
+                <label class="form-label">⚡ سطح دشواری سوالات:</label>
+                <select id="asgDiffInput" class="input-field">
+                  <option value="all">🌟 همه سطوح</option>
+                  <option value="easy">🌱 آسان</option>
+                  <option value="medium">⚡ متوسط</option>
+                  <option value="hard">🔥 چالشی</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label">🔢 تعداد سوالات (۱ تا ۵۰):</label>
+                <input type="number" min="1" max="50" id="asgCountInput" class="input-field" value="10" required />
+              </div>
+            </div>
+
+            <div class="ch-picker-box" style="margin-bottom:12px;">
+              <div class="form-label" style="margin-bottom:8px;">📅 تاریخ و ساعت دقیق مهلت تحویل تکلیف (شمسی):</div>
+              <div class="grid-4">
+                <div>
+                  <label class="section-sub">روز</label>
+                  <select id="asgDueDay" class="input-field" style="padding:8px 10px;">
+                    ${Array.from({ length: 31 }, (_, i) => i + 1).map(d => `<option value="${d}" ${d === defDate.jd ? 'selected' : ''}>${toFaNum(d)}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="section-sub">ماه</label>
+                  <select id="asgDueMonth" class="input-field" style="padding:8px 10px;">
+                    ${JALALI_MONTH_NAMES.map((mn, i) => `<option value="${i + 1}" ${(i + 1) === defDate.jm ? 'selected' : ''}>${mn}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="section-sub">سال</label>
+                  <select id="asgDueYear" class="input-field" style="padding:8px 10px;">
+                    ${[defDate.jy, defDate.jy + 1].map(y => `<option value="${y}">${toFaNum(y)}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="section-sub">ساعت تحویل</label>
+                  <input type="time" id="asgDueTime" class="input-field" style="padding:8px 10px; direction:ltr;" value="20:00" required />
+                </div>
+              </div>
+            </div>
+
             <button type="submit" class="btn-primary btn-teacher">➕ ارسال تکلیف به کلاس</button>
           </form>
         </div>
@@ -8068,17 +9194,20 @@
           <div class="card-header"><div class="card-title">📌 تکالیف فعال کلاس (${toFaNum(asgs.length)})</div></div>
           ${asgs.length ? asgs.map((a, i) => {
             const subObj = SUBJECTS.find(s => s.id === a.subject) || SUBJECTS[0];
-            const chIdx = typeof a.chapterIdx === 'number' ? a.chapterIdx : 0;
-            const chName = subObj.chapters[chIdx] || 'فصل ۱';
+            const chSummary = formatChaptersSummary(subObj, a.chapterIdxs, typeof a.chapterIdx === 'number' ? a.chapterIdx : 0);
             const diffLbl = a.diff === 'hard' ? 'چالشی' : a.diff === 'medium' ? 'متوسط' : a.diff === 'easy' ? 'آسان' : 'همه سطوح';
             const cntLbl = a.qCount && a.qCount > 0 ? `${toFaNum(a.qCount)} سوال` : '۱۰ سوال';
+            const expired = isAssignmentExpired(a);
             return `
               <div class="chapter-card" style="margin-bottom:8px;">
                 <div class="chapter-info">
-                  <h4>${subObj.icon} ${escapeHtml(a.title)}</h4>
-                  <span>${subObj.name} (${escapeHtml(chName)}) • سطح: ${diffLbl} • ${cntLbl} • مهلت: ${escapeHtml(a.due)}</span>
+                  <h4>${subObj.icon} ${escapeHtml(a.title)} ${expired ? '<span class="badge-tag grade-n" style="margin-right:4px;">⏰ مهلت گذشته</span>' : ''}</h4>
+                  <span>${subObj.name} (${escapeHtml(chSummary)}) • سطح: ${diffLbl} • ${cntLbl} • مهلت: ${escapeHtml(a.due)}</span>
                 </div>
-                <button class="tbl-act-btn del" title="حذف تکلیف" onclick="deleteAssignment(${i})">🗑️</button>
+                <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                  <button class="mini-btn" onclick="printAssignmentPdf(${i})" title="چاپ کاربرگ PDF این تکلیف">🖨️ PDF</button>
+                  <button class="tbl-act-btn del" title="حذف تکلیف" onclick="deleteAssignment(${i})">🗑️</button>
+                </div>
               </div>
             `;
           }).join('') : '<p class="section-sub">تکلیفی ثبت نشده است.</p>'}
@@ -8092,15 +9221,23 @@
       const title = document.getElementById('roomTitleInput').value.trim();
       const subject = document.getElementById('roomSubjectInput').value;
       const code = toEnDigits(document.getElementById('roomCodeInput').value);
-      const durationMin = Math.max(2, Math.min(60, Number(document.getElementById('roomDurationInput').value) || 10));
+      const rawDur = toEnDigits(document.getElementById('roomDurationInput').value);
+      const durationMin = Math.max(1, Math.min(120, Number(rawDur) || 0));
+      const questionCount = Math.max(1, Math.min(50, Number(toEnDigits(document.getElementById('roomQCountInput')?.value)) || 15));
+      const chapterIdxs = getCheckedChapterIdxs('roomChaptersGrid');
 
+      if (!rawDur || durationMin < 1) { SoundFX.error(); showToast('⚠️ لطفاً مدت زمان آزمون را وارد کنید.'); return; }
+      if (!chapterIdxs.length) { SoundFX.error(); showToast('⚠️ حداقل یک فصل یا درس را برای آزمون تیک بزنید.'); return; }
       if (!/^\d{3}$/.test(code)) { SoundFX.error(); showToast('⚠️ کد اتاق باید ۳ رقم عددی باشد.'); return; }
       if ((teacher.examRooms || []).some(r => r.code === code && r.active)) { SoundFX.error(); showToast('⚠️ این کد در کلاس شما فعال است.'); return; }
+
       teacher.examRooms.unshift({
         id: 'room_' + Date.now(),
         code,
         title,
         subject,
+        chapterIdxs,
+        questionCount,
         durationMin,
         active: true,
         createdAt: getCurrentJalaliDateStr(),
@@ -8108,7 +9245,7 @@
         submissions: {}
       });
       DataService.save(DB); SoundFX.unlock(); renderTeacherView();
-      showToast(`اتاق آزمون زنده با کد ${code} ساخته شد 🎯`);
+      showToast(`اتاق آزمون زنده با کد ${code} (${toFaNum(questionCount)} سوال) ساخته شد 🎯`);
     }
 
     function toggleExamRoom(idx) {
@@ -8122,13 +9259,34 @@
       const teacher = getCurrentTeacher();
       const title = document.getElementById('asgTitleInput').value.trim();
       const subject = document.getElementById('asgSubjectInput').value;
-      const chapterIdx = Number(document.getElementById('asgChapterInput')?.value || 0);
+      const chapterIdxs = getCheckedChapterIdxs('asgChaptersGrid');
       const diff = document.getElementById('asgDiffInput')?.value || 'all';
-      const qCount = Number(document.getElementById('asgCountInput')?.value || 10);
-      const due = document.getElementById('asgDueInput').value.trim();
-      teacher.assignments.unshift({ id: 'asg_' + Date.now(), title, subject, chapterIdx, diff, qCount, due });
+      const qCount = Math.max(1, Math.min(50, Number(toEnDigits(document.getElementById('asgCountInput')?.value)) || 10));
+
+      if (!chapterIdxs.length) { SoundFX.error(); showToast('⚠️ لطفاً حداقل یک فصل یا درس را برای تکلیف انتخاب کنید.'); return; }
+
+      const jy = Number(document.getElementById('asgDueYear')?.value || getDefaultTomorrowJalali().jy);
+      const jm = Number(document.getElementById('asgDueMonth')?.value || getDefaultTomorrowJalali().jm);
+      const jdRaw = Number(document.getElementById('asgDueDay')?.value || getDefaultTomorrowJalali().jd);
+      const maxD = jm <= 6 ? 31 : (jm <= 11 ? 30 : 29);
+      const jd = Math.min(jdRaw, maxD);
+      const timeStr = (document.getElementById('asgDueTime')?.value || '20:00').split(':');
+      const hh = Number(timeStr[0]) || 0;
+      const mm = Number(timeStr[1]) || 0;
+      const g = jalaliToGregorian(jy, jm, jd);
+      const dueDateObj = new Date(g.gy, g.gm - 1, g.gd, hh, mm, 0);
+      const dueTimestamp = dueDateObj.getTime();
+      const due = formatJalaliDeadline(jy, jm, jd, hh, mm);
+
+      teacher.assignments.unshift({
+        id: 'asg_' + Date.now(),
+        title, subject,
+        chapterIdx: chapterIdxs[0],
+        chapterIdxs,
+        diff, qCount, due, dueTimestamp
+      });
       DataService.save(DB); SoundFX.unlock(); renderTeacherView();
-      showToast('تکلیف با جزئیات کامل برای کلاس ثبت شد ✅');
+      showToast('تکلیف با تاریخ تحویل دقیق و قابلیت PDF ثبت شد ✅');
     }
 
     function deleteAssignment(idx) {
