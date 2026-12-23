@@ -287,7 +287,7 @@
       position: relative; overflow: hidden;
       transition: transform 0.14s ease, filter 0.18s ease, border-bottom-width 0.1s;
     }
-    /* Removed idle infinite shinePass animation for 60fps mobile performance */
+    /* Removed idle infinite shinePass for 60fps mobile performance */
     .btn-primary:hover { filter: brightness(1.06); transform: translateY(-2px); }
     .btn-primary:active { transform: translateY(3px); border-bottom-width: 1px; margin-bottom: 3px; }
     .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
@@ -1187,10 +1187,8 @@
     .sync-pill.error   { color: var(--danger); border-color: rgba(239, 68, 68, 0.38); background: var(--danger-soft); }
 
   
-    /* ===== PHASE 4.2: PERFORMANCE BOOST & BUTTON LOADING STATES ===== */
-    @keyframes btnSpin {
-      to { transform: rotate(360deg); }
-    }
+    /* ===== PERFORMANCE BOOST, LOADING SPINNERS, RICH MATH/POEMS & SPOTLIGHT TOUR ===== */
+    @keyframes btnSpin { to { transform: rotate(360deg); } }
     .btn-spinner {
       width: 16px; height: 16px; border-radius: 50%;
       border: 2.5px solid rgba(255, 255, 255, 0.35);
@@ -1202,41 +1200,56 @@
       border-color: rgba(14, 165, 233, 0.28);
       border-top-color: var(--sky);
     }
-    .btn-loading {
-      pointer-events: none !important;
-      opacity: 0.82 !important;
-      cursor: wait !important;
-    }
+    .btn-loading { pointer-events: none !important; opacity: 0.82 !important; cursor: wait !important; }
 
-    /* Skip off-screen rendering for long lists (32+ students, shop, reports) */
     .lb-card, .report-acc-card, .shop-item, .chapter-card, .appeal-card {
       content-visibility: auto;
       contain-intrinsic-size: 96px;
     }
+    .lb-card .shield-wrap, table .shield-wrap { animation: none !important; filter: none !important; }
+    .lb-card .font-gold, .lb-card .font-fire, .lb-card .font-ice, .lb-card .font-glow { animation: none !important; }
 
-    /* Disable heavy GPU drop-shadow animations inside dense scrollable lists/tables */
-    .lb-card .shield-wrap, table .shield-wrap {
-      animation: none !important;
-      filter: none !important;
-    }
-    .lb-card .font-gold, .lb-card .font-fire, .lb-card .font-ice, .lb-card .font-glow {
-      animation: none !important;
-    }
-
-    /* Lightweight sticky bars on mobile to avoid double backdrop-filter jank */
     @media (max-width: 768px) {
       .topbar, .bottom-nav {
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
         background: var(--bg-surface) !important;
       }
-      .card {
-        animation: none;
-      }
+      .card { animation: none; }
     }
 
-  
-    /* ===== PHASE 5: STRUCTURED NOTES, DETAILED ANSWERS, RESET & ONBOARDING TOUR ===== */
+    /* Rich Math Expressions, Fractions, Coordinates & Poem Boxes */
+    .math {
+      direction: ltr; unicode-bidi: isolate; display: inline-block;
+      font-weight: 900; color: var(--text-main);
+      background: var(--sky-soft); border: 1.5px solid rgba(14, 165, 233, 0.32);
+      border-radius: 9px; padding: 0 8px; margin: 0 2px;
+    }
+    .mcq-opt .math { background: transparent; border: none; padding: 0 2px; color: inherit; }
+    .frac {
+      display: inline-flex; flex-direction: column; align-items: center;
+      vertical-align: middle; margin: 0 4px; line-height: 1.15;
+      font-weight: 900; direction: ltr; unicode-bidi: isolate;
+    }
+    .frac .num { border-bottom: 2px solid currentColor; padding: 0 5px 1px; font-size: 0.92em; }
+    .frac .den { padding: 1px 5px 0; font-size: 0.92em; }
+    .coord {
+      display: inline-flex; flex-direction: column; align-items: center;
+      vertical-align: middle; margin: 0 4px; padding: 1px 6px;
+      border-right: 2px solid currentColor; border-left: 2px solid currentColor;
+      border-radius: 5px; line-height: 1.2; font-weight: 900;
+      direction: ltr; unicode-bidi: isolate; font-size: 0.92em;
+    }
+    .coord span { display: block; }
+    .poem-box {
+      display: block; margin: 10px auto; padding: 11px 14px;
+      border-radius: 14px; background: var(--sky-soft);
+      border: 1.5px solid rgba(14, 165, 233, 0.34);
+      font-size: 0.98rem; line-height: 2; font-weight: 800;
+      text-align: center; color: var(--text-main);
+    }
+
+    /* Structured Notes, Detailed Answers & Selective Reset */
     .note-topic-box {
       border: 2px solid var(--border-soft); border-radius: 18px;
       background: var(--bg-card-inner); padding: 13px 14px; margin-bottom: 12px;
@@ -1269,106 +1282,50 @@
     .reset-check-row input[type="checkbox"] { width: 19px; height: 19px; accent-color: var(--danger); flex-shrink: 0; }
 
     /* Interactive Tab-Switching Spotlight Onboarding Tour */
-    .guide-backdrop {
-      position: fixed; inset: 0; z-index: 120;
-      background: transparent;
-      cursor: pointer;
-      overflow: hidden;
-    }
+    .guide-backdrop { position: fixed; inset: 0; z-index: 120; background: transparent; cursor: pointer; overflow: hidden; }
     .tour-spotlight {
-      position: fixed;
-      z-index: 121;
-      border-radius: 18px;
+      position: fixed; z-index: 121; border-radius: 18px;
       border: 3px solid #38bdf8;
       box-shadow: 0 0 0 9999px rgba(9, 14, 26, 0.76), 0 0 22px rgba(56, 189, 248, 0.85);
       pointer-events: none;
-      transition: top 0.34s cubic-bezier(0.34, 1.25, 0.64, 1),
-                  left 0.34s cubic-bezier(0.34, 1.25, 0.64, 1),
-                  width 0.34s cubic-bezier(0.34, 1.25, 0.64, 1),
-                  height 0.34s cubic-bezier(0.34, 1.25, 0.64, 1),
-                  border-radius 0.25s ease;
+      transition: top 0.34s cubic-bezier(0.34, 1.25, 0.64, 1), left 0.34s cubic-bezier(0.34, 1.25, 0.64, 1),
+                  width 0.34s cubic-bezier(0.34, 1.25, 0.64, 1), height 0.34s cubic-bezier(0.34, 1.25, 0.64, 1);
     }
     @keyframes tourRingPulse {
       0%, 100% { box-shadow: 0 0 0 9999px rgba(9, 14, 26, 0.76), 0 0 0 0 rgba(56, 189, 248, 0.8); }
       50%      { box-shadow: 0 0 0 9999px rgba(9, 14, 26, 0.76), 0 0 0 9px rgba(56, 189, 248, 0); }
     }
-    .tour-spotlight.pulse {
-      animation: tourRingPulse 1.7s ease-in-out infinite;
-    }
+    .tour-spotlight.pulse { animation: tourRingPulse 1.7s ease-in-out infinite; }
     .tour-spotlight.no-target {
-      top: 50% !important; left: 50% !important;
-      width: 0 !important; height: 0 !important;
-      border: none !important;
-      animation: none !important;
+      top: 50% !important; left: 50% !important; width: 0 !important; height: 0 !important;
+      border: none !important; animation: none !important;
       box-shadow: 0 0 0 9999px rgba(9, 14, 26, 0.80) !important;
     }
     .guide-card {
-      position: fixed;
-      z-index: 122;
-      width: calc(100vw - 24px);
-      max-width: 420px;
+      position: fixed; z-index: 122; width: calc(100vw - 24px); max-width: 420px;
       background: var(--bg-surface); color: var(--text-main);
       border: 2px solid var(--sky); border-bottom: 5px solid var(--sky-lip);
       border-radius: 24px; padding: 16px 16px 14px;
       box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48);
-      text-align: right;
-      animation: popIn 0.26s var(--spring);
-      transition: top 0.3s ease, left 0.3s ease;
-      max-height: 54vh;
-      overflow-y: auto;
+      text-align: right; animation: popIn 0.26s var(--spring);
+      transition: top 0.3s ease; max-height: 54vh; overflow-y: auto;
     }
-    .guide-head-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 8px; flex-wrap: wrap;
-    }
-    .guide-step-badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 3px 10px; border-radius: 999px;
-      background: var(--sky-soft); color: var(--sky);
-      font-size: 0.73rem; font-weight: 900;
-    }
-    .guide-tab-pill {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 3px 9px; border-radius: 999px;
-      background: var(--primary-soft); color: var(--primary);
-      font-size: 0.72rem; font-weight: 900;
-    }
-    .guide-title-row {
-      display: flex; align-items: center; gap: 9px; margin-bottom: 6px;
-    }
-    .guide-ico-sm {
-      width: 38px; height: 38px; border-radius: 12px;
-      background: var(--hero-bg); display: grid; place-items: center;
-      font-size: 20px; flex-shrink: 0;
-    }
+    .guide-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .guide-step-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; background: var(--sky-soft); color: var(--sky); font-size: 0.73rem; font-weight: 900; }
+    .guide-tab-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-size: 0.72rem; font-weight: 900; }
+    .guide-title-row { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; }
+    .guide-ico-sm { width: 38px; height: 38px; border-radius: 12px; background: var(--hero-bg); display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
     .guide-title { font-size: 1rem; font-weight: 900; line-height: 1.35; }
-    .guide-desc {
-      font-size: 0.83rem; font-weight: 700; color: var(--text-muted);
-      line-height: 1.75; margin-bottom: 10px;
-    }
-    .guide-tap-hint {
-      font-size: 0.73rem; font-weight: 900; color: var(--primary);
-      background: var(--primary-soft); border-radius: 10px;
-      padding: 5px 10px; margin-bottom: 10px; text-align: center;
-    }
-    .guide-dots {
-      display: flex; justify-content: center; gap: 5px; margin-bottom: 11px;
-    }
-    .guide-dot {
-      width: 7px; height: 7px; border-radius: 99px;
-      background: var(--border-lip); transition: all 0.22s;
-    }
+    .guide-desc { font-size: 0.83rem; font-weight: 700; color: var(--text-muted); line-height: 1.75; margin-bottom: 10px; }
+    .guide-tap-hint { font-size: 0.73rem; font-weight: 900; color: var(--primary); background: var(--primary-soft); border-radius: 10px; padding: 5px 10px; margin-bottom: 10px; text-align: center; }
+    .guide-dots { display: flex; justify-content: center; gap: 5px; margin-bottom: 11px; }
+    .guide-dot { width: 7px; height: 7px; border-radius: 99px; background: var(--border-lip); transition: all 0.22s; }
     .guide-dot.active { width: 20px; background: var(--sky); }
-    .guide-footer {
-      border-top: 1.5px dashed var(--border-soft); padding-top: 10px;
-      display: flex; flex-direction: column; gap: 9px; cursor: default;
-    }
-    .guide-dont-show {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.78rem; font-weight: 800; color: var(--text-main); cursor: pointer;
-    }
+    .guide-footer { border-top: 1.5px dashed var(--border-soft); padding-top: 10px; display: flex; flex-direction: column; gap: 9px; cursor: default; }
+    .guide-dont-show { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 800; color: var(--text-main); cursor: pointer; }
     .guide-dont-show input { width: 17px; height: 17px; accent-color: var(--sky); }
     .guide-actions { display: flex; gap: 7px; }
+
   </style>
 </head>
 <body>
@@ -1405,7 +1362,7 @@
           <div class="demo-chips">
             <button type="button" class="demo-chip" onclick="SoundFX.click(); fillStudentCode('1522')">کیان اردبیلیان (۱۵۲۲)</button>
             <button type="button" class="demo-chip" onclick="SoundFX.click(); fillStudentCode('6419')">پرهام رضایی (۶۴۱۹)</button>
-            <button type="button" class="demo-chip" onclick="SoundFX.click(); fillStudentCode('4101')">کلاس ۴/۲ (۴۱۰۱)</button>
+            <button type="button" class="demo-chip" onclick="SoundFX.click(); fillStudentCode('9024')">امیر حسین بیات ۴/۲ (۹۰۲۴)</button>
           </div>
         </div>
       </form>
@@ -1423,7 +1380,7 @@
             <div>تست جداسازی چندمعلمه:</div>
             <div class="demo-chips">
               <button type="button" class="demo-chip" onclick="SoundFX.click(); fillTeacherCode('7401')">آقای حسین اکبری - مدیر (۷۴۰۱)</button>
-              <button type="button" class="demo-chip" onclick="SoundFX.click(); fillTeacherCode('2026')">کلاس ۴/۲ آزمایشی (۲۰۲۶)</button>
+              <button type="button" class="demo-chip" onclick="SoundFX.click(); fillTeacherCode('2026')">خانم قاسمی - کلاس ۴/۲ (۲۰۲۶)</button>
             </div>
           </div>
         </form>
@@ -1492,8 +1449,12 @@
     <div class="modal-box" id="actionModalContent" style="padding:22px 20px;"></div>
   </div>
 
-  <!-- ================= STUDENT FIRST-TIME ONBOARDING GUIDE ================= -->
+  <!-- ================= STUDENT INTERACTIVE ONBOARDING TOUR ================= -->
   <div id="onboardingOverlay" class="guide-backdrop hidden" onclick="advanceOnboardingGuide()"></div>
+
+  <!-- External Infinite Question Banks (Grade 6 & Grade 4 — keep alongside index.html on GitHub Pages) -->
+  <script src="questions-bank-g6.js" defer></script>
+  <script src="questions-bank-g4.js" defer></script>
 
   <script>
     /* =====================================================================
@@ -1941,14 +1902,12 @@
 
     const _charSvgCache = new Map();
     function buildCharacterSvg(cfg) {
-      const cacheKey = (!cfg || cfg.blank)
-        ? 'blank'
-        : `${cfg.bg}|${cfg.skin}|${cfg.eyes}|${cfg.nose}|${cfg.mouth}|${cfg.hair}|${cfg.glasses}|${cfg.outfit}`;
+      const cacheKey = (!cfg || cfg.blank) ? 'blank' : `${cfg.bg}|${cfg.skin}|${cfg.eyes}|${cfg.nose}|${cfg.mouth}|${cfg.hair}|${cfg.glasses}|${cfg.outfit}`;
       if (_charSvgCache.has(cacheKey)) return _charSvgCache.get(cacheKey);
-      const _svgOut = _buildCharacterSvgUncached(cfg);
+      const _out = _buildCharacterSvgUncached(cfg);
       if (_charSvgCache.size > 180) _charSvgCache.clear();
-      _charSvgCache.set(cacheKey, _svgOut);
-      return _svgOut;
+      _charSvgCache.set(cacheKey, _out);
+      return _out;
     }
     function _buildCharacterSvgUncached(cfg) {
       // Faceless blank silhouette for new students who haven't customized their character yet!
@@ -2031,239 +1990,60 @@
       math: {
         0: {
           notes: [
-            {
-              heading: '📌 مبحث الگوهای عددی و شکلی',
-              items: [
-                'در الگوهای عددی، ابتدا اختلاف دو عدد پشت‌سرهم را حساب کن؛ اگر مقدار ثابتی اضافه یا کم می‌شود، الگوی خطی است (مثل ۳، ۷، ۱۱، ۱۵ که هر بار +۴ می‌شود).',
-                'الگوی اعداد مربعی از ضرب هر شماره در خودش ساخته می‌شود: ۱×۱=۱، ۲×۲=۴، ۳×۳=۹، ۴×۴=۱۶، ۵×۵=۲۵، ۶×۶=۳۶.',
-                'در الگوهای مثلثی هر بار شماره شکل به عدد قبلی اضافه می‌شود: ۱، ۳، ۶، ۱۰، ۱۵، ۲۱.',
-                'در الگوهای شکلی همیشه یک جدول دو ردیفه (شماره شکل و تعداد مربع یا چوب‌کبریت) بکش تا رابطه را سریع کشف کنی.'
-              ]
-            },
-            {
-              heading: '📌 مبحث قوانین بخش‌پذیری (۲، ۳، ۵، ۶ و ۹)',
-              items: [
-                'بخش‌پذیری بر ۲: رقم یکان عدد زوج باشد (۰، ۲، ۴، ۶، ۸).',
-                'بخش‌پذیری بر ۵: رقم یکان عدد حتماً ۰ یا ۵ باشد.',
-                'بخش‌پذیری بر ۲ و ۵ هم‌زمان (یعنی بر ۱۰): رقم یکان حتماً صفر (۰) باشد.',
-                'بخش‌پذیری بر ۳ و ۹: مجموع رقم‌های عدد را حساب کن؛ اگر بر ۳ بخش‌پذیر بود عدد بر ۳ و اگر بر ۹ بخش‌پذیر بود بر ۹ بخش‌پذیر است.',
-                'بخش‌پذیری بر ۶: عدد باید هم‌زمان دو شرط داشته باشد؛ هم زوج باشد (بر ۲) و هم مجموع رقم‌هایش بر ۳ بخش‌پذیر باشد.'
-              ]
-            }
+            'در الگوهای عددی، ابتدا رابطه‌ی بین عددهای پشت‌سرهم را پیدا کن (جمع، تفریق، ضرب یا عددهای مربعی مثل ۱، ۴، ۹، ۱۶).',
+            'در الگوهای شکلی، شماره شکل را با تعداد مربع‌ها یا چوب‌کبریت‌ها مقایسه کن تا فرمول شکل nام را بسازی.',
+            'بخش‌پذیری بر ۲: یکان زوج باشد. بخش‌پذیری بر ۳: مجموع رقم‌ها بر ۳ بخش‌پذیر باشد. بخش‌پذیری بر ۵: یکان ۰ یا ۵ باشد.',
+            'عددی که هم بر ۲ و هم بر ۳ بخش‌پذیر باشد، حتماً بر ۶ نیز بخش‌پذیر است.'
           ],
           flashcards: [
-            { q: 'شرط بخش‌پذیری یک عدد بر ۳ چیست؟', a: 'مجموع رقم‌های آن عدد بر ۳ بخش‌پذیر باشد (مثلاً ۴۱۲۲ ← ۴+۱+۲+۲=۹ که بر ۳ بخش‌پذیر است).' },
-            { q: 'عددی که هم بر ۲ و هم بر ۵ بخش‌پذیر باشد، رقم یکانش چیست؟', a: 'حتماً رقم یکان آن صفر (۰) است؛ یعنی بر ۱۰ بخش‌پذیر است.' },
-            { q: 'در الگوی اعداد مربعی ۱، ۴، ۹، ۱۶، ... عدد پنجم و ششم کدام‌اند؟', a: 'عدد پنجم ۲۵ (۵×۵) و عدد ششم ۳۶ (۶×۶) است.' },
-            { q: 'کوچک‌ترین عدد سه‌رقمی بخش‌پذیر بر ۳ کدام است؟', a: '۱۰۲ (زیرا ۱۰۰ و ۱۰۱ مجموع رقمشان ۱ و ۲ است، ولی ۱+۰+۲=۳).' },
-            { q: 'شرط بخش‌پذیری یک عدد بر ۶ چیست؟', a: 'باید هم زوج باشد (بر ۲ بخش‌پذیر) و هم مجموع رقم‌هایش بر ۳ بخش‌پذیر باشد.' },
-            { q: 'آیا هر عددی که بر ۹ بخش‌پذیر است، بر ۳ هم بخش‌پذیر است؟', a: 'بله! زیرا ۹ مضرب ۳ است؛ اما برعکس آن همیشه درست نیست (مثلاً ۶ بر ۳ بخش‌پذیر است ولی بر ۹ نه).' },
-            { q: 'در الگوی مثلثی ۱، ۳، ۶، ۱۰، ۱۵، ... عدد بعدی چیست؟', a: '۲۱ (زیرا اختلاف‌ها +۲، +۳، +۴، +۵ هستند و مرحله بعد +۶ است: ۱۵+۶=۲۱).' }
+            { q: 'شرط بخش‌پذیری یک عدد بر ۳ چیست؟', a: 'مجموع رقم‌های آن عدد بر ۳ بخش‌پذیر باشد (مثلاً ۴۱۲۲ → ۴+۱+۲+۲=۹).' },
+            { q: 'عددی که هم بر ۲ و هم بر ۵ بخش‌پذیر باشد، رقم یکانش چیست؟', a: 'حتماً رقم یکان آن صفر (۰) است.' },
+            { q: 'در الگوی ۱، ۴، ۹، ۱۶، ... عدد پنجم کدام است؟', a: '۲۵ (زیرا ۵ × ۵ = ۲۵ است؛ این الگوی اعداد مربعی است).' },
+            { q: 'کوچک‌ترین عدد سه‌رقمی بخش‌پذیر بر ۳ کدام است؟', a: '۱۰۲ (زیرا ۱ + ۰ + ۲ = ۳).' }
           ],
           questions: [
-            {
-              id: 'm0_1', diff: 'easy', type: 'mcq',
-              stem: 'در الگوی عددی «۳، ۷، ۱۱، ۱۵، ...» عدد بعدی کدام است؟',
-              options: ['۱۸', '۱۹', '۲۰', '۱۷'], ans: 1,
-              exp: 'در این الگو هر بار ۴ واحد به عدد قبلی اضافه می‌شود؛ پس ۱۵ + ۴ = ۱۹.',
-              detailedExp: 'گام ۱: اختلاف دو عدد متوالی را حساب می‌کنیم: ۷−۳=۴ و ۱۱−۷=۴ و ۱۵−۱۱=۴.\nگام ۲: چون اختلاف همیشه برابر ۴+ است، برای یافتن جمله بعدی ۴ واحد به ۱۵ اضافه می‌کنیم: ۱۵ + ۴ = ۱۹.\n💡 نکته طلایی: در الگوهای خطی همیشه اول تفاضل دو جمله پشت‌سرهم را امتحان کن!'
-            },
-            {
-              id: 'm0_2', diff: 'easy', type: 'mcq',
-              stem: 'کدام عدد هم بر ۲ و هم بر ۵ بخش‌پذیر است؟',
-              options: ['۴۵', '۳۲', '۷۰', '۲۷'], ans: 2,
-              exp: 'عددی که هم بر ۲ و هم بر ۵ بخش‌پذیر باشد باید یکانش ۰ باشد؛ بنابراین ۷۰ درست است.',
-              detailedExp: 'گام ۱: شرط بخش‌پذیری بر ۲ این است که یکان زوج باشد (۰، ۲، ۴، ۶، ۸).\nگام ۲: شرط بخش‌پذیری بر ۵ این است که یکان ۰ یا ۵ باشد.\nگام ۳: رقم مشترک هر دو شرط فقط «۰» است! بین گزینه‌ها فقط ۷۰ یکان صفر دارد.\n⚠️ دام تستی: عدد ۴۵ بر ۵ بخش‌پذیر است اما فرد است؛ ۳۲ زوج است اما بر ۵ بخش‌پذیر نیست.'
-            },
-            {
-              id: 'm0_3', diff: 'medium', type: 'text',
-              stem: 'عدد ششم در الگوی اعداد مربعی (۱، ۴، ۹، ۱۶، ۲۵، ...) چند است؟ (فقط عدد را بنویس)',
-              accepted: ['36', 'سی و شش'],
-              exp: 'در الگوی اعداد مربعی هر شماره در خودش ضرب می‌شود: ۶ × ۶ = ۳۶.',
-              detailedExp: 'گام ۱: رابطه الگوی اعداد مربعی «شماره شکل × شماره شکل» است.\n• عدد ۱ام: ۱×۱=۱ | ۲ام: ۲×۲=۴ | ۳ام: ۳×۳=۹ | ۴ام: ۴×۴=۱۶ | ۵ام: ۵×۵=۲۵.\nگام ۲: پس برای عدد ششم داریم: ۶ × ۶ = ۳۶.\n💡 نکته: اگر اختلاف‌ها را هم ببینی (+۳، +۵، +۷، +۹، +۱۱) باز هم ۲۵ + ۱۱ = ۳۶ می‌شود!'
-            },
-            {
-              id: 'm0_4', diff: 'medium', type: 'mcq',
-              stem: 'کدام عدد بر ۹ بخش‌پذیر است؟',
-              options: ['۴۱۲', '۵۳۱', '۶۲۲', '۳۱۴'], ans: 1,
-              exp: 'مجموع رقم‌های ۵۳۱ برابر ۵+۳+۱=۹ است که بر ۹ بخش‌پذیر می‌باشد.',
-              detailedExp: 'برای بخش‌پذیری بر ۹، مجموع رقم‌های هر گزینه را جمع می‌زنیم:\n• ۴۱۲ ← ۴+۱+۲ = ۷ (بخش‌پذیر نیست)\n• ۵۳۱ ← ۵+۳+۱ = ۹ (بر ۹ بخش‌پذیر است ✅)\n• ۶۲۲ ← ۶+۲+۲ = ۱۰ (بخش‌پذیر نیست)\n• ۳۱۴ ← ۳+۱+۴ = ۸ (بخش‌پذیر نیست)'
-            },
-            {
-              id: 'm0_5', diff: 'hard', type: 'mcq',
-              stem: 'اگر در عدد سه‌رقمی ۴□۵ به‌جای مربع بزرگ‌ترین رقم ممکن را بگذاریم تا بر ۳ بخش‌پذیر شود، آن رقم چند است؟',
-              options: ['۶', '۹', '۳', '۸'], ans: 1,
-              exp: '۴ + ۵ = ۹ است. برای بخش‌پذیری بر ۳ می‌توانیم ۰، ۳، ۶ یا ۹ بگذاریم که بزرگ‌ترین آن ۹ است.',
-              detailedExp: 'گام ۱: رقم‌های معلوم را جمع می‌زنیم: ۴ + ۵ = ۹.\nگام ۲: باید رقمی (از ۰ تا ۹) اضافه کنیم تا حاصل جمع بر ۳ بخش‌پذیر بماند:\n• اگر ۰ بگذاریم: ۹+۰=۹ ✅\n• اگر ۳ بگذاریم: ۹+۳=۱۲ ✅\n• اگر ۶ بگذاریم: ۹+۶=۱۵ ✅\n• اگر ۹ بگذاریم: ۹+۹=۱۸ ✅\nگام ۳: چون سوال «بزرگ‌ترین رقم ممکن» را خواسته، پاسخ برابر ۹ است.'
-            },
-            {
-              id: 'm0_6', diff: 'easy', type: 'mcq',
-              stem: 'کدام عدد بر ۶ بخش‌پذیر است؟',
-              options: ['۱۲۳', '۱۴۲', '۱۳۸', '۱۲۵'], ans: 2,
-              exp: 'عدد ۱۳۸ هم زوج است و هم مجموع رقم‌هایش (۱+۳+۸=۱۲) بر ۳ بخش‌پذیر است.',
-              detailedExp: 'برای بخش‌پذیری بر ۶ باید دو شرط هم‌زمان برقرار باشد:\n۱) زوج بودن (بر ۲): گزینه‌های ۱۲۳ و ۱۲۵ فرد هستند و حذف می‌شوند.\n۲) مجموع رقم‌ها بر ۳ بخش‌پذیر باشد:\n• ۱۴۲ ← ۱+۴+۲=۷ ❌\n• ۱۳۸ ← ۱+۳+۸=۱۲ (بر ۳ بخش‌پذیر است ✅)\nپس پاسخ ۱۳۸ است.'
-            },
-            {
-              id: 'm0_7', diff: 'hard', type: 'text',
-              stem: 'در الگوی مثلثی «۱، ۳، ۶، ۱۰، ۱۵، ...» عدد بعدی چند است؟ (فقط عدد را بنویس)',
-              accepted: ['21', 'بیست و یک'],
-              exp: 'اختلاف‌ها یکی‌یکی بیشتر می‌شوند (+۲، +۳، +۴، +۵، +۶)، پس ۱۵ + ۶ = ۲۱.',
-              detailedExp: 'گام ۱: میزان افزایش بین عددها را پیدا می‌کنیم:\n۱ (+۲)← ۳ (+۳)← ۶ (+۴)← ۱۰ (+۵)← ۱۵.\nگام ۲: در مرحله بعدی باید ۶ واحد اضافه کنیم:\n۱۵ + ۶ = ۲۱.\n💡 مثال کاربردی: این الگو همان تعداد توپ‌های چیده‌شده به شکل مثلث است!'
-            }
+            { id: 'm0_1', diff: 'easy', type: 'mcq', stem: 'در الگوی عددی «۳، ۷، ۱۱، ۱۵، ...» عدد بعدی کدام است؟', options: ['۱۸', '۱۹', '۲۰', '۱۷'], ans: 1, exp: 'در این الگو هر بار ۴ واحد به عدد قبلی اضافه می‌شود؛ پس ۱۵ + ۴ = ۱۹.' },
+            { id: 'm0_2', diff: 'easy', type: 'mcq', stem: 'کدام عدد هم بر ۲ و هم بر ۵ بخش‌پذیر است؟', options: ['۴۵', '۳۲', '۷۰', '۲۷'], ans: 2, exp: 'عددی که هم بر ۲ و هم بر ۵ بخش‌پذیر باشد باید یکانش ۰ باشد؛ بنابراین ۷۰ درست است.' },
+            { id: 'm0_3', diff: 'medium', type: 'text', stem: 'عدد ششم در الگوی اعداد مربعی (۱، ۴، ۹، ۱۶، ۲۵، ...) چند است؟ (فقط عدد را بنویس)', accepted: ['36', 'سی و شش'], exp: 'در الگوی اعداد مربعی هر شماره در خودش ضرب می‌شود: ۶ × ۶ = ۳۶.' },
+            { id: 'm0_4', diff: 'medium', type: 'mcq', stem: 'کدام عدد بر ۹ بخش‌پذیر است؟', options: ['۴۱۲', '۵۳۱', '۶۲۲', '۳۱۴'], ans: 1, exp: 'مجموع رقم‌های ۵۳۱ برابر ۵+۳+۱=۹ است که بر ۹ بخش‌پذیر می‌باشد.' },
+            { id: 'm0_5', diff: 'hard', type: 'mcq', stem: 'اگر در عدد سه‌رقمی ۴□۵ به‌جای مربع بزرگ‌ترین رقم ممکن را بگذاریم تا بر ۳ بخش‌پذیر شود، آن رقم چند است؟', options: ['۶', '۹', '۳', '۸'], ans: 1, exp: '۴ + ۵ = ۹ است. برای بخش‌پذیری بر ۳ می‌توانیم ۰، ۳، ۶ یا ۹ بگذاریم که بزرگ‌ترین آن ۹ است.' }
           ]
         },
         1: {
           notes: [
-            {
-              heading: '📌 مبحث جمع و تفریق کسرها و عددهای مخلوط',
-              items: [
-                'مهم‌ترین قانون: تا وقتی مخرج دو کسر مساوی نباشد، هرگز نمی‌توانی صورت‌ها را با هم جمع یا کم کنی!',
-                'برای مخرج مشترک گرفتن، کوچک‌ترین مضرب مشترک (ک.م.م) دو مخرج را پیدا کن و صورت و مخرج هر کسر را در عدد مناسب ضرب کن.',
-                'در جمع عددهای مخلوط، عددهای صحیح را با هم و کسرها را با هم جمع کن؛ اگر کسر حاصل بزرگ‌تر از ۱ شد، ۱ واحد به عدد صحیح اضافه کن.',
-                'در تفریق عدد مخلوط، اگر کسر اول از کسر دوم کوچک‌تر بود، ۱ واحد از عدد صحیح اول قرض بگیر و به شکل کسر با همان مخرج به کسر اضافه کن.'
-              ]
-            },
-            {
-              heading: '📌 مبحث ضرب کسرها',
-              items: [
-                'در ضرب کسرها نیاز به مخرج مشترک نیست! صورت در صورت و مخرج در مخرج ضرب می‌شود.',
-                'ساده‌کردن قبل از ضرب: اگر یکی از صورت‌ها با یکی از مخرج‌ها عامل مشترک دارد، اول ساده کن تا عددها کوچک بمانند.',
-                'برای ضرب عدد مخلوط، حتماً ابتدا آن را به کسر بزرگ‌تر از واحد تبدیل کن: (عدد صحیح × مخرج) + صورت.',
-                'عبارت «کسری از یک عدد» (مثل ۲/۳ از ۱۸) همیشه به معنای ضرب است: ۱۸ ÷ ۳ = ۶ و سپس ۶ × ۲ = ۱۲.'
-              ]
-            },
-            {
-              heading: '📌 مبحث تقسیم کسرها و معکوس کسر',
-              items: [
-                'معکوس هر کسر با جابه‌جا کردن صورت و مخرج به دست می‌آید (معکوس ۳/۵ می‌شود ۵/۳ و معکوس عدد ۴ می‌شود ۱/۴).',
-                'حاصل ضرب هر کسر غیرصفر در معکوس خودش همیشه برابر ۱ است.',
-                'قانون طلایی تقسیم کسر: کسر اول را دست نزن، علامت ÷ را به × تبدیل کن و کسر دوم را معکوس کن!'
-              ]
-            }
+            'برای ضرب دو کسر، صورت را در صورت و مخرج را در مخرج ضرب می‌کنیم (بهتر است قبل از ضرب ساده کنیم).',
+            'برای تقسیم دو کسر، کسر اول را می‌نویسیم، علامت تقسیم را به ضرب تبدیل می‌کنیم و کسر دوم را معکوس می‌کنیم.',
+            'برای جمع و تفریق کسرها، ابتدا باید مخرج‌ها را مشترک (مساوی) کنیم و سپس صورت‌ها را جمع یا کم کنیم.',
+            'عدد مخلوط را قبل از ضرب و تقسیم، حتماً به کسر بزرگ‌تر از واحد تبدیل کن.'
           ],
           flashcards: [
-            { q: 'معکوس کسر ۳/۵ کدام است؟', a: '۵/۳ (جای صورت و مخرج با هم عوض می‌شود).' },
+            { q: 'معکوس کسر ۳/۵ کدام است؟', a: '۵/۳ (جای صورت و مخرج عوض می‌شود).' },
             { q: 'حاصل ضرب هر کسر در معکوس خودش چند است؟', a: 'همیشه برابر با ۱ است.' },
-            { q: 'آیا برای ضرب دو کسر باید مخرج مشترک بگیریم؟', a: 'خیر! فقط برای جمع و تفریق مخرج مشترک لازم است؛ در ضرب، صورت در صورت و مخرج در مخرج ضرب می‌شود.' },
-            { q: 'روش تقسیم دو کسر به زبان ساده چیست؟', a: 'کسر اول ثابت می‌ماند، تقسیم به ضرب تبدیل می‌شود و کسر دوم معکوس می‌شود.' },
-            { q: 'کسر ۲/۳ از ۱۸ چند می‌شود؟', a: '۱۲ (۱۸ تقسیم بر ۳ می‌شود ۶، سپس ۶ × ۲ = ۱۲).' },
-            { q: 'عدد مخلوط ۲ و ۳/۴ چگونه به کسر تبدیل می‌شود؟', a: '۱۱/۴ (زیرا ۲×۴=۸ و ۸+۳=۱۱؛ مخرج همان ۴ می‌ماند).' },
-            { q: 'معکوس عدد ۵ کدام کسر است؟', a: '۱/۵ (زیرا مخرج هر عدد صحیح برابر ۱ است: ۵/۱ ← معکوسش ۱/۵).' }
+            { q: 'برای تقسیم کسرها چه کار می‌کنیم؟', a: 'کسر اول را ثابت نگه می‌داریم و در معکوس کسر دوم ضرب می‌کنیم.' },
+            { q: 'کسر ۲/۳ از ۱۸ چند می‌شود؟', a: '۱۲ (۱۸ تقسیم بر ۳ می‌شود ۶، سپس ۶ × ۲ = ۱۲).' }
           ],
           questions: [
-            {
-              id: 'm1_1', diff: 'easy', type: 'mcq',
-              stem: 'حاصل ضرب ۲/۳ × ۳/۵ برابر کدام است؟',
-              options: ['۲/۵', '۵/۸', '۶/۸', '۱/۵'], ans: 0,
-              exp: 'عدد ۳ در صورت و مخرج با هم ساده می‌شوند و ۲/۵ باقی می‌ماند.',
-              detailedExp: 'گام ۱: در ضرب کسرها می‌توانیم صورت یکی را با مخرج دیگری ساده کنیم.\nگام ۲: عدد ۳ در مخرج کسر اول با عدد ۳ در صورت کسر دوم ساده (حذف) می‌شود و هر دو ۱ می‌شوند.\nگام ۳: باقی‌مانده: (۲×۱) / (۱×۵) = ۲/۵.\n💡 روش دوم: (۲×۳)/(۳×۵) = ۶/۱۵ و پس از تقسیم صورت و مخرج بر ۳ می‌شود ۲/۵.'
-            },
-            {
-              id: 'm1_2', diff: 'easy', type: 'mcq',
-              stem: 'معکوس عدد ۴ کدام کسر است؟',
-              options: ['۴/۱', '۱/۴', '۰/۴', '۲/۴'], ans: 1,
-              exp: 'مخرج عدد ۴ برابر ۱ است (۴/۱)، پس معکوس آن ۱/۴ می‌شود.',
-              detailedExp: 'گام ۱: هر عدد صحیح را می‌توانیم به صورت کسری با مخرج ۱ بنویسیم: ۴ = ۴/۱.\nگام ۲: برای معکوس کردن، جای صورت و مخرج را عوض می‌کنیم ← ۱/۴.\n💡 امتحان درستی: ۴ × ۱/۴ = ۴/۴ = ۱ ✅'
-            },
-            {
-              id: 'm1_3', diff: 'medium', type: 'text',
-              stem: '۳/۴ از عدد ۲۰ چند می‌شود؟ (عدد را بنویس)',
-              accepted: ['15', 'پانزده'],
-              exp: '۲۰ تقسیم بر ۴ برابر ۵ است و ۵ × ۳ = ۱۵ می‌شود.',
-              detailedExp: 'گام ۱: واژه‌ی «از» در کسرها یعنی ضرب: (۳/۴) × ۲۰.\nگام ۲: ابتدا ۲۰ را بر مخرج (۴) تقسیم می‌کنیم تا یک چهارم آن به دست آید: ۲۰ ÷ ۴ = ۵.\nگام ۳: حالا سه قسمت از آن را حساب می‌کنیم: ۵ × ۳ = ۱۵.'
-            },
-            {
-              id: 'm1_4', diff: 'medium', type: 'mcq',
-              stem: 'حاصل تقسیم ۳/۴ ÷ ۱/۲ کدام است؟',
-              options: ['۳/۸', '۳/۲', '۲/۳', '۱/۴'], ans: 1,
-              exp: '۳/۴ × ۲/۱ = ۶/۴ که با ساده کردن برابر ۳/۲ می‌شود.',
-              detailedExp: 'گام ۱: کسر اول (۳/۴) را ثابت نگه می‌داریم.\nگام ۲: تقسیم را به ضرب تبدیل می‌کنیم و کسر دوم (۱/۲) را معکوس می‌کنیم تا شود ۲/۱.\nگام ۳: ضرب می‌کنیم: ۳/۴ × ۲/۱ = ۶/۴.\nگام ۴: صورت و مخرج را بر ۲ ساده می‌کنیم ← ۳/۲ (یا ۱ و ۱/۲).'
-            },
-            {
-              id: 'm1_5', diff: 'hard', type: 'mcq',
-              stem: 'علی ۲/۵ پولش را کتاب خرید و ۱۸ هزار تومان برایش باقی ماند. کل پول علی چقدر بوده است؟',
-              options: ['۳۰ هزار تومان', '۴۵ هزار تومان', '۲۵ هزار تومان', '۳۶ هزار تومان'], ans: 0,
-              exp: 'وقتی ۲/۵ خرج شده، ۳/۵ باقی مانده که برابر ۱۸ هزار تومان است. پس هر ۱/۵ برابر ۶ هزار تومان و کل پول (۵/۵) برابر ۳۰ هزار تومان است.',
-              detailedExp: 'گام ۱: کل پول علی ۵/۵ (پنج پنجم) بوده است. وقتی ۲/۵ آن خرج شده، چقدر باقی مانده؟\n۵/۵ − ۲/۵ = ۳/۵.\nگام ۲: طبق مسئله، این ۳ قسمت باقی‌مانده برابر ۱۸ هزار تومان است. پس هر ۱ قسمت (۱/۵) می‌شود:\n۱۸ ÷ ۳ = ۶ هزار تومان.\nگام ۳: کل پول ۵ قسمت است: ۵ × ۶ = ۳۰ هزار تومان.'
-            },
-            {
-              id: 'm1_6', diff: 'easy', type: 'mcq',
-              stem: 'حاصل جمع ۱/۲ + ۱/۴ برابر کدام کسر است؟',
-              options: ['۲/۶', '۳/۴', '۲/۴', '۱/۶'], ans: 1,
-              exp: 'مخرج مشترک ۴ است؛ کسر ۱/۲ برابر ۲/۴ می‌شود، پس ۲/۴ + ۱/۴ = ۳/۴.',
-              detailedExp: '⚠️ دام تستی: هرگز صورت را با صورت و مخرج را با مخرج جمع نکن (۲/۶ غلط است!).\nگام ۱: مخرج مشترک ۲ و ۴ عدد ۴ است.\nگام ۲: صورت و مخرج ۱/۲ را در ۲ ضرب می‌کنیم تا شود ۲/۴.\nگام ۳: حالا صورت‌ها را جمع می‌کنیم: ۲/۴ + ۱/۴ = ۳/۴.'
-            },
-            {
-              id: 'm1_7', diff: 'hard', type: 'text',
-              stem: 'عدد مخلوط ۲ و ۳/۵ به صورت کسر بزرگ‌تر از واحد، صورتش چند می‌شود؟ (فقط عدد صورت را بنویس)',
-              accepted: ['13', 'سیزده'],
-              exp: '(۲ × ۵) + ۳ = ۱۳، پس کسر ۱۳/۵ است.',
-              detailedExp: 'گام ۱: عدد صحیح (۲) را در مخرج (۵) ضرب می‌کنیم: ۲ × ۵ = ۱۰.\nگام ۲: حاصل را با صورت (۳) جمع می‌کنیم: ۱۰ + ۳ = ۱۳.\nگام ۳: مخرج تغییر نمی‌کند (۵)، پس کسر می‌شود ۱۳/۵ و صورت آن ۱۳ است.'
-            }
+            { id: 'm1_1', diff: 'easy', type: 'mcq', stem: 'حاصل ضرب ۲/۳ × ۳/۵ برابر کدام است؟', options: ['۲/۵', '۵/۸', '۶/۸', '۱/۵'], ans: 0, exp: 'عدد ۳ در صورت و مخرج با هم ساده می‌شوند و ۲/۵ باقی می‌ماند.' },
+            { id: 'm1_2', diff: 'easy', type: 'mcq', stem: 'معکوس عدد ۴ کدام کسر است؟', options: ['۴/۱', '۱/۴', '۰/۴', '۲/۴'], ans: 1, exp: 'مخرج عدد ۴ برابر ۱ است (۴/۱)، پس معکوس آن ۱/۴ می‌شود.' },
+            { id: 'm1_3', diff: 'medium', type: 'text', stem: '۳/۴ از عدد ۲۰ چند می‌شود؟ (عدد را بنویس)', accepted: ['15', 'پانزده'], exp: '۲۰ تقسیم بر ۴ برابر ۵ است و ۵ × ۳ = ۱۵ می‌شود.' },
+            { id: 'm1_4', diff: 'medium', type: 'mcq', stem: 'حاصل تقسیم ۳/۴ ÷ ۱/۲ کدام است؟', options: ['۳/۸', '۳/۲', '۲/۳', '۱/۴'], ans: 1, exp: '۳/۴ × ۲/۱ = ۶/۴ که با ساده کردن برابر ۳/۲ می‌شود.' },
+            { id: 'm1_5', diff: 'hard', type: 'mcq', stem: 'علی ۲/۵ پولش را کتاب خرید و ۱۸ هزار تومان برایش باقی ماند. کل پول علی چقدر بوده است؟', options: ['۳۰ هزار تومان', '۴۵ هزار تومان', '۲۵ هزار تومان', '۳۶ هزار تومان'], ans: 0, exp: 'وقتی ۲/۵ خرج شده، ۳/۵ باقی مانده که برابر ۱۸ هزار تومان است. پس هر ۱/۵ برابر ۶ هزار تومان و کل پول (۵/۵) برابر ۳۰ هزار تومان است.' }
           ]
         },
         2: {
           notes: [
-            {
-              heading: '📌 مبحث جمع و تفریق اعداد اعشاری',
-              items: [
-                'قانون اول: هنگام نوشتن زیر هم، ممیزها باید دقیقاً در یک ستون زیر هم قرار بگیرند (یکان زیر یکان، دهم زیر دهم، صدم زیر صدم).',
-                'اگر تعداد رقم‌های اعشاری دو عدد برابر نبود، سمت راست عدد کوتاه‌تر صفر بگذار (مثلاً ۲/۵ همان ۲/۵۰ است) تا اشتباه نکنی.'
-              ]
-            },
-            {
-              heading: '📌 مبحث ضرب و تقسیم اعشاری در ۱۰، ۱۰۰ و ۱۰۰۰',
-              items: [
-                'در ضرب عدد اعشاری در ۱۰، ۱۰۰ یا ۱۰۰۰، ممیز به تعداد صفرها به سمت راست حرکت می‌کند (مثلاً ۳/۴۵ × ۱۰ = ۳۴/۵).',
-                'در تقسیم عدد اعشاری بر ۱۰، ۱۰۰ یا ۱۰۰۰، ممیز به تعداد صفرها به سمت چپ حرکت می‌کند.',
-                'برای مقایسه اعداد اعشاری، اول قسمت صحیح را مقایسه کن؛ اگر برابر بود، از دهم به سمت راست (یا با هم‌تعداد کردن رقم‌ها) مقایسه کن.'
-              ]
-            }
+            'در جمع و تفریق اعداد اعشاری، ممیزها باید دقیقاً زیر هم قرار بگیرند.',
+            'هرگاه عدد اعشاری در ۱۰ ضرب شود، ممیز یک رقم به راست می‌رود و در تقسیم بر ۱۰ یک رقم به چپ می‌رود.',
+            'قرار دادن صفر در سمت راست آخرین رقم اعشاری، مقدار عدد را تغییر نمی‌دهد (مثلاً ۰/۵ = ۰/۵۰).'
           ],
           flashcards: [
-            { q: 'حاصل ۳/۴۵ × ۱۰ چند می‌شود؟', a: '۳۴/۵ (در ضرب در ۱۰، ممیز یک رقم به سمت راست حرکت می‌کند).' },
-            { q: 'کسر ۳/۴ به صورت اعشاری چگونه نوشته می‌شود؟', a: '۰/۷۵ (صورت و مخرج را در ۲۵ ضرب می‌کنیم تا مخرج ۱۰۰ شود: ۷۵/۱۰۰).' },
-            { q: 'کسر ۱/۲ و ۱/۴ به صورت اعشاری چه اعدادی هستند؟', a: '۱/۲ برابر ۰/۵ و ۱/۴ برابر ۰/۲۵ است.' },
-            { q: 'آیا ۰/۵ با ۰/۵۰۰ برابر است؟', a: 'بله! گذاشتن صفر در سمت راست آخرین رقم اعشاری مقدار عدد را تغییر نمی‌دهد.' },
-            { q: 'حاصل تقسیم ۴۵/۶ بر ۱۰ چیست؟', a: '۴/۵۶ (در تقسیم بر ۱۰، ممیز یک رقم به سمت چپ می‌رود).' },
-            { q: 'در مقایسه ۰/۴۵ و ۰/۵ کدام بزرگ‌تر است؟', a: '۰/۵ بزرگ‌تر است؛ زیرا ۰/۵ همان ۰/۵۰ است و ۵۰ صدم از ۴۵ صدم بیشتر است.' }
+            { q: 'حاصل ۳/۴۵ × ۱۰ چند می‌شود؟', a: '۳۴/۵ (ممیز یک رقم به سمت راست حرکت می‌کند).' },
+            { q: 'کسر ۳/۴ به صورت اعشاری چگونه نوشته می‌شود؟', a: '۰/۷۵ (صورت و مخرج را در ۲۵ ضرب می‌کنیم تا مخرج ۱۰۰ شود).' }
           ],
           questions: [
-            {
-              id: 'm2_1', diff: 'easy', type: 'mcq',
-              stem: 'حاصل جمع ۲/۵ + ۱/۳۵ کدام است؟',
-              options: ['۳/۴۰', '۳/۸۵', '۴/۸۵', '۳/۶۰'], ans: 1,
-              exp: '۲/۵۰ + ۱/۳۵ = ۳/۸۵ (ممیزها زیر هم قرار می‌گیرند).',
-              detailedExp: 'گام ۱: برای اینکه اشتباه نکنیم، یک صفر جلوی ۲/۵ می‌گذاریم تا دو رقم اعشار شود: ۲/۵۰.\nگام ۲: ممیزها را زیر هم می‌گذاریم و جمع می‌زنیم:\n  ۲/۵۰\n+ ۱/۳۵\n= ۳/۸۵\n⚠️ دام تستی: اگر ۵ را با ۳۵ جمع کنی به اشتباه ۳/۴۰ به دست می‌آوری!'
-            },
-            {
-              id: 'm2_2', diff: 'medium', type: 'text',
-              stem: 'حاصل ۴/۲ × ۱۰ چند است؟',
-              accepted: ['42', 'چهل و دو'],
-              exp: 'در ضرب در ۱۰، ممیز یک رقم به راست می‌رود و عدد ۴۲ به دست می‌آید.',
-              detailedExp: 'گام ۱: عدد ۱۰ یک صفر دارد.\nگام ۲: در ضرب، ممیز یک رقم به سمت راست حرکت می‌کند: ۴/۲ ← ۴۲/۰ که همان ۴۲ است.'
-            },
-            {
-              id: 'm2_3', diff: 'hard', type: 'mcq',
-              stem: 'کدام عدد از بقیه بزرگ‌تر است؟',
-              options: ['۰/۴۵', '۰/۵', '۰/۴۹۹', '۰/۰۹'], ans: 1,
-              exp: '۰/۵ برابر ۰/۵۰۰ است که از ۰/۴۹۹ و ۰/۴۵ بزرگ‌تر است.',
-              detailedExp: 'گام ۱: تعداد رقم‌های اعشار همه گزینه‌ها را با اضافه کردن صفر برابر (سه‌رقمی) می‌کنیم:\n• ۰/۴۵۰\n• ۰/۵۰۰ ✅\n• ۰/۴۹۹\n• ۰/۰۹۰\nگام ۲: حالا به‌راحتی می‌بینیم ۵۰۰ هزارم از ۴۹۹ هزارم بزرگ‌تر است!'
-            },
-            {
-              id: 'm2_4', diff: 'easy', type: 'mcq',
-              stem: 'کسر ۳/۴ به صورت عدد اعشاری کدام است؟',
-              options: ['۰/۳۴', '۰/۷۵', '۰/۲۵', '۰/۵'], ans: 1,
-              exp: 'صورت و مخرج ۳/۴ را در ۲۵ ضرب می‌کنیم تا شود ۷۵/۱۰۰ یعنی ۰/۷۵.',
-              detailedExp: 'گام ۱: برای نوشتن کسر به صورت اعشاری باید مخرج آن را به ۱۰، ۱۰۰ یا ۱۰۰۰ تبدیل کنیم.\nگام ۲: ۴ × ۲۵ = ۱۰۰؛ پس صورت را هم در ۲۵ ضرب می‌کنیم: ۳ × ۲۵ = ۷۵.\nگام ۳: کسر ۷۵/۱۰۰ برابر ۰/۷۵ است.'
-            },
-            {
-              id: 'm2_5', diff: 'medium', type: 'mcq',
-              stem: 'حاصل تفریق ۵ − ۱/۴ کدام است؟',
-              options: ['۴/۴', '۳/۶', '۴/۶', '۳/۴'], ans: 1,
-              exp: '۵ را به شکل ۵/۰ می‌نویسیم؛ ۵/۰ − ۱/۴ = ۳/۶.',
-              detailedExp: 'گام ۱: عدد صحیح ۵ را به شکل اعشاری ۵/۰ می‌نویسیم تا ممیز زیر ممیز قرار گیرد.\nگام ۲: از ۰ نمی‌توان ۴ کم کرد؛ ۱ واحد از ۵ قرض می‌گیریم (می‌شود ۴ و ۱۰ دهم).\nگام ۳: ۱۰−۴=۶ دهم و ۴−۱=۳ واحد ← پاسخ ۳/۶.'
-            }
+            { id: 'm2_1', diff: 'easy', type: 'mcq', stem: 'حاصل جمع ۲/۵ + ۱/۳۵ کدام است؟', options: ['۳/۴۰', '۳/۸۵', '۴/۸۵', '۳/۶۰'], ans: 1, exp: '۲/۵۰ + ۱/۳۵ = ۳/۸۵ (ممیزها زیر هم قرار می‌گیرند).' },
+            { id: 'm2_2', diff: 'medium', type: 'text', stem: 'حاصل ۴/۲ × ۱۰ چند است؟', accepted: ['42', 'چهل و دو'], exp: 'در ضرب در ۱۰، ممیز یک رقم به راست می‌رود و عدد ۴۲ به دست می‌آید.' },
+            { id: 'm2_3', diff: 'hard', type: 'mcq', stem: 'کدام عدد از بقیه بزرگ‌تر است؟', options: ['۰/۴۵', '۰/۵', '۰/۴۹۹', '۰/۰۹'], ans: 1, exp: '۰/۵ برابر ۰/۵۰۰ است که از ۰/۴۹۹ و ۰/۴۵ بزرگ‌تر است.' }
           ]
         }
       },
@@ -2271,122 +2051,37 @@
       farsi: {
         0: {
           notes: [
-            {
-              heading: '📌 مبحث واژه‌آموزی و درک مطلب (معرفت آفریدگار)',
-              items: [
-                'درس «معرفت آفریدگار» از حکایت‌های پندآموز است که نشان می‌دهد با تفکر در نظم طبیعت و آفرینش، به شناخت خداوند می‌رسیم.',
-                'واژگان کلیدی مهم: معرفت (شناخت و آگاهی)، آشکار (پیدا و نمایان؛ متضاد: پنهان/نهان)، حکمت (دانایی و کار درست)، آفریدگار (خالق).'
-              ]
-            },
-            {
-              heading: '📌 مبحث هم‌خانواده و آرایه تشبیه',
-              items: [
-                'کلمه‌های هم‌خانواده سه حرف اصلی مشترک به همان ترتیب دارند و از نظر معنی هم به هم مربوط هستند (مثل: ع-ل-م در علم، عالم، معلم، تعلیم).',
-                'تله هم‌خانواده: کلمه «عمل» با «علم» هم‌خانواده نیست؛ چون ترتیب حروف اصلی در عمل (ع-م-ل) فرق دارد!',
-                'آرایه تشبیه: مانند کردن یک چیز به چیز دیگر برای زیباتر شدن جمله با کمک واژه‌هایی مثل «مانند، مثل، چون، همچون» (مادر مانند خورشید است).'
-              ]
-            }
+            'درس «معرفت آفریدگار» از حکایت‌های پندآموز درباره شناخت خداوند از راه نشانه‌های آفرینش است.',
+            'تشبیه یعنی مانند کردن چیزی به چیز دیگر برای زیبایی سخن (مثل: درختان مانند نگهبانان سبز هستند).',
+            'کلمه‌های هم‌خانواده حروف اصلی مشترک دارند و از نظر معنا به هم مربوط‌اند (مثل: علم، عالم، معلم، تعلیم).'
           ],
           flashcards: [
             { q: 'معنی کلمه «معرفت» چیست؟', a: 'شناختن، آگاهی و دانایی عمیق.' },
             { q: 'کدام کلمه‌ها با «شکر» هم‌خانواده‌اند؟', a: 'شاکر، تشکر، شکرانه، مشکور.' },
-            { q: 'متضاد کلمه «آشکار» چیست؟', a: 'پنهان / نهان.' },
-            { q: 'آیا «علم» و «عمل» هم‌خانواده‌اند؟ چرا؟', a: 'خیر! چون ترتیب حروف اصلی آن‌ها با هم فرق دارد (ع-ل-م در برابر ع-م-ل).' },
-            { q: 'آرایه «تشبیه» یعنی چه؟', a: 'مانند کردن چیزی به چیز دیگر (مثل: کتاب مانند دوست مهربان است).' },
-            { q: 'معنی واژه «حکمت» چیست؟', a: 'دانایی، علم همراه با عمل درست و شناخت اسرار آفرینش.' }
+            { q: 'متضاد کلمه «آشکار» چیست؟', a: 'پنهان / نهان.' }
           ],
           questions: [
-            {
-              id: 'f0_1', diff: 'easy', type: 'mcq',
-              stem: 'معنی واژه‌ی «معرفت» کدام است؟',
-              options: ['فراموشی', 'شناخت و آگاهی', 'شجاعت', 'ثروت'], ans: 1,
-              exp: 'معرفت به معنای شناخت، آگاهی و پی بردن به حقیقت است.',
-              detailedExp: 'واژه «معرفت» از ریشه (ع-ر-ف) به معنای شناختن و آگاهی عمیق است؛ به همین دلیل به درس اول می‌گویند «معرفت آفریدگار» یعنی شناخت خداوند.'
-            },
-            {
-              id: 'f0_2', diff: 'easy', type: 'text',
-              stem: 'متضاد کلمه «آشکار» را بنویس:',
-              accepted: ['پنهان', 'نهان', 'مخفی'],
-              exp: 'متضاد «آشکار»، «پنهان» یا «نهان» است.',
-              detailedExp: '«آشکار» یعنی پیدا و قابل دیدن؛ بنابراین کلمه مخالف (متضاد) آن «پنهان»، «نهان» یا «مخفی» است.'
-            },
-            {
-              id: 'f0_3', diff: 'medium', type: 'mcq',
-              stem: 'کدام گزینه با کلمه «علم» هم‌خانواده نیست؟',
-              options: ['معلم', 'عالم', 'عمل', 'تعلیم'], ans: 2,
-              exp: 'در کلمه «عمل» ترتیب حروف اصلی (ع-م-ل) با «علم» (ع-ل-م) متفاوت است و هم‌خانواده نیست.',
-              detailedExp: 'گام ۱: سه حرف اصلی «علم» به ترتیب ع، ل، م هستند.\n• معلم (ع-ل-م) ✅\n• عالم (ع-ل-م) ✅\n• تعلیم (ع-ل-م) ✅\n• عمل (ع-م-ل) ❌ هم ترتیب حروف فرق دارد و هم معنایش (کار کردن) با دانستن متفاوت است.'
-            },
-            {
-              id: 'f0_4', diff: 'hard', type: 'text',
-              stem: 'در جمله «مادر مانند خورشید خانه را گرم می‌کند»، از کدام آرایه ادبی استفاده شده است؟',
-              accepted: ['تشبیه'],
-              exp: 'زیرا مادر با کمک واژه «مانند» به خورشید تشبیه شده است.',
-              detailedExp: 'در این جمله «مادر» (مشبّه) با کمک ادات تشبیه «مانند» به «خورشید» (مشبّه‌به) تشبیه شده است؛ پس آرایه‌ی جمله «تشبیه» است.'
-            },
-            {
-              id: 'f0_5', diff: 'medium', type: 'mcq',
-              stem: 'کدام گروه از کلمات با هم هم‌خانواده هستند؟',
-              options: ['شکر، شاکر، تشکر', 'نور، نون، نردبان', 'کار، کنار، کارت', 'علم، عمل، قلم'], ans: 0,
-              exp: 'کلمات شکر، شاکر و تشکر هر سه دارای ریشه (ش-ک-ر) و معنای مرتبط (سپاسگزاری) هستند.',
-              detailedExp: 'در گزینه اول هر سه کلمه حروف اصلی (ش-ک-ر) را به یک ترتیب دارند و همگی به سپاسگزاری اشاره می‌کنند. در بقیه گزینه‌ها فقط شباهت ظاهری وجود دارد نه ریشه مشترک!'
-            }
+            { id: 'f0_1', diff: 'easy', type: 'mcq', stem: 'معنی واژه‌ی «معرفت» کدام است؟', options: ['فراموشی', 'شناخت و آگاهی', 'شجاعت', 'ثروت'], ans: 1, exp: 'معرفت به معنای شناخت، آگاهی و پی بردن به حقیقت است.' },
+            { id: 'f0_2', diff: 'easy', type: 'text', stem: 'متضاد کلمه «آشکار» را بنویس:', accepted: ['پنهان', 'نهان', 'مخفی'], exp: 'متضاد «آشکار»، «پنهان» یا «نهان» است.' },
+            { id: 'f0_3', diff: 'medium', type: 'mcq', stem: 'کدام گزینه با کلمه «علم» هم‌خانواده نیست؟', options: ['معلم', 'عالم', 'عمل', 'تعلیم'], ans: 2, exp: 'در کلمه «عمل» ترتیب حروف اصلی (ع-م-ل) با «علم» (ع-ل-م) متفاوت است و هم‌خانواده نیست.' },
+            { id: 'f0_4', diff: 'hard', type: 'text', stem: 'در جمله «مادر مانند خورشید خانه را گرم می‌کند»، از کدام آرایه ادبی استفاده شده است؟', accepted: ['تشبیه'], exp: 'زیرا مادر با کمک واژه «مانند» به خورشید تشبیه شده است.' }
           ]
         },
         1: {
           notes: [
-            {
-              heading: '📌 مبحث دستور زبان: نهاد و فعل',
-              items: [
-                'نهاد کسی یا چیزی است که در جمله درباره آن خبر می‌دهیم (برای پیداکردن نهاد، قبل از فعل بپرس: «چه کسی؟» یا «چه چیزی؟»).',
-                'فعل معمولاً در پایان جمله می‌آید و انجام کار یا روی دادن حالتی را همراه با زمان آن نشان می‌دهد (مثل: پرواز می‌کردند، نوشتم).'
-              ]
-            },
-            {
-              heading: '📌 مبحث کنایه و ضرب‌المثل',
-              items: [
-                'کنایه جمله‌ای است که علاوه بر معنای ظاهری، یک معنای پنهان و اصلی دارد؛ مثلاً «دندان روی جگر گذاشتن» یعنی صبر و تحمل کردن.',
-                '«پا به فرار گذاشتن» کنایه از فرار کردن سریع، و «آب از دستش نمی‌چکد» کنایه از خسیس بودن است.'
-              ]
-            }
+            'در فصل «دانایی و هوشیاری»، یاد می‌گیریم قبل از باور کردن هر خبری باید تحقیق و فکر کنیم.',
+            'نهاد کسی یا چیزی است که درباره آن خبر می‌دهیم و فعل در پایان جمله می‌آید و انجام کار را نشان می‌دهد.',
+            'کنایه‌ها جمله‌هایی هستند که معنای دوم و غیرمستقیم دارند (مثل «آب از دستش نمی‌چکد» یعنی خسیس است).'
           ],
           flashcards: [
             { q: 'معنی کنایه «پا به فرار گذاشتن» چیست؟', a: 'فرار کردن و گریختن سریع.' },
-            { q: 'نهاد در جمله «دانش‌آموزان باهوش تمرین را حل کردند» چیست؟', a: 'دانش‌آموزان باهوش (چه کسانی حل کردند؟).' },
-            { q: 'مترادف واژه «هوشیار» چیست؟', a: 'آگاه، بیدار، زیرک.' },
-            { q: 'کنایه «دندان روی جگر گذاشتن» یعنی چه؟', a: 'صبر و شکیبایی کردن در برابر سختی‌ها.' },
-            { q: 'چگونه «نهاد» را در یک جمله پیدا کنیم؟', a: 'ابتدا فعل را پیدا می‌کنیم و قبل از آن می‌پرسیم: «چه کسی یا چه چیزی این کار را انجام داد؟»' },
-            { q: 'کنایه «آب از دستش نمی‌چکد» به چه معناست؟', a: 'بسیار خسیس و تنگ‌نظر است.' }
+            { q: 'نهاد در جمله «دانش‌آموزان باهوش تمرین را حل کردند» چیست؟', a: 'دانش‌آموزان باهوش.' },
+            { q: 'مترادف واژه «هوشیار» چیست؟', a: 'آگاه، بیدار، زیرک.' }
           ],
           questions: [
-            {
-              id: 'f1_1', diff: 'easy', type: 'mcq',
-              stem: 'کدام واژه مترادف «هوشیار» است؟',
-              options: ['خواب‌آلود', 'آگاه و زیرک', 'خسته', 'غمگین'], ans: 1,
-              exp: 'هوشیار به معنای آگاه، بیدار و زیرک است.',
-              detailedExp: 'مترادف یعنی هم‌معنی. واژه «هوشیار» هم‌معنی با «آگاه، بیدار و زیرک» است و متضاد آن «غافل» می‌باشد.'
-            },
-            {
-              id: 'f1_2', diff: 'medium', type: 'text',
-              stem: 'فعل جمله «پرندگان در آسمان آبی پرواز می‌کردند» را بنویس:',
-              accepted: ['پرواز می کردند', 'پرواز میکردند'],
-              exp: '«پرواز می‌کردند» فعل مرکب جمله است که انجام کار را نشان می‌دهد.',
-              detailedExp: 'گام ۱: در پایان جمله به دنبال انجام کار می‌گردیم.\nگام ۲: اینجا «می‌کردند» به‌تنهایی معنای کامل ندارد و همراه «پرواز» یک فعل مرکب می‌سازد: «پرواز می‌کردند».\n💡 نهاد این جمله نیز «پرندگان» است.'
-            },
-            {
-              id: 'f1_3', diff: 'hard', type: 'mcq',
-              stem: 'کنایه «دندان روی جگر گذاشتن» به چه معناست؟',
-              options: ['غذا خوردن', 'صبر و تحمل کردن', 'عصبانی شدن', 'خندیدن'], ans: 1,
-              exp: 'دندان روی جگر گذاشتن کنایه از صبر و شکیبایی در برابر سختی‌هاست.',
-              detailedExp: 'در کنایه به معنای دوم و غیرمستقیم توجه می‌کنیم. وقتی کسی در برابر سختی یا رنج شکایت نمی‌کند و تحمل می‌آورد، می‌گویند «دندان روی جگر گذاشت».'
-            },
-            {
-              id: 'f1_4', diff: 'easy', type: 'mcq',
-              stem: 'در جمله «معلم مهربان درس ریاضی را توضیح داد»، نهاد کدام است؟',
-              options: ['درس ریاضی', 'توضیح داد', 'معلم مهربان', 'مهربان'], ans: 2,
-              exp: 'چه کسی توضیح داد؟ «معلم مهربان»؛ پس نهاد جمله است.',
-              detailedExp: 'گام ۱: فعل جمله «توضیح داد» است.\nگام ۲: می‌پرسیم «چه کسی توضیح داد؟» ← پاسخ: «معلم مهربان».\n⚠️ نکته: صفت «مهربان» بخشی از گروه نهادی است، پس کل «معلم مهربان» نهاد می‌شود.'
-            }
+            { id: 'f1_1', diff: 'easy', type: 'mcq', stem: 'کدام واژه مترادف «هوشیار» است؟', options: ['خواب‌آلود', 'آگاه و زیرک', 'خسته', 'غمگین'], ans: 1, exp: 'هوشیار به معنای آگاه، بیدار و زیرک است.' },
+            { id: 'f1_2', diff: 'medium', type: 'text', stem: 'فعل جمله «پرندگان در آسمان آبی پرواز می‌کردند» را بنویس:', accepted: ['پرواز می کردند', 'پرواز میکردند'], exp: '«پرواز می‌کردند» فعل مرکب جمله است که انجام کار را نشان می‌دهد.' },
+            { id: 'f1_3', diff: 'hard', type: 'mcq', stem: 'کنایه «دندان روی جگر گذاشتن» به چه معناست؟', options: ['غذا خوردن', 'صبر و تحمل کردن', 'عصبانی شدن', 'خندیدن'], ans: 1, exp: 'دندان روی جگر گذاشتن کنایه از صبر و شکیبایی در برابر سختی‌هاست.' }
           ]
         }
       },
@@ -2394,119 +2089,36 @@
       science: {
         0: {
           notes: [
-            {
-              heading: '📌 مبحث مراحل روش علمی (به ترتیب)',
-              items: [
-                'مرحله ۱ (مشاهده): بررسی دقیق محیط با کمک حواس پنج‌گانه و ابزارهای علمی مثل ذره‌بین و دماسنج.',
-                'مرحله ۲ (پرسش): طرح یک سوال مشخص درباره چیزی که مشاهده کرده‌ایم.',
-                'مرحله ۳ (فرضیه‌سازی): بیان یک حدس علمی و هوشمندانه که باید در آزمایش امتحان شود.',
-                'مرحله ۴ (آزمایش و یادداشت‌برداری): طراحی آزمایش دقیق و ثبت تمام اندازه‌گیری‌ها.',
-                'مرحله ۵ (نتیجه‌گیری): بررسی نتایج برای فهمیدن اینکه فرضیه ما درست بوده یا نادرست.'
-              ]
-            },
-            {
-              heading: '📌 مبحث متغیرها در آزمایش عادلانه',
-              items: [
-                'در یک آزمایش استاندارد، در هر مرحله فقط باید «یک عامل» (متغیر مستقل) را تغییر دهیم تا اثر واقعی آن مشخص شود.',
-                'تمام عوامل دیگر (مثل مقدار آب، نوع خاک، دما و اندازه گلدان) باید کاملاً ثابت و یکسان نگه داشته شوند.'
-              ]
-            }
+            'مراحل روش علمی: ۱. مشاهده ۲. پرسش ۳. فرضیه (حدس علمی) ۴. آزمایش و جمع‌آوری اطلاعات ۵. نتیجه‌گیری.',
+            'فرضیه یک حدس هوشمندانه بر اساس مشاهدات است که ممکن است با آزمایش درست یا نادرست بودن آن مشخص شود.',
+            'در یک آزمایش علمی استاندارد، در هر مرحله فقط باید یک عامل (متغیر) را تغییر دهیم.'
           ],
           flashcards: [
             { q: 'اولین مرحله در روش علمی چیست؟', a: 'مشاهده دقیق با استفاده از حواس و ابزارها.' },
             { q: 'فرضیه چیست؟', a: 'یک پیش‌بینی یا حدس علمی که برای پاسخ به پرسش مطرح می‌شود و نیاز به آزمایش دارد.' },
-            { q: 'در یک آزمایش عادلانه چند عامل را هم‌زمان تغییر می‌دهیم؟', a: 'فقط یک عامل را تغییر می‌دهیم و بقیه عوامل را ثابت نگه می‌داریم.' },
-            { q: 'آیا فرضیه همیشه در پایان آزمایش درست از آب درمی‌آید؟', a: 'خیر! ممکن است آزمایش نشان دهد فرضیه ما نادرست بوده و نیاز به فرضیه جدید داریم.' },
-            { q: 'پنجمین و آخرین مرحله روش علمی چیست؟', a: 'نتیجه‌گیری و ارائه گزارش علمی.' },
-            { q: 'چرا در آزمایش‌ها از ابزارهایی مثل خط‌کش و دماسنج استفاده می‌کنیم؟', a: 'چون حواس انسان گاهی خطا دارد، اما ابزارها اندازه‌گیری دقیق و قابل اعتماد می‌دهند.' }
+            { q: 'در یک آزمایش عادلانه چند عامل را هم‌زمان تغییر می‌دهیم؟', a: 'فقط یک عامل را تغییر می‌دهیم و بقیه عوامل را ثابت نگه می‌داریم.' }
           ],
           questions: [
-            {
-              id: 's0_1', diff: 'easy', type: 'mcq',
-              stem: 'اولین گام برای حل یک مسئله به روش علمی کدام است؟',
-              options: ['نتیجه‌گیری', 'مشاهده', 'یادداشت‌برداری', 'تغییر متغیرها'], ans: 1,
-              exp: 'همه پژوهش‌های علمی با مشاهده دقیق آغاز می‌شوند.',
-              detailedExp: 'ترتیب صحیح مراحل روش علمی:\n۱. مشاهده ✅ ← ۲. پرسش ← ۳. فرضیه ← ۴. آزمایش ← ۵. نتیجه‌گیری.\nتا وقتی چیزی را با دقت مشاهده نکنیم، پرسشی در ذهنمان شکل نمی‌گیرد.'
-            },
-            {
-              id: 's0_2', diff: 'medium', type: 'text',
-              stem: 'به حدس و پیش‌بینی علمی که قبل از انجام آزمایش بیان می‌کنیم چه می‌گویند؟',
-              accepted: ['فرضیه', 'فرضیه سازی'],
-              exp: 'حدس علمی قابل آزمایش را «فرضیه» می‌نامند.',
-              detailedExp: 'قبل از شروع آزمایش، دانشمند بر اساس اطلاعات قبلی یک پاسخ احتمالی یا حدس علمی مطرح می‌کند که به آن «فرضیه» می‌گویند و با آزمایش درستی آن سنجیده می‌شود.'
-            },
-            {
-              id: 's0_3', diff: 'hard', type: 'mcq',
-              stem: 'اگر بخواهیم ببینیم آیا نور روی رشد لوبیا اثر دارد یا نه، کدام مورد باید در دو گلدان متفاوت باشد؟',
-              options: ['مقدار آب', 'نوع خاک', 'میزان نور', 'اندازه گلدان'], ans: 2,
-              exp: 'فقط عاملی که می‌خواهیم اثرش را بسنجیم (میزان نور) باید تغییر کند و بقیه عوامل ثابت بمانند.',
-              detailedExp: 'گام ۱: هدف آزمایش سنجش اثر «نور» است.\nگام ۲: طبق قانون آزمایش عادلانه، فقط «میزان نور» در دو گلدان باید متفاوت باشد (یکی در آفتاب و یکی در سایه).\nگام ۳: مقدار آب، نوع خاک و اندازه گلدان باید دقیقاً یکسان باشند تا مطمئن شویم تغییر رشد فقط به خاطر نور بوده است.'
-            },
-            {
-              id: 's0_4', diff: 'easy', type: 'mcq',
-              stem: 'کدام مرحله بلافاصله بعد از «فرضیه‌سازی» انجام می‌شود؟',
-              options: ['آزمایش و جمع‌آوری اطلاعات', 'مشاهده اولیه', 'طرح پرسش', 'نتیجه‌گیری نهایی'], ans: 0,
-              exp: 'پس از طرح فرضیه، باید برای بررسی درستی آن «آزمایش» انجام دهیم.',
-              detailedExp: 'فرضیه یک حدس است؛ تنها راهی که بفهمیم حدسمان درست است یا نه، انجام دادن «آزمایش و جمع‌آوری اطلاعات» است.'
-            }
+            { id: 's0_1', diff: 'easy', type: 'mcq', stem: 'اولین گام برای حل یک مسئله به روش علمی کدام است؟', options: ['نتیجه‌گیری', 'مشاهده', 'یادداشت‌برداری', 'تغییر متغیرها'], ans: 1, exp: 'همه پژوهش‌های علمی با مشاهده دقیق آغاز می‌شوند.' },
+            { id: 's0_2', diff: 'medium', type: 'text', stem: 'به حدس و پیش‌بینی علمی که قبل از انجام آزمایش بیان می‌کنیم چه می‌گویند؟', accepted: ['فرضیه', 'فرضیه سازی'], exp: 'حدس علمی قابل آزمایش را «فرضیه» می‌نامند.' },
+            { id: 's0_3', diff: 'hard', type: 'mcq', stem: 'اگر بخواهیم ببینیم آیا نور روی رشد لوبیا اثر دارد یا نه، کدام مورد باید در دو گلدان متفاوت باشد؟', options: ['مقدار آب', 'نوع خاک', 'میزان نور', 'اندازه گلدان'], ans: 2, exp: 'فقط عاملی که می‌خواهیم اثرش را بسنجیم (میزان نور) باید تغییر کند و بقیه عوامل ثابت بمانند.' }
           ]
         },
         1: {
           notes: [
-            {
-              heading: '📌 مبحث تغییر فیزیکی',
-              items: [
-                'در تغییر فیزیکی جنس و نوع ماده عوض نمی‌شود؛ فقط شکل، اندازه یا حالت (جامد، مایع، گاز) آن تغییر می‌کند.',
-                'مثال‌های مهم تغییر فیزیکی: ذوب شدن یخ، تبخیر آب، پاره کردن کاغذ، خرد کردن گچ، حل شدن شکر یا نمک در آب.'
-              ]
-            },
-            {
-              heading: '📌 مبحث تغییر شیمیایی و بازیافت کاغذ',
-              items: [
-                'در تغییر شیمیایی یک یا چند ماده کاملاً جدید با خواص تازه تولید می‌شود و معمولاً به‌سادگی به حالت اول برنمی‌گردد.',
-                'نشانه‌های تغییر شیمیایی: تغییر رنگ دائمی، تولید گاز و بو، تولید نور و گرما (سوختن).',
-                'مثال‌های مهم تغییر شیمیایی: سوختن چوب و کاغذ، زنگ زدن آهن، پختن تخم‌مرغ، فاسد شدن شیر و نان.',
-                'مزایای بازیافت کاغذ: حفظ درختان جنگل، صرفه‌جویی در مصرف آب و برق، کاهش زباله و آلودگی محیط‌زیست.'
-              ]
-            }
+            'تغییر فیزیکی تغییری است که در آن جنس ماده عوض نمی‌شود (مثل ذوب شدن یخ، پاره کردن کاغذ، حل شدن نمک در آب).',
+            'تغییر شیمیایی تغییری است که در آن ماده یا مواد جدید با خواص تازه تولید می‌شود (مثل سوختن کاغذ، زنگ زدن آهن، پختن تخم‌مرغ).',
+            'بازیافت کاغذ باعث حفظ درختان جنگل، صرفه‌جویی در آب و انرژی و کاهش زباله می‌شود.'
           ],
           flashcards: [
             { q: 'تفاوت اصلی تغییر فیزیکی و شیمیایی چیست؟', a: 'در تغییر فیزیکی جنس ماده عوض نمی‌شود، اما در تغییر شیمیایی ماده جدید تولید می‌شود.' },
-            { q: 'سوختن چوب چه نوع تغییری است؟', a: 'تغییر شیمیایی (چوب به خاکستر، دود و گرما تبدیل می‌شود).' },
-            { q: 'تبخیر آب و ذوب شدن یخ چه نوع تغییری هستند؟', a: 'تغییر فیزیکی (جنس ماده همچنان آب است، فقط حالتش عوض شده).' },
-            { q: 'حل شدن نمک در آب فیزیکی است یا شیمیایی؟', a: 'تغییر فیزیکی! زیرا با تبخیر آب، دوباره همان نمک با همان خواص به دست می‌آید.' },
-            { q: 'زنگ زدن آهن چه نوع تغییری است؟', a: 'تغییر شیمیایی (آهن با اکسیژن و رطوبت ترکیب شده و ماده جدیدی به نام زنگ آهن می‌سازد).' },
-            { q: 'مهم‌ترین فایده بازیافت کاغذ چیست؟', a: 'جلوگیری از قطع درختان، صرفه‌جویی در آب و انرژی و کاهش زباله.' }
+            { q: 'سوختن چوب چه نوع تغییری است؟', a: 'تغییر شیمیایی (چوب به خاکستر و دود تبدیل می‌شود).' },
+            { q: 'تبخیر آب چه نوع تغییری است؟', a: 'تغییر فیزیکی (جنس ماده همچنان آب است، فقط حالتش عوض شده).' }
           ],
           questions: [
-            {
-              id: 's1_1', diff: 'easy', type: 'mcq',
-              stem: 'کدام‌یک از موارد زیر یک «تغییر فیزیکی» است؟',
-              options: ['زنگ زدن آهن', 'سوختن کاغذ', 'ذوب شدن یخ', 'فاسد شدن شیر'], ans: 2,
-              exp: 'در ذوب شدن یخ فقط حالت آب از جامد به مایع عوض می‌شود و جنس ماده تغییر نمی‌کند.',
-              detailedExp: 'بررسی تک‌تک گزینه‌ها:\n• زنگ زدن آهن ← ماده جدید ساخته می‌شود (شیمیایی)\n• سوختن کاغذ ← به خاکستر و دود تبدیل می‌شود (شیمیایی)\n• ذوب شدن یخ ← همچنان آب است و با سرد کردن دوباره یخ می‌شود (فیزیکی ✅)\n• فاسد شدن شیر ← بو و مزه جدید تولید می‌شود (شیمیایی)'
-            },
-            {
-              id: 's1_2', diff: 'medium', type: 'text',
-              stem: 'تغییری که در آن ماده جدیدی با خواص تازه به وجود می‌آید، چه نوع تغییری نام دارد؟',
-              accepted: ['شیمیایی', 'تغییر شیمیایی'],
-              exp: 'به این نوع تغییر، «تغییر شیمیایی» می‌گویند.',
-              detailedExp: 'کلیدواژه این سوال «تولید ماده جدید با خواص تازه» است که دقیقاً تعریف علمی «تغییر شیمیایی» می‌باشد (مثل پختن کیک یا سوختن چوب).'
-            },
-            {
-              id: 's1_3', diff: 'hard', type: 'mcq',
-              stem: 'کدام مورد نشانه‌ی یک تغییر شیمیایی نیست؟',
-              options: ['تولید گاز و بو', 'تغییر رنگ دائمی', 'خرد شدن گچ به پودر', 'تولید نور و گرما هنگام سوختن'], ans: 2,
-              exp: 'خرد شدن گچ فقط شکل و اندازه آن را تغییر می‌دهد و یک تغییر فیزیکی است.',
-              detailedExp: 'پودر گچ همچنان همان جنس گچ را دارد و ماده جدیدی ساخته نشده؛ پس فقط اندازه ذرات آن تغییر کرده و یک تغییر فیزیکی است نه شیمیایی.'
-            },
-            {
-              id: 's1_4', diff: 'medium', type: 'mcq',
-              stem: 'حل شدن شکر در آب چه نوع تغییری است؟',
-              options: ['شیمیایی، چون شکر ناپدید می‌شود', 'فیزیکی، چون جنس شکر و آب عوض نمی‌شود', 'شیمیایی، چون آب شیرین می‌شود', 'هیچ‌کدام'], ans: 1,
-              exp: 'شکر فقط به ذرات بسیار ریز تقسیم شده و جنس آن تغییر نکرده است؛ پس تغییر فیزیکی است.',
-              detailedExp: '💡 آزمایش اثبات: اگر محلول آب و شکر را گرم کنیم تا آب تبخیر شود، دوباره همان شکر سفید ته‌نشین می‌شود؛ پس هیچ ماده جدیدی تولید نشده و تغییر «فیزیکی» است.'
-            }
+            { id: 's1_1', diff: 'easy', type: 'mcq', stem: 'کدام‌یک از موارد زیر یک «تغییر فیزیکی» است؟', options: ['زنگ زدن آهن', 'سوختن کاغذ', 'ذوب شدن یخ', 'فاسد شدن شیر'], ans: 2, exp: 'در ذوب شدن یخ فقط حالت آب از جامد به مایع عوض می‌شود و جنس ماده تغییر نمی‌کند.' },
+            { id: 's1_2', diff: 'medium', type: 'text', stem: 'تغییری که در آن ماده جدیدی با خواص تازه به وجود می‌آید، چه نوع تغییری نام دارد؟', accepted: ['شیمیایی', 'تغییر شیمیایی'], exp: 'به این نوع تغییر، «تغییر شیمیایی» می‌گویند.' },
+            { id: 's1_3', diff: 'hard', type: 'mcq', stem: 'کدام مورد نشانه‌ی یک تغییر شیمیایی نیست؟', options: ['تولید گاز و بو', 'تغییر رنگ دائمی', 'خرد شدن گچ به پودر', 'تولید نور و گرما هنگام سوختن'], ans: 2, exp: 'خرد شدن گچ فقط شکل و اندازه آن را تغییر می‌دهد و یک تغییر فیزیکی است.' }
           ]
         }
       },
@@ -2514,83 +2126,33 @@
       hedyeh: {
         0: {
           notes: [
-            {
-              heading: '📌 مبحث درس «مثل فرات و کارون» (ویرایش ۱۴۰۵)',
-              items: [
-                'پیام اصلی درس: همان‌طور که رودهای پرآب فرات و کارون زمین‌های خشک را زنده می‌کنند، انسان مؤمن نیز با بخشش، ایثار و خدمت به دیگران جامعه را سرزنده می‌کند.',
-                'ایثار به معنای مقدم داشتن نیاز و آسایش دیگران بر خواسته‌ی خود است.',
-                'کمک به هم‌کلاسی، مهربانی با نیازمندان و همبستگی، مصداق‌های واقعی ایثار در زندگی روزمره هستند.'
-              ]
-            }
+            'درس «مثل فرات و کارون» (ویرایش ۱۴۰۵) درباره ایثار، همبستگی و ارزش بخشش و مهربانی است.',
+            'همان‌طور که رودهای پرآب زمین را زنده می‌کنند، کمک به دیگران و ایثار باعث سرزندگی جامعه می‌شود.',
+            'خداوند بخشندگان و کسانی که در راه خدمت به مردم گام برمی‌دارند را بسیار دوست دارد.'
           ],
           flashcards: [
             { q: 'پیام اصلی درس «مثل فرات و کارون» چیست؟', a: 'الگو گرفتن از رودهای بخشنده در مهربانی، ایثار و خدمت به دیگران.' },
-            { q: 'ایثار به چه معناست؟', a: 'مقدم داشتن نیاز و آسایش دیگران بر خواسته‌ی خود.' },
-            { q: 'چرا در این درس انسان بخشنده به رود تشبیه شده است؟', a: 'چون رود با جاری شدن و بخشیدن آب، به همه موجودات زندگی و طراوت می‌بخشد.' },
-            { q: 'یک نمونه ایثار در مدرسه نام ببر.', a: 'صرف وقت استراحت برای کمک به هم‌کلاسی که در یک درس مشکل دارد.' }
+            { q: 'ایثار به چه معناست؟', a: 'مقدم داشتن نیاز و آسایش دیگران بر خواسته‌ی خود.' }
           ],
           questions: [
-            {
-              id: 'h0_1', diff: 'easy', type: 'mcq',
-              stem: 'مهم‌ترین پیام درس «مثل فرات و کارون» کدام است؟',
-              options: ['بخشش، ایثار و خدمت به دیگران', 'سفر به شهرهای مختلف', 'ساختن سد روی رودها', 'جمع‌آوری ثروت'], ans: 0,
-              exp: 'این درس ما را به بخشندگی، ایثار و جاری بودن در مسیر خیر مانند رودهای پرآب دعوت می‌کند.',
-              detailedExp: 'در کتاب هدیه‌های آسمان ویرایش ۱۴۰۵، درس «مثل فرات و کارون» با الهام از بخشندگی رودهای بزرگ، ارزش ایثار، همدلی و خدمت به مردم را آموزش می‌دهد.'
-            },
-            {
-              id: 'h0_2', diff: 'medium', type: 'text',
-              stem: 'به اینکه انسان نیاز دیگران را بر نیاز خود مقدم بداند چه می‌گویند؟',
-              accepted: ['ایثار', 'فداکاری', 'گذشت'],
-              exp: 'مقدم داشتن نیاز دیگران بر خود «ایثار» نام دارد.',
-              detailedExp: '«ایثار» بالاترین درجه بخشندگی است؛ یعنی انسان با اینکه خودش هم به چیزی نیاز دارد، آن را به کسی که نیاز بیشتری دارد می‌بخشد.'
-            },
-            {
-              id: 'h0_3', diff: 'hard', type: 'mcq',
-              stem: 'کدام رفتار نمونه‌ی واقعی ایثار در مدرسه است؟',
-              options: ['فقط به فکر نمره خود بودن', 'کمک به هم‌کلاسی که در درسی مشکل دارد حتی در زمان استراحت', 'تقلب رساندن در امتحان', 'مسابقه دادن بدون رعایت قانون'], ans: 1,
-              exp: 'صرف وقت برای کمک واقعی به یادگیری هم‌کلاسی، نمونه‌ی زیبایی از ایثار و مهربانی است.',
-              detailedExp: '⚠️ دام تستی: تقلب رساندن کمک واقعی و ایثار نیست، چون به یادگیری دوستمان آسیب می‌زند؛ اما وقت گذاشتن برای یاد دادن درس به او نمونه‌ی درست ایثار است.'
-            }
+            { id: 'h0_1', diff: 'easy', type: 'mcq', stem: 'مهم‌ترین پیام درس «مثل فرات و کارون» کدام است؟', options: ['بخشش، ایثار و خدمت به دیگران', 'سفر به شهرهای مختلف', 'ساختن سد روی رودها', 'جمع‌آوری ثروت'], ans: 0, exp: 'این درس ما را به بخشندگی، ایثار و جاری بودن در مسیر خیر مانند رودهای پرآب دعوت می‌کند.' },
+            { id: 'h0_2', diff: 'medium', type: 'text', stem: 'به اینکه انسان نیاز دیگران را بر نیاز خود مقدم بداند چه می‌گویند؟', accepted: ['ایثار', 'فداکاری', 'گذشت'], exp: 'مقدم داشتن نیاز دیگران بر خود «ایثار» نام دارد.' },
+            { id: 'h0_3', diff: 'hard', type: 'mcq', stem: 'کدام رفتار نمونه‌ی واقعی ایثار در مدرسه است؟', options: ['فقط به فکر نمره خود بودن', 'کمک به هم‌کلاسی که در درسی مشکل دارد حتی در زمان استراحت', 'تقلب رساندن در امتحان', 'مسابقه دادن بدون رعایت قانون'], ans: 1, exp: 'صرف وقت برای کمک واقعی به یادگیری هم‌کلاسی، نمونه‌ی زیبایی از ایثار و مهربانی است.' }
           ]
         },
         1: {
           notes: [
-            {
-              heading: '📌 مبحث درس «پنجره‌ای به روشنایی» و آداب قرآن',
-              items: [
-                'قرآن کریم کتاب هدایت و راهنمای زندگی است؛ بهترین بهره از آن زمانی است که با دقت بخوانیم، معنایش را بفهمیم و به آن عمل کنیم.',
-                'آداب تلاوت و احترام به قرآن: با وضو بودن هنگام لمس خط قرآن (واجب است)، گوش دادن با سکوت هنگام تلاوت و شروع با «اعوذ بالله» و «بسم الله».'
-              ]
-            }
+            'درس «پنجره‌ای به روشنایی» درباره خواندن قرآن با تدبر و عمل کردن به پیام‌های آن است.',
+            'قرآن کتاب هدایت است و مانند نوری راه درست زندگی را به ما نشان می‌دهد.',
+            'احترام به قرآن، با وضو بودن هنگام لمس آیات و گوش دادن با دقت به تلاوت آن از آداب قرآن است.'
           ],
           flashcards: [
             { q: 'بهترین راه بهره‌بردن از قرآن کریم چیست؟', a: 'تلاوت همراه با درک معنا و عمل کردن به دستورات آن در زندگی.' },
-            { q: 'برای لمس خط قرآن چه چیزی واجب است؟', a: 'داشتن وضو (طاهر بودن).' },
-            { q: 'هنگام شنیدن تلاوت قرآن چه رفتاری شایسته است؟', a: 'سکوت کردن و با دقت گوش دادن به آیات الهی.' },
-            { q: 'قرآن کریم بر کدام پیامبر نازل شد؟', a: 'حضرت محمد مصطفی (ص).' }
+            { q: 'برای لمس خط قرآن چه چیزی واجب است؟', a: 'داشتن وضو (طاهر بودن).' }
           ],
           questions: [
-            {
-              id: 'h1_1', diff: 'easy', type: 'mcq',
-              stem: 'برای لمس نوشته‌های قرآن کریم چه چیزی لازم است؟',
-              options: ['داشتن وضو', 'بلند خواندن', 'ایستادن', 'رو به شمال بودن'], ans: 0,
-              exp: 'مسّ (لمس) خط قرآن بدون وضو جایز نیست و باید با وضو باشد.',
-              detailedExp: 'طبق احکام اسلامی، تماس مستقیم دست یا بدن با خط (نوشته) آیات قرآن کریم بدون وضو جایز نیست و باید ابتدا وضو گرفت.'
-            },
-            {
-              id: 'h1_2', diff: 'medium', type: 'text',
-              stem: 'نام کتاب آسمانی مسلمانان که پیامبر اسلام (ص) برای هدایت مردم آورد چیست؟',
-              accepted: ['قران', 'قران کریم', 'قرآن', 'قرآن کریم'],
-              exp: 'قرآن کریم کتاب آسمانی و راهنمای زندگی مسلمانان است.',
-              detailedExp: 'قرآن کریم کلام خداوند و آخرین کتاب آسمانی است که بر پیامبر اسلام حضرت محمد (ص) نازل شد.'
-            },
-            {
-              id: 'h1_3', diff: 'easy', type: 'mcq',
-              stem: 'کدام مورد بهترین روش بهره‌بردن از قرآن کریم است؟',
-              options: ['فقط نگهداری در قفسه', 'تندخوانی بدون توجه به معنی', 'خواندن با دقت، فهمیدن معنا و عمل به آن', 'نگاه کردن به جلد کتاب'], ans: 2,
-              exp: 'قرآن برای هدایت زندگی آمده، پس تدبر در معنا و عمل به دستورات آن مهم‌ترین هدف است.',
-              detailedExp: 'تلاوت قرآن زمانی بیشترین نور و برکت را در زندگی ما می‌آورد که به پیام آیات فکر کنیم و در رفتار روزمره‌مان به آن عمل کنیم.'
-            }
+            { id: 'h1_1', diff: 'easy', type: 'mcq', stem: 'برای لمس نوشته‌های قرآن کریم چه چیزی لازم است؟', options: ['داشتن وضو', 'بلند خواندن', 'ایستادن', 'رو به شمال بودن'], ans: 0, exp: 'مسّ (لمس) خط قرآن بدون وضو جایز نیست و باید با وضو باشد.' },
+            { id: 'h1_2', diff: 'medium', type: 'text', stem: 'نام کتاب آسمانی مسلمانان که پیامبر اسلام (ص) برای هدایت مردم آورد چیست؟', accepted: ['قران', 'قران کریم', 'قرآن', 'قرآن کریم'], exp: 'قرآن کریم کتاب آسمانی و راهنمای زندگی مسلمانان است.' }
           ]
         }
       },
@@ -2598,96 +2160,32 @@
       social: {
         0: {
           notes: [
-            {
-              heading: '📌 مبحث دوستی و انتخاب دوست خوب',
-              items: [
-                'دوست خوب کسی است که ما را به راستگویی، درس خواندن، ادب و کارهای نیک تشویق کند و در سختی‌ها همراه ما باشد.',
-                'ویژگی‌های مهم دوست شایسته: امانت‌داری، خوش‌اخلاقی، انتقاد محترمانه و احترام به والدین و معلمان.'
-              ]
-            },
-            {
-              heading: '📌 مبحث مراحل تصمیم‌گیری درست',
-              items: [
-                'مراحل تصمیم‌گیری: ۱. شناخت دقیق مشکل ۲. فکر کردن به راه‌حل‌های مختلف ۳. مشورت با بزرگ‌ترها ۴. بررسی پیامد هر راه‌حل ۵. انتخاب بهترین راه.',
-                'مشورت با پدر، مادر و معلم باعث می‌شود از تجربه آن‌ها استفاده کنیم و احتمال اشتباه بسیار کم شود.'
-              ]
-            }
+            'دوست خوب کسی است که ما را به کارهای نیک، درس خواندن و راستگویی تشویق کند.',
+            'در تصمیم‌گیری درست باید ابتدا مشکل را بشناسیم، راه‌حل‌ها را بررسی کنیم، با بزرگ‌ترها مشورت کنیم و بهترین راه را برگزینیم.',
+            'مشورت کردن با پدر، مادر و معلم احتمال اشتباه در تصمیم‌گیری را بسیار کم می‌کند.'
           ],
           flashcards: [
             { q: 'مهم‌ترین ویژگی یک دوست خوب چیست؟', a: 'راستگویی، امانت‌داری و تشویق به کارهای خوب.' },
-            { q: 'چرا قبل از تصمیم‌های مهم مشورت می‌کنیم؟', a: 'تا از تجربه دیگران استفاده کنیم و بهترین تصمیم را بگیریم.' },
-            { q: 'اولین مرحله در تصمیم‌گیری درست چیست؟', a: 'شناخت دقیق موضوع یا مشکل.' },
-            { q: 'با چه کسانی بهتر است مشورت کنیم؟', a: 'افراد دلسوز، دانا و باتجربه مثل پدر، مادر و معلم.' }
+            { q: 'چرا قبل از تصمیم‌های مهم مشورت می‌کنیم؟', a: 'تا از تجربه دیگران استفاده کنیم و بهترین تصمیم را بگیریم.' }
           ],
           questions: [
-            {
-              id: 'so0_1', diff: 'easy', type: 'mcq',
-              stem: 'کدام کار باعث می‌شود در تصمیم‌گیری‌های مهم کمتر اشتباه کنیم؟',
-              options: ['عجله کردن', 'مشورت با والدین و معلم', 'نادیده گرفتن نتایج کار', 'تقلید چشم‌بسته از دیگران'], ans: 1,
-              exp: 'مشورت کردن با افراد باتجربه مثل والدین و معلم، بهترین راه برای تصمیم‌گیری درست است.',
-              detailedExp: 'عجله و تقلید چشم‌بسته باعث پشیمانی می‌شود؛ اما مشورت با افراد دانا و دلسوز (والدین و معلم) کمک می‌کند پیامدهای کار را بهتر ببینیم.'
-            },
-            {
-              id: 'so0_2', diff: 'medium', type: 'text',
-              stem: 'به کمک گرفتن از فکر و تجربه دیگران قبل از انجام یک کار چه می‌گویند؟',
-              accepted: ['مشورت', 'همفکری', 'رایزنی'],
-              exp: 'به این کار «مشورت» یا «هم‌فکری» می‌گویند.',
-              detailedExp: 'در اسلام و کتاب مطالعات اجتماعی بر «مشورت» تأکید زیادی شده است؛ زیرا فکر چند نفر بهتر از فکر یک نفر می‌تواند راه‌حل درست را پیدا کند.'
-            },
-            {
-              id: 'so0_3', diff: 'easy', type: 'mcq',
-              stem: 'کدام رفتار نشانه یک «دوست خوب» نیست؟',
-              options: ['راستگویی و امانت‌داری', 'تشویق به درس خواندن', 'مسخره کردن دیگران', 'کمک در مواقع نیاز'], ans: 2,
-              exp: 'مسخره کردن دیگران رفتاری ناپسند است و از ویژگی‌های دوست خوب نیست.',
-              detailedExp: 'دوست خوب به دیگران احترام می‌گذارد و هیچ‌گاه هم‌کلاسی‌ها را مسخره یا تحقیر نمی‌کند.'
-            }
+            { id: 'so0_1', diff: 'easy', type: 'mcq', stem: 'کدام کار باعث می‌شود در تصمیم‌گیری‌های مهم کمتر اشتباه کنیم؟', options: ['عجله کردن', 'مشورت با والدین و معلم', 'نادیده گرفتن نتایج کار', 'تقلید چشم‌بسته از دیگران'], ans: 1, exp: 'مشورت کردن با افراد باتجربه مثل والدین و معلم، بهترین راه برای تصمیم‌گیری درست است.' },
+            { id: 'so0_2', diff: 'medium', type: 'text', stem: 'به کمک گرفتن از فکر و تجربه دیگران قبل از انجام یک کار چه می‌گویند؟', accepted: ['مشورت', 'همفکری', 'رایزنی'], exp: 'به این کار «مشورت» یا «هم‌فکری» می‌گویند.' }
           ]
         },
         1: {
           notes: [
-            {
-              heading: '📌 مبحث کشاورزی در ایران (آبی و دیمی)',
-              items: [
-                'کشاورزی آبی: کشاورز زمین را با آب رودخانه، چاه، چشمه یا قنات آبیاری می‌کند.',
-                'کشاورزی دیمی: فقط به آب باران و برف وابسته است و بیشتر در نواحی پرباران (مثل شمال و غرب ایران) انجام می‌شود.'
-              ]
-            },
-            {
-              heading: '📌 مبحث منابع انرژی (تجدیدپذیر و تجدیدناپذیر)',
-              items: [
-                'انرژی‌های تجدیدناپذیر: اگر تمام شوند میلیون‌ها سال طول می‌کشد دوباره ساخته شوند و آلودگی هوا ایجاد می‌کنند (نفت، گاز طبیعی، زغال‌سنگ).',
-                'انرژی‌های تجدیدپذیر (پاک): تمام‌نشدنی هستند و محیط‌زیست را آلوده نمی‌کنند (انرژی خورشیدی، بادی، آبی).'
-              ]
-            }
+            'کشاورزی در ایران به دو روش اصلی آبی (با آب رود، چاه و قنات) و دیمی (فقط با آب باران) انجام می‌شود.',
+            'منابع انرژی به دو دسته تقسیم می‌شوند: تجدیدناپذیر (نفت، گاز، زغال‌سنگ) و تجدیدپذیر (خورشید، باد، آب).',
+            'صرفه‌جویی در مصرف آب و برق وظیفه‌ای همگانی برای حفظ منابع کشور برای نسل‌های آینده است.'
           ],
           flashcards: [
             { q: 'کشاورزی دیمی چیست؟', a: 'کشاورزی که فقط با استفاده از آب باران و بدون آبیاری دستی انجام می‌شود.' },
-            { q: 'دو نمونه انرژی تجدیدپذیر نام ببر.', a: 'انرژی خورشیدی و انرژی بادی (یا آبی).' },
-            { q: 'چرا نفت و گاز «تجدیدناپذیر» هستند؟', a: 'زیرا ذخیره آن‌ها محدود است و اگر تمام شوند جایگزین کردنشان میلیون‌ها سال زمان می‌برد.' },
-            { q: 'کشاورزی آبی با چه منابعی انجام می‌شود؟', a: 'با آب رودخانه‌ها، چاه‌ها، چشمه‌ها و قنات‌ها.' }
+            { q: 'دو نمونه انرژی تجدیدپذیر نام ببر.', a: 'انرژی خورشیدی و انرژی بادی (یا آبی).' }
           ],
           questions: [
-            {
-              id: 'so1_1', diff: 'easy', type: 'mcq',
-              stem: 'کدام منبع انرژی «تجدیدپذیر» است؟',
-              options: ['نفت خام', 'گاز طبیعی', 'انرژی خورشیدی', 'زغال‌سنگ'], ans: 2,
-              exp: 'انرژی خورشید، باد و آب تمام‌نشدنی و تجدیدپذیر هستند.',
-              detailedExp: 'نفت، گاز و زغال‌سنگ سوخت‌های فسیلی و تجدیدناپذیرند (تمام می‌شوند و هوا را آلوده می‌کنند)، اما انرژی خورشیدی پاک و تمام‌نشدنی (تجدیدپذیر) است.'
-            },
-            {
-              id: 'so1_2', diff: 'medium', type: 'text',
-              stem: 'به نوعی از کشاورزی که فقط به آب باران وابسته است چه نوع کشاورزی می‌گویند؟',
-              accepted: ['دیمی', 'کشاورزی دیمی'],
-              exp: 'کشاورزی وابسته به باران را «کشاورزی دیمی» می‌نامند.',
-              detailedExp: 'در مناطقی که بارندگی کافی است، کشاورزان بدون حفر چاه یا کشیدن نهر آب، محصولات را با آب باران می‌کارند که به آن «کشاورزی دیمی» می‌گویند.'
-            },
-            {
-              id: 'so1_3', diff: 'medium', type: 'mcq',
-              stem: 'مهم‌ترین مزیت انرژی‌های پاک (مانند باد و خورشید) چیست؟',
-              options: ['آلوده نکردن هوا و تمام‌نشدنی بودن', 'تولید دود زیاد', 'تمام شدن سریع', 'نیاز به حفر چاه نفت'], ans: 0,
-              exp: 'انرژی‌های پاک هوا را آلوده نمی‌کنند و برای نسل‌های آینده هم باقی می‌مانند.',
-              detailedExp: 'استفاده از انرژی خورشیدی و بادی هم از گرم شدن زمین و آلودگی هوا جلوگیری می‌کند و هم منبع آن‌ها هیچ‌گاه تمام نمی‌شود.'
-            }
+            { id: 'so1_1', diff: 'easy', type: 'mcq', stem: 'کدام منبع انرژی «تجدیدپذیر» است؟', options: ['نفت خام', 'گاز طبیعی', 'انرژی خورشیدی', 'زغال‌سنگ'], ans: 2, exp: 'انرژی خورشید، باد و آب تمام‌نشدنی و تجدیدپذیر هستند.' },
+            { id: 'so1_2', diff: 'medium', type: 'text', stem: 'به نوعی از کشاورزی که فقط به آب باران وابسته است چه نوع کشاورزی می‌گویند؟', accepted: ['دیمی', 'کشاورزی دیمی'], exp: 'کشاورزی وابسته به باران را «کشاورزی دیمی» می‌نامند.' }
           ]
         }
       }
@@ -2725,28 +2223,134 @@
       return dp[m][n];
     }
 
+    const FA_STOPWORDS = new Set([
+      'از','به','در','با','که','را','و','یا','تا','بر','بی','هم','اما','ولی','اگر','چون','زیرا','برای','روی','توی','پیش','پس','اندر','درون',
+      'است','هست','نیست','بود','شد','شود','می','این','آن','یک','هر','همه','هیچ','چه','چرا','چگونه','کجا','خود','او','ما','شما','آنها','ایشان','من','تو',
+      'های','ها','تر','ترین','کند','کنند','کنیم','کرد','کردند','دارد','دارند','داشت','باشد','باشند','باید','نباید','میشود','میکند','یعنی','مثل','مانند','شبیه','درباره','مورد','بسیار','خیلی','فقط','تنها','بیشتر','کمتر','همیشه','دیگر','همان','همین','باعث'
+    ]);
+
+    function stemFaToken(tok) {
+      let t = tok;
+      if (t.length > 5 && (t.startsWith('می') || t.startsWith('نمی'))) t = t.slice(t.startsWith('نمی') ? 3 : 2);
+      const suffixes = ['هایشان','هایمان','هایتان','هایش','هایم','هایت','ترین','هایی','های','تان','مان','شان','است','اند','یم','ید','ند','ان','ها','تر','ام','ات','اش','یی','ای','ی'];
+      for (const sf of suffixes) {
+        if (t.length - sf.length >= 3 && t.endsWith(sf)) { t = t.slice(0, -sf.length); break; }
+      }
+      return t;
+    }
+
+    function faTokensMatch(uTok, tTok) {
+      if (!uTok || !tTok) return false;
+      if (uTok === tTok) return true;
+      const us = stemFaToken(uTok), ts = stemFaToken(tTok);
+      if (us === ts) return true;
+      if (us.length >= 3 && ts.length >= 3 && (us.includes(ts) || ts.includes(us))) return true;
+      const maxLen = Math.max(us.length, ts.length);
+      if (maxLen >= 4) {
+        const d = levenshtein(us, ts);
+        if (maxLen <= 6 && d <= 1) return true;
+        if (maxLen >= 7 && d <= 2) return true;
+      }
+      return false;
+    }
+
+    function parseUserNumberSmart(raw) {
+      if (raw === null || raw === undefined) return null;
+      let s = toEnDigits(String(raw)).trim()
+        .replace(/[−–—]/g, '-')
+        .replace(/[\/٫،,]/g, '.')
+        .replace(/\s+/g, '');
+      if (/^\d+(\.\d+)?[+-]$/.test(s)) s = s.slice(-1) + s.slice(0, -1);
+      return /^[+-]?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : null;
+    }
+
+    function renderRichHtml(str) {
+      const s = String(str || '');
+      if (!/[<>]/.test(s)) return escapeHtml(s);
+      return s
+        .replace(/<script[\s\S]*?<\/script>/gi, '')
+        .replace(/\son\w+\s*=\s*(['"]).*?\1/gi, '')
+        .replace(/javascript:/gi, '');
+    }
+
     function gradePersianAnswer(userRaw, question) {
       const userNorm = normalizePersian(userRaw);
       if (!userNorm) return { ok: false, typoForgiven: false };
 
-      const userCompact = userNorm.replace(/\s+/g, '');
       const acceptedList = question.accepted || [];
+      if (question.gradingMode === 'numeric') {
+        const uNum = parseUserNumberSmart(userRaw);
+        const uSlash = toEnDigits(String(userRaw)).replace(/\s+/g, '');
+        for (const acc of acceptedList) {
+          const aSlash = toEnDigits(String(acc)).replace(/\s+/g, '');
+          if (uSlash === aSlash) return { ok: true, typoForgiven: false };
+          if (uNum !== null) {
+            const aNum = parseUserNumberSmart(acc);
+            if (aNum !== null && Math.abs(uNum - aNum) < 1e-6) return { ok: true, typoForgiven: false };
+          }
+        }
+      }
 
+      if (question.type === 'desc' || question.gradingMode === 'desc') {
+        const badReplies = ['نمیدونم','نمی دانم','بلد نیستم','نبلدم','هیچی','هیچ','خالی','ندانم','نمیدانم','نمی دونم'];
+        if (badReplies.some(b => userNorm === b || userNorm === b.replace(/\s+/g, ''))) {
+          return { ok: false, typoForgiven: false };
+        }
+        const uTokens = userNorm.split(' ').filter(Boolean);
+        const uMeaningful = uTokens.filter(t => t.length >= 2 && !FA_STOPWORDS.has(t));
+        if (!uMeaningful.length) return { ok: false, typoForgiven: false };
+
+        const promptClean = String(question.stem || '').replace(/<[^>]*>/g, ' ');
+        const promptTokens = normalizePersian(promptClean).split(' ').filter(t => t.length >= 2 && !FA_STOPWORDS.has(t));
+
+        const phraseMatches = (phrase) => {
+          const np = normalizePersian(phrase);
+          if (!np) return false;
+          if (userNorm.includes(np)) return true;
+          const pTokens = np.split(' ').filter(Boolean);
+          if (pTokens.length === 1) return uTokens.some(ut => faTokensMatch(ut, pTokens[0]));
+          return pTokens.every(pt => uTokens.some(ut => faTokensMatch(ut, pt)));
+        };
+
+        if (Array.isArray(question.conceptGroups) && question.conceptGroups.length > 0) {
+          let hits = 0;
+          for (const grp of question.conceptGroups) {
+            if (grp.some(kw => phraseMatches(kw))) hits++;
+          }
+          const rawNeeded = question.minGroups || Math.min(2, question.conceptGroups.length);
+          const needed = rawNeeded <= 2 ? 1 : Math.max(2, rawNeeded - 1);
+          if (hits >= needed) return { ok: true, typoForgiven: false };
+        }
+
+        const refText = `${acceptedList[0] || ''} ${question.exp || ''}`;
+        const refTokens = normalizePersian(refText).split(' ')
+          .filter(t => t.length >= 2 && !FA_STOPWORDS.has(t) && !promptTokens.some(pt => faTokensMatch(t, pt)));
+        const uniqRef = [];
+        for (const rt of refTokens) if (!uniqRef.some(ex => faTokensMatch(rt, ex))) uniqRef.push(rt);
+        if (uniqRef.length > 0) {
+          let matched = 0;
+          for (const rt of uniqRef) if (uMeaningful.some(ut => faTokensMatch(ut, rt))) matched++;
+          if ((uniqRef.length <= 3 && matched >= 1) || matched >= 2 || (matched >= 1 && matched / uniqRef.length >= 0.22)) {
+            return { ok: true, typoForgiven: false };
+          }
+        }
+        return { ok: false, typoForgiven: false };
+      }
+
+      const userCompact = userNorm.replace(/\s+/g, '');
+      const uTokens = userNorm.split(' ').filter(Boolean);
       for (const acc of acceptedList) {
         const accNorm = normalizePersian(acc);
         const accCompact = accNorm.replace(/\s+/g, '');
-        if (userNorm === accNorm || userCompact === accCompact) {
-          return { ok: true, typoForgiven: false };
-        }
-        // Also allow if user wrote a full sentence containing the exact keyword (for words >= 4 chars)
-        if (accNorm.length >= 4 && userNorm.includes(accNorm)) {
-          return { ok: true, typoForgiven: false };
-        }
-        // Typo tolerance via Levenshtein (forgive 1 typo for >=4 chars, 2 typos for >=9 chars)
+        if (!accNorm) continue;
+        if (userNorm === accNorm || userCompact === accCompact) return { ok: true, typoForgiven: false };
+        if (accNorm.length >= 3 && userNorm.includes(accNorm)) return { ok: true, typoForgiven: false };
         const maxLen = Math.max(userCompact.length, accCompact.length);
         const dist = levenshtein(userCompact, accCompact);
-        if ((maxLen >= 4 && dist <= 1) || (maxLen >= 9 && dist <= 2)) {
-          return { ok: true, typoForgiven: true };
+        if ((maxLen >= 4 && dist <= 1) || (maxLen >= 8 && dist <= 2)) return { ok: true, typoForgiven: true };
+        const aTokens = accNorm.split(' ').filter(t => t.length >= 2 && !FA_STOPWORDS.has(t));
+        if (aTokens.length > 0 && aTokens.every(at => uTokens.some(ut => faTokensMatch(ut, at)))) {
+          return { ok: true, typoForgiven: false };
         }
       }
       return { ok: false, typoForgiven: false };
@@ -2866,13 +2470,28 @@
           chapterIdx,
           wrongCount: 1,
           consecutiveCorrect: 0,
-          addedAt: getTodayKey()
+          addedAt: getTodayKey(),
+          qSnapshot: {
+            id: q.id, type: q.type, diff: q.diff || 'medium', gradingMode: q.gradingMode || '',
+            topic: q.topic || '', stem: q.stem, options: q.options || null, ans: q.ans,
+            accepted: q.accepted || null, conceptGroups: q.conceptGroups || null, minGroups: q.minGroups || 1,
+            exp: q.exp || '', detailedExp: q.detailedExp || ''
+          }
         });
       }
       st.mistakesCount = st.mistakes.length;
     }
 
-    function findQuestionById(qid) {
+    function findQuestionById(qid, mistakeObj = null) {
+      if (mistakeObj && mistakeObj.qSnapshot && mistakeObj.qSnapshot.stem) {
+        return { q: mistakeObj.qSnapshot, subjectId: mistakeObj.subjectId || 'math', chapterIdx: mistakeObj.chapterIdx || 0 };
+      }
+      const primaryBank = getCurrentInfiniteBank();
+      const banksToCheck = [primaryBank, window.AKBARI_INFINITE_BANK, window.AKBARI_INFINITE_BANK_G4].filter((b, i, arr) => b && arr.indexOf(b) === i);
+      for (const b of banksToCheck) {
+        const f = b.findStaticQuestionById(qid);
+        if (f) return f;
+      }
       for (const subjId of Object.keys(LEARNING_BANK)) {
         const chMap = LEARNING_BANK[subjId];
         for (const chKey of Object.keys(chMap)) {
@@ -2884,18 +2503,36 @@
     }
 
     function getChapterContent(subjectId, chapterIdx) {
+      const chNum = Number(chapterIdx) + 1;
+      const bank = getCurrentInfiniteBank();
+      if (bank) {
+        const nf = bank.getChapterNotesAndFlashcards(subjectId, chNum);
+        const baseCnt = bank.countChapterBase(subjectId, chNum);
+        const fallbackLocal = LEARNING_BANK[subjectId] && LEARNING_BANK[subjectId][chapterIdx];
+        const notes = (nf && nf.notes && nf.notes.length) ? nf.notes : ((fallbackLocal && fallbackLocal.notes) || ['محتوای این فصل بر اساس تمرین کلاسی معلم است.']);
+        const flashcards = (nf && nf.flashcards && nf.flashcards.length) ? nf.flashcards : ((fallbackLocal && fallbackLocal.flashcards) || []);
+        const questions = baseCnt > 0 ? bank.generateForChapters(subjectId, [chNum], 10, 'all', currentSession?.id || '') : [];
+        return { notes, flashcards, questions, hasInfiniteBank: baseCnt > 0 };
+      }
       const subjBank = LEARNING_BANK[subjectId] || {};
       if (subjBank[chapterIdx]) return subjBank[chapterIdx];
-      // Graceful fallback if teacher unlocked a higher chapter without custom questions yet
       const availableKeys = Object.keys(subjBank);
-      if (availableKeys.length) {
-        return subjBank[availableKeys[0]];
-      }
+      if (availableKeys.length) return subjBank[availableKeys[0]];
       return { notes: ['محتوای این فصل به‌زودی اضافه می‌شود.'], flashcards: [], questions: [] };
     }
 
-    function collectUnlockedQuestions(teacher, subjectId, diff) {
+    function collectUnlockedQuestions(teacher, subjectId, diff, requestedCount = 15) {
       const locks = (teacher.chapterLocks && teacher.chapterLocks[subjectId]) || [];
+      const unlockedNums = [];
+      locks.forEach((isOpen, idx) => { if (isOpen === true) unlockedNums.push(idx + 1); });
+
+      const bank = getCurrentInfiniteBank(teacher?.grade);
+      if (bank && unlockedNums.length > 0) {
+        const cnt = Math.max(1, Number(requestedCount) || 15);
+        const gen = bank.generateForChapters(subjectId, unlockedNums, cnt, diff || 'all', currentSession?.id || '');
+        if (gen.length) return gen;
+      }
+
       const subjBank = LEARNING_BANK[subjectId] || {};
       let pool = [];
       Object.keys(subjBank).forEach(chKey => {
@@ -2910,7 +2547,6 @@
         const exactDiff = pool.filter(q => q.diff === diff);
         if (exactDiff.length >= 2) pool = exactDiff;
       }
-      // Shuffle copy
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
@@ -3175,13 +2811,13 @@
           <div style="max-height:50vh; overflow-y:auto; padding-left:4px;">
             ${details.map((d, i) => `
               <div class="explain-box ${d.ok ? 'ok' : 'bad'}" style="margin-top:0; margin-bottom:9px; padding:11px 12px;">
-                <div class="explain-title" style="font-size:0.86rem;">${d.ok ? '✅' : '❌'} سوال ${toFaNum(i + 1)}: ${escapeHtml(d.stem)}</div>
+                <div class="explain-title" style="font-size:0.86rem;">${d.ok ? '✅' : '❌'} سوال ${toFaNum(i + 1)}: ${renderRichHtml(d.stem)}</div>
                 <div style="font-size:0.81rem;">پاسخ دانش‌آموز: <strong>${escapeHtml(d.userAnsText)}</strong> ${d.typoForgiven ? '<span class="badge-tag badge-open">بخشش ۱ غلط املایی</span>' : ''}</div>
                 ${!d.ok ? `<div style="font-size:0.81rem;">پاسخ صحیح: <strong>${escapeHtml(d.correctAnsText)}</strong></div>` : ''}
-                ${d.exp ? `<div style="font-size:0.78rem; margin-top:4px; opacity:0.9;">💡 ${escapeHtml(d.exp)}</div>` : ''}
+                ${d.exp ? `<div style="font-size:0.78rem; margin-top:4px; opacity:0.9;">💡 ${renderRichHtml(d.exp)}</div>` : ''}
                 <div style="margin-top:6px;">
                   <button type="button" class="mini-btn" style="padding:4px 9px; font-size:0.73rem; background:var(--bg-surface);" onclick="SoundFX.click(); const bx=document.getElementById('mdDet_${i}'); if(bx){ bx.classList.toggle('hidden'); this.textContent = bx.classList.contains('hidden') ? '🔍 جواب جزئی‌تر' : '🔼 بستن جزئیات'; }">🔍 جواب جزئی‌تر</button>
-                  <div id="mdDet_${i}" class="detailed-exp-box hidden">${escapeHtml(resolveDetailedExp(d))}</div>
+                  <div id="mdDet_${i}" class="detailed-exp-box hidden">${renderRichHtml(resolveDetailedExp(d))}</div>
                 </div>
                 ${currentSession?.role === 'teacher' ? `
                   <div>
@@ -3552,29 +3188,34 @@
         chapterIdx: 0
       }));
       let bankQs = [];
-      const subjBank = LEARNING_BANK[room.subject] || {};
+      const targetTotal = room.questionCount && room.questionCount > 0 ? room.questionCount : 10;
+      const needFromBank = Math.max(0, targetTotal - custom.length);
       const locks = (teacher.chapterLocks && teacher.chapterLocks[room.subject]) || [];
+      const bank = getCurrentInfiniteBank(teacher?.grade);
 
-      if (room.chapterIdx !== undefined && room.chapterIdx !== null && room.chapterIdx !== 'all') {
-        const ch = getChapterContent(room.subject, Number(room.chapterIdx));
-        bankQs = (ch.questions || []).map(q => ({ ...q, subjectId: room.subject, chapterIdx: Number(room.chapterIdx) }));
-      } else {
-        Object.keys(subjBank).forEach(k => {
-          const ci = Number(k);
-          if (locks[ci] === true) {
-            (subjBank[k].questions || []).forEach(q => bankQs.push({ ...q, subjectId: room.subject, chapterIdx: ci }));
+      if (needFromBank > 0) {
+        if (bank) {
+          let chNums = [];
+          if (room.chapterIdx !== undefined && room.chapterIdx !== null && room.chapterIdx !== 'all') {
+            chNums = [Number(room.chapterIdx) + 1];
+          } else {
+            locks.forEach((open, i) => { if (open === true) chNums.push(i + 1); });
+            if (!chNums.length) chNums = [1, 2];
           }
-        });
-        if (!bankQs.length) {
+          bankQs = bank.generateForChapters(room.subject, chNums, needFromBank, 'all', currentSession?.id || '');
+        } else {
+          const subjBank = LEARNING_BANK[room.subject] || {};
           Object.keys(subjBank).forEach(k => {
-            (subjBank[k].questions || []).forEach(q => bankQs.push({ ...q, subjectId: room.subject, chapterIdx: Number(k) }));
+            const ci = Number(k);
+            if (locks[ci] === true) {
+              (subjBank[k].questions || []).forEach(q => bankQs.push({ ...q, subjectId: room.subject, chapterIdx: ci }));
+            }
           });
         }
       }
 
       const combined = [...custom, ...bankQs];
-      const limit = room.questionCount && room.questionCount > 0 ? room.questionCount : combined.length;
-      return combined.slice(0, Math.max(1, limit));
+      return combined.slice(0, Math.max(1, targetTotal));
     }
 
     function startMainExamSession(room, resumedState = null) {
@@ -3648,7 +3289,6 @@
       SoundFX.unlock();
       renderStudentView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      CloudSync.smartSync();
     }
 
     function setMainExamAnswer(val, rerender = true) {
@@ -3672,11 +3312,7 @@
 
     async function confirmSubmitMainExam(btn = null) {
       if (!activeStage || activeStage.mode !== 'main_exam_run' || activeStage.finished) return;
-      const unansweredCheck = activeStage.answers.filter(a => a === null || String(a).trim() === '').length;
-      if (unansweredCheck === 0 && btn) {
-        setBtnLoading(btn, true, 'در حال ثبت نهایی آزمون...');
-        await new Promise(r => setTimeout(r, 110));
-      }
+      if (activeStage.answers.filter(a => a === null || String(a).trim() === '').length === 0 && btn) { setBtnLoading(btn, true, 'در حال ثبت نهایی آزمون...'); await new Promise(r => setTimeout(r, 100)); }
       const unanswered = activeStage.answers.filter(a => a === null || String(a).trim() === '').length;
       if (unanswered > 0) {
         SoundFX.click();
@@ -3822,12 +3458,10 @@
         showToast(`⚠️ هشدار خروج از صفحه آزمون ثبت شد (${toFaNum(activeStage.exitWarnings)} بار)`);
         renderStudentView();
       } else if (!document.hidden && currentSession) {
-        // User returned to the app -> silently sync latest updates from Google Sheets!
         CloudSync.smartSync(true);
       }
     });
 
-    // Auto-sync on any sub-tab, filter pill, action tile, or report accordion interaction
     document.addEventListener('click', (ev) => {
       if (!currentSession) return;
       const hit = ev.target && ev.target.closest && ev.target.closest('.pill-tab, .action-tile, .report-acc-head, .tg-stat-item.clickable');
@@ -3876,7 +3510,7 @@
             <div class="card-header"><div class="card-title">🔍 مرور پاسخ‌های آزمون اصلی</div></div>
             ${r.details.map((d, i) => `
               <div class="explain-box ${d.ok ? 'ok' : 'bad'}" style="margin-top:0; margin-bottom:9px;">
-                <div class="explain-title">${d.ok ? '✅' : '❌'} سوال ${toFaNum(i + 1)}: ${escapeHtml(d.stem)}</div>
+                <div class="explain-title">${d.ok ? '✅' : '❌'} سوال ${toFaNum(i + 1)}: ${renderRichHtml(d.stem)}</div>
                 <div>پاسخ تو: <strong>${escapeHtml(d.userAnsText)}</strong></div>
                 ${!d.ok ? `<div>پاسخ درست: <strong>${escapeHtml(d.correctAnsText)}</strong></div>` : ''}
                 ${d.exp ? `<div style="margin-top:4px;">💡 ${escapeHtml(d.exp)}</div>` : ''}
@@ -3914,20 +3548,20 @@
             <span class="badge-tag badge-lock">سوال ${toFaNum(s.idx + 1)} از ${toFaNum(s.questions.length)}</span>
             <span class="section-sub">پاسخ‌داده‌شده: ${toFaNum(answeredCount)} از ${toFaNum(s.questions.length)}</span>
           </div>
-          <div class="q-stem">${escapeHtml(q.stem)}</div>
+          <div class="q-stem">${renderRichHtml(q.stem)}</div>
 
           ${q.type === 'mcq' ? `
             <div class="mcq-list">
               ${q.options.map((opt, oi) => `
                 <button class="mcq-opt ${curAns === oi ? 'selected' : ''}" onclick="setMainExamAnswer(${oi}, true)">
                   <span class="opt-idx">${toFaNum(oi + 1)}</span>
-                  <span>${escapeHtml(opt)}</span>
+                  <span>${renderRichHtml(opt)}</span>
                 </button>
               `).join('')}
             </div>
-          ` : `
-            <input type="text" class="input-field" placeholder="پاسخ تشریحی یا جای‌خالی را بنویس..." value="${escapeHtml(curAns || '')}" oninput="setMainExamAnswer(this.value, false)" autocomplete="off" />
-          `}
+          ` : (q.type === 'desc'
+            ? `<textarea class="input-field" rows="3" placeholder="پاسخ تشریحی خودت را بنویس..." oninput="setMainExamAnswer(this.value, false)">${escapeHtml(curAns || '')}</textarea>`
+            : `<input type="text" class="input-field" placeholder="پاسخ کوتاه یا عددی را بنویس..." value="${escapeHtml(curAns || '')}" oninput="setMainExamAnswer(this.value, false)" autocomplete="off" />`)}
 
           <div style="display:flex; justify-content:space-between; gap:10px; margin-top:18px; flex-wrap:wrap;">
             <button class="btn-outline" ${s.idx === 0 ? 'disabled' : ''} onclick="navMainExamQuestion(${s.idx - 1})">→ قبلی</button>
@@ -4198,7 +3832,7 @@
             <button class="mini-btn" style="background:var(--danger-soft); color:var(--danger);" onclick="openAppealModal(${s.reportIdx}, ${s.qIdx + 1})">⚠️ اعتراض به این سوال</button>
           </div>
 
-          <div class="q-stem">${escapeHtml(d.stem)}</div>
+          <div class="q-stem">${renderRichHtml(d.stem)}</div>
 
           ${d.type === 'mcq' && Array.isArray(d.options) ? `
             <div class="mcq-list">
@@ -4209,7 +3843,7 @@
                 return `
                   <button class="mcq-opt ${cls}" disabled>
                     <span class="opt-idx">${toFaNum(oi + 1)}</span>
-                    <span>${escapeHtml(opt)} ${oi === d.selectedOpt ? '<span class="badge-tag badge-lock" style="margin-right:6px;">انتخاب تو</span>' : ''}</span>
+                    <span>${renderRichHtml(opt)} ${oi === d.selectedOpt ? '<span class="badge-tag badge-lock" style="margin-right:6px;">انتخاب تو</span>' : ''}</span>
                   </button>
                 `;
               }).join('')}
@@ -4217,13 +3851,13 @@
           ` : `
             <div style="display:flex; flex-direction:column; gap:8px;">
               <div class="input-field" style="background:var(--bg-surface-2);">پاسخ تو: <strong>${escapeHtml(d.userAnsText || 'بی‌پاسخ')}</strong></div>
-              ${!d.ok ? `<div class="input-field" style="border-color:var(--primary); background:var(--primary-soft); color:var(--primary);">پاسخ صحیح: <strong>${escapeHtml(d.correctAnsText || '')}</strong></div>` : ''}
+              ${!d.ok ? `<div class="input-field" style="border-color:var(--primary); background:var(--primary-soft); color:var(--primary);">پاسخ صحیح: <strong>${renderRichHtml(d.correctAnsText || '')}</strong></div>` : ''}
             </div>
           `}
 
           <div class="explain-box ${d.ok ? 'ok' : 'bad'}">
             <div class="explain-title">${d.ok ? '✅ این سوال را درست جواب دادی!' : '❌ این سوال اشتباه ثبت شده است.'} ${d.manualOverride ? '<span class="badge-tag badge-open">اصلاح‌شده توسط معلم</span>' : ''}</div>
-            ${d.exp ? `<div>💡 <strong>توضیح کوتاه:</strong> ${escapeHtml(d.exp)}</div>` : ''}
+            ${d.exp ? `<div>💡 <strong>توضیح کوتاه:</strong> ${renderRichHtml(d.exp)}</div>` : ''}
             <div style="margin-top:9px;">
               <button type="button" class="mini-btn" style="background:var(--bg-surface); border:1.5px solid var(--sky);" onclick="SoundFX.click(); activeStage.showDetailed = !activeStage.showDetailed; renderStudentView();">
                 ${s.showDetailed ? '🔼 بستن جواب جزئی‌تر' : '🔍 جواب جزئی‌تر (گام‌به‌گام)'}
@@ -4232,7 +3866,7 @@
             ${s.showDetailed ? `
               <div class="detailed-exp-box">
                 <div class="detailed-exp-title">📚 توضیح کامل و گام‌به‌گام سوال:</div>
-                <div>${escapeHtml(resolveDetailedExp(d))}</div>
+                <div>${renderRichHtml(resolveDetailedExp(d))}</div>
               </div>
             ` : ''}
           </div>
@@ -4299,9 +3933,8 @@
 
     async function submitStudentAppeal(e, reportIdx) {
       e.preventDefault();
-      const btn = document.getElementById('submitAppealBtn');
-      setBtnLoading(btn, true, 'در حال ارسال اعتراض...');
-      await new Promise(r => setTimeout(r, 80));
+      setBtnLoading(document.getElementById('submitAppealBtn'), true, 'در حال ارسال اعتراض...');
+      await new Promise(r => setTimeout(r, 70));
       const student = getCurrentStudent();
       const teacher = getCurrentTeacher();
       const rep = (student?.reports || [])[reportIdx];
@@ -4344,7 +3977,7 @@
       ap.teacherReply = replyText;
       ap.status = 'replied';
       ap.repliedAt = getCurrentJalaliDateStr();
-      if (btn) { setBtnLoading(btn, true, 'در حال ارسال...'); await new Promise(r => setTimeout(r, 70)); }
+      if (btn) { setBtnLoading(btn, true, 'در حال ارسال...'); await new Promise(r => setTimeout(r, 60)); }
       DataService.save(DB);
       SoundFX.unlock();
       renderTeacherView();
@@ -4419,7 +4052,7 @@
                 <input type="text" inputmode="numeric" minlength="4" maxlength="6" id="adminRegTeacherCode" class="input-field" placeholder="۵۵۴۴" required />
               </div>
             </div>
-            <button type="submit" id="adminCreateClassBtn" class="btn-primary btn-teacher">✨ ایجاد کلاس مستقل جدید</button>
+            <button type="submit" class="btn-primary btn-teacher">✨ ایجاد کلاس مستقل جدید</button>
           </form>
         </div>
 
@@ -4497,7 +4130,7 @@
 
       DB.teachers.push({
         id: 't_' + Date.now(), name, school, grade, className, code, isAdmin: false,
-        subscriptionTier: 'free', chapterLocks: buildDefaultLocks(), examRooms: [], assignments: [], appeals: []
+        subscriptionTier: 'free', chapterLocks: buildDefaultLocks(grade), examRooms: [], assignments: [], appeals: []
       });
       DataService.save(DB, 'full');
       SoundFX.unlock();
@@ -4571,27 +4204,20 @@
 
     function isSafeToRerenderBackground() {
       if (!currentSession) return false;
-      // Don't interrupt active exam, practice, or simulator
+      if (typeof onboardingActive !== 'undefined' && onboardingActive) return false;
       if (activeStage && ['main_exam_run', 'practice', 'sim_run', 'mistakes_drill'].includes(activeStage.mode) && !activeStage.finished) {
         return false;
       }
-      // Don't steal focus while typing in a form input or textarea
       const ae = document.activeElement;
-      if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) {
-        return false;
-      }
-      // Don't disrupt open modals
+      if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) return false;
       const pm = document.getElementById('profileModal');
       const am = document.getElementById('actionModal');
-      if (typeof onboardingActive !== 'undefined' && onboardingActive) return false;
-      if ((pm && !pm.classList.contains('hidden')) || (am && !am.classList.contains('hidden'))) {
-        return false;
-      }
+      if ((pm && !pm.classList.contains('hidden')) || (am && !am.classList.contains('hidden'))) return false;
       return true;
     }
 
     const CloudSync = {
-      status: 'offline', // 'offline' | 'syncing' | 'online' | 'error'
+      status: 'offline',
       lastSyncAt: null,
       lastPullTs: 0,
       lastDbFingerprint: '',
@@ -4639,8 +4265,7 @@
         if (!url) return { ok: false, error: 'آدرس وارد نشده است.' };
         try {
           const res = await fetchWithTimeout(`${url}?action=ping&_t=${Date.now()}`, {}, 7000);
-          const data = await res.json();
-          return data;
+          return await res.json();
         } catch (err) {
           return { ok: false, error: 'اتصال برقرار نشد. اینترنت یا دسترسی Anyone وب‌اپ را بررسی کنید.' };
         }
@@ -4652,7 +4277,6 @@
         if (!force && Date.now() - this.lastPullTs < 2200) return true;
 
         this.inFlightPull = (async () => {
-          // If local writes are queued, flush them BEFORE pulling so changes are never lost!
           if (this.pushTimer) {
             clearTimeout(this.pushTimer);
             this.pushTimer = null;
@@ -4670,11 +4294,7 @@
               const remoteStudents = data.db.students || [];
               let changed = false;
               if (remoteTeachers.length > 0 || remoteStudents.length > 0) {
-                const normalized = DataService.normalize({
-                  version: 7,
-                  teachers: remoteTeachers,
-                  students: remoteStudents
-                });
+                const normalized = DataService.normalize({ version: 7, teachers: remoteTeachers, students: remoteStudents });
                 const nextFp = computeDbFingerprint(normalized);
                 if (nextFp !== this.lastDbFingerprint) {
                   changed = true;
@@ -4792,7 +4412,6 @@
         return ok;
       },
 
-      // Non-blocking background sync triggered on tab switches, filters, & navigation
       smartSync(force = false) {
         if (!this.isConfigured() || !currentSession) return;
         if (typeof onboardingActive !== 'undefined' && onboardingActive) return;
@@ -4917,13 +4536,25 @@
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="submit" id="saveCloudUrlBtn" class="btn-primary btn-teacher" style="flex:1.2;">🔗 تست و ذخیره اتصال ابری</button>
               ${connected ? `
-                <button type="button" class="btn-outline" onclick="runWithBtnLoader(this, 'در حال دریافت...', async () => { await CloudSync.pull(false); renderTeacherView(); })">⬇️ دریافت از شیت</button>
+                <button type="button" class="btn-outline" onclick="runWithBtnLoader(this, 'در حال دریافت...', async () => { await CloudSync.pull(false, true); renderTeacherView(); })">⬇️ دریافت از شیت</button>
                 <button type="button" class="btn-outline" onclick="runWithBtnLoader(this, 'در حال ارسال...', () => CloudSync.pushFull(false))">⬆️ ارسال کامل به شیت</button>
               ` : ''}
             </div>
           </form>
 
           ${CloudSync.lastSyncAt ? `<p class="section-sub" style="margin-top:10px;">🕒 آخرین همگام‌سازی موفق: <strong>${CloudSync.lastSyncAt}</strong></p>` : ''}
+          <div class="alert-box" style="margin-top:12px; margin-bottom:8px; ${window.AKBARI_INFINITE_BANK ? 'background:var(--primary-soft); color:var(--primary);' : 'background:var(--danger-soft); color:var(--danger);'}">
+            <span>${window.AKBARI_INFINITE_BANK ? '♾️' : '⚠️'}</span>
+            <span>${window.AKBARI_INFINITE_BANK
+              ? `بانک بی‌نهایت <strong>پایه ششم</strong> فعال است: ${toFaNum(window.AKBARI_INFINITE_BANK.totalStaticQuestions)} سوال پایه + موتور بی‌نهایت (۵ کتاب)`
+              : 'فایل <code>questions-bank-g6.js</code> (پایه ششم) کنار <code>index.html</code> پیدا نشد!'}</span>
+          </div>
+          <div class="alert-box" style="margin-top:0; margin-bottom:0; ${window.AKBARI_INFINITE_BANK_G4 ? 'background:var(--primary-soft); color:var(--primary);' : 'background:var(--danger-soft); color:var(--danger);'}">
+            <span>${window.AKBARI_INFINITE_BANK_G4 ? '♾️' : '⚠️'}</span>
+            <span>${window.AKBARI_INFINITE_BANK_G4
+              ? `بانک بی‌نهایت <strong>پایه چهارم</strong> فعال است: ${toFaNum(window.AKBARI_INFINITE_BANK_G4.totalStaticQuestions)} سوال پایه + موتور بی‌نهایت (۵ کتاب)`
+              : 'فایل <code>questions-bank-g4.js</code> (پایه چهارم) کنار <code>index.html</code> پیدا نشد!'}</span>
+          </div>
         </div>
 
         <div class="card">
@@ -4950,90 +4581,58 @@
 
 
     /* =====================================================================
-       PHASE 5: PRACTICE SETUP, DETAILED ANSWERS, SELECTIVE RESET,
-       TEACHER CODE EDITING & FIRST-TIME ONBOARDING TOUR
+       PHASE 5: INTERACTIVE SPOTLIGHT TOUR, PRACTICE SETUP, DETAILED ANSWERS,
+       SELECTIVE RESET, TEACHER CODE EDITING & DYNAMIC ASSIGNMENTS
        ===================================================================== */
     const GUIDE_HIDE_PREFIX = 'marefat_hide_guide_';
     const ONBOARDING_SLIDES = [
       {
-        tab: 'home',
-        tabLabel: '🏠 تب خانه',
-        selector: '#topStreakBtn',
-        ico: '🔥',
+        tab: 'home', tabLabel: '🏠 تب خانه', selector: '#topStreakBtn', ico: '🔥',
         title: 'زنجیره تمرین روزانه (آتیش بالای صفحه)',
         desc: 'اگه روی این آرم آتیش (🔥) بزنی، صفحه زنجیره باز می‌شه! هر روز با ۱ تمرین، زنجیره‌ات بیشتر می‌شه و به ازای هر روز، +۱٪ سکه و تجربه اضافه می‌گیری. اونجا می‌تونی یخ محافظ (🧊) بخری تا اگه یک روز یادت رفت، زنجیره‌ات صفر نشه!'
       },
       {
-        tab: 'home',
-        tabLabel: '🏠 تب خانه',
-        selector: '#topCoinsBtn',
-        ico: '🪙',
+        tab: 'home', tabLabel: '🏠 تب خانه', selector: '#topCoinsBtn', ico: '🪙',
         title: 'سکه‌های تو و ورود سریع به فروشگاه',
         desc: 'هر وقت روی سکه‌هات (🪙) بزنی، مستقیم می‌ری توی فروشگاه! با سکه‌هایی که از تمرین و آزمون می‌گیری می‌تونی برای کاراکترت چهره، مو، عینک، لباس، پس‌زمینه انیمیشنی و فونت خاص اسمت بخری.'
       },
       {
-        tab: 'home',
-        tabLabel: '🏠 تب خانه',
-        selector: '[data-tour="home-assignments"]',
-        ico: '📌',
+        tab: 'home', tabLabel: '🏠 تب خانه', selector: '[data-tour="home-assignments"]', ico: '📌',
         title: 'تکالیف معلم (همیشه اول صفحه)',
         desc: 'تکالیفی که معلم برات می‌ذاره اول از همه اینجا نمایش داده می‌شن! روی دکمه «شروع» هر تکلیف بزنی، سوالات همون درس و فصل باز می‌شه و با تحویلش ۴۰ سکه و ۷۰ تجربه جایزه ویژه می‌گیری.'
       },
       {
-        tab: 'home',
-        tabLabel: '🏠 تب خانه',
-        selector: '[data-tour="home-quick-actions"]',
-        ico: '⚡',
+        tab: 'home', tabLabel: '🏠 تب خانه', selector: '[data-tour="home-quick-actions"]', ico: '⚡',
         title: '۴ میانبر سریع یادگیری',
-        desc: 'روی «درس‌نامه جیبی» بزنی نکات و فلش‌کارت میاد؛ روی «شبیه‌ساز امتحان» بزنی امتحان آزمایشی یا کاربرگ PDF می‌سازی؛ روی «دفترچه اشتباهات» بزنی غلط‌هات رو ۲ بار درست جواب می‌دی تا پاک بشن و سکه بگیری!'
+        desc: 'روی «درس‌نامه جیبی» بزنی نکات و فلش‌کارت میاد؛ روی «شبیه‌ساز امتحان» بزنی امتحان آزمایشی بی‌نهایت یا کاربرگ PDF می‌سازی؛ روی «دفترچه اشتباهات» بزنی غلط‌هات رو ۲ بار درست جواب می‌دی تا پاک بشن و سکه بگیری!'
       },
       {
-        tab: 'home',
-        tabLabel: '🏠 تب خانه',
-        selector: '[data-tour="home-books"]',
-        ico: '📚',
-        title: 'کتاب‌های درسی و فصل‌های باز',
-        desc: 'اینجا کتابت رو انتخاب کن! هر فصلی که معلم باز کرده دو دکمه داره: روی «درس‌نامه» بزنی نکات کلیدی دسته‌بندی‌شده و فلش‌کارت ورق‌زدنی میاد؛ روی «تمرین» بزنی می‌تونی سطح دشواری و تعداد سوال رو خودت انتخاب کنی و توضیح گام‌به‌گام بگیری.'
+        tab: 'home', tabLabel: '🏠 تب خانه', selector: '[data-tour="home-books"]', ico: '📚',
+        title: 'کتاب‌های درسی و سوالات بی‌نهایت',
+        desc: 'اینجا کتابت رو انتخاب کن! هر فصلی که معلم باز کرده دو دکمه داره: روی «درس‌نامه» بزنی نکات کلیدی دسته‌بندی‌شده و فلش‌کارت ورق‌زدنی میاد؛ روی «تمرین» بزنی می‌تونی سطح دشواری و تعداد سوال رو خودت انتخاب کنی و هر بار سوالات تازه و بدون تکرار بگیری!'
       },
       {
-        tab: 'exam',
-        tabLabel: '🎯 تب آزمون اصلی',
-        selector: '[data-tour="exam-join-card"]',
-        ico: '🎯',
+        tab: 'exam', tabLabel: '🎯 تب آزمون اصلی', selector: '[data-tour="exam-join-card"]', ico: '🎯',
         title: 'ورود به آزمون اصلی کلاس و اعتراضات',
         desc: 'ببین! الان خود سایت اومد تب «🎯 آزمون اصلی». هر وقت معلم کد ۳ رقمی آزمون رو اعلام کرد، اینجا وارد می‌کنی و آزمون قفل‌شده شروع می‌شه. پایین همین صفحه هم پاسخ معلم به اعتراض‌هات رو می‌بینی.'
       },
       {
-        tab: 'report',
-        tabLabel: '📊 تب کارنامه',
-        selector: '[data-tour="report-list-card"]',
-        ico: '📊',
+        tab: 'report', tabLabel: '📊 تب کارنامه', selector: '[data-tour="report-list-card"]', ico: '📊',
         title: 'کارنامه‌ها، نمودار پیشرفت و جواب جزئی‌تر',
         desc: 'الان رفتیم تب «📊 کارنامه»! بالای صفحه نمودار پیشرفت و گزارش برای پدر و مادرت هست. اینجا روی فلش هر کارنامه بزنی سوالاتت باز می‌شن؛ روی هر سوال بزنی می‌تونی دکمه «🔍 جواب جزئی‌تر» رو بزنی یا «⚠️ اعتراض به نمره» بفرستی.'
       },
       {
-        tab: 'leaderboard',
-        tabLabel: '🏆 تب امتیازات',
-        selector: '[data-tour="leaderboard-card"]',
-        ico: '🏆',
+        tab: 'leaderboard', tabLabel: '🏆 تب امتیازات', selector: '[data-tour="leaderboard-card"]', ico: '🏆',
         title: 'جدول امتیازات و رقابت با هم‌کلاسی‌ها',
         desc: 'الان اومدیم تب «🏆 امتیازات»! رتبه‌بندی کلاس رو بر اساس تجربه، سکه یا زنجیره می‌بینی. اگه روی اسم یا کارت هر هم‌کلاسی بزنی، پروفایل، سپر رنک و بیوگرافیش برات باز می‌شه!'
       },
       {
-        tab: 'profile',
-        subTab: 'shop',
-        tabLabel: '👤 تب پروفایل',
-        selector: '[data-tour="profile-subtabs"]',
-        ico: '🛍️',
+        tab: 'profile', subTab: 'shop', tabLabel: '👤 تب پروفایل', selector: '[data-tour="profile-subtabs"]', ico: '🛍️',
         title: 'پروفایل، فروشگاه کاراکتر و ۷ سپر رنک',
         desc: 'الان اومدیم تب «👤 پروفایل»! روی «🛍️ فروشگاه» بزنی کاراکتر، پس‌زمینه متحرک و فونت اسمت رو می‌خری؛ روی «🛡️ ۷ رنک» بزنی می‌بینی چقدر تجربه تا سپر بعدی مونده!'
       },
       {
-        tab: 'profile',
-        subTab: 'settings',
-        tabLabel: '⚙️ تنظیمات پروفایل',
-        selector: '[data-tour="guide-setting-row"]',
-        ico: '⚙️',
+        tab: 'profile', subTab: 'settings', tabLabel: '⚙️ تنظیمات پروفایل', selector: '[data-tour="guide-setting-row"]', ico: '⚙️',
         title: 'خاموش یا روشن کردن راهنما در تنظیمات',
         desc: 'الان رفتیم بخش «⚙️ تنظیمات»! اگه نخوای این راهنما دوباره موقع ورود باز بشه، یا همین تیک پایین رو بزن یا هر وقت خواستی بیا اینجا و دکمه «راهنمای شروع هنگام ورود» رو خاموش کن. موفق باشی قهرمان! 🌟'
       }
@@ -5047,7 +4646,6 @@
       if (student.hideOnboardingGuide === true) return true;
       return localStorage.getItem(GUIDE_HIDE_PREFIX + student.id) === '1';
     }
-
     function setStudentGuideHidden(student, hide) {
       if (!student) return;
       student.hideOnboardingGuide = !!hide;
@@ -5055,7 +4653,6 @@
       else localStorage.removeItem(GUIDE_HIDE_PREFIX + student.id);
       DataService.save(DB);
     }
-
     function openOnboardingGuide(startAt = 0, fromSettings = false) {
       const student = getCurrentStudent();
       if (!student) return;
@@ -5065,55 +4662,37 @@
       document.getElementById('onboardingOverlay').classList.remove('hidden');
       showOnboardingStep(onboardingStep);
     }
-
     function showOnboardingStep(stepIdx) {
       if (!onboardingActive) return;
       const student = getCurrentStudent();
       if (!student) { closeOnboardingGuide(true); return; }
-
       const slide = ONBOARDING_SLIDES[stepIdx] || ONBOARDING_SLIDES[0];
-
-      // Navigate live app to the slide's tab & subTab so the student sees the real UI!
       activeStage = null;
       editingBio = false;
       if (slide.tab) studentTab = slide.tab;
       if (slide.subTab) profileSubTab = slide.subTab;
       renderStudentView();
-
-      // Scroll target element into view gently before positioning spotlight
       const targetEl = slide.selector ? document.querySelector(slide.selector) : null;
       if (targetEl && !targetEl.closest('.topbar') && !targetEl.closest('.bottom-nav')) {
         try { targetEl.scrollIntoView({ behavior: 'instant', block: 'center' }); } catch (e) { targetEl.scrollIntoView(); }
       } else {
         window.scrollTo({ top: 0, behavior: 'instant' });
       }
-
-      requestAnimationFrame(() => {
-        if (!onboardingActive) return;
-        renderOnboardingOverlay(slide, targetEl);
-      });
+      requestAnimationFrame(() => { if (onboardingActive) renderOnboardingOverlay(slide, targetEl); });
     }
-
     function renderOnboardingOverlay(slide, targetEl) {
       const student = getCurrentStudent();
       const overlay = document.getElementById('onboardingOverlay');
       if (!overlay) return;
-
       const isFirst = onboardingStep <= 0;
       const isLast = onboardingStep >= ONBOARDING_SLIDES.length - 1;
       const isChecked = isStudentGuideHidden(student);
-
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      let spotStyle = '';
-      let spotCls = 'tour-spotlight pulse';
-      let spotRect = null;
-
+      const vw = window.innerWidth, vh = window.innerHeight;
+      let spotStyle = '', spotCls = 'tour-spotlight pulse', spotRect = null;
       if (targetEl) {
         const r = targetEl.getBoundingClientRect();
         if (r.width > 0 && r.height > 0) {
           const pad = 6;
-          // Clamp tall cards so spotlight shows the top/header of the section & leaves room for tooltip
           const clampedTop = Math.max(6, r.top - pad);
           const maxH = Math.min(r.height + pad * 2, Math.max(130, vh * 0.40));
           const clampedHeight = Math.min(maxH, vh - clampedTop - 12);
@@ -5123,9 +4702,7 @@
           spotStyle = `top:${spotRect.top}px; left:${spotRect.left}px; width:${spotRect.width}px; height:${spotRect.height}px;`;
         }
       }
-      if (!spotRect) {
-        spotCls = 'tour-spotlight no-target';
-      }
+      if (!spotRect) spotCls = 'tour-spotlight no-target';
 
       overlay.innerHTML = `
         <div id="tourSpotlight" class="${spotCls}" style="${spotStyle}"></div>
@@ -5140,11 +4717,9 @@
           </div>
           <div class="guide-desc">${escapeHtml(slide.desc)}</div>
           <div class="guide-tap-hint">${isLast ? 'برای پایان راهنما و شروع کار روی صفحه ضربه بزن 🎉' : 'برای رفتن به بخش بعدی، هر جای صفحه ضربه بزن 👆'}</div>
-
           <div class="guide-dots">
             ${ONBOARDING_SLIDES.map((_, i) => `<span class="guide-dot ${i === onboardingStep ? 'active' : ''}"></span>`).join('')}
           </div>
-
           <div class="guide-footer" onclick="event.stopPropagation()">
             <label class="guide-dont-show">
               <input type="checkbox" id="guideDontShowChk" ${isChecked ? 'checked' : ''} onchange="toggleGuideDontShowFromModal(this.checked)" />
@@ -5158,69 +4733,46 @@
           </div>
         </div>
       `;
-
-      // Smartly position tooltip below or above the spotlight so it never hides the target!
       const tip = document.getElementById('tourTooltip');
       if (tip) {
         const tipH = tip.offsetHeight || 260;
         let tipTop;
-        if (!spotRect) {
-          tipTop = Math.max(14, Math.round((vh - tipH) / 2));
-        } else {
+        if (!spotRect) tipTop = Math.max(14, Math.round((vh - tipH) / 2));
+        else {
           const spaceBelow = vh - spotRect.bottom - 14;
           const spaceAbove = spotRect.top - 14;
-          if (spaceBelow >= tipH) {
-            tipTop = spotRect.bottom + 12;
-          } else if (spaceAbove >= tipH) {
-            tipTop = spotRect.top - tipH - 12;
-          } else if (spaceBelow >= spaceAbove) {
-            tipTop = Math.max(10, Math.min(vh - tipH - 10, spotRect.bottom + 10));
-          } else {
-            tipTop = Math.max(10, spotRect.top - tipH - 10);
-          }
+          if (spaceBelow >= tipH) tipTop = spotRect.bottom + 12;
+          else if (spaceAbove >= tipH) tipTop = spotRect.top - tipH - 12;
+          else if (spaceBelow >= spaceAbove) tipTop = Math.max(10, Math.min(vh - tipH - 10, spotRect.bottom + 10));
+          else tipTop = Math.max(10, spotRect.top - tipH - 10);
         }
         tip.style.top = Math.max(10, Math.min(vh - tipH - 10, Math.round(tipTop))) + 'px';
       }
     }
-
     function toggleGuideDontShowFromModal(checked) {
       const student = getCurrentStudent();
       if (!student) return;
       SoundFX.click();
       setStudentGuideHidden(student, checked);
     }
-
     function prevOnboardingGuide() {
       if (!onboardingActive || onboardingStep <= 0) return;
-      SoundFX.whoosh();
-      onboardingStep--;
-      showOnboardingStep(onboardingStep);
+      SoundFX.whoosh(); onboardingStep--; showOnboardingStep(onboardingStep);
     }
-
     function advanceOnboardingGuide() {
       if (!onboardingActive) return;
       SoundFX.whoosh();
-      if (onboardingStep + 1 < ONBOARDING_SLIDES.length) {
-        onboardingStep++;
-        showOnboardingStep(onboardingStep);
-      } else {
-        closeOnboardingGuide();
-      }
+      if (onboardingStep + 1 < ONBOARDING_SLIDES.length) { onboardingStep++; showOnboardingStep(onboardingStep); }
+      else closeOnboardingGuide();
     }
-
     function closeOnboardingGuide(silent = false) {
       if (!silent) SoundFX.click();
       const chk = document.getElementById('guideDontShowChk');
       const student = getCurrentStudent();
-      if (chk && student) {
-        setStudentGuideHidden(student, chk.checked);
-      }
+      if (chk && student) setStudentGuideHidden(student, chk.checked);
       onboardingActive = false;
       const ov = document.getElementById('onboardingOverlay');
-      if (ov) {
-        ov.classList.add('hidden');
-        ov.innerHTML = '';
-      }
+      if (ov) { ov.classList.add('hidden'); ov.innerHTML = ''; }
       if (currentSession?.role === 'student') {
         studentTab = onboardingOpenedFromSettings ? 'profile' : 'home';
         if (onboardingOpenedFromSettings) profileSubTab = 'settings';
@@ -5228,7 +4780,6 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
-
     window.addEventListener('resize', () => {
       if (onboardingActive) {
         const slide = ONBOARDING_SLIDES[onboardingStep];
@@ -5236,63 +4787,59 @@
       }
     });
 
-    /* ===== DETAILED EXPLANATION LOOKUP FOR REPORT CARDS ===== */
+    /* ===== DETAILED EXPLANATION RESOLVER ===== */
     function resolveDetailedExp(detailItem) {
       if (detailItem && detailItem.detailedExp) return detailItem.detailedExp;
       if (detailItem && detailItem.qid) {
         const f = findQuestionById(detailItem.qid);
         if (f && f.q && f.q.detailedExp) return f.q.detailedExp;
       }
-      if (detailItem && detailItem.stem) {
-        for (const subjId of Object.keys(LEARNING_BANK)) {
-          const chMap = LEARNING_BANK[subjId];
-          for (const chKey of Object.keys(chMap)) {
-            const match = (chMap[chKey].questions || []).find(q => q.stem === detailItem.stem);
-            if (match && match.detailedExp) return match.detailedExp;
-          }
-        }
-      }
       return detailItem && detailItem.exp
         ? `توضیح کامل:\n${detailItem.exp}\n\nپاسخ صحیح این سوال «${detailItem.correctAnsText || '—'}» است.`
         : 'توضیح تکمیلی برای این سوال ثبت نشده است.';
     }
 
-    /* ===== PRACTICE SETUP (STUDENT PICKS DIFFICULTY & QUESTION COUNT) ===== */
+    /* ===== PRACTICE SETUP (INFINITE QUESTIONS + DIFFICULTY + COUNT) ===== */
     function openPracticeSetup(subjectId, chapterIdx) {
       SoundFX.whoosh();
-      const content = getChapterContent(subjectId, chapterIdx);
-      if (!(content.questions || []).length) {
+      const chNum = Number(chapterIdx) + 1;
+      const bank = getCurrentInfiniteBank();
+      const baseCnt = bank ? bank.countChapterBase(subjectId, chNum) : 1;
+      if (baseCnt === 0) {
         SoundFX.error();
-        showToast('سوالی برای این فصل ثبت نشده است.');
+        showToast('این بخش درس آزاد است و آزمون ثابت ندارد.');
         return;
       }
       activeStage = {
         mode: 'practice_setup',
         subjectId,
         chapterIdx,
-        diff: 'all',   // 'all' | 'easy' | 'medium' | 'hard'
-        qCount: 5      // 3 | 5 | 8 | 0 (all)
+        diff: 'all',
+        qCount: 10
       };
       renderStudentView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function getPracticeFilteredQuestions(subjectId, chapterIdx, diff = 'all', qCount = 0) {
+    function getPracticeFilteredQuestions(subjectId, chapterIdx, diff = 'all', qCount = 10) {
+      const chNum = Number(chapterIdx) + 1;
+      const targetCnt = qCount && qCount > 0 ? qCount : 15;
+      const bank = getCurrentInfiniteBank();
+      if (bank) {
+        const gen = bank.generateForChapters(subjectId, [chNum], targetCnt, diff || 'all', currentSession?.id || '');
+        if (gen.length) return gen;
+      }
       const content = getChapterContent(subjectId, chapterIdx);
       let pool = (content.questions || []).map(q => ({ ...q, subjectId, chapterIdx }));
       if (diff && diff !== 'all') {
         const exact = pool.filter(q => q.diff === diff);
         if (exact.length > 0) pool = exact;
       }
-      // Shuffle copy
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
       }
-      if (qCount && qCount > 0 && qCount < pool.length) {
-        return pool.slice(0, qCount);
-      }
-      return pool;
+      return qCount && qCount > 0 && qCount < pool.length ? pool.slice(0, qCount) : pool;
     }
 
     /* ===== TEACHER: SELECTIVE DATA RESET MODAL ===== */
@@ -5308,12 +4855,10 @@
           </div>
           <button class="icon-btn" style="width:32px; height:32px;" onclick="closeActionModal()">✕</button>
         </div>
-
         <div style="display:flex; gap:6px; margin-bottom:10px;">
           <button type="button" class="mini-btn" onclick="document.querySelectorAll('#resetCheckList input').forEach(c => c.checked = true)">انتخاب همه</button>
           <button type="button" class="mini-btn" style="background:var(--bg-surface-2); color:var(--text-muted);" onclick="document.querySelectorAll('#resetCheckList input').forEach(c => c.checked = false)">هیچ‌کدام</button>
         </div>
-
         <form id="resetCheckList" onsubmit="confirmSelectiveReset(event)">
           <label class="reset-check-row"><input type="checkbox" id="rstCoins" /><span>🪙 سکه‌های دانش‌آموزان (بازگشت به ۵۰ سکه)</span></label>
           <label class="reset-check-row"><input type="checkbox" id="rstXp" /><span>⭐ تجربه (XP)، سپر رنک و امتیاز دروس</span></label>
@@ -5323,7 +4868,6 @@
           <label class="reset-check-row"><input type="checkbox" id="rstShop" /><span>🎭 کاراکتر، پس‌زمینه‌ها، فونت‌ها و بیوگرافی</span></label>
           <label class="reset-check-row"><input type="checkbox" id="rstAsg" /><span>📝 وضعیت تحویل تکالیف دانش‌آموزان</span></label>
           <label class="reset-check-row"><input type="checkbox" id="rstExams" /><span>🎯 نتایج ثبت‌شده اتاق‌های آزمون و اعتراضات</span></label>
-
           <div style="display:flex; gap:8px; margin-top:14px;">
             <button type="button" class="btn-outline" style="flex:1;" onclick="closeActionModal()">انصراف</button>
             <button type="submit" id="confirmResetBtn" class="btn-primary btn-danger" style="flex:1.4;">🧹 صفر کردن موارد انتخابی</button>
@@ -5346,59 +4890,29 @@
         exams: document.getElementById('rstExams').checked
       };
       if (!Object.values(opts).some(Boolean)) {
-        SoundFX.error();
-        showToast('⚠️ لطفاً حداقل یک مورد را برای صفر کردن انتخاب کنید.');
-        return;
+        SoundFX.error(); showToast('⚠️ لطفاً حداقل یک مورد را برای صفر کردن انتخاب کنید.'); return;
       }
-
       const btn = document.getElementById('confirmResetBtn');
       setBtnLoading(btn, true, 'در حال صفر کردن و همگام‌سازی...');
       await new Promise(r => setTimeout(r, 80));
-
       const teacher = getCurrentTeacher();
-      const myStudents = DB.students.filter(s => s.classId === teacher.id);
-
-      myStudents.forEach(st => {
+      DB.students.filter(s => s.classId === teacher.id).forEach(st => {
         if (opts.coins) st.coins = 50;
-        if (opts.xp) {
-          st.xp = 0;
-          st.subjectXp = { math: 0, farsi: 0, science: 0, hedyeh: 0, social: 0 };
-        }
-        if (opts.streak) {
-          st.streak = 0;
-          st.streakIce = 1;
-          st.streakFrozen = false;
-          st.lastActiveDate = '';
-        }
-        if (opts.reports) {
-          st.reports = [];
-          st.dailyPractice = {};
-          st.dailySim = {};
-        }
-        if (opts.mistakes) {
-          st.mistakes = [];
-          st.mistakesCount = 0;
-        }
+        if (opts.xp) { st.xp = 0; st.subjectXp = { math: 0, farsi: 0, science: 0, hedyeh: 0, social: 0 }; }
+        if (opts.streak) { st.streak = 0; st.streakIce = 1; st.streakFrozen = false; st.lastActiveDate = ''; }
+        if (opts.reports) { st.reports = []; st.dailyPractice = {}; st.dailySim = {}; }
+        if (opts.mistakes) { st.mistakes = []; st.mistakesCount = 0; }
         if (opts.shop) {
-          st.avatarConfig = createBlankAvatarConfig();
-          st.ownedParts = [...DEFAULT_FREE_PARTS];
-          st.bannerTheme = 'default';
-          st.ownedBanners = ['default'];
-          st.nameStyle = 'normal';
-          st.ownedFonts = ['normal'];
-          st.bio = '';
+          st.avatarConfig = createBlankAvatarConfig(); st.ownedParts = [...DEFAULT_FREE_PARTS];
+          st.bannerTheme = 'default'; st.ownedBanners = ['default'];
+          st.nameStyle = 'normal'; st.ownedFonts = ['normal']; st.bio = '';
         }
-        if (opts.asg) {
-          st.completedAssignments = [];
-          st.reviewedLessons = {};
-        }
+        if (opts.asg) { st.completedAssignments = []; st.reviewedLessons = {}; }
       });
-
       if (opts.exams) {
         (teacher.examRooms || []).forEach(rm => { rm.submissions = {}; });
         teacher.appeals = [];
       }
-
       DataService.save(DB);
       if (CloudSync.isConfigured()) await CloudSync.pushNow('auto');
       SoundFX.unlock();
@@ -5407,7 +4921,7 @@
       showToast('✅ موارد انتخاب‌شده برای معلم و دانش‌آموزان صفر و همگام‌سازی شد!');
     }
 
-    /* ===== TEACHER: EDIT OWN PANEL CODE + ADMIN AUDIT TRAIL ===== */
+    /* ===== TEACHER: EDIT OWN PANEL CODE + ADMIN AUDIT LOG ===== */
     function openEditTeacherCodeModal() {
       SoundFX.click();
       const teacher = getCurrentTeacher();
@@ -5442,31 +4956,20 @@
       const teacher = getCurrentTeacher();
       if (!teacher) return;
       const newCode = toEnDigits(document.getElementById('newTeacherOwnCodeInput').value);
-
-      if (!/^\d{4,6}$/.test(newCode)) {
-        SoundFX.error(); showToast('⚠️ کد معلم باید بین ۴ تا ۶ رقم عددی باشد.'); return;
-      }
-      if (newCode === teacher.code) {
-        closeActionModal(); return;
-      }
+      if (!/^\d{4,6}$/.test(newCode)) { SoundFX.error(); showToast('⚠️ کد معلم باید بین ۴ تا ۶ رقم عددی باشد.'); return; }
+      if (newCode === teacher.code) { closeActionModal(); return; }
       const dup = DB.teachers.some(t => t.id !== teacher.id && t.code === newCode) || DB.students.some(s => s.code === newCode);
-      if (dup) {
-        SoundFX.error(); showToast('⚠️ این کد قبلاً در سیستم ثبت شده؛ کد دیگری انتخاب کنید.'); return;
-      }
-
+      if (dup) { SoundFX.error(); showToast('⚠️ این کد قبلاً در سیستم ثبت شده؛ کد دیگری انتخاب کنید.'); return; }
       const btn = document.getElementById('saveTeacherCodeBtn');
       setBtnLoading(btn, true, 'در حال ذخیره کد جدید...');
       await new Promise(r => setTimeout(r, 70));
-
       const oldCode = teacher.code;
       teacher.code = newCode;
       if (!Array.isArray(teacher.codeHistory)) teacher.codeHistory = [];
       teacher.codeHistory.unshift({
-        oldCode,
-        newCode,
+        oldCode, newCode,
         changedAt: getCurrentJalaliDateStr() + ' - ' + new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' })
       });
-
       DataService.save(DB);
       if (CloudSync.isConfigured()) await CloudSync.pushNow('auto');
       SoundFX.unlock();
@@ -5475,7 +4978,6 @@
       showToast(`✅ کد پنل شما به ${newCode} تغییر یافت!`);
     }
 
-    /* ===== DYNAMIC ASSIGNMENT CHAPTERS DROPDOWN ===== */
     function updateAsgChaptersDropdown(subjectId) {
       const sel = document.getElementById('asgChapterInput');
       if (!sel) return;
@@ -5558,7 +5060,7 @@
     }
 
     // --- 2. PRACTICE MODE (IMMEDIATE DETAILED EXPLANATION + ANTI-FARMING) ---
-    function startPracticeSession(subjectId, chapterIdx, assignmentId = null, diff = 'all', qCount = 0) {
+    function startPracticeSession(subjectId, chapterIdx, assignmentId = null, diff = 'all', qCount = 10) {
       const qs = getPracticeFilteredQuestions(subjectId, chapterIdx, diff, qCount);
       if (!qs.length) {
         SoundFX.error();
@@ -5571,7 +5073,6 @@
         subjectId,
         chapterIdx,
         assignmentId,
-        diff,
         questions: qs,
         idx: 0,
         answered: false,
@@ -5716,9 +5217,9 @@
     }
 
     function getSimulatorSelectedQuestions(teacher, subjectId, diff, qCount) {
-      const pool = collectUnlockedQuestions(teacher, subjectId, diff);
-      if (!qCount || qCount <= 0 || qCount >= pool.length) return pool;
-      return pool.slice(0, qCount);
+      const want = qCount && qCount > 0 ? qCount : 15;
+      const pool = collectUnlockedQuestions(teacher, subjectId, diff, want);
+      return pool.slice(0, Math.min(pool.length, want));
     }
 
     function printSimulatorWorksheetPdf() {
@@ -5740,16 +5241,16 @@
         if (q.type === 'mcq') {
           return `
             <div style="margin-bottom:16px; padding:12px 14px; border:1.5px solid #cbd5e1; border-radius:12px; page-break-inside:avoid;">
-              <div style="font-weight:900; margin-bottom:8px;">${toFaNum(idx + 1)}) ${escapeHtml(q.stem)}</div>
+              <div style="font-weight:900; margin-bottom:8px;">${toFaNum(idx + 1)}) ${renderRichHtml(q.stem)}</div>
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:0.86rem;">
-                ${q.options.map((o, oi) => `<div>☐ <strong>${letters[oi] || toFaNum(oi+1)})</strong> ${escapeHtml(o)}</div>`).join('')}
+                ${q.options.map((o, oi) => `<div>☐ <strong>${letters[oi] || toFaNum(oi+1)})</strong> ${renderRichHtml(o)}</div>`).join('')}
               </div>
             </div>
           `;
         }
         return `
           <div style="margin-bottom:16px; padding:12px 14px; border:1.5px solid #cbd5e1; border-radius:12px; page-break-inside:avoid;">
-            <div style="font-weight:900; margin-bottom:12px;">${toFaNum(idx + 1)}) ${escapeHtml(q.stem)}</div>
+            <div style="font-weight:900; margin-bottom:12px;">${toFaNum(idx + 1)}) ${renderRichHtml(q.stem)}</div>
             <div style="border-bottom:1.5px dotted #64748b; height:24px; margin-bottom:10px;"></div>
             <div style="border-bottom:1.5px dotted #64748b; height:20px;"></div>
           </div>
@@ -5786,7 +5287,7 @@
     async function startSimulatorRun(btn = null) {
       const targetBtn = btn || document.getElementById('startSimBtn');
       setBtnLoading(targetBtn, true, 'در حال آماده‌سازی آزمون...');
-      await new Promise(r => setTimeout(r, 110));
+      await new Promise(r => setTimeout(r, 100));
       const teacher = getCurrentTeacher();
       const qs = getSimulatorSelectedQuestions(teacher, activeStage.subjectId, activeStage.diff, activeStage.qCount);
       if (!qs.length && targetBtn) setBtnLoading(targetBtn, false);
@@ -5847,10 +5348,7 @@
 
     async function submitSimulatorExam(btn = null) {
       if (!activeStage || activeStage.mode !== 'sim_run' || activeStage.finished) return;
-      if (btn) {
-        setBtnLoading(btn, true, 'در حال ثبت کارنامه...');
-        await new Promise(r => setTimeout(r, 90));
-      }
+      if (btn) { setBtnLoading(btn, true, 'در حال ثبت کارنامه...'); await new Promise(r => setTimeout(r, 80)); }
       clearInterval(simTimerInterval);
       const st = getCurrentStudent();
       ensureStudentPhase2Fields(st);
@@ -5946,7 +5444,7 @@
       const st = getCurrentStudent();
       ensureStudentPhase2Fields(st);
       let list = st.mistakes.map(m => {
-        const found = findQuestionById(m.qid);
+        const found = findQuestionById(m.qid, m);
         return found ? { ...found.q, subjectId: found.subjectId, chapterIdx: found.chapterIdx, mistakeRef: m } : null;
       }).filter(Boolean);
 
@@ -6098,7 +5596,7 @@
               <div>
                 ${(content.notes || []).map((entry, idx) => {
                   if (typeof entry === 'string') {
-                    return `<div class="note-point"><span class="note-bullet">${toFaNum(idx + 1)}</span><span>${escapeHtml(entry)}</span></div>`;
+                    return `<div class="note-point"><span class="note-bullet">${toFaNum(idx + 1)}</span><span>${renderRichHtml(entry)}</span></div>`;
                   }
                   return `
                     <div class="note-topic-box">
@@ -6106,7 +5604,7 @@
                       ${(entry.items || []).map((pt, pi) => `
                         <div class="note-point" style="margin-bottom:${pi === entry.items.length - 1 ? '0' : '8px'}; background:var(--bg-surface);">
                           <span class="note-bullet">${toFaNum(pi + 1)}</span>
-                          <span>${escapeHtml(pt)}</span>
+                          <span>${renderRichHtml(pt)}</span>
                         </div>
                       `).join('')}
                     </div>
@@ -6150,13 +5648,11 @@
         `;
       }
 
-      // 1.5 PRACTICE SETUP (CHOOSE DIFFICULTY & QUESTION COUNT)
+      // 1.5 PRACTICE SETUP (CHOOSE DIFFICULTY & QUESTION COUNT — INFINITE BANK!)
       if (s.mode === 'practice_setup') {
         const subj = SUBJECTS.find(x => x.id === s.subjectId) || SUBJECTS[0];
         const chTitle = subj.chapters[s.chapterIdx] || 'فصل انتخابی';
-        const avail = getPracticeFilteredQuestions(s.subjectId, s.chapterIdx, s.diff, 0).length;
-        const chosenCnt = Math.min(avail, s.qCount || avail);
-
+        const isInf = !!getCurrentInfiniteBank();
         return `
           <div class="stage-topbar">
             <button class="btn-outline" onclick="exitActiveStage()">→ بازگشت</button>
@@ -6166,7 +5662,7 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <div class="card-title">🎯 تنظیمات تمرین هوشمند</div>
+                <div class="card-title">🎯 تنظیمات تمرین هوشمند ${isInf ? '♾️' : ''}</div>
                 <div class="section-sub">${escapeHtml(chTitle)} • سطح دشواری و تعداد سوالات دلخواهت را انتخاب کن</div>
               </div>
             </div>
@@ -6184,19 +5680,20 @@
             <div class="form-label" style="margin-top:12px;">۲. تعداد سوالات تمرین:</div>
             <div class="q-count-pills">
               ${[
-                { v: 3, lbl: '۳ سوال' },
-                { v: 5, lbl: '۵ سوال' },
-                { v: 8, lbl: '۸ سوال' },
-                { v: 0, lbl: `همه (${toFaNum(avail)} سوال)` }
+                { v: 5,  lbl: '۵ سوال' },
+                { v: 10, lbl: '۱۰ سوال' },
+                { v: 15, lbl: '۱۵ سوال' },
+                { v: 20, lbl: '۲۰ سوال' },
+                { v: 30, lbl: '۳۰ سوال' }
               ].map(opt => `<button type="button" class="pill-tab ${s.qCount === opt.v ? 'active' : ''}" onclick="SoundFX.click(); activeStage.qCount=${opt.v}; renderStudentView();">${opt.lbl}</button>`).join('')}
             </div>
 
             <div class="alert-box" style="background:var(--primary-soft); color:var(--primary);">
-              <span>📘</span>
-              <span>آماده شروع با <strong>${toFaNum(chosenCnt)} سوال</strong> همراه با توضیح گام‌به‌گام و بسیار جزئی برای هر سوال!</span>
+              <span>♾️</span>
+              <span>سوالات تازه و بدون تکرار (${toFaNum(s.qCount)} سوال) همراه با <strong>توضیح گام‌به‌گام و بسیار جزئی</strong> برای هر سوال!</span>
             </div>
 
-            <button class="btn-primary" ${avail === 0 ? 'disabled' : ''} onclick="runWithBtnLoader(this, 'در حال آماده‌سازی تمرین...', () => startPracticeSession('${s.subjectId}', ${s.chapterIdx}, null, '${s.diff}', ${s.qCount}))">🚀 شروع تمرین</button>
+            <button class="btn-primary" onclick="runWithBtnLoader(this, 'در حال ساخت سوالات تازه...', () => startPracticeSession('${s.subjectId}', ${s.chapterIdx}, null, '${s.diff}', ${s.qCount}))">🚀 شروع تمرین</button>
           </div>
         `;
       }
@@ -6247,9 +5744,9 @@
           <div class="q-box">
             <div class="q-meta">
               <span class="badge-tag badge-phase">${diffLabel}</span>
-              <span class="badge-tag badge-lock">${q.type === 'mcq' ? 'چهارگزینه‌ای' : 'تصحیح هوشمند فارسی'}</span>
+              <span class="badge-tag badge-lock">${q.type === 'mcq' ? (q.isTf ? 'صحیح و غلط' : 'چهارگزینه‌ای') : (q.type === 'desc' ? 'تشریحی هوشمند' : 'جای‌خالی / پاسخ کوتاه')}</span>
             </div>
-            <div class="q-stem">${escapeHtml(q.stem)}</div>
+            <div class="q-stem">${renderRichHtml(q.stem)}</div>
 
             ${q.type === 'mcq' ? `
               <div class="mcq-list">
@@ -6262,14 +5759,16 @@
                   return `
                     <button class="mcq-opt ${cls}" ${s.answered ? 'disabled' : ''} onclick="submitPracticeMcq(${oi})">
                       <span class="opt-idx">${toFaNum(oi + 1)}</span>
-                      <span>${escapeHtml(opt)}</span>
+                      <span>${renderRichHtml(opt)}</span>
                     </button>
                   `;
                 }).join('')}
               </div>
             ` : `
               <form onsubmit="submitPracticeText(event)">
-                <input type="text" id="practiceTextInput" class="input-field" placeholder="پاسخ خودت را اینجا بنویس..." value="${escapeHtml(s.typedVal)}" ${s.answered ? 'disabled' : ''} autocomplete="off" />
+                ${q.type === 'desc'
+                  ? `<textarea id="practiceTextInput" class="input-field" rows="3" placeholder="پاسخ تشریحی خودت را به زبان ساده بنویس..." ${s.answered ? 'disabled' : ''}>${escapeHtml(s.typedVal)}</textarea>`
+                  : `<input type="text" id="practiceTextInput" class="input-field" placeholder="پاسخ خودت را اینجا بنویس..." value="${escapeHtml(s.typedVal)}" ${s.answered ? 'disabled' : ''} autocomplete="off" />`}
                 ${!s.answered ? `<button type="submit" class="btn-primary" style="margin-top:10px;">✅ بررسی پاسخ با تصحیح هوشمند</button>` : ''}
               </form>
             `}
@@ -6281,12 +5780,12 @@
                     ? (s.lastResult.typoForgiven ? '✅ آفرین! درست بود (یک غلط املایی کوچک بخشیده شد!)' : '✅ آفرین! کاملاً درست جواب دادی!')
                     : '❌ اشتباه بود — به دفترچه اشتباهات اضافه شد تا شب امتحان مرورش کنی!'}
                 </div>
-                ${!s.lastResult.ok && q.type === 'text' ? `<div style="margin-bottom:4px;">پاسخ درست: <strong>${escapeHtml((q.accepted || [])[0] || '')}</strong></div>` : ''}
-                <div>💡 <strong>پاسخ کوتاه:</strong> ${escapeHtml(q.exp)}</div>
+                ${!s.lastResult.ok && q.type !== 'mcq' ? `<div style="margin-bottom:4px;">پاسخ درست: <strong>${renderRichHtml((q.accepted || [])[0] || '')}</strong></div>` : ''}
+                <div>💡 <strong>پاسخ کوتاه:</strong> ${renderRichHtml(q.exp)}</div>
                 ${q.detailedExp ? `
                   <div class="detailed-exp-box">
                     <div class="detailed-exp-title">📚 آموزش گام‌به‌گام و جزئی‌تر:</div>
-                    <div>${escapeHtml(q.detailedExp)}</div>
+                    <div>${renderRichHtml(q.detailedExp)}</div>
                   </div>
                 ` : ''}
               </div>
@@ -6300,7 +5799,9 @@
 
       // 3. EXAM SIMULATOR SETUP
       if (s.mode === 'sim_setup') {
-        const availableCount = collectUnlockedQuestions(teacher, s.subjectId, s.diff).length;
+        const locksSim = (teacher.chapterLocks && teacher.chapterLocks[s.subjectId]) || [];
+        const openChCount = locksSim.filter(Boolean).length;
+        const availableCount = openChCount > 0 ? (getCurrentInfiniteBank(teacher?.grade) ? 999 : collectUnlockedQuestions(teacher, s.subjectId, s.diff, 20).length) : 0;
         return `
           <div class="stage-topbar">
             <button class="btn-outline" onclick="exitActiveStage()">→ بازگشت</button>
@@ -6342,17 +5843,18 @@
             <div class="form-label" style="margin-top:8px;">۳. انتخاب تعداد سوالات:</div>
             <div class="q-count-pills">
               ${[
-                { v: 3, lbl: '۳ سوال' },
-                { v: 5, lbl: '۵ سوال' },
+                { v: 5,  lbl: '۵ سوال' },
                 { v: 10, lbl: '۱۰ سوال' },
-                { v: 0, lbl: `همه (${toFaNum(availableCount)} سوال)` }
+                { v: 15, lbl: '۱۵ سوال' },
+                { v: 20, lbl: '۲۰ سوال' },
+                { v: 30, lbl: '۳۰ سوال' }
               ].map(opt => `<button type="button" class="pill-tab ${s.qCount === opt.v ? 'active' : ''}" onclick="SoundFX.click(); activeStage.qCount=${opt.v}; renderStudentView();">${opt.lbl}</button>`).join('')}
             </div>
 
             <div class="alert-box" style="background:var(--sky-soft); color:var(--sky);">
-              <span>📋</span>
+              <span>♾️</span>
               <span>
-                سوالات انتخابی: <strong>${toFaNum(Math.min(availableCount, s.qCount || availableCount))} سوال</strong> از ${toFaNum(availableCount)} سوال آماده
+                سوالات انتخابی: <strong>${toFaNum(s.qCount || 10)} سوال تازه و بدون تکرار</strong> از ${toFaNum(openChCount)} فصل باز این درس
                 • پاداش روزانه: بار اول ۱۰۰٪، بار دوم ۵۰٪، بار سوم به بعد ۲۰٪
               </span>
             </div>
@@ -6398,10 +5900,10 @@
               <div class="card-header"><div class="card-title">🔍 مرور پاسخ‌ها و توضیحات کامل</div></div>
               ${r.review.map((item, i) => `
                 <div class="explain-box ${item.ok ? 'ok' : 'bad'}" style="margin-top:0; margin-bottom:10px;">
-                  <div class="explain-title">${item.ok ? '✅' : '❌'} سوال ${toFaNum(i + 1)}: ${escapeHtml(item.q.stem)}</div>
+                  <div class="explain-title">${item.ok ? '✅' : '❌'} سوال ${toFaNum(i + 1)}: ${renderRichHtml(item.q.stem)}</div>
                   <div>پاسخ تو: <strong>${item.q.type === 'mcq' ? (item.userAns !== null ? escapeHtml(item.q.options[item.userAns]) : 'بی‌پاسخ') : escapeHtml(item.userAns || 'بی‌پاسخ')}</strong></div>
                   ${!item.ok ? `<div>پاسخ درست: <strong>${item.q.type === 'mcq' ? escapeHtml(item.q.options[item.q.ans]) : escapeHtml((item.q.accepted || [])[0])}</strong></div>` : ''}
-                  <div style="margin-top:4px;">💡 ${escapeHtml(item.q.exp)}</div>
+                  <div style="margin-top:4px;">💡 ${renderRichHtml(item.q.exp)}</div>
                 </div>
               `).join('')}
             </div>
@@ -6430,20 +5932,20 @@
               <span class="badge-tag badge-lock">سوال ${toFaNum(s.idx + 1)} از ${toFaNum(s.questions.length)}</span>
               <span class="section-sub">پاسخ‌داده‌شده: ${toFaNum(answeredCount)} از ${toFaNum(s.questions.length)}</span>
             </div>
-            <div class="q-stem">${escapeHtml(q.stem)}</div>
+            <div class="q-stem">${renderRichHtml(q.stem)}</div>
 
             ${q.type === 'mcq' ? `
               <div class="mcq-list">
                 ${q.options.map((opt, oi) => `
                   <button class="mcq-opt ${curAns === oi ? 'selected' : ''}" onclick="setSimAnswer(${oi})">
                     <span class="opt-idx">${toFaNum(oi + 1)}</span>
-                    <span>${escapeHtml(opt)}</span>
+                    <span>${renderRichHtml(opt)}</span>
                   </button>
                 `).join('')}
               </div>
-            ` : `
-              <input type="text" class="input-field" placeholder="پاسخ تشریحی یا جای‌خالی را بنویس..." value="${escapeHtml(curAns || '')}" oninput="activeStage.answers[${s.idx}]=this.value" autocomplete="off" />
-            `}
+            ` : (q.type === 'desc'
+              ? `<textarea class="input-field" rows="3" placeholder="پاسخ تشریحی خودت را بنویس..." oninput="activeStage.answers[${s.idx}]=this.value">${escapeHtml(curAns || '')}</textarea>`
+              : `<input type="text" class="input-field" placeholder="پاسخ کوتاه یا عددی را بنویس..." value="${escapeHtml(curAns || '')}" oninput="activeStage.answers[${s.idx}]=this.value" autocomplete="off" />`)}
 
             <div style="display:flex; justify-content:space-between; gap:10px; margin-top:18px; flex-wrap:wrap;">
               <button class="btn-outline" ${s.idx === 0 ? 'disabled' : ''} onclick="SoundFX.click(); activeStage.idx--; renderStudentView();">→ قبلی</button>
@@ -6459,7 +5961,7 @@
       if (s.mode === 'mistakes_list') {
         ensureStudentPhase2Fields(student);
         const items = student.mistakes.map(m => {
-          const found = findQuestionById(m.qid);
+          const found = findQuestionById(m.qid, m);
           return found ? { ...m, q: found.q, subj: SUBJECTS.find(x => x.id === found.subjectId) } : null;
         }).filter(Boolean);
 
@@ -6489,7 +5991,7 @@
                     </span>
                     <span class="section-sub">(${toFaNum(it.consecutiveCorrect || 0)} از ۲ درست)</span>
                   </div>
-                  <h4>${escapeHtml(it.q.stem)}</h4>
+                  <h4>${renderRichHtml(it.q.stem)}</h4>
                 </div>
                 <button class="mini-btn green" onclick="startMistakesDrill('${it.qid}')">مرور</button>
               </div>
@@ -6537,7 +6039,7 @@
               <span class="badge-tag badge-open">${subj.icon} ${subj.name}</span>
               <span class="section-sub">۲ پاسخ درست پشت‌سرهم = تسویه (+۱۰ 🪙)</span>
             </div>
-            <div class="q-stem">${escapeHtml(q.stem)}</div>
+            <div class="q-stem">${renderRichHtml(q.stem)}</div>
 
             ${q.type === 'mcq' ? `
               <div class="mcq-list">
@@ -6550,14 +6052,16 @@
                   return `
                     <button class="mcq-opt ${cls}" ${s.answered ? 'disabled' : ''} onclick="submitMistakeMcq(${oi})">
                       <span class="opt-idx">${toFaNum(oi + 1)}</span>
-                      <span>${escapeHtml(opt)}</span>
+                      <span>${renderRichHtml(opt)}</span>
                     </button>
                   `;
                 }).join('')}
               </div>
             ` : `
               <form onsubmit="submitMistakeText(event)">
-                <input type="text" id="mistakeTextInput" class="input-field" placeholder="پاسخ درست را بنویس..." value="${escapeHtml(s.typedVal)}" ${s.answered ? 'disabled' : ''} autocomplete="off" />
+                ${q.type === 'desc'
+                  ? `<textarea id="mistakeTextInput" class="input-field" rows="3" placeholder="پاسخ تشریحی درست را بنویس..." ${s.answered ? 'disabled' : ''}>${escapeHtml(s.typedVal)}</textarea>`
+                  : `<input type="text" id="mistakeTextInput" class="input-field" placeholder="پاسخ درست را بنویس..." value="${escapeHtml(s.typedVal)}" ${s.answered ? 'disabled' : ''} autocomplete="off" />`}
                 ${!s.answered ? `<button type="submit" class="btn-primary" style="margin-top:10px;">✅ بررسی پاسخ</button>` : ''}
               </form>
             `}
@@ -6569,7 +6073,7 @@
                     ? '🎉 ایول! ۲ بار درست زدی — این سوال تسویه و از دفترچه پاک شد (+۱۰ سکه و +۱۵ XP)!'
                     : (s.lastResult.ok ? '✅ آفرین! ۱ بار درست زدی — یک بار دیگر درست بزنی کامل تسویه می‌شود!' : '❌ اشکال نداره! دوباره توضیحش را بخوان تا یاد بگیری.')}
                 </div>
-                <div>💡 ${escapeHtml(q.exp)}</div>
+                <div>💡 ${renderRichHtml(q.exp)}</div>
               </div>
               <button class="btn-primary" style="margin-top:14px;" onclick="nextMistakeQuestion()">
                 ${s.idx + 1 < s.questions.length ? 'سوال بعدی ←' : '🏁 پایان مرور'}
@@ -6587,13 +6091,91 @@
     const SESSION_KEY = 'marefat_academy_session_v4';
     const THEME_KEY = 'marefat_academy_theme_v4';
 
-    const SUBJECTS = [
-      { id: 'math',    name: 'ریاضی',           icon: '📐', chapters: ['فصل ۱: عدد و الگوهای عددی', 'فصل ۲: کسر', 'فصل ۳: اعداد اعشاری', 'فصل ۴: تقارن و مختصات', 'فصل ۵: اندازه‌گیری', 'فصل ۶: تناسب و درصد', 'فصل ۷: تقریب'] },
-      { id: 'farsi',   name: 'فارسی',           icon: '📖', chapters: ['فصل ۱: آفرینش (ستایش و معرفت آفریدگار)', 'فصل ۲: دانایی و هوشیاری', 'فصل ۳: ایران من', 'فصل ۴: فرهنگ و هنر', 'فصل ۵: ادب و اخلاق', 'فصل ۶: علمی و آموزشی', 'فصل ۷: نیایش و پایداری'] },
-      { id: 'science', name: 'علوم تجربی',      icon: '🔬', chapters: ['فصل ۱: زنگ علوم', 'فصل ۲: سرگذشت دفتر من', 'فصل ۳: کارخانه کاغذسازی', 'فصل ۴: سفر به اعماق زمین', 'فصل ۵: زمین پویا', 'فصل ۶: ورزش و نیرو (۱)', 'فصل ۷: ورزش و نیرو (۲)', 'فصل ۸: طراحی کنیم و بسازیم'] },
-      { id: 'hedyeh',  name: 'هدیه‌های آسمان',   icon: '🌙', chapters: ['درس ۱: مثل فرات و کارون', 'درس ۲: پنجره‌ای به روشنایی', 'درس ۳: هشیار باش!', 'درس ۴: داستان یک پیمان', 'درس ۵: زنگ میناب', 'درس ۶: هفت سین و هفت شین', 'درس ۷: دریای بخشش', 'درس ۸: میهمان مدینه'] },
-      { id: 'social',  name: 'مطالعات اجتماعی', icon: '🌍', chapters: ['فصل ۱: دوستی و تصمیم‌گیری', 'فصل ۲: کشاورزی و انرژی در ایران', 'فصل ۳: علم و فناوری در جهان اسلام', 'فصل ۴: انواع حکومت‌ها و تاریخ معاصر'] }
-    ];
+    const CURRICULUM_BY_GRADE = {
+      'ششم': [
+        { id: 'math',    name: 'ریاضی',           icon: '📐', chapters: [
+          'فصل ۱: عدد و الگوهای عددی', 'فصل ۲: کسر', 'فصل ۳: اعداد اعشاری', 'فصل ۴: تقارن و مختصات',
+          'فصل ۵: اندازه‌گیری', 'فصل ۶: تناسب و درصد', 'فصل ۷: تقریب'
+        ] },
+        { id: 'farsi',   name: 'فارسی',           icon: '📖', chapters: [
+          'درس ۱: معرفت آفریدگار', 'درس ۲: پنجره‌های شناخت', 'درس ۳: هوشیاری', 'درس ۴: داستان من و شما',
+          'درس ۵: هفت خان رستم', 'درس ۶: ای وطن', 'درس ۷: درس آزاد', 'درس ۸: دریاقلی',
+          'درس ۹: رنج‌هایی کشیده‌ام که مپرس', 'درس ۱۰: عطار و جلال‌الدین محمد', 'درس ۱۱: شهدا خورشیدند',
+          'درس ۱۲: دوستی و مشاوره', 'درس ۱۳: درس آزاد', 'درس ۱۴: راز زندگی', 'درس ۱۵: میوه‌ی هنر',
+          'درس ۱۶: آداب مطالعه', 'درس ۱۷: ستاره‌ی روشن'
+        ] },
+        { id: 'science', name: 'علوم تجربی',      icon: '🔬', chapters: [
+          'فصل ۱: زنگ علوم', 'فصل ۲: سرگذشت دفتر من', 'فصل ۳: کارخانه کاغذسازی', 'فصل ۴: سفر به اعماق زمین',
+          'فصل ۵: زمین پویا', 'فصل ۶: ورزش و نیرو (۱)', 'فصل ۷: ورزش و نیرو (۲)', 'فصل ۸: طراحی کنیم و بسازیم',
+          'فصل ۹: سفر انرژی', 'فصل ۱۰: خیلی کوچک، خیلی بزرگ', 'فصل ۱۱: شگفتی‌های برگ', 'فصل ۱۲: جنگل برای کیست؟',
+          'فصل ۱۳: سالم بمانیم', 'فصل ۱۴: از گذشته تا آینده'
+        ] },
+        { id: 'hedyeh',  name: 'هدیه‌های آسمان',   icon: '🌙', chapters: [
+          'درس ۱: یکتا', 'درس ۲: بهترین راهنمایان', 'درس ۳: سرور آزادگان', 'درس ۴: باغ سرّی',
+          'درس ۵: شتربان باایمان', 'درس ۶: مثل فرات و کارون', 'درس ۷: سیمای خوبان', 'درس ۸: دست در دست دوست',
+          'درس ۹: دوران غیبت', 'درس ۱۰: جهان دیگر', 'درس ۱۱: آداب زندگی', 'درس ۱۲: زنگ میناب',
+          'درس ۱۳: سفرهای با برکت', 'درس ۱۴: عید مسلمانان', 'درس ۱۵: راز موفقیت', 'درس ۱۶: حماسه‌آفرینان جاودان',
+          'درس ۱۷: زیارت'
+        ] },
+        { id: 'social',  name: 'مطالعات اجتماعی', icon: '🌍', chapters: [
+          'فصل ۱: دوستان ما', 'فصل ۲: تصمیم‌گیری', 'فصل ۳: کشاورزی در ایران', 'فصل ۴: ایران و منابع انرژی',
+          'فصل ۵: پیشرفت علوم و فنون در دوره‌ی اسلامی', 'فصل ۶: سفری به اصفهان', 'فصل ۷: اوقات فراغت',
+          'فصل ۸: پوشاک ما', 'فصل ۹: دریاهای ایران', 'فصل ۱۰: ایران و همسایگان',
+          'فصل ۱۱: ایستادگی در برابر بیگانگان', 'فصل ۱۲: آزادی خرمشهر'
+        ] }
+      ],
+      'چهارم': [
+        { id: 'math',    name: 'ریاضی',           icon: '📐', chapters: [
+          'فصل ۱: اعداد و الگوها', 'فصل ۲: کسر', 'فصل ۳: ضرب و تقسیم', 'فصل ۴: اندازه‌گیری',
+          'فصل ۵: عدد مخلوط و عدد اعشاری', 'فصل ۶: شکل‌های هندسی', 'فصل ۷: آمار و احتمال'
+        ] },
+        { id: 'farsi',   name: 'فارسی',           icon: '📖', chapters: [
+          'درس ۱: آفریدگار زیبایی', 'درس ۲: کوچ پرستوها', 'درس ۳: راز نشانه‌ها', 'درس ۴: ارزش علم',
+          'درس ۵: رهایی از قفس', 'درس ۶: آرش کمانگیر', 'درس ۷: مهمان شهر ما', 'درس ۸: درس آزاد',
+          'درس ۹: درس آزاد', 'درس ۱۰: باغچه‌ی اطفال', 'درس ۱۱: فرمانده دل‌ها', 'درس ۱۲: اتفاق ساده',
+          'درس ۱۳: لطف حق', 'درس ۱۴: ادب از که آموختی؟', 'درس ۱۵: شیر و موش', 'درس ۱۶: پرسشگری',
+          'درس ۱۷: مدرسه‌ی هوشمند'
+        ] },
+        { id: 'science', name: 'علوم تجربی',      icon: '🔬', chapters: [
+          'درس ۱: زنگ علوم', 'درس ۲: مخلوط‌ها در زندگی', 'درس ۳: انرژی، نیاز هر روز ما', 'درس ۴: انرژی الکتریکی',
+          'درس ۵: گرما و ماده', 'درس ۶: سنگ‌ها', 'درس ۷: آهن‌ربا در زندگی', 'درس ۸: آسمان در شب',
+          'درس ۹: بدن ما (۱)', 'درس ۱۰: بدن ما (۲)', 'درس ۱۱: بی‌مهره‌ها', 'درس ۱۲: گوناگونی گیاهان',
+          'درس ۱۳: زیستگاه'
+        ] },
+        { id: 'hedyeh',  name: 'هدیه‌های آسمان',   icon: '🌙', chapters: [
+          'درس ۱: دانه‌ای که نمی‌خواست بروید', 'درس ۲: کودکی بر آب', 'درس ۳: ما به مسجد می‌رویم', 'درس ۴: یک نماز و ده رکوع',
+          'درس ۵: سخنی که سه بار تکرار شد', 'درس ۶: حرمی با دو گنبد', 'درس ۷: نماز در کوهستان', 'درس ۸: دیدار دوست',
+          'درس ۹: کودک شجاع', 'درس ۱۰: روشن‌ترین شب', 'درس ۱۱: دوست واقعی (داستان ابوذر)', 'درس ۱۲: روزی برای تمام بچه‌ها',
+          'درس ۱۳: خاله نرگس', 'درس ۱۴: اولین بانوی مسلمان', 'درس ۱۵: یک ماجرای زیبا', 'درس ۱۶: اسب طلایی',
+          'درس ۱۷: آقای بهاری، خانم بهاری', 'درس ۱۸: چشمان همیشه باز', 'درس ۱۹: خدا جون از تو ممنونم'
+        ] },
+        { id: 'social',  name: 'مطالعات اجتماعی', icon: '🌍', chapters: [
+          'درس ۱: همسایه‌ی ما', 'درس ۲: اینجا محله‌ی ماست', 'درس ۳: خرید و فروش در محله', 'درس ۴: نقشه‌ی محله‌ی ما',
+          'درس ۵: زندگی در شهر و روستا', 'درس ۶: جهت‌های جغرافیایی', 'درس ۷: جغرافی‌دانان چگونه محیط‌ها را مطالعه می‌کنند؟', 'درس ۸: نخستین روستاها چگونه به وجود آمدند؟',
+          'درس ۹: نخستین شهرها چگونه به وجود آمدند؟', 'درس ۱۰: مورخان چگونه گذشته را مطالعه می‌کنند؟', 'درس ۱۱: سفری به شهر باستانی همدان', 'درس ۱۲: سفری به تخت جمشید (۱)',
+          'درس ۱۳: سفری به تخت جمشید (۲)', 'درس ۱۴: سفری به شهر باستانی کرمانشاه', 'درس ۱۵: کوه‌ها و دشت‌های زیبا', 'درس ۱۶: آب و هوا',
+          'درس ۱۷: نواحی آب و هوایی ایران', 'درس ۱۸: پوشش گیاهی و زندگی جانوری در ایران', 'درس ۱۹: از محیط زیست مراقبت کنیم', 'درس ۲۰: نشانه‌های ملی ما',
+          'درس ۲۱: تقویم', 'درس ۲۲: روزهای مهم'
+        ] }
+      ]
+    };
+
+    function getGradeKey(gradeStr) {
+      return String(gradeStr || '').includes('چهارم') ? 'چهارم' : 'ششم';
+    }
+    function getSubjectsForGrade(gradeStr) {
+      return CURRICULUM_BY_GRADE[getGradeKey(gradeStr)] || CURRICULUM_BY_GRADE['ششم'];
+    }
+    function getCurrentInfiniteBank(gradeOverride = null) {
+      const g = getGradeKey(gradeOverride || (typeof getCurrentTeacher === 'function' && getCurrentTeacher()?.grade) || 'ششم');
+      if (g === 'چهارم' && window.AKBARI_INFINITE_BANK_G4) return window.AKBARI_INFINITE_BANK_G4;
+      return window.AKBARI_INFINITE_BANK || window.AKBARI_INFINITE_BANK_G4 || null;
+    }
+    let SUBJECTS = CURRICULUM_BY_GRADE['ششم'];
+    function syncActiveCurriculum() {
+      const t = typeof getCurrentTeacher === 'function' ? getCurrentTeacher() : null;
+      SUBJECTS = getSubjectsForGrade(t?.grade);
+    }
 
     const CLASS_6_1_STUDENTS = [
       { row: 1,  name: 'کیان اردبیلیان',          code: '1522' },
@@ -6630,9 +6212,46 @@
       { row: 32, name: 'پرهام رضایی',              code: '6419' }
     ];
 
-    function buildDefaultLocks() {
+    const CLASS_4_2_STUDENTS = [
+      { row:  1, name: 'امیر حسین بیات', code: '9024' },
+      { row:  2, name: 'امیر حسین بیاتی', code: '6289' },
+      { row:  3, name: 'طاها اسمعیلی', code: '7863' },
+      { row:  4, name: 'محمد رضا پور بافرانی', code: '9031' },
+      { row:  5, name: 'محمد متین پور طهماسبی', code: '5798' },
+      { row:  6, name: 'رادین راستین فر', code: '1532' },
+      { row:  7, name: 'رادین پور محمد علی', code: '2180' },
+      { row:  8, name: 'بردیا مرادی', code: '8240' },
+      { row:  9, name: 'آرین هاشمی', code: '5124' },
+      { row: 10, name: 'آرین رمضانی', code: '1493' },
+      { row: 11, name: 'هامین کریمی', code: '1353' },
+      { row: 12, name: 'آریا لطفی', code: '5231' },
+      { row: 13, name: 'محمد مهیار رسولی', code: '4372' },
+      { row: 14, name: 'مهدیار صادق', code: '7217' },
+      { row: 15, name: 'ایلیا شیرازی', code: '4330' },
+      { row: 16, name: 'امیرعلی عابدینی', code: '8026' },
+      { row: 17, name: 'امیر ارسلان طارمی', code: '7391' },
+      { row: 18, name: 'جاوید ریسی', code: '4286' },
+      { row: 19, name: 'ارشان شاکری', code: '8776' },
+      { row: 20, name: 'محمد ارمین زوار', code: '6835' },
+      { row: 21, name: 'هیراد رضایی', code: '4432' },
+      { row: 22, name: 'پارسا شوکتی', code: '1194' },
+      { row: 23, name: 'کارن گلی زاده', code: '3669' },
+      { row: 24, name: 'ادرین جواد پور', code: '2468' },
+      { row: 25, name: 'صدرا حمزه', code: '8895' },
+      { row: 26, name: 'محمد صدرا حیدری', code: '6540' },
+      { row: 27, name: 'اراد شاه کرمی', code: '1598' },
+      { row: 28, name: 'محمد امین جلیلی', code: '7946' },
+      { row: 29, name: 'امیر حسین سرشکی', code: '2342' },
+      { row: 30, name: 'امیر مهدی فرهنگی', code: '1501' },
+      { row: 31, name: 'سینا قنبری', code: '6005' },
+      { row: 32, name: 'محمد یاسین حاجیان', code: '5705' },
+      { row: 33, name: 'ارتین غدیر پناه', code: '1734' },
+      { row: 34, name: 'سامیار دستلاف', code: '5740' }
+    ];
+
+    function buildDefaultLocks(gradeStr = 'ششم') {
       const locks = {};
-      SUBJECTS.forEach(s => { locks[s.id] = s.chapters.map((_, idx) => idx < 2); });
+      getSubjectsForGrade(gradeStr).forEach(s => { locks[s.id] = s.chapters.map((_, idx) => idx < 2); });
       return locks;
     }
 
@@ -6677,17 +6296,15 @@
               assignments: [{ id: 'asg_1', title: 'تمرین کسر و عددهای اعشاری', subject: 'math', due: 'چهارشنبه ساعت ۲۰' }]
             },
             {
-              id: 't_demo4', name: 'خانم قاسمی (کلاس آزمایشی)', school: 'دبستان معرفت', grade: 'چهارم', className: '۴/۲', code: '2026',
-              subscriptionTier: 'free', chapterLocks: buildDefaultLocks(),
+              id: 't_demo4', name: 'خانم قاسمی', school: 'دبستان معارف', grade: 'چهارم', className: '۴/۲', code: '2026',
+              subscriptionTier: 'free', chapterLocks: buildDefaultLocks('چهارم'),
               examRooms: [{ code: '420', title: 'آزمون هدیه‌های آسمان کلاس ۴/۲', subject: 'hedyeh', active: true, createdAt: 'امروز' }],
               assignments: []
             }
           ],
           students: [
             ...CLASS_6_1_STUDENTS.map((st, i) => createStudentRecord('s_61_' + st.row, 't_akbari', st.name, st.code, i)),
-            createStudentRecord('s_42_1', 't_demo4', 'آرش محمدی (آزمایشی ۴/۲)', '4101', 0),
-            createStudentRecord('s_42_2', 't_demo4', 'سروش کریمی (آزمایشی ۴/۲)', '4102', 1),
-            createStudentRecord('s_42_3', 't_demo4', 'نیکان احمدی (آزمایشی ۴/۲)', '4103', 2)
+            ...CLASS_4_2_STUDENTS.map((st, i) => createStudentRecord('s_42_' + st.row, 't_demo4', st.name, st.code, i))
           ]
         };
         this.save(initial);
@@ -6725,6 +6342,12 @@
             t.isAdmin = !!t.isAdmin;
           }
           if (!Array.isArray(t.codeHistory)) t.codeHistory = [];
+          const gradeSubjs = getSubjectsForGrade(t.grade);
+          if (!t.chapterLocks || typeof t.chapterLocks !== 'object') t.chapterLocks = buildDefaultLocks(t.grade);
+          gradeSubjs.forEach(s => {
+            if (!Array.isArray(t.chapterLocks[s.id])) t.chapterLocks[s.id] = s.chapters.map((_, i) => i < 2);
+            while (t.chapterLocks[s.id].length < s.chapters.length) t.chapterLocks[s.id].push(false);
+          });
           if (!Array.isArray(t.appeals)) t.appeals = [];
           if (!Array.isArray(t.examRooms)) t.examRooms = [];
           t.examRooms.forEach((r, idx) => {
@@ -6735,7 +6358,21 @@
             if (!Array.isArray(r.customQuestions)) r.customQuestions = [];
           });
         });
-        db.version = 7;
+        // Auto-upgrade legacy 3 demo students of Class 4/2 (4101..4103) to full 34-student roster
+        const t4 = (db.teachers || []).find(t => t.id === 't_demo4');
+        if (t4) {
+          if (t4.name === 'خانم قاسمی (کلاس آزمایشی)') t4.name = 'خانم قاسمی';
+          if (t4.school === 'دبستان معرفت') t4.school = 'دبستان معارف';
+          const cur42 = (db.students || []).filter(s => s.classId === 't_demo4');
+          const demoCodes = new Set(['4101', '4102', '4103']);
+          if (cur42.length === 0 || (cur42.length <= 3 && cur42.every(s => demoCodes.has(String(s.code))))) {
+            db.students = (db.students || []).filter(s => s.classId !== 't_demo4');
+            CLASS_4_2_STUDENTS.forEach((st, i) => {
+              db.students.push(createStudentRecord('s_42_' + st.row, 't_demo4', st.name, st.code, i));
+            });
+          }
+        }
+        db.version = 8;
         return db;
       },
       save(db, syncMode = 'auto') { localStorage.setItem(DB_KEY, JSON.stringify(db)); if (typeof CloudSync !== 'undefined') CloudSync.schedulePush(syncMode); },
@@ -6911,12 +6548,10 @@
       const btn = document.getElementById('studentLoginBtn');
       const rawCode = toEnDigits(document.getElementById('studentCodeInput').value);
       if (!/^\d{4}$/.test(rawCode)) { SoundFX.error(); showAuthAlert('لطفاً یک کد ۴ رقمی معتبر وارد کن.', 'danger'); return; }
-
       setBtnLoading(btn, true, 'در حال ورود به کلاس...');
       try {
         await new Promise(r => setTimeout(r, 80));
         let student = DB.students.find(s => s.code === rawCode);
-        // Only block for cloud pull if code is not yet in local cache (e.g. newly added student)
         if (!student && CloudSync.isConfigured()) {
           setBtnLoading(btn, true, 'در حال بررسی آنلاین...');
           await CloudSync.pull(true, true);
@@ -6936,7 +6571,6 @@
         studentTab = 'home';
         enterApp();
         showToast(`خوش اومدی ${student.name}! 🎉`);
-        // Refresh latest data silently in background without making the student wait!
         if (CloudSync.isConfigured()) CloudSync.pull(true, true);
       } finally {
         if (Date.now() >= lockoutUntil) setBtnLoading(btn, false);
@@ -6971,15 +6605,13 @@
 
     function logout() {
       if (typeof CloudSync !== 'undefined' && CloudSync.pushTimer) {
-        clearTimeout(CloudSync.pushTimer);
-        CloudSync.pushTimer = null;
-        CloudSync.pushNow('auto');
+        clearTimeout(CloudSync.pushTimer); CloudSync.pushTimer = null; CloudSync.pushNow('auto');
       }
+      if (typeof onboardingActive !== 'undefined' && onboardingActive) closeOnboardingGuide(true);
       if (simTimerInterval) { clearInterval(simTimerInterval); simTimerInterval = null; }
       if (streakClockInterval) { clearInterval(streakClockInterval); streakClockInterval = null; }
       if (mainExamTimerInterval) { clearInterval(mainExamTimerInterval); mainExamTimerInterval = null; }
       document.body.classList.remove('exam-locked-ui');
-      if (typeof onboardingActive !== 'undefined' && onboardingActive) closeOnboardingGuide(true);
       activeStage = null;
       SoundFX.whoosh();
       currentSession = null; editingBio = false;
@@ -7000,6 +6632,7 @@
     }
 
     function enterApp() {
+      syncActiveCurriculum();
       document.getElementById('authView').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
       if (typeof CloudSync !== 'undefined') CloudSync.updatePill(CloudSync.status);
@@ -7051,9 +6684,11 @@
       });
       renderStudentView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      CloudSync.smartSync();
     }
 
     function renderStudentView() {
+      syncActiveCurriculum();
       const student = getCurrentStudent();
       const teacher = getCurrentTeacher();
       if (!student || !teacher) { logout(); return; }
@@ -7122,7 +6757,7 @@
           </button>
           <button class="action-tile" onclick="openSimulatorSetup()">
             <div class="action-icon" style="background:var(--primary-soft);">⚡</div>
-            <div><h4>شبیه‌ساز امتحان</h4><p>آسان تا چالشی</p></div>
+            <div><h4>شبیه‌ساز امتحان</h4><p>سوالات بی‌نهایت</p></div>
           </button>
           <button class="action-tile" onclick="openMistakesNotebook()">
             <div class="action-icon" style="background:var(--gold-soft);">📒</div>
@@ -7145,7 +6780,7 @@
                 const chIdx = typeof a.chapterIdx === 'number' ? a.chapterIdx : 0;
                 const chName = subObj.chapters[chIdx] || 'فصل ۱';
                 const diffLbl = a.diff === 'hard' ? 'چالشی' : a.diff === 'medium' ? 'متوسط' : a.diff === 'easy' ? 'آسان' : 'همه سطوح';
-                const cntLbl = a.qCount && a.qCount > 0 ? `${toFaNum(a.qCount)} سوال` : 'همه سوالات';
+                const cntLbl = a.qCount && a.qCount > 0 ? `${toFaNum(a.qCount)} سوال` : '۱۰ سوال';
                 return `
                   <div class="chapter-card" style="margin-bottom:8px;">
                     <div class="chapter-info">
@@ -7154,7 +6789,7 @@
                     </div>
                     ${(student.completedAssignments || []).includes(a.id)
                       ? '<span class="badge-tag badge-open">تحویل شد ✓</span>'
-                      : `<button class="mini-btn green" onclick="runWithBtnLoader(this, 'شروع...', () => startPracticeSession('${a.subject || 'math'}', ${chIdx}, '${a.id}', '${a.diff || 'all'}', ${Number(a.qCount || 0)}))">شروع</button>`}
+                      : `<button class="mini-btn green" onclick="runWithBtnLoader(this, 'شروع...', () => startPracticeSession('${a.subject || 'math'}', ${chIdx}, '${a.id}', '${a.diff || 'all'}', ${Number(a.qCount || 10)}))">شروع</button>`}
                   </div>
                 `;
               }).join('')
@@ -7163,8 +6798,8 @@
 
         <div class="card" data-tour="home-books">
           <div class="card-header">
-            <div class="card-title">📚 کتاب‌های درسی من</div>
-            <span class="badge-tag badge-open">همگام با پنل معلم</span>
+            <div class="card-title">📚 کتاب‌های درسی پایه ${escapeHtml(teacher.grade)}</div>
+            <span class="badge-tag badge-open">${getCurrentInfiniteBank(teacher.grade) ? '♾️ بانک سوالات بی‌نهایت' : 'همگام با پنل معلم'}</span>
           </div>
           <div class="subject-pills" data-scroll-id="home-subjects">
             ${SUBJECTS.map(s => `<button class="pill-tab ${s.id === selectedSubject ? 'active' : ''}" onclick="SoundFX.click(); selectedSubject='${s.id}'; renderStudentView();"><span>${s.icon}</span><span>${s.name}</span></button>`).join('')}
@@ -7172,17 +6807,18 @@
           <div style="display:flex; flex-direction:column; gap:9px;">
             ${subj.chapters.map((title, idx) => {
               const isOpen = locks[idx] === true;
+              const isFreeLesson = title.includes('درس آزاد');
               return `
                 <div class="chapter-card ${isOpen ? '' : 'locked'}">
                   <div class="chapter-info">
                     <h4>${isOpen ? '📖' : '🔒'} ${escapeHtml(title)}</h4>
-                    <span>${isOpen ? 'باز شده توسط معلم • آماده تمرین' : 'قفل توسط معلم'}</span>
+                    <span>${isFreeLesson ? 'درس آزاد (پروژه کلاسی)' : (isOpen ? 'باز شده توسط معلم • سوالات بی‌نهایت' : 'قفل توسط معلم')}</span>
                   </div>
                   <div class="chapter-actions">
-                    ${isOpen
+                    ${isOpen && !isFreeLesson
                       ? `<button class="mini-btn" onclick="runWithBtnLoader(this, 'بارگذاری...', () => openLessonNotes('${subj.id}', ${idx}))">درس‌نامه</button>
                          <button class="mini-btn green" onclick="runWithBtnLoader(this, 'بارگذاری...', () => openPracticeSetup('${subj.id}', ${idx}))">تمرین</button>`
-                      : `<span class="badge-tag badge-lock">قفل</span>`}
+                      : `<span class="badge-tag badge-lock">${isFreeLesson ? 'درس آزاد' : 'قفل'}</span>`}
                   </div>
                 </div>
               `;
@@ -7271,13 +6907,11 @@
       const btn = triggerBtn || document.getElementById('joinMainExamBtn');
       const code = toEnDigits(document.getElementById('examRoomCodeInput').value);
       if (!code) return;
-
       setBtnLoading(btn, true, 'در حال ورود به آزمون...');
       try {
         await new Promise(r => setTimeout(r, 90));
         let teacher = getCurrentTeacher();
         let room = (teacher?.examRooms || []).find(r => r.code === code && r.active);
-        // If room code not found locally, check cloud once
         if (!room && CloudSync.isConfigured()) {
           setBtnLoading(btn, true, 'بررسی آنلاین کد اتاق...');
           await CloudSync.pull(true, true);
@@ -7285,11 +6919,7 @@
           room = (teacher?.examRooms || []).find(r => r.code === code && r.active);
         }
         const student = getCurrentStudent();
-        if (!room) {
-          SoundFX.error();
-          showToast('❌ این کد ۳ رقمی در کلاس شما فعال نیست!');
-          return;
-        }
+        if (!room) { SoundFX.error(); showToast('❌ این کد ۳ رقمی در کلاس شما فعال نیست!'); return; }
         if (room.submissions && room.submissions[student.id]) {
           SoundFX.click();
           const sub = room.submissions[student.id];
@@ -7392,7 +7022,7 @@
                     ${details.length ? details.map((d, qi) => `
                       <div class="report-q-row ${d.ok ? 'q-ok' : 'q-bad'}" onclick="openReportQuestionReview(${realIdx}, ${qi})">
                         <div style="min-width:0; flex:1;">
-                          <div style="font-size:0.84rem; font-weight:900;">${d.ok ? '✅' : '❌'} سوال ${toFaNum(qi + 1)}: ${escapeHtml(d.stem)}</div>
+                          <div style="font-size:0.84rem; font-weight:900;">${d.ok ? '✅' : '❌'} سوال ${toFaNum(qi + 1)}: ${renderRichHtml(d.stem)}</div>
                           <div class="section-sub">پاسخ تو: ${escapeHtml(d.userAnsText || 'بی‌پاسخ')}</div>
                         </div>
                         <span class="mini-btn">مشاهده سوال ❮</span>
@@ -7914,6 +7544,7 @@
     function setTeacherTab(tab) { SoundFX.whoosh(); teacherTab = tab; renderTeacherView(); CloudSync.smartSync(); }
 
     function renderTeacherView() {
+      syncActiveCurriculum();
       const teacher = getCurrentTeacher();
       if (!teacher) { logout(); return; }
 
@@ -8158,7 +7789,7 @@
           </div>
           <form onsubmit="handleAddStudent(event)" style="display:flex; gap:9px; flex-wrap:wrap;">
             <input type="text" id="newStudentName" class="input-field" style="flex:1; min-width:190px;" placeholder="نام و نام خانوادگی دانش‌آموز..." required />
-            <button type="submit" id="addStudentBtn" class="btn-primary btn-teacher" style="width:auto;">افزودن + کد ۴ رقمی</button>
+            <button type="submit" class="btn-primary btn-teacher" style="width:auto;">افزودن + کد ۴ رقمی</button>
           </form>
         </div>
 
@@ -8294,7 +7925,7 @@
 
     function renderTeacherChapters(teacher) {
       const subj = SUBJECTS.find(s => s.id === selectedSubject) || SUBJECTS[0];
-      if (!teacher.chapterLocks) teacher.chapterLocks = buildDefaultLocks();
+      if (!teacher.chapterLocks) teacher.chapterLocks = buildDefaultLocks(teacher.grade);
       const locks = teacher.chapterLocks[subj.id] || [];
 
       return `
@@ -8362,7 +7993,7 @@
             <div class="grid-3">
               <input type="text" inputmode="numeric" maxlength="3" id="roomCodeInput" class="input-field" placeholder="کد ۳ رقمی (مثلاً ۵۲۴)" required />
               <input type="number" min="2" max="60" id="roomDurationInput" class="input-field" value="10" placeholder="مدت زمان (دقیقه)" required />
-              <button type="submit" id="createRoomBtn" class="btn-primary btn-teacher">➕ ایجاد اتاق زنده</button>
+              <button type="submit" class="btn-primary btn-teacher">➕ ایجاد اتاق زنده</button>
             </div>
           </form>
         </div>
@@ -8423,10 +8054,10 @@
                 <option value="hard">🔥 چالشی</option>
               </select>
               <select id="asgCountInput" class="input-field">
-                <option value="3">۳ سوال</option>
-                <option value="5" selected>۵ سوال</option>
-                <option value="8">۸ سوال</option>
-                <option value="0">همه سوالات فصل</option>
+                <option value="5">۵ سوال</option>
+                <option value="10" selected>۱۰ سوال</option>
+                <option value="15">۱۵ سوال</option>
+                <option value="20">۲۰ سوال</option>
               </select>
             </div>
             <button type="submit" class="btn-primary btn-teacher">➕ ارسال تکلیف به کلاس</button>
@@ -8440,7 +8071,7 @@
             const chIdx = typeof a.chapterIdx === 'number' ? a.chapterIdx : 0;
             const chName = subObj.chapters[chIdx] || 'فصل ۱';
             const diffLbl = a.diff === 'hard' ? 'چالشی' : a.diff === 'medium' ? 'متوسط' : a.diff === 'easy' ? 'آسان' : 'همه سطوح';
-            const cntLbl = a.qCount && a.qCount > 0 ? `${toFaNum(a.qCount)} سوال` : 'همه سوالات';
+            const cntLbl = a.qCount && a.qCount > 0 ? `${toFaNum(a.qCount)} سوال` : '۱۰ سوال';
             return `
               <div class="chapter-card" style="margin-bottom:8px;">
                 <div class="chapter-info">
@@ -8493,7 +8124,7 @@
       const subject = document.getElementById('asgSubjectInput').value;
       const chapterIdx = Number(document.getElementById('asgChapterInput')?.value || 0);
       const diff = document.getElementById('asgDiffInput')?.value || 'all';
-      const qCount = Number(document.getElementById('asgCountInput')?.value || 0);
+      const qCount = Number(document.getElementById('asgCountInput')?.value || 10);
       const due = document.getElementById('asgDueInput').value.trim();
       teacher.assignments.unshift({ id: 'asg_' + Date.now(), title, subject, chapterIdx, diff, qCount, due });
       DataService.save(DB); SoundFX.unlock(); renderTeacherView();
