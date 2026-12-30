@@ -6742,6 +6742,460 @@
       font-weight: 900;
     }
 
+
+    /* =====================================================================
+       V13 MODERN FANTASY LOGIN SCREEN (صفحه ورود مدرن، فانتزی و بدون شلوغی)
+       ===================================================================== */
+    html[data-theme="light"] body.auth-mode {
+      background: linear-gradient(155deg, #dff1ff 0%, #eef4ff 45%, #f5ecff 78%, #fff4e6 100%) !important;
+      background-attachment: fixed !important;
+    }
+    html[data-theme="dark"] body.auth-mode {
+      background: radial-gradient(circle at 20% 15%, #1e1b4b 0%, #0f172a 48%, #070b14 100%) !important;
+      background-attachment: fixed !important;
+    }
+
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 84px 16px 36px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    /* Living Fantasy Sky Backdrop (Clouds, Floating Stars, Subtle Magic Stairs) */
+    .auth-fantasy-scene {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .auth-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.55;
+      will-change: transform;
+    }
+    .auth-orb-1 {
+      width: 340px; height: 340px;
+      top: -90px; right: -80px;
+      background: #38bdf8;
+      animation: authOrbFloatA 12s ease-in-out infinite;
+    }
+    .auth-orb-2 {
+      width: 300px; height: 300px;
+      bottom: -85px; left: -75px;
+      background: #c084fc;
+      animation: authOrbFloatB 14s ease-in-out infinite;
+    }
+    .auth-orb-3 {
+      width: 240px; height: 240px;
+      top: 42%; left: 10%;
+      background: #fde047;
+      opacity: 0.34;
+      animation: authOrbFloatA 16s ease-in-out infinite reverse;
+    }
+    [data-theme="dark"] .auth-orb-1 { background: #0284c7; opacity: 0.32; }
+    [data-theme="dark"] .auth-orb-2 { background: #7c3aed; opacity: 0.34; }
+    [data-theme="dark"] .auth-orb-3 { background: #f59e0b; opacity: 0.16; }
+
+    @keyframes authOrbFloatA {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50%      { transform: translate(-22px, 18px) scale(1.07); }
+    }
+    @keyframes authOrbFloatB {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50%      { transform: translate(22px, -18px) scale(1.08); }
+    }
+    @keyframes authStarFloat {
+      0%, 100% { transform: translateY(0) scale(0.92) rotate(0deg); opacity: 0.65; }
+      50%      { transform: translateY(-9px) scale(1.16) rotate(12deg); opacity: 1; }
+    }
+    @keyframes authCloudDrift {
+      0%, 100% { transform: translateX(0); }
+      50%      { transform: translateX(18px); }
+    }
+
+    .auth-fantasy-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .af-star-a { transform-box: fill-box; transform-origin: center; animation: authStarFloat 3.8s ease-in-out infinite; }
+    .af-star-b { transform-box: fill-box; transform-origin: center; animation: authStarFloat 4.6s ease-in-out infinite 0.9s; }
+    .af-star-c { transform-box: fill-box; transform-origin: center; animation: authStarFloat 5.2s ease-in-out infinite 1.7s; }
+    .af-cloud-a { animation: authCloudDrift 11s ease-in-out infinite; }
+    .af-cloud-b { animation: authCloudDrift 14s ease-in-out infinite reverse; }
+    [data-theme="dark"] .af-cloud-shape { fill: rgba(148, 163, 184, 0.08) !important; }
+    [data-theme="dark"] .af-stairs-shape { fill: rgba(129, 140, 248, 0.12) !important; }
+
+    /* Floating Top Controls on Auth Screen */
+    .auth-contact-float {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-bottom: 4px solid #0284c7;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #0369a1;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.16);
+      transition: transform 0.2s var(--spring), background 0.18s, color 0.18s;
+    }
+    .auth-contact-float:hover {
+      background: #0284c7;
+      border-color: #0284c7;
+      border-bottom-color: #0369a1;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+    [data-theme="dark"] .auth-contact-float {
+      background: rgba(22, 27, 34, 0.86);
+      border-color: rgba(56, 189, 248, 0.45);
+      border-bottom-color: #0284c7;
+      color: #7dd3fc;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+    .auth-theme-float {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 30;
+      width: 44px !important;
+      height: 44px !important;
+      border-radius: 50% !important;
+      background: rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.9) !important;
+      border-bottom: 4px solid #b8cfe6 !important;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    }
+    [data-theme="dark"] .auth-theme-float {
+      background: rgba(22, 27, 34, 0.88) !important;
+      border-color: rgba(148, 163, 184, 0.35) !important;
+      border-bottom-color: #090c10 !important;
+    }
+
+    /* Sculpted Modern-Fantasy Login Card */
+    .auth-card {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 420px;
+      margin-top: 38px;
+      border-radius: 34px !important;
+      padding: 66px 24px 24px !important;
+      overflow: visible !important;
+      background: rgba(255, 255, 255, 0.92) !important;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 2.5px solid #ffffff !important;
+      border-bottom: 7px solid #93c5fd !important;
+      box-shadow: 0 26px 60px rgba(14, 165, 233, 0.18), 0 8px 20px rgba(124, 58, 237, 0.08) !important;
+      transition: border-bottom-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .auth-card::before {
+      display: none !important;
+    }
+    .auth-card.is-teacher-role {
+      border-bottom-color: #818cf8 !important;
+      box-shadow: 0 26px 60px rgba(79, 70, 229, 0.20), 0 8px 20px rgba(14, 165, 233, 0.08) !important;
+    }
+    [data-theme="dark"] .auth-card {
+      background: rgba(20, 26, 40, 0.88) !important;
+      border: 2px solid rgba(148, 163, 184, 0.22) !important;
+      border-bottom: 7px solid #0284c7 !important;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.58), 0 0 36px rgba(14, 165, 233, 0.14) !important;
+    }
+    [data-theme="dark"] .auth-card.is-teacher-role {
+      border-bottom-color: #6366f1 !important;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.58), 0 0 36px rgba(99, 102, 241, 0.18) !important;
+    }
+
+    /* Elevated Medallion Logo Crowning the Card */
+    .auth-medallion-wrap {
+      position: absolute;
+      top: -54px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .auth-medallion-ring {
+      width: 108px;
+      height: 108px;
+      border-radius: 32px;
+      padding: 5px;
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 52%, #f472b6 100%);
+      box-shadow: 0 14px 32px rgba(99, 102, 241, 0.30), 0 0 0 6px rgba(255, 255, 255, 0.78);
+      animation: floatSoft 3.8s ease-in-out infinite;
+      position: relative;
+    }
+    [data-theme="dark"] .auth-medallion-ring {
+      box-shadow: 0 14px 34px rgba(56, 189, 248, 0.32), 0 0 0 5px rgba(20, 26, 40, 0.92);
+    }
+    .auth-hero-badge {
+      width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
+      border-radius: 27px !important;
+      padding: 9px !important;
+      background: #ffffff !important;
+      border: none !important;
+      box-shadow: inset 0 -4px 10px rgba(15, 23, 42, 0.08) !important;
+      animation: none !important;
+    }
+    .auth-spark-badge {
+      position: absolute;
+      font-size: 16px;
+      line-height: 1;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.55));
+    }
+    .auth-spark-1 { top: -8px; right: -10px; animation: authStarFloat 2.8s ease-in-out infinite; }
+    .auth-spark-2 { bottom: 4px; left: -12px; font-size: 14px; animation: authStarFloat 3.4s ease-in-out infinite 0.8s; }
+
+    .auth-hero {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .auth-hero h1.brand-fancy {
+      font-size: 1.62rem !important;
+      font-weight: 900 !important;
+      letter-spacing: -0.01em !important;
+      margin: 0 !important;
+      background: linear-gradient(135deg, #0369a1 0%, #4f46e5 60%, #7c3aed 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      line-height: 1.35;
+    }
+    [data-theme="dark"] .auth-hero h1.brand-fancy {
+      background: linear-gradient(135deg, #7dd3fc 0%, #a5b4fc 55%, #f0abfc 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+    }
+
+    /* Modern Fantasy Segmented Role Switcher */
+    .auth-card .role-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 20px;
+      background: #eef4fc;
+      border: 2px solid #d4e4f7;
+      margin-bottom: 20px;
+    }
+    [data-theme="dark"] .auth-card .role-switcher {
+      background: #0f1624;
+      border-color: #263147;
+    }
+    .auth-card .role-btn {
+      border-radius: 15px;
+      padding: 11px 8px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      gap: 7px;
+      color: var(--text-muted);
+      transition: transform 0.18s var(--spring), background 0.2s, box-shadow 0.2s, color 0.18s;
+    }
+    .auth-card .role-btn.active {
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.30) !important;
+    }
+    .auth-card .role-btn.active.teacher-tab {
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.32) !important;
+    }
+
+    /* Sleek Modern Input Fields with Leading Icon Pill */
+    .auth-card .form-group {
+      margin-bottom: 13px;
+    }
+    .auth-input-shell {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .auth-input-lead {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: #e6f2ff;
+      border: 1.5px solid #c7e0fc;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .auth-card.is-teacher-role .auth-input-lead {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+    }
+    [data-theme="dark"] .auth-input-lead {
+      background: #1b2438;
+      border-color: #2d3b59;
+    }
+    .auth-card .input-field {
+      border-radius: 18px !important;
+      padding: 14px 54px 14px 16px !important;
+      background: #f6faff !important;
+      border: 2px solid #d5e5f7 !important;
+      font-size: 1rem !important;
+      font-weight: 800 !important;
+      text-align: center !important;
+      letter-spacing: 0.06em;
+      direction: ltr;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .auth-card .pass-field-wrap .input-field {
+      padding: 14px 54px 14px 52px !important;
+    }
+    .auth-card .input-field:focus {
+      background: #ffffff !important;
+      border-color: #0ea5e9 !important;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.16) !important;
+    }
+    .auth-card.is-teacher-role .input-field:focus {
+      border-color: #6366f1 !important;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.16) !important;
+    }
+    [data-theme="dark"] .auth-card .input-field {
+      background: #0f1624 !important;
+      border-color: #28354e !important;
+      color: #f8fafc !important;
+    }
+    [data-theme="dark"] .auth-card .input-field:focus {
+      background: #131c2e !important;
+    }
+    .auth-card .pass-eye-btn {
+      left: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+    }
+
+    /* Plush Modern Fantasy Submit CTA */
+    .auth-cta-btn {
+      margin-top: 6px;
+      border-radius: 20px !important;
+      padding: 15px 18px !important;
+      font-size: 1.02rem !important;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%) !important;
+      border-bottom: 5px solid #15803d !important;
+      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.28) !important;
+    }
+    .auth-cta-btn.btn-teacher {
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+      border-bottom: 5px solid #3730a3 !important;
+      box-shadow: 0 12px 24px rgba(79, 70, 229, 0.30) !important;
+    }
+
+    /* Clean Minimal Guest Divider + Candy Tactile Pills */
+    .auth-guest-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0 12px;
+      font-size: 0.77rem;
+      font-weight: 900;
+      color: var(--text-muted);
+    }
+    .auth-guest-divider::before,
+    .auth-guest-divider::after {
+      content: '';
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--border-lip), transparent);
+    }
+    .auth-guest-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .auth-card .guest-enter-btn {
+      border-radius: 17px;
+      padding: 11px 8px;
+      font-size: 0.83rem;
+      border-width: 2px;
+      border-bottom-width: 4.5px;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.06);
+    }
+    .auth-card .guest-enter-btn.stu {
+      background: #e8f5ff;
+      border-color: #7dd3fc;
+      border-bottom-color: #0284c7;
+      color: #0369a1;
+    }
+    .auth-card .guest-enter-btn.tea {
+      background: #f2f0ff;
+      border-color: #c4b5fd;
+      border-bottom-color: #7c3aed;
+      color: #6d28d9;
+    }
+    [data-theme="dark"] .auth-card .guest-enter-btn.stu {
+      background: #122336;
+      border-color: #1e4b6e;
+      border-bottom-color: #0284c7;
+      color: #7dd3fc;
+    }
+    [data-theme="dark"] .auth-card .guest-enter-btn.tea {
+      background: #1e1938;
+      border-color: #4c1d95;
+      border-bottom-color: #7c3aed;
+      color: #d8b4fe;
+    }
+
+    @media (max-width: 440px) {
+      .auth-wrapper { padding: 78px 14px 28px; }
+      .auth-card { padding: 62px 18px 20px !important; border-radius: 30px !important; }
+      .auth-medallion-ring { width: 98px; height: 98px; border-radius: 28px; }
+      .auth-medallion-wrap { top: -48px; }
+    }
+
+    /* Mobile OS Dark-Mode Shield for Modern Fantasy Light Auth */
+    @media (prefers-color-scheme: dark) {
+      html[data-theme="light"] body.auth-mode {
+        background: linear-gradient(155deg, #dff1ff 0%, #eef4ff 45%, #f5ecff 78%, #fff4e6 100%) !important;
+      }
+      html[data-theme="light"] .auth-card {
+        background: rgba(255, 255, 255, 0.94) !important;
+        color: #0f172a !important;
+      }
+      html[data-theme="light"] .auth-contact-float,
+      html[data-theme="light"] .auth-theme-float {
+        background: rgba(255, 255, 255, 0.92) !important;
+      }
+    }
+
     /* ===== ANTI-FLICKER OVERRIDE (ZERO TWITCH ON REFRESH / REALTIME / TOGGLES) ===== */
     .card, .student-hero, .tg-profile-card, .bulletin-banner,
     .q-box, .explain-box, .streak-hero, .report-acc-body {
@@ -6754,78 +7208,111 @@
 
   <!-- ================= AUTH VIEW ================= -->
   <section id="authView" class="auth-wrapper">
-    <button type="button" class="auth-contact-float" id="authContactBtn" onclick="openDesignerContactModal()" title="ارتباط مستقیم با طراح سایت در شاد و بله">👨‍💻 ارتباط با طراح سایت</button>
-    <button class="icon-btn auth-theme-float" onclick="toggleTheme()" title="تغییر تم روشن / تاریک" id="authThemeBtn"><span data-ui-ico="moon"></span></button>
+    <!-- Fantasy Ambient Backdrop -->
+    <div class="auth-fantasy-scene" aria-hidden="true">
+      <div class="auth-orb auth-orb-1"></div>
+      <div class="auth-orb auth-orb-2"></div>
+      <div class="auth-orb auth-orb-3"></div>
+      <svg class="auth-fantasy-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <!-- Soft Dreamy Clouds -->
+        <g class="af-cloud-a">
+          <path class="af-cloud-shape" d="M120 190 C120 165 142 148 168 152 C178 128 208 118 232 132 C252 124 280 136 286 158 C306 160 320 176 318 195 C316 212 300 222 280 222 L152 222 C132 222 120 208 120 190 Z" fill="rgba(255,255,255,0.62)"/>
+        </g>
+        <g class="af-cloud-b">
+          <path class="af-cloud-shape" d="M1080 165 C1080 144 1098 130 1120 134 C1130 112 1158 104 1180 118 C1198 110 1222 122 1228 142 C1246 144 1258 158 1256 174 C1254 190 1238 198 1220 198 L1108 198 C1090 198 1080 184 1080 165 Z" fill="rgba(255,255,255,0.58)"/>
+        </g>
+        <!-- Subtle Playful Rising Steps Silhouette (پله پله) -->
+        <g class="af-stairs-shape" fill="rgba(14,165,233,0.08)">
+          <rect x="40" y="790" width="130" height="120" rx="22"/>
+          <rect x="135" y="725" width="130" height="185" rx="22"/>
+          <rect x="230" y="660" width="130" height="250" rx="22"/>
+          <rect x="1260" y="775" width="140" height="135" rx="22"/>
+          <rect x="1170" y="710" width="130" height="200" rx="22"/>
+        </g>
+        <!-- Twinkling Fantasy 4-Point Stars -->
+        <path class="af-star-a" d="M350 220 L355 204 L360 220 L376 225 L360 230 L355 246 L350 230 L334 225 Z" fill="#facc15"/>
+        <path class="af-star-b" d="M1070 300 L1074 287 L1078 300 L1091 304 L1078 308 L1074 321 L1070 308 L1057 304 Z" fill="#a855f7"/>
+        <path class="af-star-c" d="M270 540 L274 528 L278 540 L290 544 L278 548 L274 560 L270 548 L258 544 Z" fill="#38bdf8"/>
+        <path class="af-star-a" d="M1180 560 L1185 546 L1190 560 L1204 565 L1190 570 L1185 584 L1180 570 L1166 565 Z" fill="#fb7185"/>
+        <circle class="af-star-b" cx="460" cy="140" r="6" fill="#38bdf8" opacity="0.55"/>
+        <circle class="af-star-c" cx="980" cy="650" r="7" fill="#facc15" opacity="0.6"/>
+        <circle class="af-star-a" cx="195" cy="390" r="5.5" fill="#f472b6" opacity="0.55"/>
+      </svg>
+    </div>
 
-    <div class="auth-card">
+    <button type="button" class="auth-contact-float" id="authContactBtn" onclick="openDesignerContactModal()" title="ارتباط با طراح سایت">
+      <span data-ui-ico="support" data-ui-size="xs"></span><span>ارتباط با طراح</span>
+    </button>
+    <button class="icon-btn auth-theme-float" onclick="toggleTheme()" title="تغییر تم" id="authThemeBtn"><span data-ui-ico="moon"></span></button>
+
+    <div class="auth-card" id="authCardBox">
+      <!-- Floating Medallion Logo -->
+      <div class="auth-medallion-wrap">
+        <div class="auth-medallion-ring">
+          <div class="auth-hero-badge"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAMAAABrrFhUAAADAFBMVEUAAAAPFijtREPQKirZMzO1HR7lOzq0HiAAAD0uGSgRFyYPFicPFif8trQQFiYAAFW6ISIQFicQFicTFydPGSSPHCFwGiLDHR7sV1b6qqnpQD7wdnXtZ2b1iIdNIy/4lpWvNjoWGhtvKjPYQ0SSMjmJKzLCHiASJScmJibNPkA6IC7DIB7qPkA1NTW4IB77xcT++vrbVVQNFR7sYF6WGh7nLCwAAH/3oJ3319f65+czAACxPEH0gH79wL0JDh48PAB/fwDXQD8MER4AMzNVVQB/AADdZ2bddHQkEiTKDg8LDx4PDyYHDiQIDyMaIS4AMwAAVQAAVVU/AD8qKgBcFh9xFx94MTi8QULeYV//AADpX2H2f4P//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAyBQkWAAABAHRSTlMA/v///////wT/LtCv/08D/2+QFf////////////////8N//////8QCP////8F/////yr///8C////Bf///yUEAv9LBQMC//8O/0Ih0fYmBQMDBAb//////wH//wEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAndqyJwAAHrBJREFUeNrtXYdi20a2JVGJQhAkWECCneqSLckljjfJbrLZ+nrv//8db3oHSNsiKEqcrL2yBNO4Z26bO3fONBqncRqncRqncRqncRqncRqncRqncRpPN1od9YvXNIjMV1f/LP35FY1V2O1FaMS9JHt1EIS9qCmOOFm9JuVP4qY2ou7la5H/0iA+giB5HQgkzdLRfQ3yd5sVI37pnqDV6EkCBzdBICNw9cLlF+Y/WC83FhibdCiAEL9UybH/4/YfnFlseOmgz37Qe4lBn7r3jIl5bonDS28HTAteXizI4owoAIt/Syb7xPLg7+ltyhB4YY4QiN1DJiAYwDWcdfTLm42n8CvHTRkCvReVFXeA38vI15E4/8WnMZR9fD+DAEgIhC9noQsXPcSxdxohkQ+5v8VP7XZ7bHl5QWwhdf3Bi1SBHsjvWqIHCKC443YbAWB5HgHAcV13SBA49lVB2E0EBaAanQkGsGgjBKaeEApSgEBAU+LWsSf7RIth5hP9Bn+VMAXwCoP8ogpER+71oQzc8cVyDDyjBjDOPTkZAAC4pW7wXXacAIRQGZA+v4loCCQKoMhvWbbrjvolNrA6pvQgjOjCFuk9ESZkFjABHmDcLlT5IQDuoGRFsIrjI3ILqyQUFn8JdgfEBayRBYzbC0sbjmADLyYbjAkAbB14BkI/sH/FAXInEKhOoHWMSQF7ZWj4iVQIWFreFMg/tgwj5U4gOf5cqNUisV8GwMEALDwDADYPhMwLZr24d4SpMXVYl3QyWRQkABRlAAxoNow/IkOx493xIfBz2O3FcRTRyWQAXGMA3pcB4NIw0BEqSEdXJpK2PXoKABOrxAWIAERSCfHIMkNl2yOWTOAaZcJGC8BxEIeB6P94Ws0N4iiMH297RHEPjhhqAv4+8wGwDjKxtgGQ8TjK/3AM8odooy/8HfnGHy+T3koOg6QaJI18OpEB4CvipNs9pqwoYXt8nVZLqIuwRGhp0oCPs/HHMgCOa3SbXbD47XS0iChkgsAHjGcyANPvHwoFgExOKI7G/WUNs7/q8LWAZ4GlUD6R5X/4XExKADiikSWi+Hjm2PyR1eAcaMBMCYMT7/4z9Au26zMn+ObIE+GOlhdeChXBaa4sg4rFR0sG4OiXgRlKBeO414URodNgRXHHGAVQdUTKBEU0gT99no4gW5WmgmLjA1zNyHFQll4si/oKAKLgnc4z0/KkJEUJtRaQ3iVrDFhrAIxpXpjqiyGkSyAV6HaT8NfG8+qkauFqR8sQCw0jEbxgiQZ4PgeALoffdTmYUZw8s+zArAG9svYX8sVGqwSJFSGpHqA1Ux1DJ1WvtAEoLnMCJC7ANGA0pArzKyquHl8fkdQCFZgkWBvkn8yAH0B5UJ/VBMuaieJnnSOt2KwF58vrzeZ6uVZRuLFKhghAdhWXdlJFz69ExqM0VYBAUPQzRYDrEgCkRDCuaiZ7VgiQ4PyHDA46bwEVEm3+OrISnFUBQNRc8CTBfH22XJ6tb54lAnDqr2DSJzssh7i22aKATv5a+uG8FAAWBYWHuSpt1twKsueREIC3uEp6urOeswA3RW0g1lJyjWb5J6kOQCCHDN5H9Cx6KDp607fm6D1rgQqAa/HHxkAI0wCfRkHqLzfQiKAZ5Thbsv+NJ1bPAIGwLOZLSr6A22CbbYEQBgHflQG4wWY0A3//Uxsh4F3QB6LVwY3/TXnXbyBke16OVv/rrYEQAOCP+uqnLNpoJ322oH5iyBKiA6uAOU8zKLlX/ASMYGnwkVoQ8N1A+ZDFPZBf3En2R/QRkg+tDhQR1OkPgjkYtPVZUvIcSrAJtgVCIQ1gvnIG5S8UPVFy4u5BEJCs/2a9dKjS49RPcvSTRRv8Pt8WCG1eDaDdtLneSTNhfiJii+/6bWEl5mlrzakv57INTOFW4HpbIFSjINpGbcvlU4yTlA1914hqdweZIP96I69pSfZ7JtsAcAJn2wKhAgDuJmvPPM1XUk+Jiyaw4P67euUX8vQ5Eb8YTz2rfIxVL3huSAN8oVOSlI8LYACGdOGDYgPGsswe419PcmYoT6Edv+bhLWYKAHPL3CCjAGAtDLuoqdpH87NaQ96rV+xw/x84MMoXIN0H2UpeoQDeDADgbMmGxcUwTRY8zzM6S6WZLhYXR6g3c6/xX5qiGXBT97mh0C2X/VUADJmACkBgla+ZhuKCAEosLA1grXafDRW03xHJP0UtnzNry/CmP3rKivDMmAlLedB1xaJRdgJJM5LOWq3qMADY8FjAfrf2dLIdgEIFYF3VHFBdNnC0DcSwxgIBO/WzgSmuoePXCADc+NlWE9AAmJt8yUf04KgvecFVbf3lHRYBljhN20l+ImCz2gtqAOg28OPDA66d8toxFjsiTVWNJIr3qwuhMDuo51+T33McMyRLDYAJcPIT+Buum2kA6GbSbk8kALoMAOwEsj13lPEUYIOa3bSGV8dG23up7WwDoOlgydmQGmVLtASakjeBACgbaDGxhnDf+8qXfG7gJr+Sp3pQeiD/h8HgQ+psB0CBwJfDoO4GobZMEADyDmKHASD0Zu9HARK+u+Ut2kqbA9Jhd9APzC5MBcBTR6oBMJe7KDwE2QTGS9ZVzwAg7iD87V5dYMyNE+XpnlLSEyS4YdM2gb8m2wGw5VRYTpe4tiAN8MV+UmQCtYSBS/G9Jrmc/qWyDc+J9BPk6MB/OwGgFIXPNfHl5+oGgB57AuIA8SeVUWxu3UniKQAEOgDieQkJRQNQH0QTqAsA1um2BlP6Xk2A1flbW6p8smiePnw1DIA4YHjM0EYRMQA6nX1209D9bc8AgOrCzrQJlmP8xNvBCQQG+R29jaKFv9w7H9NvIma+yLNpAASVNj6XSkIophtsIJD1xGwpSiKU0RLpVZjAdprkb8K9rIcydVrUmm5Q8eqOdy4Zt1fkDv0JzB4d8MvmAY44QelT6EPawZoQt+B0+Qbl3/9d7/erfeXBfc+EAIzO/SoFkGxg6VkLCwkkjVTeHAv0J+AzUhsFbULtxayTqJeEcGT7CgJDJLmDpkRAQHKCZOqcEhU4nzjFwjEM3/UvGJdEsDTIj9MtcTksEpNEvTDbXxrEAHCcPLfR23hSHPT7gvz0hZHw+Ktz/mNrPDUBAHXAT0E2GQT9gW2SHzVTSscrOTFFnCjtGvuJggAAe0oAECFgh5/NMwefddbz+fwc2LG3WJgfAcsp3/cvAAq27Zh1hPtA+VAuWgi3akgDIADFlL0eR8CzbTs9P196JfI71CJsZzbO7bKHbDxKfihaQCL4pv3zcLGl0NCWAJANAeZtTvWw7XyxKJe/eiD53abkApAP3P9ueUcEYFrY6tRakztvq/BgoL6ZTYX8VdAgBaAWQI/W9VTqHZYRdVp7CYMAgPcz5yuHNS2mG7tKfuVndkG1xSYGwC0Ay2fqm3tzeZn9E+tieloAAuCfQBTfrsN2qYWj/xMktsuH42z4M74rbh/RmnAsS7mCGVGEM4Ju+IenXw0HsOS1mG4FwHbtrQih/1y7EgAOHIyRXAHoZogc+dWuJdSr/1SLBPLRA9+2i9nWGfddm863g+fcNNUOmNZ0CwJ2PrOQ/C7sohlW9AqaqCqbT3X4mpVEh6PU3hAbsJnctmS9cGL9yqllAFQ951gIM6twsPxCCIj198vK2kt7V0+hBCwO9m/BGxcFfv3iv2zFih0q15apJQNOaykCU2BqZFD5+yUK0KmiqgRu8imcId0WgpI5sw18rdF9e2R0YtBZ7aICIPsfgmdLfprPcia/7AHjrV1L6oGNp0AgpjYAXtiBKvCn7x8e7h+Ncrl+c+D62+RPoUiDUamyUGyB+L7UQZGVdy2Qpi2Fq/IJEGDJcICmzPkFovDw+U+OUX7wrv3RNgRwGSUAwvn+NjMBj4wGTXOXoCR/sD5znDtYiR/2JQSezgaAChCl/et4NnJML4ycFcAhrXB/Ni2C9UdAulKwyH6LKH+sTqeZqlLoqxSV5t0320DTZWb7uLHN8vexYCVi3TowH2ROHSFggiulvk9IgQ19sqxro/kfSq125DNLYKdRQ0NbWeuLksFmH76Q8LZ5rk4YLlwP4NSRzE/xbo+30K/R4lYfmzjaWSSfm9LvkOH3y44LGKkqvTtPbqhhdgMe//rGOvovDV0sGhmbjTz9NF0LXIxUPt0ADG7p09NZgRpCXK7UAfSEvqsILQxOOqpasxAABfnzRUGrtUMVuFALolmv+2UqgDy3q+k3VVjW9Nwn37guZsU0f3x8zKcFXA26ivzwUfSBAgD8y9FIoJ3V/XkmUlVOpovxuOAntD0hd4iZCkSaXLvtKgs9YoNbPF8ps4SUvbHQ9E0RcJ3HYjZbLGaz4hGu6t+6+k7Y0B8RX6BgMOhXxDNeEzxH588QVWM+ASmEx7Zs5OwJqow64eGO+XLn10hAoExfxfftEx8OTSF1HOzVcFo/1NKV/kD+yNHowqf7zUyGVskaZY77kjEAAlelz/NnuoDKvoGggDvcoail4osr+1v4mylVkDTFWZ3fN5816A8ZCoPBUJYeKmqr7I0c0rXQbt/PVJq+oUTSBr3m128mCiF3YJp+fV6HTAegfkPl90eiU9PXMEGgZXJlB0VYDoT69tqGxj1PK6KgZc3lt+aDWGU18U2vHQz8W+GZt7e+aNXdRhI1dx06An+MuAfEXK1qf60tltGY1hBfskqSq29AoBkMB9BU4XBlc40SSbG5dStWDV9k1dsZAe28WCZzlRp4yhx+IJGa/hvYWPYdiSBfylPUUhaeATDb4bCvWGucqadqwHNgqJr9e/B5rUYsPqaoz/qH6+XZvPTQZCI2rmmNS/iQhVZKh/9gxlKoL2WqalUtvTlJfEWFgqvJOzmTuTnbWNZmORc3SLFAbGsxNuvjOe1cNHfXypsppJTcIhEk+nI/sNoiWrLTIr3Zw8hfRWpr4Lmwjz6DKd2d5RhLITJTo8EBGNlKEWw9WD+Pv5qtrspx9bhRhRVIsa7OhM12Plu8R557QDvlCsY9NwqaJmo1TlRYtE1ktWaGpoSIDc00+rrWslW3BAKxCNkphyBO1LXM3Mth8yWetCHuNXs/Hs9IN5Y9MNIuR7x5GR6xm1SztFH9SWhSkCVff8XRylCEjQyn2EIdqkhEiVMOL8YLckjKRi98bhXthcc4VogMV4a+FRoEjER9npCeCk0V37qT3kH4CXX4KC49w/euy5+LMLeQlsrNLXjI1KNm20eGPWXkkx6T4W+lWZCjoPnsEuw7kBuswyc5hE8S6zBMwCAbFC2j00SvmqHGjUz4qxIAwAPyM0IpyigdSY/f9g1eUAAAti+bW9VTvvIQeJ4hFt/cVCbtP1ZsRor/jvpvhnp3uIfd9g/Gs0KZGYA7a3y/8EoBGEgMn4kI5BMUjDvf8ncMANg4cJ/JoczENHfFfIAFYkhufQEAEaL6SvZ92qRTkkrw22dCrT2engoJ6IRObF4+kaPAf3MALK/s9IYKgJzOR0/MXNwR/X8obdiLJhD2qCg0CqQ6vey/46MHqDesJA+IBH4mHYBZCQDK4iPeF3VxGEfdjAvekiNjLOcyge0galGxFfDDCFfafL9sUywWDthM1TsLrM/5RwMA5G/BDXQwUIvd0/WYJL1EyRijXvIPfPWdhSx00tNuCase+aRuwkvgA7DMhN/w+yVrgZ50c4dCUHX/8P3UCEAU4XsuiSMBE/JU9ESZOkd/wGkQ8DiQZ1emm8nkJlxcYgEra7FaBBbcvlg/kGtiIllprmXCs88PD5B+AbaeSQCsMC8bYiokehk+kSfITCvWuHTN1FE2dvvDwYBKa6wJsXqAcn/ZGp3hnqmnjB6mHwEkvgqAFvsQFfxeTMCQMSKmJAQKeZtOw1AVOwPub/PDXF1BQIW9Wq24DBJNn7YS+IRPpvv+xeCAN9h0viPGj6gRQeS9JIYfaaV9qd1eWhiTjX7SEg3TbrzV9ZfKs8aYfAa4gIthbQAY+/bVJLGFU7iwBIEfrOlikYsLY1M1BQeYqISnkJIPYYIaZS0g20BtSiH4HKz2McsaZFoOsApsf7KEhXHFLaVlZKXeYiECIK8G8W9oddI41AiVoN4Vj4uN26wM4AbNyuaXUrJSpgGwX8eXW+wbwvmCilXsfkek7PRntG4w93I6/3CHe1hZVguzssPWd56Bogi7+ku1RBHXd89jFkqbutJWHw9psykHYLCl/ljqBFAuJAOAcq9/7VYV6Pa9NKLXzzW+w8FPpL9IOAM7XxhrAEDOJtEsonJqGrBAJIkgI11olZJg9eoBoBux472X6l5PUrowFmiL0PLobrnehayUFYT4UcOKSnXddKXECOIVs4J3GtsacOAiw9pc0HNHgaCUdQSd6mWJYNUmVP13WXTJP9uSu7BS8TCarx2nzgm/zNluZKUiUV/SlbeiVWuqGQG6lkuUtW2AKAg83G/a1+Z4Olv8mOsInO0AgJBtzM9IyfH6jGMQXdWNAJ4RvBpvCQvjEWql8C9EA1gzqtZ8gffA57uSlbpqN8JcChrrZv1knS3Z8f1WsoFm4I/cNJUXxgIDlzeZ3S9UZpKgCgAlmzpTKmhpcCiyTmIF9DrBrrAwhnvO5X5+dv/jbmSlmKgvUJkJPGtagFSRcFV6DKG63ECGb2YlkaCnNeKZhszFuYDVD2eHQJhqB/OXlAUqt8b3U4/vxNS4YKa8H5mSglTuJy9llj7YCnCz1QY8rSHtHFP1IRacfMr0JGjWecFLDHsj2JqQjktNAYKbmxtWGlrLTJVwI229laxU5alju0htRALILz4eNJs13uyFejOxAeBmlYaWpAbr8yWNVMvzuTrFQIipQtN3VkraPlSeQr00chmdZ1w1JgMrIRduCS14cLb/UxHk+jxQpritstTNS9MA0ZtuzHce2izlqoegkW3QhHoDXjM43+BzqPI7Kvyln+BWYLDNCahpAL7qSL/21WFPxbUqAHO6oe7Oi6KSpG0GtwGCbYFQTQMwDZRhI53TN2R1pQBduD7tSAshQil+B7OU4v6naSVR41hNBs92ICxeI7LnhfHBmi8/b0XcAPjdFGtUyoX1rHy8qOYpHO+SDdtKGoDUq8hND14MZYKifa+GQ5Z6CzsDMN/NZ+N2ybWUUrXjkwpAUJIH+SoAXgm7eT1Loizq0SSYNrB3ufwebvdqT7dSFeYLFQBTJqAyNs+tilVjUMsVFhnxs5HYv87ln+0oP0jkPRWApbE5QE4EN6WFE5/z0+zXCeBLygQu0FggoEIt7+P8bgeaykID4Hy7BhhAAgsj8EkTvn1SRzLYEvhvQ7bauYPyG+9mL9v4mm8rDKbK2RyTDYwhN7CVsh3EuJYg2GOaFitMlTvKb2k1ESYcpLEjW6UaAJoNTKafH6A1wV10YzPm3tZDK1kBSJKuN7t5+ES2sx2AwJIJ2Eir9KC6doZvfJxAAOq88TKKSXtALHIVwxtJFapSdnrSNjjGGxmAO5XBynB9T+k9NwyAenJBWn3KhImBh56Ujn8bdQj58EhCf6g7sGALAd3EwNSofAp6zLO8mgHIIpkKC/bETRb3P8kGcIe2dViLjFgUuoOElZNgG1OjAYC5Kj5hNOQA1LFPlmFX+51IVWq9H3/K9btXhrqTw7PraQB4u1BVCm5QetCvKxMiVUFhgwwz0N15E9N5H/naAYVmcjcAAqMNTJQH6wWgEUpdToimT72QF8YwX85jK4kajVydOmEvWQ9otuK7tQJwJW4OwcNBH3M1A0DbekElF6eSCHnebk7A+Jx/kJuvGVUpMOiZStat2u9Se215i3TpWUYbUPYFTGSdnsgM/Jf65L8S3fdH29NcwKCaj1i+yW7iTS2NzVOna10LABCqP0zX6taZCUppoJmq1FPZequpOiFX5QxxdRJKS8xDqrvBlPxIYjuEFvCh7qogb3SkLJyOpza6B1UKILG1BnDbVKe081AuJXxM30B7h13AoM6tAbkrBEqeY2WUbeCiL06cwXkFAj7ObFbCw+fzfVYjWytuyR/WWxQUAEBUpe8dDQFbmDtGs0tZDInuzjkLaz7OS6jdYLcsOt4bDEvZSn1+wra+TXIBgOnUQFJpUxfeX+qGS4BI1/0+JCsF8s9KyUoJGY9fwmaIf1773pAIgD01UZXCeyu2cJUSvYA8h2OrgqoxTdO0mq10UHsQkKlKRaZOOSvega7Ttv9nsQvRYxUA/QO0lItUpTN1YknHp+fsSFbqfIn8Ev8fto9mjYmwEgYRVenC+eqRF2VkpbZA68i/A3kaLU70iDYP2F2OlwcAILjYkaq0ZJJFLkPpt/LBACB0rb4b1J8FCFSl9k5UpRJXqUZBK3NV2jsPmays5t5xSlXqIqrSrQikLqJi1cnpHI3Wajuj5ab4ReP/qjUPFq7vGrqcqlTQdqbI9A+QwMvZcVYryUyRFSwsTGspK0CdjXKsJNh3MVUpknxTGKcZieXvptq+W4XAFFOCUlZDsY+KduzU7QWbLqEqBfKP/vx9uVgDdxcEwCpqUIHA/3K6VpUAq/bTI52IEU6ldg5TgV+Kzw/3j04ZB+cOXKVQrEGzAoHN1BFUytUp5+q0gZ5IVZo/2s5m8fDw/Z9K7HqAkdruAPrwE7dx+yJKPPC/236z/hYx1QYwVSmcmb8CExiVRKsAIZVulf8DoeqEt9+VjbdkfSRcbZIc4lL3WOCdIz76zxdmt4Z2+SqYiO3RhpCV9jGmZq5Sxv7oY7rWfq3HZsqWA0gFXDFKWY6arGBXRShNdS8xgitK8R6S4cgnVKVm7ktEV85LJdHqIADQXKg5GMnaXTjKG5OpgnS1MGbkG/uCq8qF7Uxn75Fe81JyX+Rl9VONsNIX7rU5iAOQVICSL5ZwC/NcBegKfHs7L6aPv5B8fjP9EZK1IsLCUaCxHhrIH6GDkE4kHOoUKe8RIwgoELylDJu8QDwgBIU2pCpFY7GYTeFdP29lUlPGemjk/xxJvJ6HO0UrnBTh8wTLN6nIrCwVyJG1IKmczeMUjEdU1Hrrvn2baudjAAQjCQLIbDkayWyt0QHlFygUgg9u2XwNdaJOoCvCk2n6FmEQmKhKB77/dkSfvL31VbbWeNU44BBpXYbYODUQtGnFOQzUFD6A/KVHjSHx4wCNoUrWKiwBw/ggobDzL7FAsTwaSaTawFZdk1hDF/EQQ88OhQdQ3I4Elx6FuzN1cgOID+ULRAoFYLO3b5kKADhErlaRfhNyMV8ganoY6GWyVtiA8gV0rbhjC63ODxQMV5FsszR8DeSzY135WBGkIcZDISHGDTjbWT01IwgPlQxoPJ1GduHERGlqICGOUWGzFUqHzpU98uVms4HnUJ7wCoZvHN0dLTXcqtldeZnRbK7RyWKRrnWpHhuNVodHYIvN9i5JzNhCRByFykIz+EGja722pgtMO+QND7kSVF1hdwcSVjjexRXsMg31FMK1VRBKlcmAzj8/N2T3D1QLMUPQKxdfer8Sfqqou1K7T5rLO0FaStfaHv9I9199iXv9sKMDaafiXbhaERGMkaxVpWq8ucvH48K7E06InnkF70hNa+0N2yErRNRbnOSmV0H6mCXwbjk06HMdzameWVMurT3CdK35IteOTCaN5zEoxUjGOFhL9qrod9+srhr6cyy//gFKSw9gpOhQxFI4NuS4nGaq03guo4KEtezBVtkCYylwBRBplzJPS//5AbCjlpQggsgSRa5BoevqQqFrre+s1FOGilUJBFD6n0E2gb/WaXls178IRLpWdFhucOCK2NekC5hJTrpyHn/9DrFk/VbKgxyx5WpAGjI83H/j8qJw/NzF7nLGr1U3ihNtwn5mgTGU1ld9RNfqOSnkJQlUulZ7WOup8W/bQAmlhCmCvMiXV29WGaRrFK6fx10+bOe5ORzha8v8W74FBOlagfQXfr95JBYgMcJ3EDMxSRUiw9q2I9pAs+/D+qJ9K9O1okV0U7mL7BmPRCW9MxL899CKKmPlDYGudVhF1xo1jnJkgubTZLDL7TnTBZ0vr5V7TI4nBJRdE7haIeL+35BvQt9HV3ahKifk6pvodK1HlAOooEiRsMV2mtQLTFgZBC6MPZWuNTpa+c2KEjOyzo5cPjqDdK1jfDJToGvtZS9GeMIZGglRXSgfBVbOTybbtA09fjnTH8aEFhIW2Xm/JwuYa7AwXljSwvgIEqAvGJSX6juo+CIRBmcr5bdQpIc4HrHnEdF43oE7AjH3jQJdq8fOIx2Ub3w/zq8nUiImjBqvI2iAgTTmBWnAqhcLV0VkvVipj8+Np5GOqQ7ypTEhJH7gSqVrhfLTYvC7FyRxR5rMluwd8D0mWhkgarz8we/V6Y8u0D0mnDGm2W28hpEJ3QdIfL4wXr1IeaOuYhoCXeuA32NyFGWAryueqI0ub0r2XaPWywwB2R/V77wzA5A1Xs0IjfczNF7R0PsqolclP0iHlK337j82XtvI+OUiwjVwr2eg62WSbq/XS8LG6xytxmmgO+Y6JxxO4zRO4zRO4zRO4zRO4zRO4zROo3z8P4MvYvJvMlc8AAAAAElFTkSuQmCC" alt="پله پله" class="pelle-logo-img" /></div>
+          <span class="auth-spark-badge auth-spark-1">✨</span>
+          <span class="auth-spark-badge auth-spark-2">⭐</span>
+        </div>
+      </div>
+
       <div class="auth-hero">
-        <div class="auth-hero-badge"><img src="data:image/png;base64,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" alt="لوگوی پله پله" class="pelle-logo-img" /></div>
         <h1 class="brand-fancy">پله پله</h1>
-        <p>پلتفرم هوشمند آموزش، تمرین و آزمون آنلاین ابتدایی</p>
       </div>
 
       <div class="role-switcher">
-        <button class="role-btn active" id="tabRoleStudent" onclick="SoundFX.whoosh(); switchAuthRole('student')"><span data-ui-ico="student"></span><span>ورود دانش‌آموز</span></button>
-        <button class="role-btn teacher-tab" id="tabRoleTeacher" onclick="SoundFX.whoosh(); switchAuthRole('teacher')"><span data-ui-ico="teacher"></span><span>پنل معلم</span></button>
+        <button class="role-btn active" id="tabRoleStudent" onclick="SoundFX.whoosh(); switchAuthRole('student')"><span data-ui-ico="student"></span><span>دانش‌آموز</span></button>
+        <button class="role-btn teacher-tab" id="tabRoleTeacher" onclick="SoundFX.whoosh(); switchAuthRole('teacher')"><span data-ui-ico="teacher"></span><span>معلم</span></button>
       </div>
 
       <div id="authAlert" class="hidden"></div>
 
-      <!-- Student Login (Username & Password) -->
+      <!-- Student Login -->
       <form id="studentLoginForm" onsubmit="handleStudentLogin(event)">
         <div class="form-group">
-          <label class="form-label" for="studentUsernameInput">نام کاربری:</label>
-          <input type="text" maxlength="24" id="studentUsernameInput" class="input-field auth-user-input" placeholder="نام کاربری یا کد ۴ رقمی فعلی" autocomplete="username" required />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="studentPasswordInput">رمز عبور:</label>
-          <div class="pass-field-wrap">
-            <input type="password" maxlength="24" id="studentPasswordInput" class="input-field teacher-pass-input" placeholder="••••" autocomplete="current-password" required />
-            <button type="button" id="studentPassEyeBtn" class="pass-eye-btn" onclick="togglePassVisibility('studentPasswordInput', 'studentPassEyeBtn')" title="نمایش / مخفی کردن رمز عبور" aria-label="نمایش یا مخفی کردن رمز عبور"><span data-ui-ico="eye"></span></button>
+          <div class="auth-input-shell">
+            <span class="auth-input-lead"><span data-ui-ico="user" data-ui-size="xs"></span></span>
+            <input type="text" maxlength="24" id="studentUsernameInput" class="input-field auth-user-input" placeholder="نام کاربری" aria-label="نام کاربری" autocomplete="username" required />
           </div>
         </div>
-        <button type="submit" class="btn-primary" id="studentLoginBtn"><span data-ui-ico="login"></span><span>ورود به کلاس من</span></button>
-        <div class="auth-hint-strip">
-          💡 اگر هنوز نام کاربری و رمزت را عوض نکرده‌ای، هر دو فعلاً همان <strong>کد ۴ رقمی ورود قبلی</strong> توست. بعد از ورود می‌توانی در پروفایل تغییرشان بدهی.
+        <div class="form-group">
+          <div class="pass-field-wrap auth-input-shell">
+            <span class="auth-input-lead"><span data-ui-ico="key" data-ui-size="xs"></span></span>
+            <input type="password" maxlength="24" id="studentPasswordInput" class="input-field teacher-pass-input" placeholder="رمز عبور" aria-label="رمز عبور" autocomplete="current-password" required />
+            <button type="button" id="studentPassEyeBtn" class="pass-eye-btn" onclick="togglePassVisibility('studentPasswordInput', 'studentPassEyeBtn')" title="نمایش رمز" aria-label="نمایش یا مخفی کردن رمز عبور"><span data-ui-ico="eye"></span></button>
+          </div>
         </div>
+        <button type="submit" class="btn-primary auth-cta-btn" id="studentLoginBtn"><span data-ui-ico="login"></span><span>ورود به کلاس</span></button>
       </form>
 
-      <!-- Teacher Auth (Username & Password) -->
+      <!-- Teacher Login -->
       <div id="teacherAuthArea" class="hidden">
         <form id="teacherLoginForm" onsubmit="handleTeacherLogin(event)">
           <div class="form-group">
-            <label class="form-label" for="teacherUsernameInput">نام کاربری معلم / مدیر:</label>
-            <input type="text" maxlength="24" id="teacherUsernameInput" class="input-field auth-user-input" placeholder="نام کاربری یا رمز فعلی پنل" autocomplete="username" required />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="teacherPasswordInput">رمز عبور:</label>
-            <div class="pass-field-wrap">
-              <input type="password" maxlength="24" id="teacherPasswordInput" class="input-field teacher-pass-input" placeholder="••••••" autocomplete="current-password" required />
-              <button type="button" id="teacherPassEyeBtn" class="pass-eye-btn" onclick="togglePassVisibility('teacherPasswordInput', 'teacherPassEyeBtn')" title="نمایش / مخفی کردن رمز عبور" aria-label="نمایش یا مخفی کردن رمز عبور"><span data-ui-ico="eye"></span></button>
+            <div class="auth-input-shell">
+              <span class="auth-input-lead"><span data-ui-ico="teacher" data-ui-size="xs"></span></span>
+              <input type="text" maxlength="24" id="teacherUsernameInput" class="input-field auth-user-input" placeholder="نام کاربری معلم" aria-label="نام کاربری معلم" autocomplete="username" required />
             </div>
           </div>
-          <button type="submit" class="btn-primary btn-teacher" id="teacherLoginBtn"><span data-ui-ico="lock"></span><span>ورود به داشبورد معلم</span></button>
-          <div class="auth-hint-strip">
-            💡 اگر هنوز نام کاربری و رمزتان را تغییر نداده‌اید، هر دو فعلاً همان <strong>رمز ورود فعلی پنل</strong> است و از داشبورد قابل ویرایش است.
+          <div class="form-group">
+            <div class="pass-field-wrap auth-input-shell">
+              <span class="auth-input-lead"><span data-ui-ico="lock" data-ui-size="xs"></span></span>
+              <input type="password" maxlength="24" id="teacherPasswordInput" class="input-field teacher-pass-input" placeholder="رمز عبور" aria-label="رمز عبور" autocomplete="current-password" required />
+              <button type="button" id="teacherPassEyeBtn" class="pass-eye-btn" onclick="togglePassVisibility('teacherPasswordInput', 'teacherPassEyeBtn')" title="نمایش رمز" aria-label="نمایش یا مخفی کردن رمز عبور"><span data-ui-ico="eye"></span></button>
+            </div>
           </div>
+          <button type="submit" class="btn-primary btn-teacher auth-cta-btn" id="teacherLoginBtn"><span data-ui-ico="lock"></span><span>ورود به پنل معلم</span></button>
         </form>
       </div>
 
-      <!-- Guest / Visitor Mode Box -->
-      <div class="guest-entry-box">
-        <div class="guest-entry-head">
-          <span>👀 ورود مهمان (بازدید از امکانات سایت)</span>
-          <span class="badge-tag grade-a" style="font-size:0.68rem;">نسخه نمایشی</span>
-        </div>
-        <div class="guest-entry-sub">حساب کاربری ندارید؟ می‌توانید با محدودیت آزمایشی (۸ فعالیت رایگان) فضای پنل دانش‌آموز یا معلم را بررسی کنید:</div>
-        <div class="guest-btn-grid">
-          <button type="button" class="guest-enter-btn stu" onclick="enterGuestMode('student')">
-            <span data-ui-ico="student" data-ui-size="xs"></span><span>مهمان دانش‌آموز</span>
-          </button>
-          <button type="button" class="guest-enter-btn tea" onclick="enterGuestMode('teacher')">
-            <span data-ui-ico="teacher" data-ui-size="xs"></span><span>مهمان معلم</span>
-          </button>
-        </div>
+      <!-- Clean Minimal Guest Entry -->
+      <div class="auth-guest-divider"><span>ورود مهمان</span></div>
+      <div class="auth-guest-row">
+        <button type="button" class="guest-enter-btn stu" onclick="enterGuestMode('student')">
+          <span data-ui-ico="student" data-ui-size="xs"></span><span>دانش‌آموز مهمان</span>
+        </button>
+        <button type="button" class="guest-enter-btn tea" onclick="enterGuestMode('teacher')">
+          <span data-ui-ico="teacher" data-ui-size="xs"></span><span>معلم مهمان</span>
+        </button>
       </div>
     </div>
   </section>
@@ -18234,6 +18721,7 @@
       document.getElementById('tabRoleTeacher').classList.toggle('active', role === 'teacher');
       document.getElementById('studentLoginForm').classList.toggle('hidden', role !== 'student');
       document.getElementById('teacherAuthArea').classList.toggle('hidden', role !== 'teacher');
+      document.getElementById('authCardBox')?.classList.toggle('is-teacher-role', role === 'teacher');
       
     }
     function fillStudentCode(code) {
