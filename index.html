@@ -73,9 +73,9 @@
       --danger-lip: #b91c1c;
       --danger-soft: rgba(239, 68, 68, 0.13);
 
-      --teacher-accent: #0f766e;
-      --teacher-lip: #115e59;
-      --teacher-soft: rgba(15, 118, 110, 0.13);
+      --teacher-accent: #0284c7;
+      --teacher-lip: #0369a1;
+      --teacher-soft: rgba(14, 165, 233, 0.13);
 
       --hero-bg: #0284c7;
       --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
@@ -119,9 +119,9 @@
       --danger-lip: #991b1b;
       --danger-soft: rgba(248, 113, 113, 0.16);
 
-      --teacher-accent: #14b8a6;
-      --teacher-lip: #0f766e;
-      --teacher-soft: rgba(20, 184, 166, 0.18);
+      --teacher-accent: #0284c7;
+      --teacher-lip: #0369a1;
+      --teacher-soft: rgba(56, 189, 248, 0.18);
 
       --hero-bg: #0284c7;
       --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.35);
@@ -3331,9 +3331,9 @@
       box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
     }
     [data-theme="light"] .role-btn.active.teacher-tab {
-      background: #0f766e;
+      background: #0284c7;
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
     }
 
     /* Top Header & Sculpted Logo Cradle */
@@ -3521,9 +3521,9 @@
       border-radius: 17px;
     }
     [data-theme="light"] .btn-primary.btn-teacher {
-      background: #0f766e;
-      border-bottom-color: #115e59;
-      box-shadow: 0 6px 14px rgba(15, 118, 110, 0.22);
+      background: #0284c7;
+      border-bottom-color: #0369a1;
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.24);
     }
     [data-theme="light"] .btn-primary.btn-danger {
       background: #dc2626;
@@ -3586,9 +3586,10 @@
       color: #ffffff;
     }
     [data-theme="light"] .teacher-mode .pill-tab.active {
-      background: #0f766e;
-      border-color: #0f766e;
-      border-bottom-color: #115e59;
+      background: #0284c7;
+      border-color: #0284c7;
+      border-bottom-color: #0369a1;
+      color: #ffffff;
     }
     [data-theme="light"] .teacher-nav {
       background: #edf4fb;
@@ -3746,8 +3747,8 @@
       color: #ffffff;
     }
     body.teacher-mode .sidebar-header {
-      background: #0f766e;
-      border-bottom-color: #115e59;
+      background: #0284c7;
+      border-bottom-color: #0369a1;
     }
     [data-theme="dark"] .sidebar-header {
       background: #1e293b;
@@ -3858,7 +3859,7 @@
     [data-theme="light"] .sb-mini-stat.s-coin   { background: #fef3c7; border-color: #fcd34d; color: #b45309; }
     [data-theme="light"] .sb-mini-stat.s-streak { background: #ffedd5; border-color: #fdba74; color: #c2410c; }
     [data-theme="light"] .sb-mini-stat.s-ticket { background: #e6f4fe; border-color: #7dd3fc; color: #0369a1; }
-    [data-theme="light"] .sb-mini-stat.s-teal   { background: #e6faf6; border-color: #5eead4; color: #0f766e; }
+    [data-theme="light"] .sb-mini-stat.s-teal   { background: #e6f4fe; border-color: #7dd3fc; color: #0369a1; }
     [data-theme="light"] .sb-mini-stat.s-green  { background: #e4f9ec; border-color: #86efac; color: #15803d; }
 
     /* Sidebar Body, Section Titles & Card Items */
@@ -3907,10 +3908,11 @@
       box-shadow: 0 5px 14px rgba(2, 132, 199, 0.25);
     }
     body.teacher-mode .sidebar-item-btn.active {
-      background: #0f766e;
-      border-color: #0f766e;
-      border-bottom-color: #115e59;
-      box-shadow: 0 5px 14px rgba(15, 118, 110, 0.25);
+      background: #0284c7;
+      border-color: #0284c7;
+      border-bottom-color: #0369a1;
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(2, 132, 199, 0.26);
     }
     .sidebar-item-btn.danger {
       background: var(--danger-soft);
@@ -5303,42 +5305,835 @@
     .eb-q-tool-btn:hover { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
     .eb-q-tool-btn.del:hover { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
 
-    /* ===== TEACHER STICKY TABS GAP FILL (SEAMLESS BACKGROUND MASK UNDER CURVED HEADER) ===== */
-    body.teacher-mode::before {
+    /* =====================================================================
+       TEACHER STUDIO V11 — CHEERFUL STUDENT-MATCHED PALETTE & UNIFIED DARK MODE
+       ===================================================================== */
+    body.teacher-mode .main-container {
+      max-width: 1220px;
+      padding: 16px 14px 96px;
+    }
+    @media (min-width: 920px) {
+      body.teacher-mode .main-container { padding: 18px 20px 48px; }
+    }
+    body.teacher-mode .toast { bottom: 92px; }
+    @media (min-width: 920px) { body.teacher-mode .toast { bottom: 26px; } }
+
+    /* 2-Column Studio Shell on Desktop, Single Clean Column on Mobile */
+    .tp-shell {
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 919px) {
+      .tp-shell { grid-template-columns: 1fr; gap: 14px; }
+      .tp-rail { display: none !important; }
+    }
+
+    /* Persistent Desktop Right Navigation Rail */
+    .tp-rail {
+      position: sticky;
+      top: 96px;
+      max-height: calc(100vh - 114px);
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-soft);
+      border-bottom: 5px solid var(--border-lip);
+      border-radius: 26px;
+      padding: 14px 12px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tp-rail-identity {
+      background: #0284c7;
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 14px 13px;
+      margin-bottom: 6px;
+      border-bottom: 4px solid #0369a1;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.22);
+    }
+    .tp-rail-id-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .tp-rail-class-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.20);
+      font-size: 0.72rem;
+      font-weight: 900;
+    }
+    .tp-rail-name { font-size: 0.98rem; font-weight: 900; line-height: 1.35; }
+    .tp-rail-school { font-size: 0.74rem; opacity: 0.9; font-weight: 700; }
+    .tp-rail-cred {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.30);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .tp-rail-cred-btn {
+      border: 1.5px solid rgba(255,255,255,0.38);
+      background: rgba(255,255,255,0.18);
+      color: #ffffff;
+      border-radius: 9px;
+      padding: 3px 8px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .tp-rail-cred-btn:hover { background: rgba(255,255,255,0.32); }
+
+    .tp-rail-group {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--text-muted);
+      padding: 8px 8px 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tp-rail-group::after {
       content: '';
+      flex: 1;
+      height: 1.5px;
+      background: var(--border-soft);
+      border-radius: 99px;
+    }
+    .tp-nav-item {
+      width: 100%;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 15px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: right;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .tp-nav-item:hover {
+      background: var(--sky-soft);
+      border-color: rgba(14, 165, 233, 0.30);
+    }
+    .tp-nav-item.active {
+      background: #0284c7;
+      border-color: #0284c7;
+      border-bottom: 3.5px solid #0369a1;
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.26);
+    }
+    .tp-nav-item-main {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .tp-nav-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 900;
+      background: var(--bg-surface-2);
+      color: var(--text-main);
+    }
+    .tp-nav-badge.live { background: var(--primary-soft); color: var(--primary); }
+    .tp-nav-badge.warn { background: var(--gold-soft); color: #b45309; }
+    [data-theme="dark"] .tp-nav-badge.warn { color: #fbbf24; }
+    .tp-nav-item.active .tp-nav-badge {
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    /* Main Workspace Canvas & Contextual Header */
+    .tp-canvas {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tp-workspace-head {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-soft);
+      border-top: 5px solid #0284c7;
+      border-bottom: 4px solid var(--border-lip);
+      border-radius: 22px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .tp-ws-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--text-main);
+    }
+    .tp-ws-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .tp-ws-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    /* Cheerful Sky-Blue Hero Banner inside Teacher Dashboard (Matches Student Hero!) */
+    .tp-hero {
+      background: #0284c7;
+      color: #ffffff;
+      border-radius: 28px;
+      padding: 23px 20px;
+      border-bottom: 5px solid #0369a1;
+      box-shadow: 0 14px 30px rgba(2, 132, 199, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tp-hero-info h2 { font-size: 1.24rem; font-weight: 900; margin-bottom: 4px; }
+    .tp-hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .tp-hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+    }
+    .tp-hero-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .tp-cred-chip {
+      background: rgba(12, 74, 110, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      border-radius: 16px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .tp-cred-lines { direction: ltr; text-align: left; line-height: 1.35; }
+    .tp-cred-user { font-size: 0.79rem; font-weight: 900; color: #fef08a; }
+    .tp-cred-pass { font-size: 0.88rem; font-weight: 900; letter-spacing: 0.1em; color: #ffffff; }
+    .tp-live-pill-btn {
+      border: 2px solid rgba(187, 247, 208, 0.75);
+      background: #16a34a;
+      border-bottom: 4px solid #15803d;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 6px 14px rgba(21, 128, 61, 0.28);
+      transition: transform 0.16s var(--spring), filter 0.16s;
+    }
+    .tp-live-pill-btn:hover { filter: brightness(1.07); transform: translateY(-2px); }
+
+    /* Cheerful Differentiated 4-Color Bento KPI Strip (Matches Student Panel Joyful Accents!) */
+    .tp-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 780px) { .tp-kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; } }
+    .tp-kpi-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-soft);
+      border-bottom: 5px solid var(--border-lip);
+      border-radius: 22px;
+      padding: 15px 14px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s var(--spring), border-color 0.16s;
+    }
+    .tp-kpi-card.clickable { cursor: pointer; }
+    .tp-kpi-card.clickable:hover { transform: translateY(-3px); }
+    .tp-kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.77rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .tp-kpi-val { font-size: 1.5rem; font-weight: 900; color: var(--text-main); line-height: 1.2; }
+    .tp-kpi-foot { font-size: 0.73rem; font-weight: 900; }
+
+    /* Light Mode Cheerful Pastel Differentiated KPIs */
+    [data-theme="light"] .tp-kpi-card.kpi-sky    { background: #e6f4fe; border-color: #7dd3fc; border-bottom-color: #0284c7; }
+    [data-theme="light"] .tp-kpi-card.kpi-sky .tp-kpi-val, [data-theme="light"] .tp-kpi-card.kpi-sky .tp-kpi-foot { color: #0369a1; }
+
+    [data-theme="light"] .tp-kpi-card.kpi-green  { background: #e3f9ec; border-color: #6ee7b7; border-bottom-color: #16a34a; }
+    [data-theme="light"] .tp-kpi-card.kpi-green .tp-kpi-val, [data-theme="light"] .tp-kpi-card.kpi-green .tp-kpi-foot { color: #15803d; }
+
+    [data-theme="light"] .tp-kpi-card.kpi-indigo { background: #eceeff; border-color: #a5b4fc; border-bottom-color: #4f46e5; }
+    [data-theme="light"] .tp-kpi-card.kpi-indigo .tp-kpi-val, [data-theme="light"] .tp-kpi-card.kpi-indigo .tp-kpi-foot { color: #4338ca; }
+
+    [data-theme="light"] .tp-kpi-card.kpi-amber  { background: #fef5d4; border-color: #fcd34d; border-bottom-color: #d97706; }
+    [data-theme="light"] .tp-kpi-card.kpi-amber .tp-kpi-val, [data-theme="light"] .tp-kpi-card.kpi-amber .tp-kpi-foot { color: #b45309; }
+
+    /* Dark Mode Matching Differentiated KPIs */
+    [data-theme="dark"] .tp-kpi-card.kpi-sky    { background: #132232; border-color: #1e4b6e; border-bottom-color: #0284c7; }
+    [data-theme="dark"] .tp-kpi-card.kpi-sky .tp-kpi-val, [data-theme="dark"] .tp-kpi-card.kpi-sky .tp-kpi-foot { color: #38bdf8; }
+
+    [data-theme="dark"] .tp-kpi-card.kpi-green  { background: #11261e; border-color: #1b5c3d; border-bottom-color: #16a34a; }
+    [data-theme="dark"] .tp-kpi-card.kpi-green .tp-kpi-val, [data-theme="dark"] .tp-kpi-card.kpi-green .tp-kpi-foot { color: #4ade80; }
+
+    [data-theme="dark"] .tp-kpi-card.kpi-indigo { background: #1a1b36; border-color: #3730a3; border-bottom-color: #6366f1; }
+    [data-theme="dark"] .tp-kpi-card.kpi-indigo .tp-kpi-val, [data-theme="dark"] .tp-kpi-card.kpi-indigo .tp-kpi-foot { color: #a5b4fc; }
+
+    [data-theme="dark"] .tp-kpi-card.kpi-amber  { background: #271f10; border-color: #78480a; border-bottom-color: #d97706; }
+    [data-theme="dark"] .tp-kpi-card.kpi-amber .tp-kpi-val, [data-theme="dark"] .tp-kpi-card.kpi-amber .tp-kpi-foot { color: #fbbf24; }
+
+    /* Cheerful 4 Quick Command Launch Tiles (Exact Same Vibrant Family as Student Quick Actions!) */
+    .tp-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 11px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) { .tp-quick-grid { grid-template-columns: repeat(2, 1fr); } }
+    .tp-quick-btn {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-soft);
+      border-bottom: 5px solid var(--border-lip);
+      border-radius: 22px;
+      padding: 14px 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      text-align: right;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s var(--spring), border-color 0.16s;
+    }
+    .tp-quick-btn:hover { transform: translateY(-4px); }
+    .tp-quick-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
+    }
+    .tp-quick-btn strong { display: block; font-size: 0.87rem; font-weight: 900; line-height: 1.3; }
+    .tp-quick-btn span { font-size: 0.72rem; color: var(--text-muted); font-weight: 700; }
+
+    .tp-quick-btn.q-sky .tp-quick-ico    { background: #0284c7; color: #ffffff; }
+    .tp-quick-btn.q-green .tp-quick-ico  { background: #16a34a; color: #ffffff; }
+    .tp-quick-btn.q-amber .tp-quick-ico  { background: #d97706; color: #ffffff; }
+    .tp-quick-btn.q-indigo .tp-quick-ico { background: #4f46e5; color: #ffffff; }
+
+    [data-theme="light"] .tp-quick-btn.q-sky    { background: #e6f4fe; border-color: #7dd3fc; border-bottom-color: #0284c7; }
+    [data-theme="light"] .tp-quick-btn.q-sky strong { color: #0369a1; }
+    [data-theme="light"] .tp-quick-btn.q-green  { background: #e3f9ec; border-color: #6ee7b7; border-bottom-color: #16a34a; }
+    [data-theme="light"] .tp-quick-btn.q-green strong { color: #15803d; }
+    [data-theme="light"] .tp-quick-btn.q-amber  { background: #fef5d4; border-color: #fcd34d; border-bottom-color: #d97706; }
+    [data-theme="light"] .tp-quick-btn.q-amber strong { color: #b45309; }
+    [data-theme="light"] .tp-quick-btn.q-indigo { background: #eceeff; border-color: #a5b4fc; border-bottom-color: #4f46e5; }
+    [data-theme="light"] .tp-quick-btn.q-indigo strong { color: #4338ca; }
+
+    [data-theme="dark"] .tp-quick-btn.q-sky    { background: #132232; border-color: #1e4b6e; border-bottom-color: #0284c7; }
+    [data-theme="dark"] .tp-quick-btn.q-sky strong { color: #7dd3fc; }
+    [data-theme="dark"] .tp-quick-btn.q-green  { background: #11261e; border-color: #1b5c3d; border-bottom-color: #16a34a; }
+    [data-theme="dark"] .tp-quick-btn.q-green strong { color: #86efac; }
+    [data-theme="dark"] .tp-quick-btn.q-amber  { background: #271f10; border-color: #78480a; border-bottom-color: #d97706; }
+    [data-theme="dark"] .tp-quick-btn.q-amber strong { color: #fde047; }
+    [data-theme="dark"] .tp-quick-btn.q-indigo { background: #1a1b36; border-color: #3730a3; border-bottom-color: #6366f1; }
+    [data-theme="dark"] .tp-quick-btn.q-indigo strong { color: #c7d2fe; }
+
+    /* =====================================================================
+       100% STRUCTURAL PARITY BETWEEN DARK MODE AND LIGHT MODE (BOTH PANELS!)
+       Ensures cards, pills, tiles, profile stats, auth card, bottom nav,
+       chapter cards & inputs have identical geometry & visual polish in Dark!
+       ===================================================================== */
+    [data-theme="dark"] .auth-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      padding: 32px 24px 26px;
+      border-bottom: 6px solid #090c10;
+    }
+    [data-theme="dark"] .auth-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: #0284c7;
+    }
+    [data-theme="dark"] .stat-pill {
+      padding: 6px 12px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      border-bottom-width: 3px;
+    }
+    [data-theme="dark"] .card {
+      border-radius: 24px;
+      padding: 20px 18px;
+      border-bottom: 5px solid #090c10;
+      margin-bottom: 18px;
+    }
+    [data-theme="dark"] .card-title { font-size: 1.07rem; }
+    [data-theme="dark"] .student-hero { border-radius: 28px; padding: 23px 20px; margin-bottom: 18px; }
+    [data-theme="dark"] .hero-avatar { width: 70px; height: 70px; }
+    [data-theme="dark"] .hero-user h2 { font-size: 1.24rem; }
+    [data-theme="dark"] .xp-bar { height: 14px; border: 1.5px solid rgba(255, 255, 255, 0.22); }
+    [data-theme="dark"] [data-tour="home-quick-actions"] { gap: 12px !important; margin-bottom: 18px !important; }
+    [data-theme="dark"] .action-tile {
+      border-radius: 22px;
+      padding: 16px 14px;
+      gap: 12px;
+      border-width: 2px;
+      border-bottom-width: 5px;
+    }
+    [data-theme="dark"] .action-tile h4 { font-size: 0.93rem; margin-bottom: 2px; }
+    [data-theme="dark"] .action-tile p { font-size: 0.76rem; font-weight: 700; }
+    [data-theme="dark"] [data-tour="home-quick-actions"] .action-tile:nth-child(1) { background: #132232; border-color: #1e4b6e; border-bottom-color: #0284c7; }
+    [data-theme="dark"] [data-tour="home-quick-actions"] .action-tile:nth-child(1) h4 { color: #7dd3fc; }
+    [data-theme="dark"] [data-tour="home-quick-actions"] .action-tile:nth-child(2) { background: #11261e; border-color: #1b5c3d; border-bottom-color: #16a34a; }
+    [data-theme="dark"] [data-tour="home-quick-actions"] .action-tile:nth-child(2) h4 { color: #86efac; }
+    [data-theme="dark"] [data-tour="home-quick-actions"] .action-tile:nth-child(3) { background: #271f10; border-color: #78480a; border-bottom-color: #d97706; }
+    [data-theme="dark"] [data-tour="home-quick-actions"] .action-tile:nth-child(3) h4 { color: #fde047; }
+    [data-theme="dark"] [data-tour="home-quick-actions"] .action-tile:nth-child(4) { background: #1a1b36; border-color: #3730a3; border-bottom-color: #6366f1; }
+    [data-theme="dark"] [data-tour="home-quick-actions"] .action-tile:nth-child(4) h4 { color: #c7d2fe; }
+
+    [data-theme="dark"] .chapter-card {
+      border-radius: 18px;
+      padding: 14px 16px;
+      border-right: 5px solid #0284c7;
+      border-bottom: 3.5px solid #090c10;
+    }
+    [data-theme="dark"] .card[data-tour="home-assignments"] .chapter-card:not(.locked) {
+      background: #231c0f;
+      border-color: #6b460c;
+      border-right-color: #f59e0b;
+    }
+    [data-theme="dark"] .chapter-card.locked {
+      border-right: 5px solid #475569;
+    }
+    [data-theme="dark"] .btn-primary { padding: 14px 18px; border-radius: 17px; }
+    [data-theme="dark"] .mini-btn { padding: 8px 13px; border-radius: 12px; font-size: 0.78rem; }
+    [data-theme="dark"] .bottom-nav { height: 76px; border-top: 2.5px solid #30363d; }
+    [data-theme="dark"] .nav-item { border-radius: 16px; font-size: 0.73rem; }
+    [data-theme="dark"] .pill-tab, [data-theme="dark"] .lb-mode-btn { padding: 9px 14px; }
+    [data-theme="dark"] .tg-stat-item { padding: 14px 8px; border-radius: 18px; border-bottom-width: 4px; }
+    [data-theme="dark"] .tg-stats-bar .tg-stat-item:nth-child(1) { background: #132232; border-color: #1e4b6e; border-bottom-color: #0284c7; }
+    [data-theme="dark"] .tg-stats-bar .tg-stat-item:nth-child(2) { background: #271f10; border-color: #78480a; border-bottom-color: #d97706; }
+    [data-theme="dark"] .tg-stats-bar .tg-stat-item:nth-child(3) { background: #2a180d; border-color: #8c380c; border-bottom-color: #ea580c; }
+    [data-theme="dark"] .q-box { border-radius: 24px; padding: 22px 20px; border-bottom-width: 5px; }
+    [data-theme="dark"] .mcq-opt { padding: 14px 16px; border-radius: 16px; }
+    [data-theme="dark"] .lb-card:not(.lb-themed) { padding: 14px 15px; border-radius: 20px; }
+    [data-theme="dark"] .report-acc-card { border-radius: 20px; }
+    [data-theme="dark"] .parent-summary { border-radius: 22px; padding: 17px 18px; border-bottom-width: 4.5px; }
+    [data-theme="dark"] .bulletin-banner { border-radius: 22px; padding: 15px 17px; border-bottom-width: 5px; }
+    [data-theme="dark"] .setting-row { border-radius: 18px; padding: 15px 16px; }
+    [data-theme="dark"] .note-topic-box { border-radius: 20px; }
+
+    /* Matching Card Top Accents in BOTH Light & Dark */
+    .card[data-tour="home-assignments"],
+    .card[data-tour="t-bulletin"]      { border-top: 5px solid #f59e0b; }
+    .card[data-tour="home-books"],
+    .card[data-tour="t-students-card"] { border-top: 5px solid #0284c7; }
+    .card[data-tour="leaderboard-card"] { border-top: 5px solid #f59e0b; }
+    .card[data-tour="exam-join-card"],
+    .card[data-tour="t-grade-appeals"] { border-top: 5px solid #4f46e5; }
+    .card[data-tour="report-list-card"],
+    .card[data-tour="t-chapters-card"],
+    .card[data-tour="t-reports-card"]  { border-top: 5px solid #16a34a; }
+
+    /* Dashboard 2-Column Bento Split */
+    .tp-bento-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .tp-bento-2 { grid-template-columns: 1fr; } }
+
+    .tp-top3-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      padding: 10px 11px;
+      border-radius: 15px;
+      background: var(--bg-card-inner);
+      border: 1.5px solid var(--border-soft);
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: transform 0.15s var(--spring), border-color 0.15s;
+    }
+    .tp-top3-row:hover { transform: translateX(-2px); border-color: var(--sky); }
+    .tp-top3-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+
+    /* Redesigned Students Grid Cards */
+    .tp-stu-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .tp-stu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+    @media (max-width: 680px) { .tp-stu-grid { grid-template-columns: 1fr; } }
+    .tp-stu-card {
+      background: var(--bg-card-inner);
+      border: 2px solid var(--border-soft);
+      border-bottom: 4px solid var(--border-lip);
+      border-right: 5px solid #0284c7;
+      border-radius: 20px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.16s var(--spring), border-color 0.16s;
+    }
+    .tp-stu-card:hover { border-color: var(--sky); transform: translateY(-2px); }
+    .tp-stu-card-top { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .tp-stu-card-meta { flex: 1; min-width: 0; }
+    .tp-stu-card-name { font-size: 0.94rem; font-weight: 900; line-height: 1.35; word-break: break-word; }
+    .tp-stu-card-stats {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .tp-stu-chip {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      white-space: nowrap;
+    }
+    .tp-stu-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 9px;
+      border-top: 1.5px dashed var(--border-soft);
+    }
+
+    /* EYE-CATCHING BIG TACTILE SWITCHER BOXES FOR EXAMS & ASSIGNMENTS */
+    .tp-seg-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 500px) { .tp-seg-tabs { gap: 9px; } }
+    .tp-seg-btn {
+      border: 2.5px solid var(--border-soft);
+      border-bottom: 6px solid var(--border-lip);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border-radius: 24px;
+      padding: 16px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: right;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s var(--spring), border-color 0.18s, box-shadow 0.18s, background 0.18s;
+    }
+    .tp-seg-btn:hover { transform: translateY(-3px); }
+    .tp-seg-btn-main {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .tp-seg-ico-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
+    }
+    .tp-seg-btn.seg-rooms .tp-seg-ico-box { background: #4f46e5; }
+    .tp-seg-btn.seg-asgs  .tp-seg-ico-box { background: #ea580c; }
+    .tp-seg-btn strong { display: block; font-size: 0.96rem; font-weight: 900; line-height: 1.3; }
+    .tp-seg-btn small { display: block; font-size: 0.72rem; font-weight: 700; opacity: 0.82; margin-top: 2px; }
+    .tp-seg-count {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      background: var(--bg-surface-2);
+      color: var(--text-main);
+    }
+
+    /* Inactive distinct pastel tints */
+    [data-theme="light"] .tp-seg-btn.seg-rooms:not(.active) { background: #eef2ff; border-color: #a5b4fc; border-bottom-color: #6366f1; }
+    [data-theme="light"] .tp-seg-btn.seg-rooms:not(.active) strong { color: #3730a3; }
+    [data-theme="light"] .tp-seg-btn.seg-asgs:not(.active)  { background: #fff7ed; border-color: #fdba74; border-bottom-color: #ea580c; }
+    [data-theme="light"] .tp-seg-btn.seg-asgs:not(.active) strong { color: #c2410c; }
+    [data-theme="dark"]  .tp-seg-btn.seg-rooms:not(.active) { background: #1a1b36; border-color: #4338ca; border-bottom-color: #312e81; }
+    [data-theme="dark"]  .tp-seg-btn.seg-rooms:not(.active) strong { color: #c7d2fe; }
+    [data-theme="dark"]  .tp-seg-btn.seg-asgs:not(.active)  { background: #29180d; border-color: #c2410c; border-bottom-color: #7c2d12; }
+    [data-theme="dark"]  .tp-seg-btn.seg-asgs:not(.active) strong { color: #fdba74; }
+
+    /* Active vivid bold state */
+    .tp-seg-btn.seg-rooms.active {
+      background: #4f46e5;
+      border-color: #4338ca;
+      border-bottom-color: #312e81;
+      color: #ffffff;
+      box-shadow: 0 12px 24px rgba(79, 70, 229, 0.34);
+    }
+    .tp-seg-btn.seg-asgs.active {
+      background: #ea580c;
+      border-color: #c2410c;
+      border-bottom-color: #9a3412;
+      color: #ffffff;
+      box-shadow: 0 12px 24px rgba(234, 88, 12, 0.34);
+    }
+    .tp-seg-btn.active .tp-seg-ico-box { background: rgba(255, 255, 255, 0.22); }
+    .tp-seg-btn.active .tp-seg-count { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
+    .tp-seg-btn.active strong, .tp-seg-btn.active small { color: #ffffff; }
+    @media (max-width: 560px) {
+      .tp-seg-btn { flex-direction: column; align-items: flex-start; padding: 13px 11px; gap: 8px; }
+      .tp-seg-ico-box { width: 42px; height: 42px; }
+      .tp-seg-btn strong { font-size: 0.86rem; }
+      .tp-seg-btn small { font-size: 0.68rem; }
+    }
+
+    /* Prominent Accent Borders on Exam & Assignment Cards */
+    .tp-exam-form-card { border-top: 6px solid #4f46e5 !important; }
+    .tp-exam-list-card { border-top: 6px solid #0284c7 !important; }
+    .tp-asg-form-card  { border-top: 6px solid #ea580c !important; }
+    .tp-asg-list-card  { border-top: 6px solid #f59e0b !important; }
+    .room-card { border-right: 5px solid #4f46e5 !important; }
+    .room-card.active-room { border-right-color: #16a34a !important; }
+    .tp-asg-list-card .chapter-card { border-right: 5px solid #ea580c !important; }
+
+    /* Chapters 2-Column Grid */
+    .tp-chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+    @media (max-width: 640px) { .tp-chapters-grid { grid-template-columns: 1fr; } }
+
+    /* Mobile Fixed Command Dock & More Bottom Sheet */
+    .tp-mobile-dock {
       position: fixed;
-      top: 0;
+      bottom: 0;
       left: 0;
       right: 0;
-      height: 86px;
-      background-color: var(--bg-app);
-      background-image: radial-gradient(var(--bg-dot) 1.25px, transparent 1.25px);
-      background-size: 22px 22px;
-      z-index: 34;
-      pointer-events: none;
+      height: 76px;
+      background: var(--bg-surface);
+      border-top: 2.5px solid var(--border-soft);
+      box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.10);
+      z-index: 46;
+      display: flex;
+      justify-content: center;
+      padding: 6px 8px env(safe-area-inset-bottom);
     }
-    [data-theme="light"] body.teacher-mode::before {
-      background-color: #edf4fb;
-      background-image: radial-gradient(rgba(2, 132, 199, 0.09) 1.2px, transparent 1.2px);
-      background-size: 24px 24px;
+    @media (min-width: 920px) {
+      .tp-mobile-dock { display: none !important; }
     }
-    body.teacher-mode .teacher-nav {
-      top: 82px !important;
-      margin: -6px -12px 14px !important;
-      padding: 8px 12px 10px !important;
-      background-color: var(--bg-app) !important;
-      background-image: radial-gradient(var(--bg-dot) 1.25px, transparent 1.25px);
-      background-size: 22px 22px;
-      z-index: 35 !important;
+    .tp-mobile-dock-inner {
+      width: 100%;
+      max-width: 680px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
     }
-    [data-theme="light"] body.teacher-mode .teacher-nav {
-      background-color: #edf4fb !important;
-      background-image: radial-gradient(rgba(2, 132, 199, 0.09) 1.2px, transparent 1.2px);
-      background-size: 24px 24px;
+    .tp-dock-btn {
+      position: relative;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      font-size: 0.71rem;
+      font-weight: 900;
+      transition: background 0.16s ease, color 0.16s ease;
     }
-    @media (min-width: 600px) {
-      body.teacher-mode::before { height: 94px; }
-      body.teacher-mode .teacher-nav { top: 90px !important; }
+    .tp-dock-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 5px 12px rgba(2, 132, 199, 0.28);
+    }
+    .tp-dock-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 29px;
+      height: 29px;
+    }
+    .tp-dock-ico .ui-ico { width: 27px; height: 27px; }
+    .tp-dock-btn.active .tp-dock-ico .ui-ico { transform: scale(1.1); }
+    .tp-dock-badge {
+      position: absolute;
+      top: 4px;
+      left: 10px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 0.65rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+    }
+
+    .tp-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 17, 23, 0.56);
+      backdrop-filter: blur(4px);
+      z-index: 88;
+    }
+    .tp-more-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 89;
+      background: var(--bg-surface);
+      border-top: 4px solid #0284c7;
+      border-radius: 28px 28px 0 0;
+      padding: 16px 16px calc(22px + env(safe-area-inset-bottom));
+      max-height: 78vh;
+      overflow-y: auto;
+      box-shadow: 0 -18px 44px rgba(0, 0, 0, 0.34);
+    }
+    .tp-sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-top: 10px;
+    }
+    .tp-sheet-tile {
+      border: 2px solid var(--border-soft);
+      border-bottom: 4px solid var(--border-lip);
+      background: var(--bg-card-inner);
+      color: var(--text-main);
+      border-radius: 17px;
+      padding: 12px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: right;
+    }
+    .tp-sheet-tile.active {
+      background: #0284c7;
+      border-color: #0284c7;
+      border-bottom-color: #0369a1;
+      color: #ffffff;
+    }
+
+    /* Unified Dark Mode Active Controls (Same Cheerful Sky Blue as Light Mode!) */
+    [data-theme="dark"] .role-btn.active,
+    [data-theme="dark"] .role-btn.active.teacher-tab {
+      background: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.32);
+    }
+    [data-theme="dark"] .nav-item.active {
+      background: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 5px 14px rgba(2, 132, 199, 0.34);
+    }
+    [data-theme="dark"] .pill-tab.active,
+    [data-theme="dark"] .lb-mode-btn.active,
+    [data-theme="dark"] .teacher-mode .pill-tab.active {
+      background: #0284c7;
+      border-color: #0284c7;
+      border-bottom-color: #0369a1;
+      color: #ffffff;
+    }
+    [data-theme="dark"] .sidebar-header {
+      background: #0284c7;
+      border-bottom-color: #0369a1;
+    }
+    [data-theme="dark"] .btn-primary.btn-teacher {
+      background: #0284c7;
+      border-bottom-color: #0369a1;
+      color: #ffffff;
+    }
+
+    /* Mobile OS Dark-Mode Shield for Teacher Light Mode */
+    @media (prefers-color-scheme: dark) {
+      html[data-theme="light"] .tp-rail,
+      html[data-theme="light"] .tp-workspace-head,
+      html[data-theme="light"] .tp-mobile-dock,
+      html[data-theme="light"] .tp-more-sheet {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+      }
     }
 
     /* ===== CRISP VERTICAL STACKED FRACTIONS (DISTINCT FROM PERSIAN MOMAYYEZ) ===== */
@@ -5624,30 +6419,12 @@
       color-scheme: only light !important;
       forced-color-adjust: none !important;
     }
-    .ui-ico-cdn {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      opacity: 0;
-      transition: opacity 0.18s ease;
-      pointer-events: none;
-    }
-    .ui-ico-cdn.loaded {
-      opacity: 1;
-    }
     .ui-ico-fb {
       width: 100%;
       height: 100%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.16s ease;
-    }
-    .ui-ico-fb.hidden-fb {
-      opacity: 0;
     }
     .ui-ico svg, .ui-ico img {
       width: 100%;
@@ -5763,6 +6540,51 @@
       margin-bottom: 14px;
     }
 
+    /* ===== SITE-WIDE ACTIVE TAB & BUTTON READABILITY GUARANTEE (LIGHT & DARK) ===== */
+    .pill-tab.active,
+    .pill-tab.active:hover,
+    .lb-mode-btn.active,
+    .lb-mode-btn.active:hover,
+    .lb-subj-dd-item.active,
+    .nav-item.active,
+    .role-btn.active,
+    .tp-nav-item.active,
+    .tp-nav-item.active:hover,
+    .tp-dock-btn.active,
+    .tp-seg-btn.active,
+    .tp-sheet-tile.active,
+    .eb-step-pill.active,
+    .eb-style-chip.active,
+    .shop-cat-pill.active,
+    .sidebar-item-btn.active,
+    .try-btn.active,
+    .amirza-stage-chip.active {
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff;
+    }
+    .pill-tab.active *,
+    .lb-mode-btn.active *,
+    .nav-item.active *,
+    .role-btn.active *,
+    .tp-nav-item.active span,
+    .tp-dock-btn.active span,
+    .tp-seg-btn.active strong,
+    .tp-seg-btn.active small,
+    .tp-sheet-tile.active span,
+    .eb-step-pill.active span,
+    .sidebar-item-btn.active span {
+      color: #ffffff;
+    }
+    .tp-nav-item.active .ui-ico:not(.ui-ico-flat),
+    .tp-dock-btn.active .ui-ico:not(.ui-ico-flat),
+    .tp-seg-btn.active .ui-ico:not(.ui-ico-flat),
+    .tp-sheet-tile.active .ui-ico:not(.ui-ico-flat),
+    .tp-quick-ico .ui-ico:not(.ui-ico-flat),
+    .tp-seg-ico-box .ui-ico:not(.ui-ico-flat) {
+      filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.98))
+              drop-shadow(0 3px 5px rgba(15, 23, 42, 0.44));
+    }
+
     /* ===== ANTI-FLICKER OVERRIDE (ZERO TWITCH ON REFRESH / REALTIME / TOGGLES) ===== */
     .card, .student-hero, .tg-profile-card, .bulletin-banner,
     .q-box, .explain-box, .streak-hero, .report-acc-body {
@@ -5855,7 +6677,6 @@
           </div>
           <!-- Teacher topbar controls -->
           <div id="teacherTopActions" class="hidden" style="display:flex; align-items:center; gap:6px;">
-            <button type="button" class="icon-btn teacher-guide-btn" onclick="openTeacherOnboardingGuide(0, true)" id="teacherGuideBtn" title="راهنمای پنل معلم"><span data-ui-ico="compass"></span></button>
             <button class="icon-btn" onclick="toggleTheme()" id="teacherThemeBtn" title="تغییر تم"><span data-ui-ico="moon"></span></button>
             <button class="icon-btn danger" onclick="logout()" title="خروج"><span data-ui-ico="logout"></span></button>
           </div>
@@ -5864,6 +6685,35 @@
     </header>
 
     <main class="main-container" id="mainContent"></main>
+
+    <!-- Teacher Persistent Mobile Command Dock + More Sheet (Zero Flicker on Tab Click!) -->
+    <nav id="teacherMobileDock" class="tp-mobile-dock hidden" aria-label="ناوبری پنل معلم">
+      <div class="tp-mobile-dock-inner">
+        <button type="button" class="tp-dock-btn active" data-ttab="overview" onclick="setTeacherTab('overview')">
+          <span class="tp-dock-ico" data-ui-ico="home" data-ui-size="md"></span>
+          <span>خانه</span>
+        </button>
+        <button type="button" class="tp-dock-btn" data-ttab="students" onclick="setTeacherTab('students')">
+          <span class="tp-dock-ico" data-ui-ico="students" data-ui-size="md"></span>
+          <span>دانش‌آموزان</span>
+        </button>
+        <button type="button" class="tp-dock-btn" data-ttab="exams" onclick="setTeacherTab('exams')">
+          <span class="tp-dock-ico" data-ui-ico="exam" data-ui-size="md"></span>
+          <span>آزمون و تکلیف</span>
+        </button>
+        <button type="button" class="tp-dock-btn" data-ttab="exam_builder" onclick="setTeacherTab('exam_builder')">
+          <span class="tp-dock-ico" data-ui-ico="printer" data-ui-size="md"></span>
+          <span>آزمون‌ساز</span>
+        </button>
+        <button type="button" class="tp-dock-btn" data-ttab="__more" onclick="toggleTeacherMoreSheet()">
+          <span class="tp-dock-ico" data-ui-ico="menu" data-ui-size="md"></span>
+          <span>بیشتر</span>
+          <span id="tpDockMoreBadge" class="tp-dock-badge hidden"></span>
+        </button>
+      </div>
+    </nav>
+    <div id="teacherMoreBackdrop" class="tp-sheet-backdrop hidden" onclick="closeTeacherMoreSheet()"></div>
+    <div id="teacherMoreSheet" class="tp-more-sheet hidden" aria-hidden="true"></div>
 
     <!-- Bottom Navigation (Student Only) -->
     <nav id="studentBottomNav" class="bottom-nav hidden">
@@ -6059,10 +6909,10 @@
        * Every icon is intentionally color-contrasted against its container box!
        ===================================================================== */
     const UI_ICONS = {
-      // Bottom Nav (Blue active #0284c7) -> Warm coral-red roof + cream cottage (ZERO blue!)
+      // Bottom Nav & Teacher Home (Blue active #0284c7) -> Chunky Coral-Red Roof + Cream Cottage (ZERO blue, always visible!)
       home: {
-        fluent: 'house-with-garden',
-        svg: `<svg viewBox="0 0 36 36"><path d="M5 17L18 6l13 11v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V17Z" fill="#fef3c7" stroke="#451a03" stroke-width="2.4" stroke-linejoin="round"/><path d="M2.5 18L18 4.5 33.5 18l-2.5 2.5L18 9.2 5 20.5 2.5 18Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="20" width="8" height="12" rx="2" fill="#d97706" stroke="#78350f" stroke-width="2"/><circle cx="19.8" cy="26" r="1.2" fill="#fef08a"/><rect x="8.5" y="19" width="4" height="4.5" rx="1" fill="#fde047" stroke="#92400e" stroke-width="1.4"/></svg>`
+        fluent: '',
+        svg: `<svg viewBox="0 0 36 36"><path d="M6 16.5L18 6l12 10.5V30a2.5 2.5 0 0 1-2.5 2.5h-19A2.5 2.5 0 0 1 6 30V16.5Z" fill="#fffbeb" stroke="#78350f" stroke-width="2.5" stroke-linejoin="round"/><path d="M2 17.5L18 3.5l16 14-2.8 3L18 9 4.8 20.5 2 17.5Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.2" stroke-linejoin="round"/><rect x="13.5" y="20" width="9" height="12.5" rx="2.5" fill="#f59e0b" stroke="#78350f" stroke-width="2.1"/><circle cx="20" cy="26.5" r="1.5" fill="#fef08a"/><rect x="8" y="19" width="4.2" height="5" rx="1.2" fill="#fde047" stroke="#92400e" stroke-width="1.5"/></svg>`
       },
       // Exam Tab (Blue/Teal active) -> Bold Crimson-White-Gold 3D Fantasy Target
       exam: {
@@ -6134,10 +6984,10 @@
         fluent: 'locked',
         svg: `<svg viewBox="0 0 36 36"><path d="M11.5 16v-4.5a6.5 6.5 0 0 1 13 0V16" fill="none" stroke="#e2e8f0" stroke-width="3.8" stroke-linecap="round"/><rect x="7" y="15" width="22" height="17" rx="4.5" fill="#facc15" stroke="#78350f" stroke-width="2.3"/><circle cx="18" cy="22.5" r="2.6" fill="#78350f"/><path d="M18 24v3.5" stroke="#78350f" stroke-width="2.4" stroke-linecap="round"/></svg>`
       },
-      // Chapters Tab (Teal #0f766e) -> Chunky Shiny Gold Open Padlock (ZERO teal!)
+      // Chapters Access Icon -> Bold High-Contrast Emerald & Gold Open Padlock (Always crystal clear on ANY bg!)
       unlock: {
-        fluent: 'unlocked',
-        svg: `<svg viewBox="0 0 36 36"><path d="M11.5 16v-4.5a6.5 6.5 0 0 1 12.2-3" fill="none" stroke="#e2e8f0" stroke-width="3.8" stroke-linecap="round"/><rect x="7" y="15" width="22" height="17" rx="4.5" fill="#facc15" stroke="#78350f" stroke-width="2.3"/><circle cx="18" cy="22.5" r="2.6" fill="#78350f"/><path d="M18 24v3.5" stroke="#78350f" stroke-width="2.4" stroke-linecap="round"/></svg>`
+        fluent: '',
+        svg: `<svg viewBox="0 0 36 36"><path d="M12 16v-5.5a6.2 6.2 0 0 1 12.2-1.8" fill="none" stroke="#1e293b" stroke-width="5.6" stroke-linecap="round"/><path d="M12 16v-5.5a6.2 6.2 0 0 1 12.2-1.8" fill="none" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/><rect x="5.5" y="14.5" width="25" height="18.5" rx="5.5" fill="#16a34a" stroke="#14532d" stroke-width="2.5"/><rect x="8.5" y="17.5" width="19" height="12.5" rx="3" fill="#22c55e"/><circle cx="18" cy="22.8" r="3" fill="#fef08a" stroke="#14532d" stroke-width="1.5"/><path d="M18 25.2v3.6" stroke="#fef08a" stroke-width="2.6" stroke-linecap="round"/></svg>`
       },
       // Teacher Dashboard Tab (Teal #0f766e) -> Bold Ruby-Red 3D Pushpin (ZERO teal!)
       dashboard: {
@@ -6307,22 +7157,76 @@
       }
     };
 
+    const _fluentInlineCache = Object.create(null);
+    let _fluentPrefetchStarted = false;
+
+    function sanitizeFetchedSvg(svgText) {
+      const raw = String(svgText || '').trim();
+      if (!raw.startsWith('<svg')) return '';
+      return raw
+        .replace(/<script[\s\S]*?<\/script>/gi, '')
+        .replace(/\son\w+\s*=\s*(['"]).*?\1/gi, '')
+        .replace(/\s(width|height)="[^"]*"/gi, '');
+    }
+
     function uiIcon(name, size = 'sm', extraCls = '') {
       const entry = UI_ICONS[name] || UI_ICONS.star;
       const flatCls = entry.flat ? ' ui-ico-flat' : '';
-      if (entry.fluent) {
-        const cdnUrl = `https://api.iconify.design/fluent-emoji/${entry.fluent}.svg`;
-        return `<span class="ui-ico ui-ico-${size}${flatCls} ${extraCls}" aria-hidden="true"><img class="ui-ico-cdn" src="${cdnUrl}" alt="" loading="lazy" decoding="async" onload="this.classList.add('loaded'); if(this.nextElementSibling) this.nextElementSibling.classList.add('hidden-fb');" onerror="this.remove();" /><span class="ui-ico-fb">${entry.svg}</span></span>`;
+      const slug = entry.fluent || '';
+      if (slug && _fluentInlineCache[slug]) {
+        const svgMarkup = typeof uniquifySvg === 'function' ? uniquifySvg(_fluentInlineCache[slug]) : _fluentInlineCache[slug];
+        return `<span class="ui-ico ui-ico-${size}${flatCls} ${extraCls}" data-ui-key="${name}" aria-hidden="true"><span class="ui-ico-fb">${svgMarkup}</span></span>`;
       }
-      return `<span class="ui-ico ui-ico-${size}${flatCls} ${extraCls}" aria-hidden="true"><span class="ui-ico-fb">${entry.svg}</span></span>`;
+      const pendAttr = slug ? ` data-ui-pending="${slug}"` : '';
+      return `<span class="ui-ico ui-ico-${size}${flatCls} ${extraCls}" data-ui-key="${name}"${pendAttr} aria-hidden="true"><span class="ui-ico-fb">${entry.svg}</span></span>`;
+    }
+
+    function upgradePendingIconsForSlug(slug) {
+      const rawSvg = _fluentInlineCache[slug];
+      if (!rawSvg) return;
+      document.querySelectorAll(`.ui-ico[data-ui-pending="${slug}"]`).forEach(el => {
+        el.removeAttribute('data-ui-pending');
+        const inner = el.querySelector('.ui-ico-fb');
+        if (inner) {
+          inner.innerHTML = typeof uniquifySvg === 'function' ? uniquifySvg(rawSvg) : rawSvg;
+        }
+      });
+    }
+
+    function prefetchFluentIcons() {
+      if (_fluentPrefetchStarted || typeof fetch !== 'function') return;
+      _fluentPrefetchStarted = true;
+      const slugs = Array.from(new Set(Object.values(UI_ICONS).map(x => x.fluent).filter(Boolean)));
+      // Load in smooth small batches so UI stays 60fps & icons upgrade ONCE with zero flicker on clicks
+      let idx = 0;
+      const runWorker = async () => {
+        while (idx < slugs.length) {
+          const slug = slugs[idx++];
+          if (_fluentInlineCache[slug]) continue;
+          try {
+            const res = await fetch(`https://api.iconify.design/fluent-emoji/${slug}.svg`, { mode: 'cors', cache: 'force-cache' });
+            if (!res.ok) continue;
+            const txt = sanitizeFetchedSvg(await res.text());
+            if (txt) {
+              _fluentInlineCache[slug] = txt;
+              upgradePendingIconsForSlug(slug);
+            }
+          } catch (e) {}
+        }
+      };
+      for (let w = 0; w < 6; w++) runWorker();
     }
 
     function hydrateStaticUiIcons() {
       document.querySelectorAll('[data-ui-ico]').forEach(el => {
         const name = el.getAttribute('data-ui-ico');
         const size = el.getAttribute('data-ui-size') || 'sm';
+        if (el.dataset.hydratedIco === name && el.dataset.hydratedSize === size) return;
         el.innerHTML = uiIcon(name, size);
+        el.dataset.hydratedIco = name;
+        el.dataset.hydratedSize = size;
       });
+      prefetchFluentIcons();
     }
 
     function togglePassVisibility(inputId, btnId) {
@@ -8133,7 +9037,7 @@
                 <div class="qtype-stepper-lbl">${t.icon} ${t.label}</div>
                 <div class="qtype-stepper-ctrl">
                   <button type="button" class="qtype-step-btn" onclick="stepQTypeCount('${prefix}', '${t.id}', -1, ${onChangeJs ? "'" + onChangeJs.replace(/'/g, "\'") + "'" : 'null'})">−</button>
-                  <input type="number" min="0" max="30" id="${prefix}_qt_${t.id}" class="qtype-num-inp" value="${val}" oninput="syncQTypeCardState('${prefix}', '${t.id}'); ${onChangeJs}" />
+                  <input type="number" min="0" max="30" id="${prefix}_qt_${t.id}" class="qtype-num-inp" value="${val > 0 ? val : ''}" placeholder="۰" oninput="syncQTypeCardState('${prefix}', '${t.id}'); ${onChangeJs}" />
                   <button type="button" class="qtype-step-btn" onclick="stepQTypeCount('${prefix}', '${t.id}', 1, ${onChangeJs ? "'" + onChangeJs.replace(/'/g, "\'") + "'" : 'null'})">+</button>
                 </div>
               </div>
@@ -8148,7 +9052,7 @@
       const inp = document.getElementById(`${prefix}_qt_${typeId}`);
       if (!inp) return;
       const cur = Math.max(0, Math.min(30, (Number(inp.value) || 0) + delta));
-      inp.value = cur;
+      inp.value = cur > 0 ? cur : '';
       syncQTypeCardState(prefix, typeId);
       if (callbackExpr) {
         try { (new Function(callbackExpr))(); } catch (e) {}
@@ -9985,7 +10889,7 @@
     });
 
     document.addEventListener('click', (ev) => {
-      if ((lbSubjectMenuOpen || openStudentDdMenu) && !ev.target.closest('.lb-subj-dd-wrap')) { lbSubjectMenuOpen = false; openStudentDdMenu = null; if (currentSession?.role === 'student') renderStudentView(); }
+      if ((lbSubjectMenuOpen || openStudentDdMenu) && !ev.target.closest('.lb-subj-dd-wrap')) { lbSubjectMenuOpen = false; openStudentDdMenu = null; if (currentSession?.role === 'student') renderStudentView(); else if (currentSession?.role === 'teacher' && teacherTab === 'leaderboard') renderTeacherView({ preserveScroll: true }); }
       if (!currentSession) return;
       const hit = ev.target && ev.target.closest && ev.target.closest('.pill-tab, .action-tile, .report-acc-head, .tg-stat-item.clickable');
       if (hit) CloudSync.smartSync();
@@ -10964,15 +11868,19 @@
 
           <div class="sidebar-section-lbl">مدیریت پنل معلم</div>
           <button type="button" class="sidebar-item-btn ${teacherTab === 'overview' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('overview');">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-teal">${uiIcon('dashboard', 'sm')}</span><span>داشبورد و اعتراضات</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-teal">${uiIcon('home', 'sm')}</span><span>خانه (میز کار معلم)</span></span>
             <span class="sb-chevron">‹</span>
           </button>
           <button type="button" class="sidebar-item-btn ${teacherTab === 'online' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('online');">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-green"><span class="live-dot ${onlineCount === 0 ? 'off' : ''}"></span></span><span>آنلاین‌های کلاس</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-green"><span class="live-dot"></span></span><span>آنلاین‌های کلاس</span></span>
             <span class="badge-tag badge-open" style="font-size:0.7rem;">${toFaNum(onlineCount)}</span>
           </button>
           <button type="button" class="sidebar-item-btn ${teacherTab === 'students' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('students');">
             <span class="sidebar-item-main"><span class="sb-ico-badge">${uiIcon('students', 'sm')}</span><span>لیست دانش‌آموزان</span></span>
+            <span class="sb-chevron">‹</span>
+          </button>
+          <button type="button" class="sidebar-item-btn ${teacherTab === 'leaderboard' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('leaderboard');">
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-gold">${uiIcon('trophy', 'sm')}</span><span>جدول امتیازات کلاس</span></span>
             <span class="sb-chevron">‹</span>
           </button>
           <button type="button" class="sidebar-item-btn ${teacherTab === 'chapters' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('chapters');">
@@ -13394,11 +14302,14 @@
         const myStudents = DB.students.filter(s => s.classId === teacher.id);
         const onlineList = myStudents.filter(isStudentOnlineNow).sort((a, b) => (b.liveStatus?.at || 0) - (a.liveStatus?.at || 0));
 
-        const navCount = document.getElementById('liveOnlineCountNav');
-        if (navCount) navCount.textContent = toFaNum(onlineList.length);
-
-        const navDot = document.getElementById('liveOnlineDotNav');
-        if (navDot) navDot.classList.toggle('off', onlineList.length === 0);
+        ['liveOnlineCountNav', 'tpHeroOnlineCount', 'tpSheetOnlineCount'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = toFaNum(onlineList.length);
+        });
+        ['liveOnlineDotNav', 'tpHeroOnlineDot'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.remove('off');
+        });
 
         const lastEl = document.getElementById('liveOnlineLastTick');
         if (lastEl) {
@@ -16892,11 +17803,11 @@
       const mtc = document.getElementById('metaThemeColor');
       if (mtc) mtc.setAttribute('content', clean === 'dark' ? '#0d1117' : '#edf4fb');
       localStorage.setItem(THEME_KEY, clean);
-      const iconHtml = uiIcon(clean === 'dark' ? 'sun' : 'moon', 'sm');
+      const icoKey = clean === 'dark' ? 'sun' : 'moon';
       const b1 = document.getElementById('authThemeBtn');
       const b2 = document.getElementById('teacherThemeBtn');
-      if (b1) b1.innerHTML = iconHtml;
-      if (b2) b2.innerHTML = iconHtml;
+      if (b1 && b1.dataset.curIco !== icoKey) { b1.innerHTML = uiIcon(icoKey, 'sm'); b1.dataset.curIco = icoKey; }
+      if (b2 && b2.dataset.curIco !== icoKey) { b2.innerHTML = uiIcon(icoKey, 'sm'); b2.dataset.curIco = icoKey; }
       if (typeof renderSidebarContent === 'function' && document.getElementById('appSidebar')?.classList.contains('open')) {
         renderSidebarContent();
       }
@@ -17122,6 +18033,8 @@
       document.body.classList.remove('teacher-mode', 'games-fantasy-mode');
       document.body.classList.add('auth-mode');
       document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('teacherMobileDock')?.classList.add('hidden');
+      if (typeof closeTeacherMoreSheet === 'function') closeTeacherMoreSheet();
       document.getElementById('authView').classList.remove('hidden');
       const su = document.getElementById('studentUsernameInput'); if (su) su.value = '';
       const sp = document.getElementById('studentPasswordInput'); if (sp) { sp.value = ''; sp.type = 'password'; }
@@ -17150,6 +18063,7 @@
       if (currentSession.role === 'student') {
         document.body.classList.remove('teacher-mode', 'games-fantasy-mode');
         document.getElementById('studentBottomNav').classList.remove('hidden');
+        document.getElementById('teacherMobileDock')?.classList.add('hidden');
         document.getElementById('studentTopStats').classList.remove('hidden');
         document.getElementById('teacherTopActions').classList.add('hidden');
         // Logo image stays in #topBrandLogo
@@ -17186,7 +18100,10 @@
         savedTabScrolls['teacher-nav'] = 0;
         document.body.classList.remove('games-fantasy-mode');
       document.body.classList.add('teacher-mode');
+        const _mtcT = document.getElementById('metaThemeColor');
+        if (_mtcT) _mtcT.setAttribute('content', document.documentElement.getAttribute('data-theme') === 'dark' ? '#0d1117' : '#edf4fb');
         document.getElementById('studentBottomNav').classList.add('hidden');
+        document.getElementById('teacherMobileDock')?.classList.remove('hidden');
         document.getElementById('studentTopStats').classList.add('hidden');
         document.getElementById('teacherTopActions').classList.remove('hidden');
         // Logo image stays in #topBrandLogo
@@ -17236,7 +18153,8 @@
       const sIco = document.getElementById('topStreakIco');
       if (sBtn && sIco) {
         sBtn.classList.toggle('frozen', !!student.streakFrozen);
-        sIco.innerHTML = uiIcon(student.streakFrozen ? 'ice' : 'flame', 'sm');
+        const stIcoKey = student.streakFrozen ? 'ice' : 'flame';
+        if (sIco.dataset.curIco !== stIcoKey) { sIco.innerHTML = uiIcon(stIcoKey, 'sm'); sIco.dataset.curIco = stIcoKey; }
       }
 
       // Always sync bottom navigation active highlight to prevent desync bugs!
@@ -21232,7 +22150,7 @@
                 <div class="grid-2" style="gap:8px; margin-bottom:9px;">
                   <div>
                     <label class="form-label" style="font-size:0.76rem; margin-bottom:4px;" for="rwAdjCoins">🪙 مقدار سکه:</label>
-                    <input type="number" id="rwAdjCoins" class="input-field" style="padding:8px 10px; font-size:0.86rem; direction:ltr; text-align:center;" min="0" max="50000" placeholder="۰" value="0" />
+                    <input type="number" id="rwAdjCoins" class="input-field" style="padding:8px 10px; font-size:0.86rem; direction:ltr; text-align:center;" min="0" max="50000" placeholder="۰" />
                     <div class="quick-amt-chips">
                       <button type="button" class="quick-amt-chip" onclick="document.getElementById('rwAdjCoins').value=25">۲۵</button>
                       <button type="button" class="quick-amt-chip" onclick="document.getElementById('rwAdjCoins').value=50">۵۰</button>
@@ -21242,7 +22160,7 @@
                   </div>
                   <div>
                     <label class="form-label" style="font-size:0.76rem; margin-bottom:4px;" for="rwAdjXp">⭐ مقدار تجربه (XP):</label>
-                    <input type="number" id="rwAdjXp" class="input-field" style="padding:8px 10px; font-size:0.86rem; direction:ltr; text-align:center;" min="0" max="50000" placeholder="۰" value="0" />
+                    <input type="number" id="rwAdjXp" class="input-field" style="padding:8px 10px; font-size:0.86rem; direction:ltr; text-align:center;" min="0" max="50000" placeholder="۰" />
                     <div class="quick-amt-chips">
                       <button type="button" class="quick-amt-chip" onclick="document.getElementById('rwAdjXp').value=50">۵۰</button>
                       <button type="button" class="quick-amt-chip" onclick="document.getElementById('rwAdjXp').value=100">۱۰۰</button>
@@ -21373,13 +22291,317 @@
     /* =====================================================================
        10. TEACHER INTERFACE
        ===================================================================== */
+    let teacherStudentsSearch = '';
+    let teacherStudentsSort = 'name'; // 'name' (Persian A-Z default) | 'xp' | 'coins' | 'streak'
+    let teacherExamsSubTab = 'rooms'; // 'rooms' | 'assignments'
+    let teacherAddStudentOpen = false;
+    let _tpMountedTeacherId = null;
+
+    // Exact Persian Alphabet Comparator (آ ا ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ه ی)
+    const PERSIAN_ALPHA_ORDER = 'اآبپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی';
+    function normalizeForPersianSort(str) {
+      return String(str || '')
+        .trim()
+        .replace(/ي/g, 'ی')
+        .replace(/ك/g, 'ک')
+        .replace(/ة/g, 'ه')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/[\u200c\s]+/g, ' ');
+    }
+    function comparePersianNames(a, b) {
+      const sa = normalizeForPersianSort(a);
+      const sb = normalizeForPersianSort(b);
+      const len = Math.min(sa.length, sb.length);
+      for (let i = 0; i < len; i++) {
+        if (sa[i] === sb[i]) continue;
+        const ia = PERSIAN_ALPHA_ORDER.indexOf(sa[i]);
+        const ib = PERSIAN_ALPHA_ORDER.indexOf(sb[i]);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return sa.charCodeAt(i) - sb.charCodeAt(i);
+      }
+      return sa.length - sb.length;
+    }
+
     function setTeacherTab(tab) {
-      SoundFX.whoosh();
+      closeTeacherMoreSheet();
+      if (teacherTab !== tab) SoundFX.whoosh();
+      else SoundFX.click();
       teacherTab = tab;
+      lbSubjectMenuOpen = false;
       renderTeacherView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       CloudSync.smartSync();
       if (tab === 'admin_logs') AuditLog.fetchFromServer(false);
       if (tab === 'online') LivePresence.pullStudentsLiveOnly();
+    }
+
+    function getTeacherTabMeta(tab, teacher, myStudents) {
+      const map = {
+        overview:        { ico: 'home',     title: 'خانه (میز کار معلم)', sub: `${teacher.school} • پایه ${teacher.grade} (کلاس ${teacher.className})` },
+        online:          { ico: 'compass',  title: 'رصد زنده آنلاین‌های کلاس', sub: 'مشاهده لحظه‌ای حضور و فعالیت دانش‌آموزان بدون نیاز به رفرش' },
+        students:        { ico: 'students', title: `دانش‌آموزان کلاس ${teacher.className}`, sub: `${toFaNum(myStudents.length)} دانش‌آموز (مرتب‌شده به ترتیب حروف الفبا) • جستجو، تشویق و ویرایش` },
+        leaderboard:     { ico: 'trophy',   title: `جدول امتیازات کلاس ${teacher.className}`, sub: 'رنکینگ تجربه، سکه و زنجیره هم‌کلاسی‌ها • روی هر دانش‌آموز بزنید تا پروفایلش باز شود' },
+        chapters:        { ico: 'unlock',   title: 'مدیریت فصل‌ها و زنگ تفریح', sub: 'باز و قفل کردن درس‌ها و کنترل دسترسی بازی‌های آموزشی' },
+        exams:           { ico: 'exam',     title: 'آزمون اصلی زنده و تکالیف', sub: 'ساخت اتاق آزمون ضدتقلب و تعریف تکلیف با تایمر شمارش معکوس' },
+        exam_builder:    { ico: 'printer',  title: 'آزمون‌ساز مرحله‌ای (PDF)', sub: 'طراحی برگه امتحان استاندارد A4 و کلید پاسخ‌نامه تفصیلی در ۵ مرحله' },
+        reports:         { ico: 'report',   title: 'کارنامه‌ها و نمودار پیشرفت', sub: 'تحلیل عملکرد فردی و کلاسی + خروجی PDF رسمی' },
+        admin_q_appeals: { ico: 'flag',     title: 'اعتراضات سوالات (ادمین)', sub: 'بررسی و ویرایش مستقیم سوالات بانک درسی' },
+        admin_support:   { ico: 'support',  title: 'تیکت‌ها و پشتیبانی (ادمین)', sub: 'پیام‌های معلمان و دانش‌آموزان سراسر سامانه' },
+        admin_logs:      { ico: 'shield',   title: 'لاگ فعالیت‌ها و امنیت', sub: 'ثبت لحظه‌ای رخدادهای کلیدی و امنیتی سیستم' },
+        admin_classes:   { ico: 'school',   title: 'مدیریت کلاس‌ها و معلمان', sub: 'ایجاد کلاس مستقل جدید و مشاهده کل کلاس‌های فعال' },
+        admin_cloud:     { ico: 'cloud',    title: 'سرور ابری PocketBase', sub: 'تنظیمات اتصال زنده، همگام‌سازی و پشتیبان‌گیری' }
+      };
+      return map[tab] || map.overview;
+    }
+
+    function buildTeacherRailHtml(teacher, myStudents) {
+      const onlineNowCount = myStudents.filter(isStudentOnlineNow).length;
+      const gp = getGradeAppealsOnly(teacher).filter(a => !a.closedByTeacher && a.status === 'pending').length;
+      const qp = teacher.isAdmin ? getAllAdminQuestionAppeals().filter(a => !a.closedByTeacher && a.status === 'pending').length : 0;
+      const sp = teacher.isAdmin ? getAllSupportTickets().filter(t => t.status === 'pending').length : 0;
+      const alertLogs = teacher.isAdmin ? (DB.auditLogs || []).filter(l => l.severity === 'alert').length : 0;
+
+      const navBtn = (id, icoHtml, label, badgeHtml = '') => `
+        <button type="button" class="tp-nav-item ${teacherTab === id ? 'active' : ''}" data-tp-nav="${id}" onclick="setTeacherTab('${id}')">
+          <span class="tp-nav-item-main">${icoHtml}<span>${label}</span></span>
+          ${badgeHtml}
+        </button>
+      `;
+
+      return `
+        <div class="tp-rail-identity">
+          <div class="tp-rail-id-top">
+            <span class="tp-rail-class-pill">کلاس ${escapeHtml(teacher.className)} • ${escapeHtml(teacher.grade)}</span>
+            ${teacher.isAdmin ? '<span class="tp-rail-class-pill" style="background:rgba(250,204,21,0.28); color:#fef08a;">👑 مدیر</span>' : ''}
+          </div>
+          <div class="tp-rail-name">${escapeHtml(teacher.name)}</div>
+          <div class="tp-rail-school">${escapeHtml(teacher.school)}</div>
+          <div class="tp-rail-cred">
+            <span style="direction:ltr; overflow:hidden; text-overflow:ellipsis;">@${escapeHtml(getUserUsername(teacher))}</span>
+            <button type="button" class="tp-rail-cred-btn" onclick="openEditTeacherCodeModal()">ویرایش رمز</button>
+          </div>
+        </div>
+
+        <div class="tp-rail-group">کلاس من</div>
+        ${navBtn('overview', uiIcon('home', 'sm'), 'خانه (میز کار)', gp > 0 ? `<span class="tp-nav-badge warn" id="tpBadgeGp">${toFaNum(gp)}</span>` : `<span class="tp-nav-badge hidden" id="tpBadgeGp"></span>`)}
+        ${navBtn('online', `<span id="liveOnlineDotNav" class="live-dot" style="width:11px; height:11px; margin:0 5px;"></span>`, 'آنلاین‌های زنده', `<span class="tp-nav-badge live" id="liveOnlineCountNav">${toFaNum(onlineNowCount)}</span>`)}
+        ${navBtn('students', uiIcon('students', 'sm'), 'دانش‌آموزان', `<span class="tp-nav-badge" id="tpBadgeStuCnt">${toFaNum(myStudents.length)}</span>`)}
+        ${navBtn('leaderboard', uiIcon('trophy', 'sm'), 'امتیازات کلاس')}
+        ${navBtn('chapters', uiIcon('unlock', 'sm'), 'دسترسی فصل‌ها')}
+
+        <div class="tp-rail-group">آزمون و ارزیابی</div>
+        ${navBtn('exams', uiIcon('exam', 'sm'), 'آزمون اصلی و تکالیف')}
+        ${navBtn('exam_builder', uiIcon('printer', 'sm'), 'آزمون‌ساز PDF')}
+        ${navBtn('reports', uiIcon('report', 'sm'), 'کارنامه‌ها و نمودار')}
+
+        ${teacher.isAdmin ? `
+          <div class="tp-rail-group">مدیریت کل (ادمین)</div>
+          ${navBtn('admin_q_appeals', uiIcon('flag', 'sm'), 'اعتراضات سوالات', qp > 0 ? `<span class="tp-nav-badge warn" id="tpBadgeQp">${toFaNum(qp)}</span>` : `<span class="tp-nav-badge hidden" id="tpBadgeQp"></span>`)}
+          ${navBtn('admin_support', uiIcon('support', 'sm'), 'پشتیبانی و تیکت', sp > 0 ? `<span class="tp-nav-badge warn" id="tpBadgeSp">${toFaNum(sp)}</span>` : `<span class="tp-nav-badge hidden" id="tpBadgeSp"></span>`)}
+          ${navBtn('admin_logs', uiIcon('shield', 'sm'), 'لاگ امنیت', alertLogs > 0 ? `<span class="tp-nav-badge warn">${toFaNum(alertLogs)}</span>` : '')}
+          ${navBtn('admin_classes', uiIcon('school', 'sm'), 'مدیریت کلاس‌ها')}
+          ${navBtn('admin_cloud', uiIcon('cloud', 'sm'), 'سرور PocketBase')}
+        ` : ''}
+      `;
+    }
+
+    function syncTeacherNavActiveAndBadges(teacher, myStudents) {
+      document.querySelectorAll('#tpRailNav .tp-nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tpNav === teacherTab);
+      });
+      const stuB = document.getElementById('tpBadgeStuCnt');
+      if (stuB) stuB.textContent = toFaNum(myStudents.length);
+      const gp = getGradeAppealsOnly(teacher).filter(a => !a.closedByTeacher && a.status === 'pending').length;
+      const gpEl = document.getElementById('tpBadgeGp');
+      if (gpEl) { gpEl.textContent = toFaNum(gp); gpEl.classList.toggle('hidden', gp === 0); }
+
+      const onlineNowCount = myStudents.filter(isStudentOnlineNow).length;
+      const navC = document.getElementById('liveOnlineCountNav');
+      if (navC) navC.textContent = toFaNum(onlineNowCount);
+      const navD = document.getElementById('liveOnlineDotNav');
+      if (navD) navD.classList.remove('off');
+
+      const coreMobileTabs = new Set(['overview', 'students', 'exams', 'exam_builder']);
+      document.querySelectorAll('#teacherMobileDock .tp-dock-btn').forEach(btn => {
+        const key = btn.dataset.ttab;
+        if (key === '__more') btn.classList.toggle('active', !coreMobileTabs.has(teacherTab));
+        else btn.classList.toggle('active', key === teacherTab);
+      });
+      const moreAlert = onlineNowCount + (teacher.isAdmin ? getAllAdminQuestionAppeals().filter(a => !a.closedByTeacher && a.status === 'pending').length + getAllSupportTickets().filter(t => t.status === 'pending').length : 0);
+      const dockBdg = document.getElementById('tpDockMoreBadge');
+      if (dockBdg) {
+        dockBdg.textContent = toFaNum(moreAlert);
+        dockBdg.classList.toggle('hidden', moreAlert === 0);
+      }
+    }
+
+    function toggleTeacherMoreSheet() {
+      const sheet = document.getElementById('teacherMoreSheet');
+      if (!sheet) return;
+      if (!sheet.classList.contains('hidden')) { closeTeacherMoreSheet(); return; }
+      SoundFX.click();
+      const teacher = getCurrentTeacher();
+      if (!teacher) return;
+      const myStudents = DB.students.filter(s => s.classId === teacher.id);
+      const onlineNowCount = myStudents.filter(isStudentOnlineNow).length;
+      const qp = teacher.isAdmin ? getAllAdminQuestionAppeals().filter(a => !a.closedByTeacher && a.status === 'pending').length : 0;
+      const sp = teacher.isAdmin ? getAllSupportTickets().filter(t => t.status === 'pending').length : 0;
+
+      const tile = (id, icoHtml, label, badge = '') => `
+        <button type="button" class="tp-sheet-tile ${teacherTab === id ? 'active' : ''}" onclick="setTeacherTab('${id}')">
+          <span style="display:flex; align-items:center; gap:8px;">${icoHtml}<span>${label}</span></span>
+          ${badge}
+        </button>
+      `;
+
+      sheet.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+          <div>
+            <strong style="font-size:0.98rem;">بخش‌های بیشتر پنل معلم</strong>
+            <div class="section-sub">${escapeHtml(teacher.school)} • کلاس ${escapeHtml(teacher.className)}</div>
+          </div>
+          <button type="button" class="icon-btn" style="width:34px; height:34px;" onclick="closeTeacherMoreSheet()">✕</button>
+        </div>
+        <div class="tp-sheet-grid">
+          ${tile('leaderboard', uiIcon('trophy', 'sm'), 'امتیازات کلاس')}
+          ${tile('online', `<span class="live-dot" style="width:11px; height:11px;"></span>`, 'آنلاین‌های زنده', `<span id="tpSheetOnlineCount" class="badge-tag badge-open">${toFaNum(onlineNowCount)}</span>`)}
+          ${tile('chapters', uiIcon('unlock', 'sm'), 'دسترسی فصل‌ها')}
+          ${tile('reports', uiIcon('report', 'sm'), 'کارنامه‌ها و نمودار')}
+          <button type="button" class="tp-sheet-tile" style="grid-column: 1 / -1;" onclick="closeTeacherMoreSheet(); openEditTeacherCodeModal();">
+            <span style="display:flex; align-items:center; gap:8px;">${uiIcon('key', 'sm')}<span>ویرایش نام کاربری و رمز عبور معلم</span></span>
+          </button>
+        </div>
+        ${teacher.isAdmin ? `
+          <div class="tp-rail-group" style="margin-top:12px;">ابزارهای مدیر سایت</div>
+          <div class="tp-sheet-grid">
+            ${tile('admin_q_appeals', uiIcon('flag', 'sm'), 'اعتراضات سوالات', qp > 0 ? `<span class="badge-tag grade-a">${toFaNum(qp)}</span>` : '')}
+            ${tile('admin_support', uiIcon('support', 'sm'), 'پشتیبانی', sp > 0 ? `<span class="badge-tag grade-a">${toFaNum(sp)}</span>` : '')}
+            ${tile('admin_logs', uiIcon('shield', 'sm'), 'لاگ امنیت')}
+            ${tile('admin_classes', uiIcon('school', 'sm'), 'مدیریت کلاس‌ها')}
+            ${tile('admin_cloud', uiIcon('cloud', 'sm'), 'سرور PocketBase')}
+          </div>
+        ` : ''}
+      `;
+      document.getElementById('teacherMoreBackdrop')?.classList.remove('hidden');
+      sheet.classList.remove('hidden');
+      sheet.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeTeacherMoreSheet() {
+      document.getElementById('teacherMoreBackdrop')?.classList.add('hidden');
+      const sheet = document.getElementById('teacherMoreSheet');
+      if (sheet) { sheet.classList.add('hidden'); sheet.setAttribute('aria-hidden', 'true'); }
+    }
+
+    function renderTeacherLeaderboardTab(teacher, myStudents) {
+      const sorted = [...myStudents].sort((a, b) => {
+        if (lbMode === 'coins') return (b.coins || 0) - (a.coins || 0);
+        if (lbMode === 'streak') return (b.streak || 0) - (a.streak || 0);
+        if (lbSubjectFilter !== 'all') return (b.subjectXp?.[lbSubjectFilter] || 0) - (a.subjectXp?.[lbSubjectFilter] || 0);
+        return (b.xp || 0) - (a.xp || 0);
+      });
+
+      const getMetricText = (st) => {
+        if (lbMode === 'coins') return `🪙 ${toFaNum(st.coins || 0)}`;
+        if (lbMode === 'streak') return `🔥 ${toFaNum(st.streak || 0)} روز`;
+        const v = lbSubjectFilter === 'all' ? (st.xp || 0) : (st.subjectXp?.[lbSubjectFilter] || 0);
+        return `⭐ ${toFaNum(v)} XP`;
+      };
+
+      const getLbThemeCls = (st) => (st && st.bannerTheme && st.bannerTheme !== 'default') ? `lb-themed ${getBannerClass(st.bannerTheme)}` : '';
+      const podiumHtml = sorted.length >= 3 ? `
+        <div class="podium-grid">
+          <div class="podium-card ${getLbThemeCls(sorted[1])}" onclick="openProfileModal('${sorted[1].id}')">
+            ${sorted[1].bannerTheme && sorted[1].bannerTheme !== 'default' ? renderLiveBannerFx(sorted[1].bannerTheme) : ''}
+            ${renderAvatar(sorted[1].avatarConfig, 'podium-av')}
+            <span class="podium-rank-num">🥈 نفر دوم</span>
+            <div class="podium-name"><span class="${getFontClass(sorted[1].nameStyle)}">${escapeHtml(sorted[1].name)}</span></div>
+            <div class="podium-val">${getMetricText(sorted[1])}</div>
+          </div>
+          <div class="podium-card first ${getLbThemeCls(sorted[0])}" onclick="openProfileModal('${sorted[0].id}')">
+            ${sorted[0].bannerTheme && sorted[0].bannerTheme !== 'default' ? renderLiveBannerFx(sorted[0].bannerTheme) : ''}
+            <span class="podium-crown">👑</span>
+            ${renderAvatar(sorted[0].avatarConfig, 'podium-av')}
+            <span class="podium-rank-num">🥇 نفر اول</span>
+            <div class="podium-name"><span class="${getFontClass(sorted[0].nameStyle)}">${escapeHtml(sorted[0].name)}</span></div>
+            <div class="podium-val" style="color:var(--gold);">${getMetricText(sorted[0])}</div>
+          </div>
+          <div class="podium-card ${getLbThemeCls(sorted[2])}" onclick="openProfileModal('${sorted[2].id}')">
+            ${sorted[2].bannerTheme && sorted[2].bannerTheme !== 'default' ? renderLiveBannerFx(sorted[2].bannerTheme) : ''}
+            ${renderAvatar(sorted[2].avatarConfig, 'podium-av')}
+            <span class="podium-rank-num">🥉 نفر سوم</span>
+            <div class="podium-name"><span class="${getFontClass(sorted[2].nameStyle)}">${escapeHtml(sorted[2].name)}</span></div>
+            <div class="podium-val">${getMetricText(sorted[2])}</div>
+          </div>
+        </div>
+      ` : '';
+
+      const curLbSubjObj = lbSubjectFilter === 'all' ? null : SUBJECTS.find(s => s.id === lbSubjectFilter);
+      const curLbSubjLabel = curLbSubjObj ? `${curLbSubjObj.icon} ${curLbSubjObj.name}` : '🌟 کل دروس';
+      const subjectFilterHtml = lbMode === 'xp' ? `
+        <div class="lb-subj-dd-wrap">
+          <button type="button" class="lb-subj-dd-btn ${lbSubjectMenuOpen ? 'open' : ''}" onclick="event.stopPropagation(); SoundFX.click(); lbSubjectMenuOpen=!lbSubjectMenuOpen; renderTeacherView({preserveScroll:true});">
+            <span>📚 فیلتر درس: <strong>${curLbSubjLabel}</strong></span>
+            <span class="lb-subj-dd-arrow">▾</span>
+          </button>
+          ${lbSubjectMenuOpen ? `
+            <div class="lb-subj-dd-menu" onclick="event.stopPropagation()">
+              <button type="button" class="lb-subj-dd-item ${lbSubjectFilter === 'all' ? 'active' : ''}" onclick="SoundFX.click(); lbSubjectFilter='all'; lbSubjectMenuOpen=false; renderTeacherView({preserveScroll:true});">🌟 کل دروس</button>
+              ${SUBJECTS.map(s => `<button type="button" class="lb-subj-dd-item ${lbSubjectFilter === s.id ? 'active' : ''}" onclick="SoundFX.click(); lbSubjectFilter='${s.id}'; lbSubjectMenuOpen=false; renderTeacherView({preserveScroll:true});">${s.icon} ${s.name}</button>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      ` : '';
+
+      const cardsHtml = sorted.length ? sorted.map((st, idx) => {
+        const pos = idx + 1;
+        const posCls = pos === 1 ? 'top1' : pos === 2 ? 'top2' : pos === 3 ? 'top3' : '';
+        const xpVal = lbSubjectFilter === 'all' ? (st.xp || 0) : (st.subjectXp?.[lbSubjectFilter] || 0);
+        const cardThemeCls = getLbThemeCls(st);
+        return `
+          <div class="lb-card ${cardThemeCls}" onclick="openProfileModal('${st.id}')">
+            ${st.bannerTheme && st.bannerTheme !== 'default' ? renderLiveBannerFx(st.bannerTheme) : ''}
+            <div class="lb-card-top">
+              <div class="lb-pos ${posCls}">${toFaNum(pos)}</div>
+              ${renderAvatar(st.avatarConfig, 'lb-avatar')}
+              <div class="lb-identity">
+                <div class="lb-fullname">
+                  <span class="${getFontClass(st.nameStyle)}">${escapeHtml(st.name)}</span>
+                </div>
+              </div>
+              ${renderRankShield(st.xp, 'sm')}
+            </div>
+            <div class="lb-stats-strip">
+              <div class="lb-stat-box ${lbMode === 'xp' ? 'hl-xp' : ''}">⭐ ${toFaNum(xpVal)} تجربه</div>
+              <div class="lb-stat-box ${lbMode === 'coins' ? 'hl-coin' : ''}">🪙 ${toFaNum(st.coins || 0)} سکه</div>
+              <div class="lb-stat-box ${lbMode === 'streak' ? 'hl-streak' : ''}">🔥 ${toFaNum(st.streak || 0)} روز</div>
+            </div>
+          </div>
+        `;
+      }).join('') : '<p class="section-sub" style="text-align:center; padding:18px;">هنوز دانش‌آموزی در این کلاس ثبت نشده است.</p>';
+
+      return `
+        <div class="card" data-tour="leaderboard-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">${uiIcon('trophy', 'md')} جدول امتیازات کلاس ${escapeHtml(teacher.className)}</div>
+              <div class="section-sub">${toFaNum(myStudents.length)} دانش‌آموز • روی هر کارت بزنید تا پروفایل و بخش تشویق/تنبیه باز شود</div>
+            </div>
+          </div>
+
+          <div class="lb-mode-grid">
+            <button type="button" class="lb-mode-btn ${lbMode === 'xp' ? 'active' : ''}" onclick="SoundFX.whoosh(); lbMode='xp'; lbSubjectMenuOpen=false; renderTeacherView({preserveScroll:true});">🏆 رنک و تجربه</button>
+            <button type="button" class="lb-mode-btn ${lbMode === 'coins' ? 'active' : ''}" onclick="SoundFX.whoosh(); lbMode='coins'; lbSubjectMenuOpen=false; renderTeacherView({preserveScroll:true});">🪙 برترین سکه</button>
+            <button type="button" class="lb-mode-btn ${lbMode === 'streak' ? 'active' : ''}" onclick="SoundFX.whoosh(); lbMode='streak'; lbSubjectMenuOpen=false; renderTeacherView({preserveScroll:true});">🔥 زنجیره</button>
+          </div>
+
+          ${subjectFilterHtml}
+          ${podiumHtml}
+          <div>${cardsHtml}</div>
+        </div>
+      `;
     }
 
     function renderTeacherView(opts = {}) {
@@ -21392,35 +22614,13 @@
       document.getElementById('topSubtitle').textContent = `${teacher.school} • پایه ${teacher.grade} (کلاس ${teacher.className})`;
 
       const myStudents = DB.students.filter(s => s.classId === teacher.id);
-
       captureTabScrolls();
-      const onlineNowCount = myStudents.filter(isStudentOnlineNow).length;
-      const navHtml = `
-        <div class="teacher-nav" data-scroll-id="teacher-nav">
-          ${(() => { const gp = getGradeAppealsOnly(teacher).filter(a => !a.closedByTeacher && a.status === 'pending').length; return `<button class="pill-tab ${teacherTab === 'overview' ? 'active' : ''}" onclick="setTeacherTab('overview')">${uiIcon('dashboard', 'sm')} داشبورد${gp > 0 ? ` (${toFaNum(gp)})` : ''}</button>`; })()}
-          <button class="pill-tab ${teacherTab === 'online' ? 'active' : ''}" onclick="setTeacherTab('online')"><span id="liveOnlineDotNav" class="live-dot ${onlineNowCount === 0 ? 'off' : ''}" style="width:8px; height:8px;"></span> آنلاین‌ها (<span id="liveOnlineCountNav">${toFaNum(onlineNowCount)}</span>)</button>
-          <button class="pill-tab ${teacherTab === 'students' ? 'active' : ''}" onclick="setTeacherTab('students')">${uiIcon('students', 'sm')} دانش‌آموزان (${toFaNum(myStudents.length)})</button>
-          <button class="pill-tab ${teacherTab === 'chapters' ? 'active' : ''}" onclick="setTeacherTab('chapters')">${uiIcon('unlock', 'sm')} دسترسی فصل‌ها</button>
-          <button class="pill-tab ${teacherTab === 'exams' ? 'active' : ''}" onclick="setTeacherTab('exams')">${uiIcon('exam', 'sm')} آزمون اصلی و تکالیف</button>
-          <button class="pill-tab ${teacherTab === 'exam_builder' ? 'active' : ''}" onclick="setTeacherTab('exam_builder')">${uiIcon('printer', 'sm')} آزمون‌ساز</button>
-          <button class="pill-tab ${teacherTab === 'reports' ? 'active' : ''}" onclick="setTeacherTab('reports')">${uiIcon('report', 'sm')} کارنامه‌ها و پیشرفت</button>
-          ${teacher.isAdmin ? (() => {
-            const qp = getAllAdminQuestionAppeals().filter(a => !a.closedByTeacher && a.status === 'pending').length;
-            const sp = getAllSupportTickets().filter(t => t.status === 'pending').length;
-            return `
-              <button class="pill-tab ${teacherTab === 'admin_q_appeals' ? 'active' : ''}" onclick="setTeacherTab('admin_q_appeals')">${uiIcon('flag', 'sm')} اعتراضات سوالات${qp > 0 ? ` (${toFaNum(qp)})` : ''}</button>
-              <button class="pill-tab ${teacherTab === 'admin_support' ? 'active' : ''}" onclick="setTeacherTab('admin_support')">${uiIcon('support', 'sm')} پشتیبانی${sp > 0 ? ` (${toFaNum(sp)})` : ''}</button>
-              <button class="pill-tab ${teacherTab === 'admin_classes' ? 'active' : ''}" onclick="setTeacherTab('admin_classes')">${uiIcon('school', 'sm')} کلاس‌ها</button>
-              <button class="pill-tab ${teacherTab === 'admin_cloud' ? 'active' : ''}" onclick="setTeacherTab('admin_cloud')">${uiIcon('cloud', 'sm')} سرور PocketBase</button>
-            `;
-          })() : ''}
-        </div>
-      `;
 
       let bodyHtml = '';
       if (teacherTab === 'overview') bodyHtml = renderTeacherOverview(teacher, myStudents);
       else if (teacherTab === 'online') bodyHtml = renderTeacherOnlineTab(teacher, myStudents);
       else if (teacherTab === 'students') bodyHtml = renderTeacherStudents(teacher, myStudents);
+      else if (teacherTab === 'leaderboard') bodyHtml = renderTeacherLeaderboardTab(teacher, myStudents);
       else if (teacherTab === 'chapters') bodyHtml = renderTeacherChapters(teacher);
       else if (teacherTab === 'exams') bodyHtml = renderTeacherExams(teacher);
       else if (teacherTab === 'exam_builder') bodyHtml = renderTeacherExamBuilder(teacher);
@@ -21431,151 +22631,250 @@
       else if (teacherTab === 'admin_classes' && teacher.isAdmin) bodyHtml = renderAdminClassesTab(teacher);
       else if (teacherTab === 'admin_cloud' && teacher.isAdmin) bodyHtml = renderAdminCloudTab(teacher);
 
+      const meta = getTeacherTabMeta(teacherTab, teacher, myStudents);
+      const contextActionHtml = teacherTab === 'students'
+        ? `<button type="button" class="btn-primary btn-teacher" style="width:auto; padding:9px 14px; font-size:0.82rem;" onclick="SoundFX.click(); teacherAddStudentOpen=!teacherAddStudentOpen; renderTeacherView({preserveScroll:true});">${uiIcon('plus', 'xs')} ${teacherAddStudentOpen ? 'بستن فرم' : 'دانش‌آموز جدید'}</button>`
+        : (teacherTab === 'online'
+            ? `<button type="button" class="btn-outline" style="padding:8px 13px;" onclick="runWithBtnLoader(this, 'در حال بروزرسانی...', () => LivePresence.refreshTeacherOnline(false))">${uiIcon('refresh', 'xs')} بروزرسانی زنده</button>`
+            : '');
+
+      const headHtml = teacherTab === 'overview' ? '' : `
+        <div class="tp-workspace-head">
+          <div>
+            <div class="tp-ws-title">${teacherTab === 'online' ? '<span class="live-dot" style="width:12px; height:12px;"></span>' : uiIcon(meta.ico, 'md')}<span>${escapeHtml(meta.title)}</span></div>
+            <div class="tp-ws-sub">${escapeHtml(meta.sub)}</div>
+          </div>
+          ${contextActionHtml ? `<div class="tp-ws-actions">${contextActionHtml}</div>` : ''}
+        </div>
+      `;
+
       const _tContainer = document.getElementById('mainContent');
-      const _nextTeacherHtml = navHtml + bodyHtml;
-      if (opts && opts.fromBackground && _nextTeacherHtml === _lastMainRenderedHtml) {
-        return;
+      const existingShell = document.getElementById('tpStudioShell');
+      const _nextInner = headHtml + bodyHtml;
+
+      if (existingShell && _tpMountedTeacherId === teacher.id) {
+        syncTeacherNavActiveAndBadges(teacher, myStudents);
+        if (opts && opts.fromBackground && _nextInner === _lastMainRenderedHtml) {
+          return;
+        }
+        const wsEl = document.getElementById('tpWorkspaceBody');
+        if (wsEl) {
+          wsEl.innerHTML = _nextInner;
+          _lastMainRenderedHtml = _nextInner;
+          restoreTabScrolls();
+          if (opts && opts.preserveScroll) window.scrollTo(0, _prevScrollY);
+          return;
+        }
       }
-      _tContainer.innerHTML = _nextTeacherHtml;
-      _lastMainRenderedHtml = _nextTeacherHtml;
+
+      _tpMountedTeacherId = teacher.id;
+      _tContainer.innerHTML = `
+        <div id="tpStudioShell" class="tp-shell">
+          <aside id="tpRailNav" class="tp-rail" aria-label="منوی پنل معلم">
+            ${buildTeacherRailHtml(teacher, myStudents)}
+          </aside>
+          <section class="tp-canvas">
+            <div id="tpWorkspaceBody">${_nextInner}</div>
+          </section>
+        </div>
+      `;
+      _lastMainRenderedHtml = _nextInner;
+      syncTeacherNavActiveAndBadges(teacher, myStudents);
       restoreTabScrolls();
       if (opts && opts.preserveScroll) window.scrollTo(0, _prevScrollY);
     }
 
     function renderTeacherOverview(teacher, myStudents) {
-      const totalXp = myStudents.reduce((sum, s) => sum + s.xp, 0);
+      const totalXp = myStudents.reduce((sum, s) => sum + (s.xp || 0), 0);
       const avgXp = myStudents.length ? Math.round(totalXp / myStudents.length) : 0;
       const openChaptersCount = Object.values(teacher.chapterLocks || {}).flat().filter(Boolean).length;
+      const activeRoomsCnt = (teacher.examRooms || []).filter(r => r.active).length;
+      const activeAsgsCnt = (teacher.assignments || []).filter(a => !isAssignmentExpired(a)).length;
+      const onlineNowCount = myStudents.filter(isStudentOnlineNow).length;
+      const top3 = [...myStudents].sort((a, b) => (b.xp || 0) - (a.xp || 0)).slice(0, 3);
+      const visibleAppeals = getGradeAppealsOnly(teacher).filter(a => !a.closedByTeacher);
+      const pendAppeals = visibleAppeals.filter(a => a.status === 'pending').length;
 
       return `
-        <div class="grid-4" data-tour="t-overview-stats" style="margin-bottom:16px;">
-          <div class="stat-card clickable" onclick="setTeacherTab('students')" title="ورود به لیست دانش‌آموزان کلاس">
-            <div class="s-label" style="display:flex; align-items:center; justify-content:space-between;">
-              <span>دانش‌آموزان کلاس</span>
-              <span style="font-size:0.74rem; color:var(--teacher-accent); font-weight:900;">مشاهده ←</span>
+        <!-- Cheerful Class Welcome Hero -->
+        <div class="tp-hero">
+          <div class="tp-hero-info">
+            <h2>سلام ${escapeHtml(teacher.name)} 👋</h2>
+            <div class="tp-hero-meta">
+              <span class="tp-hero-pill">${escapeHtml(teacher.school)}</span>
+              <span class="tp-hero-pill">پایه ${escapeHtml(teacher.grade)} — کلاس ${escapeHtml(teacher.className)}</span>
+              ${teacher.isAdmin ? '<span class="tp-hero-pill" style="color:#fef08a;">👑 مدیر سامانه</span>' : ''}
             </div>
-            <div class="s-val">${toFaNum(myStudents.length)} نفر</div>
           </div>
-          <div class="stat-card">
-            <div class="s-label" style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
-              <span>حساب ورود معلم</span>
-              <div style="display:flex; align-items:center; gap:4px;">
-                <button type="button" class="mini-btn" style="padding:3px 7px;" onclick="toggleTeacherDashCode()" title="نمایش / مخفی کردن رمز عبور">${uiIcon(teacherDashCodeVisible ? 'eyeOff' : 'eye', 'xs')}</button>
-                <button type="button" class="mini-btn" style="padding:3px 8px; font-size:0.72rem;" onclick="openEditTeacherCodeModal()">${uiIcon('edit', 'xs')} ویرایش</button>
+
+          <div class="tp-hero-right">
+            <div class="tp-cred-chip">
+              <div class="tp-cred-lines">
+                <div class="tp-cred-user">@${escapeHtml(getUserUsername(teacher))}</div>
+                <div class="tp-cred-pass">${teacherDashCodeVisible ? escapeHtml(getUserPassword(teacher)) : '•'.repeat(Math.max(4, getUserPassword(teacher).length))}</div>
+              </div>
+              <button type="button" class="tp-rail-cred-btn" style="padding:5px 7px;" onclick="toggleTeacherDashCode()" title="نمایش / مخفی کردن رمز">${uiIcon(teacherDashCodeVisible ? 'eyeOff' : 'eye', 'xs')}</button>
+              <button type="button" class="tp-rail-cred-btn" style="padding:5px 9px;" onclick="openEditTeacherCodeModal()" title="ویرایش نام کاربری و رمز">${uiIcon('edit', 'xs')}</button>
+            </div>
+            <button type="button" class="tp-live-pill-btn" onclick="setTeacherTab('online')" title="ورود به رصد زنده دانش‌آموزان">
+              <span id="tpHeroOnlineDot" class="live-dot"></span>
+              <span><strong id="tpHeroOnlineCount">${toFaNum(onlineNowCount)}</strong> نفر آنلاین</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cheerful Differentiated 4-Color KPI Strip -->
+        <div class="tp-kpi-grid" data-tour="t-overview-stats">
+          <div class="tp-kpi-card kpi-sky clickable" onclick="setTeacherTab('students')">
+            <div class="tp-kpi-top"><span>دانش‌آموزان کلاس</span>${uiIcon('students', 'sm')}</div>
+            <div class="tp-kpi-val">${toFaNum(myStudents.length)} نفر</div>
+            <div class="tp-kpi-foot">لیست و تشویق ←</div>
+          </div>
+          <div class="tp-kpi-card kpi-green clickable" onclick="setTeacherTab('chapters')">
+            <div class="tp-kpi-top"><span>فصل‌های باز کتاب‌ها</span>${uiIcon('unlock', 'sm')}</div>
+            <div class="tp-kpi-val">${toFaNum(openChaptersCount)} فصل</div>
+            <div class="tp-kpi-foot">باز / قفل فصل‌ها ←</div>
+          </div>
+          <div class="tp-kpi-card kpi-indigo clickable" onclick="setTeacherTab('exams')">
+            <div class="tp-kpi-top"><span>آزمون و تکلیف فعال</span>${uiIcon('exam', 'sm')}</div>
+            <div class="tp-kpi-val">${toFaNum(activeRoomsCnt + activeAsgsCnt)} مورد</div>
+            <div class="tp-kpi-foot">${toFaNum(activeRoomsCnt)} آزمون • ${toFaNum(activeAsgsCnt)} تکلیف</div>
+          </div>
+          <div class="tp-kpi-card kpi-amber clickable" onclick="setTeacherTab('leaderboard')">
+            <div class="tp-kpi-top"><span>میانگین تجربه کلاس</span>${uiIcon('trophy', 'sm')}</div>
+            <div class="tp-kpi-val">${toFaNum(avgXp)} XP</div>
+            <div class="tp-kpi-foot">جدول امتیازات ←</div>
+          </div>
+        </div>
+
+        <!-- Cheerful 4-Color 1-Click Command Shortcuts -->
+        <div class="tp-quick-grid">
+          <button type="button" class="tp-quick-btn q-sky" onclick="setTeacherTab('exam_builder')">
+            <span class="tp-quick-ico">${uiIcon('printer', 'md')}</span>
+            <div><strong>آزمون‌ساز PDF</strong><span>ساخت برگه در ۵ مرحله</span></div>
+          </button>
+          <button type="button" class="tp-quick-btn q-indigo" onclick="teacherExamsSubTab='rooms'; setTeacherTab('exams');">
+            <span class="tp-quick-ico">${uiIcon('exam', 'md')}</span>
+            <div><strong>اتاق آزمون زنده</strong><span>آزمون ضدتقلب کلاسی</span></div>
+          </button>
+          <button type="button" class="tp-quick-btn q-amber" onclick="teacherExamsSubTab='assignments'; setTeacherTab('exams');">
+            <span class="tp-quick-ico">${uiIcon('practice', 'md')}</span>
+            <div><strong>تعریف تکلیف جدید</strong><span>با تایمر و پاداش خودکار</span></div>
+          </button>
+          <button type="button" class="tp-quick-btn q-green" onclick="setTeacherTab('reports')">
+            <span class="tp-quick-ico">${uiIcon('report', 'md')}</span>
+            <div><strong>کارنامه و نمودار</strong><span>گزارش PDF پیشرفت</span></div>
+          </button>
+        </div>
+
+        <!-- Main 2-Column Studio Bento Workspace -->
+        <div class="tp-bento-2">
+          <div>
+            <div class="card" data-tour="t-bulletin">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">${uiIcon('megaphone', 'md')} تابلو اعلانات کلاس ${escapeHtml(teacher.className)}</div>
+                  <div class="section-sub">پیام شما فوراً بالای صفحه خانه همه دانش‌آموزان نمایش داده می‌شود.</div>
+                </div>
+                ${(teacher.announcement && teacher.announcement.text)
+                  ? `<span class="badge-tag badge-open">🟢 فعال روی خانه</span>`
+                  : `<span class="badge-tag badge-lock">خالی</span>`}
+              </div>
+              <form onsubmit="handleSaveClassAnnouncement(event)">
+                <textarea id="classAnnouncementInput" class="input-field" rows="2" placeholder="مثلاً: فردا امتحان علوم فصل ۴ داریم؛ لطفاً درس‌نامه جیبی و فلش‌کارت‌ها را مرور کنید!">${escapeHtml((teacher.announcement && teacher.announcement.text) || '')}</textarea>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center;">
+                  <button type="submit" class="btn-primary btn-teacher" style="width:auto; flex:1;">${uiIcon('megaphone', 'sm')} انتشار اطلاعیه کلاس</button>
+                  ${(teacher.announcement && teacher.announcement.text)
+                    ? `<button type="button" class="btn-outline" style="color:var(--danger); border-color:rgba(239,68,68,0.4);" onclick="clearClassAnnouncement()">${uiIcon('trash', 'sm')} حذف</button>`
+                    : ''}
+                </div>
+                ${(teacher.announcement && teacher.announcement.updatedAt)
+                  ? `<div class="section-sub" style="margin-top:7px;">🕒 آخرین انتشار: <strong>${escapeHtml(teacher.announcement.updatedAt)}</strong></div>`
+                  : ''}
+              </form>
+            </div>
+
+            <div class="card" data-tour="t-grade-appeals">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">${uiIcon('flag', 'md')} اعتراضات نمره و کارنامه</div>
+                  <div class="section-sub">پاسخ دهید، اعتراض را رد کنید یا نمره کارنامه را اصلاح نمایید.</div>
+                </div>
+                <span class="badge-tag ${pendAppeals > 0 ? 'grade-a' : 'badge-open'}">${toFaNum(pendAppeals)} در انتظار بررسی</span>
+              </div>
+
+              ${!visibleAppeals.length
+                ? '<div style="text-align:center; padding:18px 10px; color:var(--text-muted); font-size:0.84rem; font-weight:700;">فعلاً هیچ اعتراض نمره یا کارنامه‌ای در کلاس ثبت نشده است ✨</div>'
+                : visibleAppeals.map(ap => {
+                    const stBadge = ap.status === 'replied'
+                      ? '<span class="badge-tag badge-open">✅ پاسخ داده شد</span>'
+                      : (ap.status === 'rejected'
+                          ? '<span class="badge-tag grade-n">❌ رد شده</span>'
+                          : '<span class="badge-tag grade-a">⏳ جدید</span>');
+                    return `
+                      <div class="appeal-card ${ap.status}">
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                          <div>
+                            <strong style="font-size:0.92rem;">${escapeHtml(ap.studentName)}</strong>
+                            <span class="section-sub"> • ${escapeHtml(ap.reportTitle)} (${toFaNum(ap.reportPercent)}٪)</span>
+                          </div>
+                          <div style="display:flex; align-items:center; gap:6px;">
+                            ${stBadge}
+                            <button class="tbl-act-btn del" title="بستن و حذف این اعتراض" onclick="teacherCloseAppeal('${ap.id}')">${uiIcon('trash', 'sm')}</button>
+                          </div>
+                        </div>
+                        <div class="section-sub" style="margin-bottom:4px;">موضوع: <strong>${escapeHtml(ap.topic)}</strong> • ${escapeHtml(ap.createdAt || '')}</div>
+                        <div style="font-size:0.85rem; font-weight:700; margin-bottom:10px;">💬 ${escapeHtml(ap.message)}</div>
+                        ${ap.teacherReply ? `<div class="appeal-reply-box" style="margin-bottom:10px;">پاسخ شما: ${escapeHtml(ap.teacherReply)}</div>` : ''}
+                        <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+                          <input type="text" id="replyInp_${ap.id}" class="input-field" style="flex:1; min-width:170px; padding:8px 11px; font-size:0.83rem;" placeholder="پاسخ معلم به دانش‌آموز..." value="${escapeHtml(ap.teacherReply || '')}" />
+                          <button class="mini-btn green" style="padding:8px 11px;" onclick="teacherReplyAppeal('${ap.id}', this)">ارسال پاسخ</button>
+                          <button class="mini-btn" style="padding:8px 11px;" onclick="teacherOpenAppealReport('${ap.studentId}', '${escapeHtml(ap.reportId)}', '${escapeHtml(ap.reportTitle)}')">اصلاح نمره</button>
+                          ${ap.status !== 'rejected' ? `<button class="mini-btn" style="padding:8px 10px; background:var(--danger-soft); color:var(--danger);" onclick="teacherRejectAppeal('${ap.id}')">رد</button>` : ''}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">${uiIcon('trophy', 'md')} برترین‌های کلاس</div>
+                <button type="button" class="mini-btn" onclick="setTeacherTab('leaderboard')">جدول امتیازات ←</button>
+              </div>
+              ${top3.length ? top3.map((st, idx) => `
+                <div class="tp-top3-row" onclick="openProfileModal('${st.id}')" title="باز کردن پروفایل و تشویق/تنبیه">
+                  <div class="tp-top3-left">
+                    <span class="lb-pos ${idx === 0 ? 'top1' : (idx === 1 ? 'top2' : 'top3')}">${toFaNum(idx + 1)}</span>
+                    ${renderAvatar(st.avatarConfig, 'online-av')}
+                    <div style="min-width:0; flex:1;">
+                      <div style="font-size:0.88rem; font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(st.name)}</div>
+                      <div class="section-sub" style="font-size:0.72rem;">${toFaNum(st.xp || 0)} XP • ${toFaNum(st.coins || 0)} سکه</div>
+                    </div>
+                  </div>
+                  ${renderRankShield(st.xp, 'sm')}
+                </div>
+              `).join('') : '<p class="section-sub">هنوز دانش‌آموزی در این کلاس ثبت نشده است.</p>'}
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">${uiIcon('settings', 'md')} ابزارهای مدیریت کلاس</div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:9px;">
+                <button type="button" class="btn-outline" style="width:100%; justify-content:space-between;" onclick="openEditTeacherCodeModal()">
+                  <span style="display:flex; align-items:center; gap:8px;">${uiIcon('key', 'sm')}<span>تغییر نام کاربری و رمز معلم</span></span>
+                  <span>‹</span>
+                </button>
+                <button type="button" class="btn-primary btn-danger" style="width:100%; margin-top:4px;" onclick="openResetDataModal()">
+                  ${uiIcon('broom', 'sm')} صفر کردن انتخابی اطلاعات کلاس
+                </button>
               </div>
             </div>
-            <div style="font-size:0.8rem; font-weight:900; color:var(--teacher-accent); direction:ltr; text-align:right; margin-top:4px; overflow:hidden; text-overflow:ellipsis;">@${escapeHtml(getUserUsername(teacher))}</div>
-            <div style="font-size:0.95rem; font-weight:900; direction:ltr; text-align:right; letter-spacing:${teacherDashCodeVisible ? '0.05em' : '0.16em'}; color:var(--text-main);">
-              ${teacherDashCodeVisible ? escapeHtml(getUserPassword(teacher)) : '•'.repeat(Math.max(4, getUserPassword(teacher).length))}
-            </div>
-          </div>
-          <div class="stat-card clickable" onclick="setTeacherTab('chapters')" title="مدیریت قفل فصل‌ها">
-            <div class="s-label">فصل‌های باز</div>
-            <div class="s-val">${toFaNum(openChaptersCount)} فصل</div>
-          </div>
-          <div class="stat-card">
-            <div class="s-label">میانگین تجربه</div>
-            <div class="s-val">${toFaNum(avgXp)}</div>
           </div>
         </div>
-
-        <!-- Class Bulletin Board Card -->
-        <div class="card" data-tour="t-bulletin">
-          <div class="card-header">
-            <div>
-              <div class="card-title">${uiIcon('megaphone', 'md')} تابلو اعلانات کلاس ${escapeHtml(teacher.className)}</div>
-              <div class="section-sub">پیام مهمی بنویسید تا بلافاصله بالای صفحه خانه همه‌ی دانش‌آموزان کلاس نمایش داده شود.</div>
-            </div>
-            ${(teacher.announcement && teacher.announcement.text)
-              ? `<span class="badge-tag badge-open">🟢 فعال روی خانه بچه‌ها</span>`
-              : `<span class="badge-tag badge-lock">خالی</span>`}
-          </div>
-          <form onsubmit="handleSaveClassAnnouncement(event)">
-            <textarea id="classAnnouncementInput" class="input-field" rows="2" placeholder="مثلاً: فردا امتحان علوم فصل ۴ داریم؛ لطفاً درس‌نامه جیبی و فلش‌کارت‌ها را مرور کنید!">${escapeHtml((teacher.announcement && teacher.announcement.text) || '')}</textarea>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center;">
-              <button type="submit" class="btn-primary btn-teacher" style="width:auto; flex:1;">${uiIcon('megaphone', 'sm')} انتشار روی صفحه خانه دانش‌آموزان</button>
-              ${(teacher.announcement && teacher.announcement.text)
-                ? `<button type="button" class="btn-outline" style="color:var(--danger); border-color:rgba(239,68,68,0.4);" onclick="clearClassAnnouncement()">${uiIcon('trash', 'sm')} پاک کردن اطلاعیه</button>`
-                : ''}
-            </div>
-            ${(teacher.announcement && teacher.announcement.updatedAt)
-              ? `<div class="section-sub" style="margin-top:7px;">🕒 آخرین انتشار: <strong>${escapeHtml(teacher.announcement.updatedAt)}</strong></div>`
-              : ''}
-          </form>
-        </div>
-
-        <div class="card">
-          <div class="card-header" style="margin-bottom:0;">
-            <div>
-              <div class="card-title">${uiIcon('settings', 'md')} مدیریت داده‌های کلاس ${escapeHtml(teacher.className)}</div>
-              <div class="section-sub">در صورت نیاز می‌توانید سکه، تجربه، کارنامه‌ها یا سایر اطلاعات کلاس را به صورت انتخابی صفر کنید.</div>
-            </div>
-            <button class="btn-primary btn-danger" style="width:auto;" onclick="openResetDataModal()">${uiIcon('broom', 'sm')} صفر کردن اطلاعات</button>
-          </div>
-        </div>
-
-        <div class="card" data-tour="t-grade-appeals">
-          <div class="card-header">
-            <div>
-              <div class="card-title">${uiIcon('flag', 'md')} اعتراضات نمره و کارنامه دانش‌آموزان</div>
-              <div class="section-sub">جدا از اعتراضات سوالات — پاسخ دهید، اعتراض را رد کنید، یا کارنامه را اصلاح کنید.</div>
-            </div>
-            ${(() => {
-              const vis = getGradeAppealsOnly(teacher).filter(a => !a.closedByTeacher);
-              const pend = vis.filter(a => a.status === 'pending').length;
-              return `<span class="badge-tag ${pend > 0 ? 'grade-a' : 'badge-open'}">${toFaNum(pend)} در انتظار بررسی</span>`;
-            })()}
-          </div>
-
-          ${(() => {
-            const visibleAppeals = getGradeAppealsOnly(teacher).filter(a => !a.closedByTeacher);
-            if (!visibleAppeals.length) return '<p class="section-sub">فعلاً هیچ اعتراض نمره یا کارنامه‌ای ثبت نشده است.</p>';
-            return visibleAppeals.map(ap => {
-              const stBadge = ap.status === 'replied'
-                ? '<span class="badge-tag badge-open">✅ پاسخ داده شد</span>'
-                : (ap.status === 'rejected'
-                    ? '<span class="badge-tag grade-n">❌ رد شده</span>'
-                    : '<span class="badge-tag grade-a">⏳ جدید</span>');
-              return `
-                <div class="appeal-card ${ap.status}">
-                  <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-                    <div>
-                      <strong style="font-size:0.92rem;">👤 ${escapeHtml(ap.studentName)}</strong>
-                      <span class="section-sub"> • ${escapeHtml(ap.reportTitle)} (${toFaNum(ap.reportPercent)}٪)</span>
-                    </div>
-                    <div style="display:flex; align-items:center; gap:6px;">
-                      ${stBadge}
-                      <button class="tbl-act-btn del" title="بستن و پاک کردن کامل این اعتراض از پنل معلم" onclick="teacherCloseAppeal('${ap.id}')">🗑️</button>
-                    </div>
-                  </div>
-                  <div class="section-sub" style="margin-bottom:4px;">موضوع: <strong>${escapeHtml(ap.topic)}</strong> • ${escapeHtml(ap.createdAt || '')}</div>
-                  <div style="font-size:0.85rem; font-weight:700; margin-bottom:10px;">💬 ${escapeHtml(ap.message)}</div>
-
-                  ${ap.teacherReply ? `<div class="appeal-reply-box" style="margin-bottom:10px;">پاسخ ثبت‌شده شما: ${escapeHtml(ap.teacherReply)}</div>` : ''}
-
-                  <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
-                    <input type="text" id="replyInp_${ap.id}" class="input-field" style="flex:1; min-width:190px; padding:8px 12px; font-size:0.83rem;" placeholder="پاسخ معلم به دانش‌آموز..." value="${escapeHtml(ap.teacherReply || '')}" />
-                    <button class="mini-btn green" style="padding:8px 12px;" onclick="teacherReplyAppeal('${ap.id}', this)">💬 ارسال پاسخ</button>
-                    <button class="mini-btn" style="padding:8px 12px;" onclick="teacherOpenAppealReport('${ap.studentId}', '${escapeHtml(ap.reportId)}', '${escapeHtml(ap.reportTitle)}')">📋 کارنامه و اصلاح نمره</button>
-                    ${ap.status !== 'rejected' ? `<button class="mini-btn" style="padding:8px 12px; background:var(--danger-soft); color:var(--danger);" onclick="teacherRejectAppeal('${ap.id}')">✖️ رد اعتراض</button>` : ''}
-                    <button class="btn-outline" style="padding:6px 11px; font-size:0.76rem;" onclick="teacherCloseAppeal('${ap.id}')">🗑️ بستن اعتراض</button>
-                  </div>
-                </div>
-              `;
-            }).join('');
-          })()}
-        </div>
-
-        <div class="card">
-          <div class="card-header" style="margin-bottom:0;">
-            <div>
-              <div class="card-title">🧭 راهنمای تعاملی پنل معلم</div>
-              <div class="section-sub">در هر زمان می‌توانید تور معرفی بخش‌های پنل معلم را دوباره مشاهده کنید.</div>
-            </div>
-            <button type="button" class="btn-outline" onclick="openTeacherOnboardingGuide(0, true)">📖 شروع راهنما</button>
-          </div>
-        </div>
-
       `;
     }
 
@@ -21685,41 +22984,75 @@
     }
 
     function renderTeacherStudents(teacher, myStudents) {
+      const q = normalizePersian(teacherStudentsSearch);
+      let list = myStudents.filter(st => {
+        if (!q) return true;
+        return normalizePersian(st.name).includes(q) || normalizeUsername(getUserUsername(st)).includes(normalizeUsername(teacherStudentsSearch));
+      });
+      list = [...list].sort((a, b) => {
+        if (teacherStudentsSort === 'xp') return (b.xp || 0) - (a.xp || 0);
+        if (teacherStudentsSort === 'coins') return (b.coins || 0) - (a.coins || 0);
+        if (teacherStudentsSort === 'streak') return (b.streak || 0) - (a.streak || 0);
+        return comparePersianNames(a.name, b.name);
+      });
+
       return `
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">${uiIcon('plus', 'md')} افزودن دانش‌آموز جدید به کلاس ${escapeHtml(teacher.className)}</div>
-            <span class="section-sub">تولید خودکار کد ۴ رقمی یکتا</span>
+        ${teacherAddStudentOpen ? `
+          <div class="card" style="border-color:var(--teacher-accent);">
+            <div class="card-header">
+              <div class="card-title">${uiIcon('plus', 'md')} افزودن دانش‌آموز جدید به کلاس ${escapeHtml(teacher.className)}</div>
+              <span class="section-sub">تولید خودکار نام کاربری و رمز ۴ رقمی یکتا</span>
+            </div>
+            <form onsubmit="handleAddStudent(event)" style="display:flex; gap:9px; flex-wrap:wrap;">
+              <input type="text" id="newStudentName" class="input-field" style="flex:1; min-width:190px;" placeholder="نام و نام خانوادگی دانش‌آموز..." required />
+              <button type="submit" class="btn-primary btn-teacher" style="width:auto;">${uiIcon('plus', 'xs')} ثبت در کلاس</button>
+            </form>
           </div>
-          <form onsubmit="handleAddStudent(event)" style="display:flex; gap:9px; flex-wrap:wrap;">
-            <input type="text" id="newStudentName" class="input-field" style="flex:1; min-width:190px;" placeholder="نام و نام خانوادگی دانش‌آموز..." required />
-            <button type="submit" class="btn-primary btn-teacher" style="width:auto;">افزودن + کد ۴ رقمی</button>
-          </form>
-        </div>
+        ` : ''}
 
         <div class="card" data-tour="t-students-card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">${uiIcon('students', 'md')} لیست دانش‌آموزان کلاس ${escapeHtml(teacher.className)} (${toFaNum(myStudents.length)} نفر)</div>
-              <div class="section-sub">روی هر دانش‌آموز کلیک کنید تا پروفایل، ویرایش نام/کد و حذف باز شود</div>
+          <div class="tp-stu-toolbar">
+            <input type="text" class="input-field" style="flex:1; min-width:195px; padding:10px 13px;" placeholder="🔍 جستجوی نام یا نام کاربری دانش‌آموز..." value="${escapeHtml(teacherStudentsSearch)}" oninput="teacherStudentsSearch=this.value; renderTeacherView({preserveScroll:true});" />
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button type="button" class="pill-tab ${teacherStudentsSort === 'name' ? 'active' : ''}" style="padding:6px 11px; font-size:0.76rem;" onclick="SoundFX.click(); teacherStudentsSort='name'; renderTeacherView({preserveScroll:true});">الفبا</button>
+              <button type="button" class="pill-tab ${teacherStudentsSort === 'xp' ? 'active' : ''}" style="padding:6px 11px; font-size:0.76rem;" onclick="SoundFX.click(); teacherStudentsSort='xp'; renderTeacherView({preserveScroll:true});">بیشترین XP</button>
+              <button type="button" class="pill-tab ${teacherStudentsSort === 'coins' ? 'active' : ''}" style="padding:6px 11px; font-size:0.76rem;" onclick="SoundFX.click(); teacherStudentsSort='coins'; renderTeacherView({preserveScroll:true});">سکه</button>
+              <button type="button" class="pill-tab ${teacherStudentsSort === 'streak' ? 'active' : ''}" style="padding:6px 11px; font-size:0.76rem;" onclick="SoundFX.click(); teacherStudentsSort='streak'; renderTeacherView({preserveScroll:true});">زنجیره</button>
             </div>
           </div>
-          <div class="students-compact-wrap">
-            <table class="students-compact-table">
-              <thead>
-                <tr><th class="col-name">نام دانش‌آموز</th><th class="col-code">نام کاربری</th><th class="col-rank">رنک</th></tr>
-              </thead>
-              <tbody>
-                ${myStudents.map((st) => `
-                  <tr style="cursor:pointer;" onclick="openProfileModal('${st.id}')">
-                    <td class="col-name"><div class="stu-name-cell">${renderAvatar(st.avatarConfig, 'lb-avatar')}<span class="stu-name-text ${getFontClass(st.nameStyle)}">${escapeHtml(st.name)}</span></div></td>
-                    <td class="col-code"><span class="code-pill" style="letter-spacing:0.03em; font-size:0.8rem;">${escapeHtml(getUserUsername(st))}</span></td>
-                    <td class="col-rank">${renderRankShield(st.xp, 'sm')}</td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
+
+          ${list.length ? `
+            <div class="tp-stu-grid">
+              ${list.map(st => {
+                const online = isStudentOnlineNow(st);
+                return `
+                  <div class="tp-stu-card">
+                    <div class="tp-stu-card-top" onclick="openProfileModal('${st.id}')">
+                      ${renderAvatar(st.avatarConfig, 'lb-avatar')}
+                      <div class="tp-stu-card-meta">
+                        <div class="tp-stu-card-name">
+                          <span class="${getFontClass(st.nameStyle)}">${escapeHtml(st.name)}</span>
+                          ${online ? '<span class="live-dot" title="آنلاین" style="width:8px; height:8px; margin-right:5px;"></span>' : ''}
+                        </div>
+                        <div class="tp-stu-card-stats" style="margin-top:4px;">
+                          <span class="tp-stu-chip" style="direction:ltr;">@${escapeHtml(getUserUsername(st))}</span>
+                          <span class="tp-stu-chip">⭐ ${toFaNum(st.xp || 0)}</span>
+                          <span class="tp-stu-chip">🪙 ${toFaNum(st.coins || 0)}</span>
+                          <span class="tp-stu-chip">🔥 ${toFaNum(st.streak || 0)}</span>
+                        </div>
+                      </div>
+                      ${renderRankShield(st.xp, 'sm')}
+                    </div>
+                    <div class="tp-stu-card-foot">
+                      <button type="button" class="mini-btn green" style="flex:1; padding:7px 10px;" onclick="openProfileModal('${st.id}')">پروفایل و تشویق / تنبیه</button>
+                      <button type="button" class="tbl-act-btn" title="ویرایش نام کاربری و رمز" onclick="openEditStudentModal('${st.id}')">${uiIcon('edit', 'xs')}</button>
+                      <button type="button" class="tbl-act-btn del" title="حذف از کلاس" onclick="openDeleteStudentModal('${st.id}')">${uiIcon('trash', 'xs')}</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : '<div style="text-align:center; padding:22px; color:var(--text-muted); font-weight:800;">دانش‌آموزی با این مشخصات پیدا نشد.</div>'}
         </div>
       `;
     }
@@ -21895,30 +23228,49 @@
       document.getElementById('actionModal').classList.add('hidden');
     }
 
+    function setAllChaptersLock(subjectId, isOpen) {
+      const teacher = getCurrentTeacher();
+      const subj = SUBJECTS.find(s => s.id === subjectId);
+      if (!teacher || !subj) return;
+      if (!teacher.chapterLocks) teacher.chapterLocks = buildDefaultLocks(teacher.grade);
+      teacher.chapterLocks[subjectId] = subj.chapters.map(() => !!isOpen);
+      DataService.save(DB);
+      SoundFX.click();
+      renderTeacherView({ preserveScroll: true });
+      showToast(isOpen ? `تمام فصل‌های «${subj.name}» باز شدند 🔓` : `تمام فصل‌های «${subj.name}» قفل شدند 🔒`);
+    }
+
     function renderTeacherChapters(teacher) {
       const subj = SUBJECTS.find(s => s.id === selectedSubject) || SUBJECTS[0];
       if (!teacher.chapterLocks) teacher.chapterLocks = buildDefaultLocks(teacher.grade);
       const locks = teacher.chapterLocks[subj.id] || [];
+      const openCnt = locks.filter(Boolean).length;
 
       return `
         <div class="card" data-tour="t-chapters-card">
           <div class="card-header">
             <div>
-              <div class="card-title">${uiIcon('unlock', 'md')} مدیریت دسترسی فصل‌های کتاب</div>
-              <div class="section-sub">تغییرات بلافاصله در پنل دانش‌آموزان کلاس ${escapeHtml(teacher.className)} اعمال می‌شود.</div>
+              <div class="card-title">${uiIcon('books', 'md')} انتخاب کتاب و کنترل قفل فصل‌ها</div>
+              <div class="section-sub">${toFaNum(openCnt)} از ${toFaNum(subj.chapters.length)} فصل کتاب «${subj.name}» برای کلاس باز است.</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="mini-btn green" onclick="setAllChaptersLock('${subj.id}', true)">باز کردن همه</button>
+              <button type="button" class="btn-outline" style="padding:6px 11px; font-size:0.75rem;" onclick="setAllChaptersLock('${subj.id}', false)">قفل همه</button>
             </div>
           </div>
+
           <div class="subject-pills" data-scroll-id="teacher-chapters-subjects">
-            ${SUBJECTS.map(s => `<button class="pill-tab ${s.id === selectedSubject ? 'active' : ''}" onclick="SoundFX.click(); selectedSubject='${s.id}'; renderTeacherView();">${s.icon} ${s.name}</button>`).join('')}
+            ${SUBJECTS.map(s => `<button class="pill-tab ${s.id === selectedSubject ? 'active' : ''}" onclick="SoundFX.click(); selectedSubject='${s.id}'; renderTeacherView({preserveScroll:true});">${s.icon} ${s.name}</button>`).join('')}
           </div>
-          <div style="display:flex; flex-direction:column; gap:9px;">
+
+          <div class="tp-chapters-grid">
             ${subj.chapters.map((ch, idx) => {
               const isOpen = locks[idx] === true;
               return `
-                <div class="chapter-card">
+                <div class="chapter-card ${isOpen ? '' : 'locked'}">
                   <div class="chapter-info">
-                    <h4>${isOpen ? '🔓' : '🔒'} ${escapeHtml(ch)}</h4>
-                    <span>${isOpen ? 'باز برای دانش‌آموزان' : 'قفل'}</span>
+                    <h4>${escapeHtml(ch)}</h4>
+                    <span class="badge-tag ${isOpen ? 'badge-open' : 'badge-lock'}" style="margin-top:4px;">${isOpen ? '🔓 باز برای کلاس' : '🔒 قفل‌شده'}</span>
                   </div>
                   <label class="switch">
                     <input type="checkbox" ${isOpen ? 'checked' : ''} onchange="toggleChapterLock('${subj.id}', ${idx}, this.checked)" />
@@ -21933,14 +23285,14 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">🎮 مدیریت دسترسی «زنگ تفریح و بازی‌ها»</div>
-              <div class="section-sub">کنترل کنید دانش‌آموزان کلاس ${escapeHtml(teacher.className)} چه زمانی به بخش بازی‌های آموزشی دسترسی داشته باشند</div>
+              <div class="card-title">${uiIcon('games', 'md')} قوانین دسترسی به «زنگ تفریح و بازی‌ها»</div>
+              <div class="section-sub">کنترل کنید دانش‌آموزان کلاس ${escapeHtml(teacher.className)} چه زمانی اجازه ورود به بخش بازی‌ها را داشته باشند</div>
             </div>
           </div>
           <div class="setting-row">
             <div class="setting-info">
-              <h4>🎮 فعال بودن بخش بازی و سرگرمی برای کلاس</h4>
-              <p>در صورت خاموش کردن، دانش‌آموزان نمی‌توانند وارد زنگ تفریح شوند</p>
+              <h4>فعال بودن زنگ تفریح و بازی‌های آموزشی</h4>
+              <p>در صورت خاموش کردن، بخش بازی‌ها به‌طور موقت برای کل کلاس بسته می‌شود</p>
             </div>
             <label class="switch">
               <input type="checkbox" ${teacher.gameSettings?.enabled !== false ? 'checked' : ''} onchange="toggleTeacherGameSetting('enabled', this.checked)" />
@@ -21949,8 +23301,8 @@
           </div>
           <div class="setting-row" style="margin-bottom:0;">
             <div class="setting-info">
-              <h4>📌 شرط انجام تکالیف فعال قبل از بازی</h4>
-              <p>اگر روشن باشد، تا وقتی دانش‌آموز تکلیف بازِ امروز را تحویل ندهد، بازی‌ها برایش قفل می‌ماند</p>
+              <h4>الزام تحویل تکالیف فعال قبل از بازی</h4>
+              <p>اگر روشن باشد، تا زمانی که دانش‌آموز تکلیف باز را تحویل ندهد، بازی‌ها برایش قفل می‌ماند</p>
             </div>
             <label class="switch">
               <input type="checkbox" ${teacher.gameSettings?.requireAssignment === true ? 'checked' : ''} onchange="toggleTeacherGameSetting('requireAssignment', this.checked)" />
@@ -22124,11 +23476,155 @@
       const myStudentsCount = DB.students.filter(s => s.classId === teacher.id).length;
       const defDate = getDefaultTomorrowJalali();
 
-      return `
-        <div class="card">
+      const segTabs = `
+        <div class="tp-seg-tabs">
+          <button type="button" class="tp-seg-btn seg-rooms ${teacherExamsSubTab === 'rooms' ? 'active' : ''}" onclick="SoundFX.click(); teacherExamsSubTab='rooms'; renderTeacherView();">
+            <span class="tp-seg-btn-main">
+              <span class="tp-seg-ico-box">${uiIcon('exam', 'lg')}</span>
+              <span>
+                <strong>اتاق آزمون اصلی زنده</strong>
+                <small>کد ۳ رقمی و قفل ضدتقلب</small>
+              </span>
+            </span>
+            <span class="tp-seg-count">${toFaNum(rooms.length)}</span>
+          </button>
+          <button type="button" class="tp-seg-btn seg-asgs ${teacherExamsSubTab === 'assignments' ? 'active' : ''}" onclick="SoundFX.click(); teacherExamsSubTab='assignments'; renderTeacherView();">
+            <span class="tp-seg-btn-main">
+              <span class="tp-seg-ico-box">${uiIcon('practice', 'lg')}</span>
+              <span>
+                <strong>تکالیف کلاس</strong>
+                <small>تایمر شمارش معکوس و پاداش</small>
+              </span>
+            </span>
+            <span class="tp-seg-count">${toFaNum(asgs.length)}</span>
+          </button>
+        </div>
+      `;
+
+      if (teacherExamsSubTab === 'assignments') {
+        return segTabs + `
+          <div class="card tp-asg-form-card" data-tour="t-asg-form">
           <div class="card-header">
             <div>
-              <div class="card-title">🎯 ساخت اتاق آزمون اصلی زنده (کد ۳ رقمی اختصاصی کلاس)</div>
+              <div class="card-title">${uiIcon('practice', 'md')} تعریف تکلیف جدید برای کلاس ${escapeHtml(teacher.className)}</div>
+              <div class="section-sub">کتاب، چند درس/فصل دلخواه، سطح دشواری، ترکیب انواع سوالات و تاریخ دقیق مهلت تحویل را انتخاب کنید</div>
+            </div>
+          </div>
+          <form onsubmit="handleAddAssignment(event)">
+            <div class="grid-2" style="margin-bottom:10px;">
+              <div>
+                <label class="form-label" for="asgTitleInput">📝 عنوان تکلیف:</label>
+                <input type="text" id="asgTitleInput" class="input-field" placeholder="مثلاً: تمرین کسرها و الگوها" required />
+              </div>
+              <div>
+                <label class="form-label" for="asgSubjectInput">📚 انتخاب کتاب درسی:</label>
+                <select id="asgSubjectInput" class="input-field book-select-highlight" onchange="updateAsgChaptersBox(this.value)">
+                  ${SUBJECTS.map(s => `<option value="${s.id}">${s.icon} ${s.name}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="ch-picker-box">
+              <div class="ch-picker-head">
+                <span class="form-label" style="margin-bottom:0;">📚 انتخاب درس‌ها / فصل‌های تکلیف (چندانتخابی):</span>
+                <div style="display:flex; gap:5px;">
+                  <button type="button" class="mini-btn" onclick="toggleAllCheckboxesInBox('asgChaptersGrid', true)">انتخاب همه</button>
+                  <button type="button" class="mini-btn" style="background:var(--bg-surface-2); color:var(--text-muted);" onclick="toggleAllCheckboxesInBox('asgChaptersGrid', false)">هیچ‌کدام</button>
+                </div>
+              </div>
+              <div id="asgChaptersGrid" class="ch-picker-grid">
+                ${buildChapterCheckboxesHtml('asg', SUBJECTS[0].id, [0])}
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:10px;">
+              <div>
+                <label class="form-label">⚡ سطح دشواری سوالات:</label>
+                <select id="asgDiffInput" class="input-field">
+                  <option value="all">🌟 همه سطوح</option>
+                  <option value="easy">🌱 آسان</option>
+                  <option value="medium">⚡ متوسط</option>
+                  <option value="hard">🔥 چالشی</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label">🔢 تعداد کل پیش‌فرض (۱ تا ۵۰):</label>
+                <input type="number" min="1" max="50" id="asgCountInput" class="input-field" placeholder="مثلاً ۱۰" />
+              </div>
+            </div>
+
+            <div class="qtype-mix-box">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                <span class="form-label" style="margin-bottom:0;">🎛️ انتخاب تعداد هر نوع سوال تکلیف (اختیاری):</span>
+                <span id="asgTypeTotalBadge" class="badge-tag badge-lock">حالت خودکار (بر اساس تعداد کل)</span>
+              </div>
+              ${renderTypeCountsGridHtml('asg')}
+            </div>
+
+            <div class="ch-picker-box" style="margin-bottom:12px;">
+              <div class="form-label" style="margin-bottom:8px;">📅 تاریخ و ساعت دقیق مهلت تحویل تکلیف (شمسی):</div>
+              <div class="grid-4">
+                <div>
+                  <label class="section-sub">روز</label>
+                  <select id="asgDueDay" class="input-field" style="padding:8px 10px;">
+                    ${Array.from({ length: 31 }, (_, i) => i + 1).map(d => `<option value="${d}" ${d === defDate.jd ? 'selected' : ''}>${toFaNum(d)}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="section-sub">ماه</label>
+                  <select id="asgDueMonth" class="input-field" style="padding:8px 10px;">
+                    ${JALALI_MONTH_NAMES.map((mn, i) => `<option value="${i + 1}" ${(i + 1) === defDate.jm ? 'selected' : ''}>${mn}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="section-sub">سال</label>
+                  <select id="asgDueYear" class="input-field" style="padding:8px 10px;">
+                    ${[defDate.jy, defDate.jy + 1].map(y => `<option value="${y}">${toFaNum(y)}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="section-sub">ساعت تحویل</label>
+                  <input type="time" id="asgDueTime" class="input-field" style="padding:8px 10px; direction:ltr;" required />
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary btn-teacher">➕ ارسال تکلیف به کلاس</button>
+          </form>
+        </div>
+
+        <div class="card tp-asg-list-card">
+          <div class="card-header"><div class="card-title">${uiIcon('clipboard', 'md')} تکالیف فعال کلاس (${toFaNum(asgs.length)})</div></div>
+          ${asgs.length ? asgs.map((a, i) => {
+            const subObj = SUBJECTS.find(s => s.id === a.subject) || SUBJECTS[0];
+            const chSummary = formatChaptersSummary(subObj, a.chapterIdxs, typeof a.chapterIdx === 'number' ? a.chapterIdx : 0);
+            const diffLbl = a.diff === 'hard' ? 'چالشی' : a.diff === 'medium' ? 'متوسط' : a.diff === 'easy' ? 'آسان' : 'همه سطوح';
+            const cntLbl = a.qCount && a.qCount > 0 ? `${toFaNum(a.qCount)} سوال` : '۱۰ سوال';
+            const mixStr = formatTypeCountsSummary(a.typeCounts);
+            const expired = isAssignmentExpired(a);
+            return `
+              <div class="chapter-card" style="margin-bottom:8px;">
+                <div class="chapter-info">
+                  <h4>${subObj.icon} ${escapeHtml(a.title)} ${expired ? '<span class="badge-tag grade-n" style="margin-right:4px;">⏰ مهلت گذشته</span>' : ''}</h4>
+                  <span>${subObj.name} (${escapeHtml(chSummary)}) • سطح: ${diffLbl} • ${cntLbl} • مهلت: ${escapeHtml(a.due)}${mixStr ? ` • 🎛️ ${escapeHtml(mixStr)}` : ''}</span>
+                  ${(() => { const cd = !expired ? formatAssignmentCountdown(a) : null; return cd ? `<div><span class="asg-timer-badge ${cd.cls}">${cd.text}</span></div>` : ''; })()}
+                </div>
+                <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                  <button class="tbl-act-btn del" title="حذف تکلیف" onclick="deleteAssignment(${i})">🗑️</button>
+                </div>
+              </div>
+            `;
+          }).join('') : '<p class="section-sub">تکلیفی ثبت نشده است.</p>'}
+        </div>
+        `;
+      }
+
+      return segTabs + `
+        
+        <div class="card tp-exam-form-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">${uiIcon('exam', 'md')} ساخت اتاق آزمون اصلی زنده (کد ۳ رقمی اختصاصی کلاس)</div>
               <div class="section-sub">کتاب، فصل‌ها، نحوه توزیع سوالات (یکسان یا تصادفی) و ترکیب انواع سوالات را انتخاب کنید؛ دانش‌آموزان فقط ۱ بار و در حالت قفل ضدخروج شرکت می‌کنند.</div>
             </div>
           </div>
@@ -22184,11 +23680,11 @@
               </div>
               <div>
                 <label class="form-label" for="roomDurationInput">⏱️ زمان امتحان (دقیقه):</label>
-                <input type="number" min="1" max="120" id="roomDurationInput" class="input-field" value="15" placeholder="مثلاً ۱۵" required />
+                <input type="number" min="1" max="120" id="roomDurationInput" class="input-field" placeholder="مثلاً ۱۵" required />
               </div>
               <div>
                 <label class="form-label" for="roomQCountInput">🔢 تعداد کل پیش‌فرض (۱ تا ۵۰):</label>
-                <input type="number" min="1" max="50" id="roomQCountInput" class="input-field" value="15" placeholder="مثلاً ۱۵" required />
+                <input type="number" min="1" max="50" id="roomQCountInput" class="input-field" placeholder="مثلاً ۱۵" />
               </div>
             </div>
 
@@ -22204,8 +23700,8 @@
           </form>
         </div>
 
-        <div class="card">
-          <div class="card-header"><div class="card-title">📋 اتاق‌های آزمون کلاس ${escapeHtml(teacher.className)} (${toFaNum(rooms.length)})</div></div>
+        <div class="card tp-exam-list-card">
+          <div class="card-header"><div class="card-title">${uiIcon('clipboard', 'md')} اتاق‌های آزمون کلاس ${escapeHtml(teacher.className)} (${toFaNum(rooms.length)})</div></div>
           ${rooms.length ? rooms.map((r, idx) => {
             const subj = SUBJECTS.find(s => s.id === r.subject) || SUBJECTS[0];
             const subCount = Object.keys(r.submissions || {}).length;
@@ -22238,122 +23734,6 @@
             `;
           }).join('') : '<p class="section-sub">هنوز اتاق آزمونی ساخته نشده است.</p>'}
         </div>
-
-        <!-- Assignments Inside Main Exam Tab (PDF moved to dedicated Exam Builder tab!) -->
-        <div class="card" data-tour="t-asg-form">
-          <div class="card-header">
-            <div>
-              <div class="card-title">${uiIcon('practice', 'md')} تعریف تکلیف جدید برای کلاس ${escapeHtml(teacher.className)}</div>
-              <div class="section-sub">کتاب، چند درس/فصل دلخواه، سطح دشواری، ترکیب انواع سوالات و تاریخ دقیق مهلت تحویل را انتخاب کنید</div>
-            </div>
-            <button type="button" class="mini-btn" onclick="setTeacherTab('exam_builder')">${uiIcon('printer', 'xs')} خروجی PDF در تب آزمون‌ساز ←</button>
-          </div>
-          <form onsubmit="handleAddAssignment(event)">
-            <div class="grid-2" style="margin-bottom:10px;">
-              <div>
-                <label class="form-label" for="asgTitleInput">📝 عنوان تکلیف:</label>
-                <input type="text" id="asgTitleInput" class="input-field" placeholder="مثلاً: تمرین کسرها و الگوها" required />
-              </div>
-              <div>
-                <label class="form-label" for="asgSubjectInput">📚 انتخاب کتاب درسی:</label>
-                <select id="asgSubjectInput" class="input-field book-select-highlight" onchange="updateAsgChaptersBox(this.value)">
-                  ${SUBJECTS.map(s => `<option value="${s.id}">${s.icon} ${s.name}</option>`).join('')}
-                </select>
-              </div>
-            </div>
-
-            <div class="ch-picker-box">
-              <div class="ch-picker-head">
-                <span class="form-label" style="margin-bottom:0;">📚 انتخاب درس‌ها / فصل‌های تکلیف (چندانتخابی):</span>
-                <div style="display:flex; gap:5px;">
-                  <button type="button" class="mini-btn" onclick="toggleAllCheckboxesInBox('asgChaptersGrid', true)">انتخاب همه</button>
-                  <button type="button" class="mini-btn" style="background:var(--bg-surface-2); color:var(--text-muted);" onclick="toggleAllCheckboxesInBox('asgChaptersGrid', false)">هیچ‌کدام</button>
-                </div>
-              </div>
-              <div id="asgChaptersGrid" class="ch-picker-grid">
-                ${buildChapterCheckboxesHtml('asg', SUBJECTS[0].id, [0])}
-              </div>
-            </div>
-
-            <div class="grid-2" style="margin-bottom:10px;">
-              <div>
-                <label class="form-label">⚡ سطح دشواری سوالات:</label>
-                <select id="asgDiffInput" class="input-field">
-                  <option value="all">🌟 همه سطوح</option>
-                  <option value="easy">🌱 آسان</option>
-                  <option value="medium">⚡ متوسط</option>
-                  <option value="hard">🔥 چالشی</option>
-                </select>
-              </div>
-              <div>
-                <label class="form-label">🔢 تعداد کل پیش‌فرض (۱ تا ۵۰):</label>
-                <input type="number" min="1" max="50" id="asgCountInput" class="input-field" value="10" required />
-              </div>
-            </div>
-
-            <div class="qtype-mix-box">
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-                <span class="form-label" style="margin-bottom:0;">🎛️ انتخاب تعداد هر نوع سوال تکلیف (اختیاری):</span>
-                <span id="asgTypeTotalBadge" class="badge-tag badge-lock">حالت خودکار (بر اساس تعداد کل)</span>
-              </div>
-              ${renderTypeCountsGridHtml('asg')}
-            </div>
-
-            <div class="ch-picker-box" style="margin-bottom:12px;">
-              <div class="form-label" style="margin-bottom:8px;">📅 تاریخ و ساعت دقیق مهلت تحویل تکلیف (شمسی):</div>
-              <div class="grid-4">
-                <div>
-                  <label class="section-sub">روز</label>
-                  <select id="asgDueDay" class="input-field" style="padding:8px 10px;">
-                    ${Array.from({ length: 31 }, (_, i) => i + 1).map(d => `<option value="${d}" ${d === defDate.jd ? 'selected' : ''}>${toFaNum(d)}</option>`).join('')}
-                  </select>
-                </div>
-                <div>
-                  <label class="section-sub">ماه</label>
-                  <select id="asgDueMonth" class="input-field" style="padding:8px 10px;">
-                    ${JALALI_MONTH_NAMES.map((mn, i) => `<option value="${i + 1}" ${(i + 1) === defDate.jm ? 'selected' : ''}>${mn}</option>`).join('')}
-                  </select>
-                </div>
-                <div>
-                  <label class="section-sub">سال</label>
-                  <select id="asgDueYear" class="input-field" style="padding:8px 10px;">
-                    ${[defDate.jy, defDate.jy + 1].map(y => `<option value="${y}">${toFaNum(y)}</option>`).join('')}
-                  </select>
-                </div>
-                <div>
-                  <label class="section-sub">ساعت تحویل</label>
-                  <input type="time" id="asgDueTime" class="input-field" style="padding:8px 10px; direction:ltr;" value="20:00" required />
-                </div>
-              </div>
-            </div>
-
-            <button type="submit" class="btn-primary btn-teacher">➕ ارسال تکلیف به کلاس</button>
-          </form>
-        </div>
-
-        <div class="card">
-          <div class="card-header"><div class="card-title">📌 تکالیف فعال کلاس (${toFaNum(asgs.length)})</div></div>
-          ${asgs.length ? asgs.map((a, i) => {
-            const subObj = SUBJECTS.find(s => s.id === a.subject) || SUBJECTS[0];
-            const chSummary = formatChaptersSummary(subObj, a.chapterIdxs, typeof a.chapterIdx === 'number' ? a.chapterIdx : 0);
-            const diffLbl = a.diff === 'hard' ? 'چالشی' : a.diff === 'medium' ? 'متوسط' : a.diff === 'easy' ? 'آسان' : 'همه سطوح';
-            const cntLbl = a.qCount && a.qCount > 0 ? `${toFaNum(a.qCount)} سوال` : '۱۰ سوال';
-            const mixStr = formatTypeCountsSummary(a.typeCounts);
-            const expired = isAssignmentExpired(a);
-            return `
-              <div class="chapter-card" style="margin-bottom:8px;">
-                <div class="chapter-info">
-                  <h4>${subObj.icon} ${escapeHtml(a.title)} ${expired ? '<span class="badge-tag grade-n" style="margin-right:4px;">⏰ مهلت گذشته</span>' : ''}</h4>
-                  <span>${subObj.name} (${escapeHtml(chSummary)}) • سطح: ${diffLbl} • ${cntLbl} • مهلت: ${escapeHtml(a.due)}${mixStr ? ` • 🎛️ ${escapeHtml(mixStr)}` : ''}</span>
-                  ${(() => { const cd = !expired ? formatAssignmentCountdown(a) : null; return cd ? `<div><span class="asg-timer-badge ${cd.cls}">${cd.text}</span></div>` : ''; })()}
-                </div>
-                <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                  <button class="tbl-act-btn del" title="حذف تکلیف" onclick="deleteAssignment(${i})">🗑️</button>
-                </div>
-              </div>
-            `;
-          }).join('') : '<p class="section-sub">تکلیفی ثبت نشده است.</p>'}
-        </div>
       `;
     }
 
@@ -22365,7 +23745,8 @@
       const code = toEnDigits(document.getElementById('roomCodeInput').value);
       const rawDur = toEnDigits(document.getElementById('roomDurationInput').value);
       const durationMin = Math.max(1, Math.min(120, Number(rawDur) || 0));
-      const rawCount = Math.max(1, Math.min(50, Number(toEnDigits(document.getElementById('roomQCountInput')?.value)) || 15));
+      const rawCountStr = toEnDigits(document.getElementById('roomQCountInput')?.value || '').trim();
+      const rawCount = Math.max(0, Math.min(50, Number(rawCountStr) || 0));
       const chapterIdxs = getCheckedChapterIdxs('roomChaptersGrid');
       const sameQuestions = document.querySelector('input[name="roomSameQuestions"]:checked')?.value === 'same';
       const typeCounts = readTypeCountsFromDom('room');
@@ -22373,6 +23754,7 @@
       const questionCount = tcSum > 0 ? Math.min(50, tcSum) : rawCount;
 
       if (!rawDur || durationMin < 1) { SoundFX.error(); showToast('⚠️ لطفاً مدت زمان آزمون را وارد کنید.'); return; }
+      if (questionCount < 1) { SoundFX.error(); showToast('⚠️ لطفاً تعداد سوالات آزمون را وارد کنید.'); return; }
       if (!chapterIdxs.length) { SoundFX.error(); showToast('⚠️ حداقل یک فصل یا درس را برای آزمون تیک بزنید.'); return; }
       if (!/^\d{3}$/.test(code)) { SoundFX.error(); showToast('⚠️ کد اتاق باید ۳ رقم عددی باشد.'); return; }
       if ((teacher.examRooms || []).some(r => r.code === code && r.active)) { SoundFX.error(); showToast('⚠️ این کد در کلاس شما فعال است.'); return; }
@@ -22420,19 +23802,23 @@
       const subject = document.getElementById('asgSubjectInput').value;
       const chapterIdxs = getCheckedChapterIdxs('asgChaptersGrid');
       const diff = document.getElementById('asgDiffInput')?.value || 'all';
-      const rawCount = Math.max(1, Math.min(50, Number(toEnDigits(document.getElementById('asgCountInput')?.value)) || 10));
+      const rawCountStr = toEnDigits(document.getElementById('asgCountInput')?.value || '').trim();
+      const rawCount = Math.max(0, Math.min(50, Number(rawCountStr) || 0));
       const typeCounts = readTypeCountsFromDom('asg');
       const tcSum = sumTypeCounts(typeCounts);
       const qCount = tcSum > 0 ? Math.min(50, tcSum) : rawCount;
 
       if (!chapterIdxs.length) { SoundFX.error(); showToast('⚠️ لطفاً حداقل یک فصل یا درس را برای تکلیف انتخاب کنید.'); return; }
+      if (qCount < 1) { SoundFX.error(); showToast('⚠️ لطفاً تعداد سوالات تکلیف را وارد کنید.'); return; }
 
       const jy = Number(document.getElementById('asgDueYear')?.value || getDefaultTomorrowJalali().jy);
       const jm = Number(document.getElementById('asgDueMonth')?.value || getDefaultTomorrowJalali().jm);
       const jdRaw = Number(document.getElementById('asgDueDay')?.value || getDefaultTomorrowJalali().jd);
       const maxD = jm <= 6 ? 31 : (jm <= 11 ? 30 : 29);
       const jd = Math.min(jdRaw, maxD);
-      const timeStr = (document.getElementById('asgDueTime')?.value || '20:00').split(':');
+      const rawTimeVal = (document.getElementById('asgDueTime')?.value || '').trim();
+      if (!rawTimeVal) { SoundFX.error(); showToast('⚠️ لطفاً ساعت مهلت تحویل تکلیف را انتخاب کنید.'); return; }
+      const timeStr = rawTimeVal.split(':');
       const hh = Number(timeStr[0]) || 0;
       const mm = Number(timeStr[1]) || 0;
       const g = jalaliToGregorian(jy, jm, jd);
@@ -23923,6 +25309,7 @@
 
     /* ===== TEACHER DEDICATED REPORTS, PDF PRINTING & PROGRESS CHARTS TAB ===== */
     function renderTeacherReports(teacher, myStudents) {
+      myStudents = [...myStudents].sort((a, b) => comparePersianNames(a.name, b.name));
       if (!teacherChartStudentId && myStudents.length) teacherChartStudentId = myStudents[0].id;
       const selectedStudentObj = myStudents.find(s => s.id === teacherChartStudentId) || myStudents[0];
 
