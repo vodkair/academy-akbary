@@ -4859,6 +4859,136 @@
     }
 
 
+    /* ===== ADMIN LOGS, SUPPORT TICKETS, TEACHER REWARD/PENALTY & POPUP STYLES ===== */
+    .topbar-right .sync-pill {
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      min-width: 78px;
+    }
+    .reward-adjust-box {
+      width: 100%;
+      max-width: 520px;
+      margin-top: 13px;
+      padding: 13px 14px;
+      border-radius: 18px;
+      background: var(--bg-card-inner);
+      border: 2px solid var(--border-soft);
+      text-align: right;
+    }
+    .reward-mode-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .reward-mode-btn {
+      border: 2px solid var(--border-soft);
+      border-bottom-width: 3.5px;
+      border-radius: 12px;
+      padding: 8px 6px;
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .reward-mode-btn.active-reward {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      border-bottom-color: var(--primary-lip);
+      color: var(--primary);
+    }
+    .reward-mode-btn.active-penalty {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      border-bottom-color: var(--danger-lip);
+      color: var(--danger);
+    }
+    .quick-amt-chips {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 5px;
+    }
+    .quick-amt-chip {
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .quick-amt-chip:hover { border-color: var(--sky); color: var(--sky); }
+
+    .rw-popup-ico {
+      width: 72px; height: 72px; margin: 0 auto 10px;
+      border-radius: 22px;
+      display: grid; place-items: center; font-size: 36px;
+      animation: floatSoft 2.4s ease-in-out infinite;
+    }
+    .rw-popup-ico.reward {
+      background: linear-gradient(135deg, #16a34a, #f59e0b);
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35);
+    }
+    .rw-popup-ico.penalty {
+      background: linear-gradient(135deg, #dc2626, #f97316);
+      box-shadow: 0 10px 24px rgba(220, 38, 38, 0.35);
+    }
+    .rw-popup-deltas {
+      display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
+      margin: 10px 0 12px;
+    }
+    .rw-delta-pill {
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 0.92rem; font-weight: 900;
+      border: 2px solid transparent;
+    }
+    .rw-delta-pill.pos { background: var(--primary-soft); color: var(--primary); border-color: rgba(22,163,74,0.4); }
+    .rw-delta-pill.neg { background: var(--danger-soft); color: var(--danger); border-color: rgba(239,68,68,0.45); }
+    .rw-popup-msg {
+      margin: 10px 0 16px; padding: 13px 15px; border-radius: 16px;
+      font-size: 0.92rem; font-weight: 800; line-height: 1.8; text-align: right;
+      white-space: pre-line; word-break: break-word;
+    }
+    .rw-popup-msg.reward { background: var(--primary-soft); border: 2px solid rgba(22,163,74,0.38); }
+    .rw-popup-msg.penalty { background: var(--danger-soft); border: 2px solid rgba(239,68,68,0.42); }
+
+    .audit-log-row {
+      border: 2px solid var(--border-soft);
+      border-right: 4.5px solid var(--sky);
+      border-radius: 15px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      background: var(--bg-card-inner);
+    }
+    .audit-log-row.sev-warn {
+      border-right-color: var(--gold);
+      background: var(--gold-soft);
+      border-color: rgba(245, 158, 11, 0.38);
+    }
+    .audit-log-row.sev-alert {
+      border-right-color: var(--danger);
+      background: var(--danger-soft);
+      border-color: rgba(239, 68, 68, 0.48);
+    }
+    .audit-log-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 4px;
+    }
+    .support-ticket-card {
+      border: 2px solid var(--border-soft);
+      border-bottom: 4px solid var(--border-lip);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 11px;
+      background: var(--bg-card-inner);
+    }
+    .support-ticket-card.pending { border-color: rgba(245, 158, 11, 0.55); }
+    .support-ticket-card.replied { border-color: rgba(22, 163, 74, 0.45); }
+
     /* ===== ANTI-FLICKER OVERRIDE (ZERO TWITCH ON REFRESH / REALTIME / TOGGLES) ===== */
     .card, .student-hero, .tg-profile-card, .bulletin-banner,
     .q-box, .explain-box, .streak-hero, .report-acc-body {
@@ -4923,6 +5053,7 @@
       <div class="topbar-inner">
         <div class="topbar-right">
           <button type="button" class="icon-btn sidebar-toggle-btn" id="sidebarToggleBtn" onclick="openSidebar()" title="منو و تماس با طراح سایت" aria-label="باز کردن منو">☰</button>
+          <button type="button" id="cloudSyncPill" class="sync-pill offline hidden" onclick="manualCloudRefresh()" title="وضعیت اتصال زنده و همگام‌سازی (فقط مدیر)">☁️ محلی</button>
         </div>
         <div class="topbar-center">
           <div class="brand-logo-cradle">
@@ -4930,7 +5061,6 @@
           </div>
         </div>
         <div class="topbar-actions">
-          <button type="button" id="cloudSyncPill" class="sync-pill offline hidden" onclick="manualCloudRefresh()" title="بروزرسانی و همگام‌سازی آنلاین">☁️ محلی</button>
           <!-- Student topbar: ONLY Streak & Coins (Theme & Logout moved to Profile -> Settings!) -->
           <div id="studentTopStats" style="display:flex; align-items:center; gap:6px;">
             <button type="button" id="topStreakBtn" class="stat-pill streak-pill" onclick="openStreakPage()" title="مشاهده صفحه زنجیره تمرین روزانه"><span id="topStreakIco">🔥</span> <span id="topStreak">۰</span></button>
@@ -5002,6 +5132,11 @@
   <!-- ================= ANNOUNCEMENT POPUP MODAL ================= -->
   <div id="announcementModal" class="modal-backdrop hidden">
     <div class="modal-box ann-popup-box" id="announcementModalContent"></div>
+  </div>
+
+  <!-- ================= REWARD / PENALTY POPUP MODAL (تشویق و تنبیه معلم) ================= -->
+  <div id="rewardAlertModal" class="modal-backdrop hidden">
+    <div class="modal-box ann-popup-box" id="rewardAlertModalContent"></div>
   </div>
 
   <!-- ================= STUDENT INTERACTIVE ONBOARDING TOUR ================= -->
@@ -6350,7 +6485,7 @@
       return { streakBonusCoins: bonusCoins, streakBonusXp: bonusXp, isNewDay: true };
     }
 
-    function awardStudentRewards(st, subjectId, baseCoins, baseXp) {
+    function awardStudentRewards(st, subjectId, baseCoins, baseXp, sourceLabel = '') {
       ensureStudentPhase2Fields(st);
       const oldRank = getRankInfo(st.xp).current.id;
       const mult = 1 + (getStreakBonusPercent(st) / 100);
@@ -6363,6 +6498,25 @@
         st.subjectXp[subjectId] += finalXp;
       }
       const newRank = getRankInfo(st.xp).current.id;
+      if ((finalCoins > 0 || finalXp > 0) && typeof AuditLog !== 'undefined') {
+        const modeMap = {
+          practice: 'تمرین', sim_run: 'شبیه‌ساز امتحان', main_exam_run: 'آزمون اصلی',
+          mistakes_drill: 'دفترچه اشتباهات', notes: 'مرور درس‌نامه و فلش‌کارت', game_play: 'زنگ تفریح و بازی'
+        };
+        const inferredSrc = sourceLabel || (activeStage && modeMap[activeStage.mode]) || 'فعالیت آموزشی';
+        const subjObj = subjectId ? (SUBJECTS.find(x => x.id === subjectId) || null) : null;
+        const suspicious = finalCoins >= 400 || finalXp >= 800;
+        AuditLog.record({
+          category: 'economy',
+          severity: suspicious ? 'alert' : 'info',
+          actorRole: 'student',
+          actorId: st.id,
+          actorName: st.name,
+          classId: st.classId,
+          actionTitle: suspicious ? '🚨 دریافت سکه/امتیاز غیرعادی' : 'دریافت سکه و امتیاز',
+          details: `${st.name} از بخش «${inferredSrc}${subjObj ? ' (' + subjObj.name + ')' : ''}» مقدار ${toFaNum(finalCoins)} سکه و ${toFaNum(finalXp)} تجربه گرفت. (موجودی فعلی: ${toFaNum(st.coins)} سکه | ${toFaNum(st.xp)} XP)`
+        });
+      }
       return {
         rankedUp: newRank > oldRank,
         newRank,
@@ -7650,6 +7804,18 @@
         };
       }
 
+      if ((activeStage.exitWarnings || 0) > 0) {
+        AuditLog.record({
+          category: 'exam',
+          severity: 'alert',
+          actorRole: 'student',
+          actorId: st.id,
+          actorName: st.name,
+          classId: st.classId,
+          actionTitle: '🚨 خروج از صفحه حین آزمون اصلی',
+          details: `${st.name} در «${activeStage.roomTitle}» تعداد ${toFaNum(activeStage.exitWarnings)} بار از صفحه آزمون خارج شد (نمره: ${toFaNum(percent)}٪).`
+        });
+      }
       if (room && room.submissions && room.submissions[st.id]) {
         CloudSync.pendingExamSubmission = { roomId: room.id, data: room.submissions[st.id] };
       }
@@ -7875,6 +8041,17 @@
         }
       }
 
+      const ovT = getCurrentTeacher();
+      AuditLog.record({
+        category: 'exam',
+        severity: 'warn',
+        actorRole: ovT?.isAdmin ? 'admin' : 'teacher',
+        actorId: ovT?.id || st.classId,
+        actorName: ovT?.name || 'معلم',
+        classId: st.classId,
+        actionTitle: '✏️ تغییر دستی نمره سوال',
+        details: `${ovT?.name || 'معلم'} وضعیت سوال ${toFaNum(detailIdx + 1)} از «${rep.title}» برای «${st.name}» را به «${d.ok ? 'درست' : 'غلط'}» تغییر داد (نمره جدید: ${toFaNum(rep.percent)}٪).`
+      });
       DataService.save(DB);
       SoundFX.unlock();
       openReportDetailModal(studentId, reportIdx);
@@ -8360,6 +8537,16 @@
         id: 't_' + Date.now(), name, school, grade, className, code, isAdmin: false,
         subscriptionTier: 'free', chapterLocks: buildDefaultLocks(grade), examRooms: [], assignments: [], appeals: []
       });
+      AuditLog.record({
+        category: 'security',
+        severity: 'info',
+        actorRole: 'admin',
+        actorId: currentSession?.id || 't_akbari',
+        actorName: getCurrentTeacher()?.name || 'ادمین',
+        classId: 't_akbari',
+        actionTitle: '🏫 ایجاد کلاس جدید',
+        details: `کلاس ${className} (${name} - پایه ${grade} - مدرسه ${school}) با رمز ورود «${code}» ساخته شد.`
+      });
       DataService.save(DB, 'full');
       SoundFX.unlock();
       renderTeacherView();
@@ -8371,6 +8558,16 @@
       if (idx === -1) return;
       const removed = DB.teachers.splice(idx, 1)[0];
       DB.students = DB.students.filter(s => s.classId !== teacherId);
+      AuditLog.record({
+        category: 'security',
+        severity: 'alert',
+        actorRole: 'admin',
+        actorId: currentSession?.id || 't_akbari',
+        actorName: getCurrentTeacher()?.name || 'ادمین',
+        classId: 't_akbari',
+        actionTitle: '🗑️ حذف کلاس',
+        details: `کلاس ${removed.className} (${removed.name}) همراه با دانش‌آموزانش حذف شد.`
+      });
       DataService.save(DB, 'full');
       SoundFX.whoosh();
       renderTeacherView();
@@ -8576,7 +8773,15 @@
             <span class="badge-tag badge-phase" style="font-size:0.7rem;">${toFaNum(streakVal)} روز</span>
           </button>
 
-          <div class="sidebar-section-lbl">تنظیمات و راهنما</div>
+          <div class="sidebar-section-lbl">پشتیبانی، تنظیمات و راهنما</div>
+          ${(() => {
+            const myTix = typeof getMySupportTickets === 'function' ? getMySupportTickets() : [];
+            const repliedCnt = myTix.filter(t => t.status === 'replied' && !localStorage.getItem('pelle_seen_sup_' + t.id + '_' + (t.repliedAt || ''))).length;
+            return `<button type="button" class="sidebar-item-btn" onclick="closeSidebar(true); openSupportModal();">
+              <span class="sidebar-item-main"><span class="sb-ico-badge ic-green">🎧</span><span>پشتیبانی و پیام به مدیریت</span></span>
+              ${repliedCnt > 0 ? `<span class="badge-tag badge-open" style="font-size:0.7rem;">${toFaNum(repliedCnt)} پاسخ جدید</span>` : '<span class="sb-chevron">‹</span>'}
+            </button>`;
+          })()}
           <button type="button" class="sidebar-item-btn" onclick="toggleTheme()">
             <span class="sidebar-item-main"><span class="sb-ico-badge ic-slate">${isDark ? '☀️' : '🌙'}</span><span>ظاهر برنامه</span></span>
             <span class="sb-status-chip">${isDark ? 'تاریک' : 'روشن'}</span>
@@ -8639,16 +8844,44 @@
             <span class="sidebar-item-main"><span class="sb-ico-badge ic-teal">📊</span><span>کارنامه‌ها و پیشرفت</span></span>
             <span class="sb-chevron">‹</span>
           </button>
-          ${isAdmin ? `
-          <div class="sidebar-section-lbl">مدیریت سیستم</div>
+          ${isAdmin ? (() => {
+            const pendQA = typeof getAllAdminQuestionAppeals === 'function'
+              ? getAllAdminQuestionAppeals().filter(a => !a.closedByTeacher && a.status === 'pending').length : 0;
+            const pendSup = typeof getAllSupportTickets === 'function'
+              ? getAllSupportTickets().filter(t => t.status === 'pending').length : 0;
+            const alertLogs = (DB.auditLogs || []).filter(l => l.severity === 'alert').length;
+            return `
+          <div class="sidebar-section-lbl">مدیریت کل (فقط ادمین)</div>
+          <button type="button" class="sidebar-item-btn ${teacherTab === 'admin_q_appeals' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('admin_q_appeals');">
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-red">🚩</span><span>اعتراضات سوالات</span></span>
+            ${pendQA > 0 ? `<span class="badge-tag badge-phase" style="font-size:0.7rem;">${toFaNum(pendQA)}</span>` : '<span class="sb-chevron">‹</span>'}
+          </button>
+          <button type="button" class="sidebar-item-btn ${teacherTab === 'admin_support' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('admin_support');">
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-green">🎧</span><span>پشتیبانی و تیکت‌ها</span></span>
+            ${pendSup > 0 ? `<span class="badge-tag badge-phase" style="font-size:0.7rem;">${toFaNum(pendSup)}</span>` : '<span class="sb-chevron">‹</span>'}
+          </button>
+          <button type="button" class="sidebar-item-btn ${teacherTab === 'admin_logs' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('admin_logs');">
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-indigo">🛡️</span><span>لاگ فعالیت‌ها و امنیت</span></span>
+            ${alertLogs > 0 ? `<span class="badge-tag grade-n" style="font-size:0.7rem;">🚨 ${toFaNum(alertLogs)}</span>` : '<span class="sb-chevron">‹</span>'}
+          </button>
           <button type="button" class="sidebar-item-btn ${teacherTab === 'admin_classes' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('admin_classes');">
             <span class="sidebar-item-main"><span class="sb-ico-badge ic-gold">🏫</span><span>مدیریت کلاس‌ها</span></span>
             <span class="sb-chevron">‹</span>
           </button>
           <button type="button" class="sidebar-item-btn ${teacherTab === 'admin_cloud' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('admin_cloud');">
-            <span class="sidebar-item-main"><span class="sb-ico-badge">☁️</span><span>اتصال ابری</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge">☁️</span><span>سرور و اتصال ابری</span></span>
             <span class="sb-chevron">‹</span>
-          </button>` : ''}
+          </button>`;
+          })() : (() => {
+            const myTix = typeof getMySupportTickets === 'function' ? getMySupportTickets() : [];
+            const repliedCnt = myTix.filter(t => t.status === 'replied' && !localStorage.getItem('pelle_seen_sup_' + t.id + '_' + (t.repliedAt || ''))).length;
+            return `
+          <div class="sidebar-section-lbl">پشتیبانی</div>
+          <button type="button" class="sidebar-item-btn" onclick="closeSidebar(true); openSupportModal();">
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-green">🎧</span><span>پشتیبانی و پیام به مدیریت</span></span>
+            ${repliedCnt > 0 ? `<span class="badge-tag badge-open" style="font-size:0.7rem;">${toFaNum(repliedCnt)} پاسخ جدید</span>` : '<span class="sb-chevron">‹</span>'}
+          </button>`;
+          })()}
 
           <div class="sidebar-section-lbl">تنظیمات و راهنما</div>
           <button type="button" class="sidebar-item-btn" onclick="toggleTheme()">
@@ -8912,8 +9145,8 @@
         this.status = state;
         const pill = document.getElementById('cloudSyncPill');
         if (!pill) return;
-        const isTeacherViewer = currentSession?.role === 'teacher';
-        if (!this.isConfigured() || !isTeacherViewer) {
+        const isAdminViewer = currentSession?.role === 'teacher' && !!(typeof getCurrentTeacher === 'function' && getCurrentTeacher()?.isAdmin);
+        if (!this.isConfigured() || !isAdminViewer) {
           pill.classList.add('hidden');
           return;
         }
@@ -9043,6 +9276,26 @@
         delete this.pbFingerprints[collection][appId];
       },
 
+      async pbListPage(collection, filter = '', perPage = 250, sort = '-updated_at') {
+        const qs = new URLSearchParams({ page: '1', perPage: String(perPage), skipTotal: '1' });
+        if (filter) qs.set('filter', filter);
+        if (sort) qs.set('sort', sort);
+        const data = await this.pbFetch(`/api/collections/${collection}/records?${qs.toString()}`, {}, 12000);
+        return (data && Array.isArray(data.items)) ? data.items : [];
+      },
+
+      async pushAppealRecord(classId, apObj, explicitKind = null) {
+        if (!this.isConfigured() || !apObj || !apObj.id) return false;
+        try {
+          const payload = this.appealToPbPayload(classId || apObj.classId || 't_akbari', apObj, explicitKind);
+          await this.pbUpsert('appeals', payload.app_id, payload);
+          this.pbFingerprints.appeals[payload.app_id] = this.fpOf(payload.data);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      },
+
       async runPool(items, worker, concurrency = 6) {
         const queue = items.slice();
         const runners = Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
@@ -9108,15 +9361,17 @@
       },
 
       appealToPbPayload(classId, ap, kind) {
-        const finalKind = kind || (ap.appealKind === 'question' || ap.questionSnapshot || String(ap.topic || '').startsWith('[سوال]') ? 'question' : 'grade');
+        const finalKind = kind || ap.appealKind || (ap.questionSnapshot || String(ap.topic || '').startsWith('[سوال]') ? 'question' : 'grade');
+        const cid = String(classId || ap.classId || 'system');
+        const sid = String(ap.studentId || ap.senderId || ap.actorId || cid || 'system');
         return {
           app_id: String(ap.id),
-          class_id: String(classId),
-          student_id: String(ap.studentId || ''),
+          class_id: cid,
+          student_id: sid,
           kind: finalKind,
-          status: String(ap.status || 'pending'),
+          status: String(ap.status || ap.severity || 'pending'),
           data: { ...ap, appealKind: finalKind },
-          updated_at: Date.now()
+          updated_at: Number(ap.ts || Date.now())
         };
       },
 
@@ -9229,14 +9484,101 @@
       },
 
       mergeAppealRecord(rec) {
-        if (!rec || !rec.app_id || !rec.class_id) return false;
+        if (!rec || !rec.app_id) return false;
         this.pbIdMap.appeals[rec.app_id] = rec.id;
+        const kind = rec.kind || rec.data?.appealKind || (rec.data?.questionSnapshot ? 'question' : 'grade');
+
+        // 1. Audit Log record (Admin only)
+        if (kind === 'audit_log') {
+          if (!Array.isArray(DB.auditLogs)) DB.auditLogs = [];
+          const logObj = { ...(rec.data || {}), id: rec.app_id, ts: Number(rec.data?.ts || rec.updated_at || Date.now()) };
+          const idx = DB.auditLogs.findIndex(l => l.id === logObj.id);
+          if (idx === -1) {
+            DB.auditLogs.push(logObj);
+            DB.auditLogs.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+            if (DB.auditLogs.length > 350) DB.auditLogs.length = 350;
+            this.pbFingerprints.appeals[rec.app_id] = this.fpOf(logObj);
+            return true;
+          }
+          return false;
+        }
+
+        // 2. Support Ticket record (Teachers & Students -> Admin)
+        if (kind === 'support') {
+          if (!Array.isArray(DB.supportTickets)) DB.supportTickets = [];
+          const tk = {
+            ...(rec.data || {}),
+            id: rec.app_id,
+            classId: rec.class_id || rec.data?.classId || '',
+            status: rec.status || rec.data?.status || 'pending',
+            appealKind: 'support'
+          };
+          const fp = this.fpOf(tk);
+          const idx = DB.supportTickets.findIndex(x => x.id === tk.id);
+          let changed = false;
+          if (idx !== -1) {
+            if (this.fpOf(DB.supportTickets[idx]) !== fp) {
+              DB.supportTickets[idx] = tk;
+              changed = true;
+            }
+          } else {
+            DB.supportTickets.unshift(tk);
+            changed = true;
+          }
+          this.pbFingerprints.appeals[rec.app_id] = fp;
+          return changed;
+        }
+
+        // 3. Question Appeal record (Global for Admin across ALL classes + visible to submitting student!)
+        if (kind === 'question') {
+          const ap = {
+            ...(rec.data || {}),
+            id: rec.app_id,
+            classId: rec.class_id || rec.data?.classId || '',
+            status: rec.status || rec.data?.status || 'pending',
+            appealKind: 'question'
+          };
+          const fp = this.fpOf(ap);
+          if (!Array.isArray(DB.adminQuestionAppeals)) DB.adminQuestionAppeals = [];
+          let changed = false;
+          const ai = DB.adminQuestionAppeals.findIndex(a => a.id === ap.id);
+          if (ai !== -1) {
+            if (this.fpOf(DB.adminQuestionAppeals[ai]) !== fp) { DB.adminQuestionAppeals[ai] = ap; changed = true; }
+          } else {
+            DB.adminQuestionAppeals.unshift(ap);
+            changed = true;
+          }
+          const teacher = DB.teachers.find(t => t.id === ap.classId);
+          if (teacher) {
+            if (!Array.isArray(teacher.questionAppeals)) teacher.questionAppeals = [];
+            const ti = teacher.questionAppeals.findIndex(a => a.id === ap.id);
+            if (ti !== -1) {
+              if (this.fpOf(teacher.questionAppeals[ti]) !== fp) { teacher.questionAppeals[ti] = ap; changed = true; }
+            } else {
+              teacher.questionAppeals.unshift(ap);
+              changed = true;
+            }
+          }
+          if (ap.studentId) {
+            const st = DB.students.find(s => s.id === ap.studentId);
+            if (st) {
+              if (!Array.isArray(st.questionAppeals)) st.questionAppeals = [];
+              const si = st.questionAppeals.findIndex(a => a.id === ap.id);
+              if (si !== -1) st.questionAppeals[si] = ap;
+              else st.questionAppeals.unshift(ap);
+            }
+          }
+          this.pbFingerprints.appeals[rec.app_id] = fp;
+          return changed;
+        }
+
+        // 4. Grade Appeal record (Class-scoped)
+        if (!rec.class_id) return false;
         const teacher = DB.teachers.find(t => t.id === rec.class_id);
         if (!teacher) return false;
-        const isQ = rec.kind === 'question' || rec.data?.appealKind === 'question' || !!rec.data?.questionSnapshot;
-        const ap = { ...(rec.data || {}), id: rec.app_id, status: rec.status || rec.data?.status || 'pending', appealKind: isQ ? 'question' : 'grade' };
+        const ap = { ...(rec.data || {}), id: rec.app_id, status: rec.status || rec.data?.status || 'pending', appealKind: 'grade' };
         const fp = this.fpOf(ap);
-        const targetArr = isQ ? (teacher.questionAppeals = teacher.questionAppeals || []) : (teacher.appeals = teacher.appeals || []);
+        const targetArr = (teacher.appeals = teacher.appeals || []);
         const idx = targetArr.findIndex(a => a.id === ap.id);
         let changed = false;
         if (idx !== -1) {
@@ -9247,15 +9589,6 @@
         } else {
           targetArr.unshift(ap);
           changed = true;
-        }
-        if (isQ && ap.studentId) {
-          const st = DB.students.find(s => s.id === ap.studentId);
-          if (st) {
-            if (!Array.isArray(st.questionAppeals)) st.questionAppeals = [];
-            const si = st.questionAppeals.findIndex(a => a.id === ap.id);
-            if (si !== -1) st.questionAppeals[si] = ap;
-            else st.questionAppeals.unshift(ap);
-          }
         }
         this.pbFingerprints.appeals[rec.app_id] = fp;
         return changed;
@@ -9293,14 +9626,20 @@
       },
 
       async pullScopeForClass(classId, studentId = null, isAdmin = false) {
-        const classFilter = isAdmin ? '' : `app_id=${this.pbQuote(classId)}`;
+        const classFilter = isAdmin
+          ? ''
+          : (classId === 't_akbari'
+              ? `app_id=${this.pbQuote(classId)}`
+              : `(app_id=${this.pbQuote(classId)} || app_id="t_akbari")`);
         const stuFilter = isAdmin && teacherTab === 'admin_classes' ? '' : `class_id=${this.pbQuote(classId)}`;
         const subFilter = studentId
           ? `class_id=${this.pbQuote(classId)} && student_id=${this.pbQuote(studentId)}`
           : `class_id=${this.pbQuote(classId)}`;
-        const apFilter = studentId
-          ? `class_id=${this.pbQuote(classId)} && student_id=${this.pbQuote(studentId)}`
-          : `class_id=${this.pbQuote(classId)}`;
+        const apFilter = isAdmin
+          ? `kind!="audit_log"`
+          : (studentId
+              ? `class_id=${this.pbQuote(classId)} && student_id=${this.pbQuote(studentId)} && kind!="audit_log"`
+              : `((class_id=${this.pbQuote(classId)} && kind="grade") || (kind="support" && student_id=${this.pbQuote(classId)}))`);
 
         const [clsList, stuList, subList, apList] = await Promise.all([
           this.pbListAll('classes', classFilter),
@@ -9474,6 +9813,7 @@
             if (res.changed && isSafeToRerenderBackground()) {
               if (currentSession?.role === 'student') {
                 renderStudentView({ preserveScroll: true, fromBackground: true });
+                maybeShowRewardAlertPopup(getCurrentStudent());
                 maybeShowAnnouncementPopup(getCurrentStudent(), getCurrentTeacher());
               } else if (currentSession?.role === 'teacher') {
                 renderTeacherView({ preserveScroll: true, fromBackground: true });
@@ -9689,18 +10029,25 @@
                   changedAppeals.push({ ap: normAp, kind: 'grade' });
                 }
               });
-              (t.questionAppeals || []).forEach(ap => {
+              const qApPool = t.isAdmin ? (DB.adminQuestionAppeals || []) : (t.questionAppeals || []);
+              qApPool.forEach(ap => {
                 const normAp = { ...ap, appealKind: 'question' };
                 if (this.pbFingerprints.appeals[ap.id] !== this.fpOf(normAp)) {
-                  changedAppeals.push({ ap: normAp, kind: 'question' });
+                  changedAppeals.push({ ap: normAp, kind: 'question', cid: ap.classId || t.id });
+                }
+              });
+              (DB.supportTickets || []).forEach(tk => {
+                const normTk = { ...tk, appealKind: 'support' };
+                if (this.pbFingerprints.appeals[tk.id] !== this.fpOf(normTk)) {
+                  changedAppeals.push({ ap: normTk, kind: 'support', cid: tk.classId || t.id });
                 }
               });
               if (changedAppeals.length) {
                 ops.push(this.runPool(changedAppeals, async (x) => {
-                  const p = this.appealToPbPayload(t.id, x.ap, x.kind);
+                  const p = this.appealToPbPayload(x.cid || t.id, x.ap, x.kind);
                   await this.pbUpsert('appeals', p.app_id, p);
                   this.pbFingerprints.appeals[p.app_id] = this.fpOf(p.data);
-                }, 4));
+                }, 2));
               }
 
               await Promise.all(ops);
@@ -9804,7 +10151,7 @@
           makeTopic('classes', isAdmin ? '' : `app_id=${this.pbQuote(classId)}`),
           makeTopic('students', `class_id=${this.pbQuote(classId)}`),
           makeTopic('exam_submissions', `class_id=${this.pbQuote(classId)}`),
-          makeTopic('appeals', `class_id=${this.pbQuote(classId)}`)
+          makeTopic('appeals', isAdmin ? '' : `((class_id=${this.pbQuote(classId)} && kind="grade") || (kind="support" && student_id=${this.pbQuote(classId)}))`)
         ];
       },
 
@@ -9937,17 +10284,26 @@
         const isAdmin = currentSession.role === 'teacher' && !!getCurrentTeacher()?.isAdmin;
 
         // Client-side scope guard (also protects fallback plain-topic mode)
-        if (collection === 'classes' && !isAdmin && record.app_id !== myClassId) return;
-        if (collection !== 'classes' && !isAdmin && record.class_id !== myClassId) return;
-        if (currentSession.role === 'student') {
-          if (collection === 'exam_submissions' && record.student_id !== currentSession.id) return;
-          if (collection === 'appeals' && record.student_id !== currentSession.id) return;
+        if (collection === 'classes' && !isAdmin && record.app_id !== myClassId && record.app_id !== 't_akbari') return;
+        if (collection !== 'classes' && !isAdmin) {
+          if (collection === 'appeals') {
+            const rKind = record.kind || record.data?.appealKind || 'grade';
+            if (rKind === 'audit_log') return;
+            if (currentSession.role === 'teacher' && rKind === 'question') return;
+            if (currentSession.role === 'teacher' && rKind === 'support' && record.student_id !== currentSession.id) return;
+            if (currentSession.role === 'teacher' && rKind === 'grade' && record.class_id !== myClassId) return;
+            if (currentSession.role === 'student' && record.student_id !== currentSession.id) return;
+          } else if (record.class_id !== myClassId) {
+            return;
+          }
         }
+        if (currentSession.role === 'student' && collection === 'exam_submissions' && record.student_id !== currentSession.id) return;
         this.lastRealtimeEventTs = Date.now();
 
         let changed = false;
         let toastMsg = '';
         let shouldCheckAnnouncement = false;
+        let shouldCheckRewardPopup = false;
         let onlyLivePresenceChanged = false;
 
         if (collection === 'classes') {
@@ -9986,6 +10342,9 @@
               const newSt = DB.students.find(s => s.id === record.app_id);
               const newCore = newSt ? this.stableStringify({ ...newSt, liveStatus: null }) : '';
               if (prevCore && prevCore === newCore) onlyLivePresenceChanged = true;
+              if (currentSession.role === 'student' && record.app_id === currentSession.id) {
+                shouldCheckRewardPopup = true;
+              }
             }
           }
         } else if (collection === 'exam_submissions') {
@@ -9998,14 +10357,35 @@
           }
         } else if (collection === 'appeals') {
           if (action !== 'delete') {
+            const rKind = record.kind || record.data?.appealKind || 'grade';
+            if (rKind === 'audit_log') {
+              changed = this.mergeAppealRecord(record);
+              if (changed && isAdmin && teacherTab === 'admin_logs' && isSafeToRerenderBackground()) {
+                renderTeacherView({ preserveScroll: true, fromBackground: true });
+              }
+              return;
+            }
             const prevT = DB.teachers.find(t => t.id === record.class_id);
-            const prevAp = [...(prevT?.appeals || []), ...(prevT?.questionAppeals || [])].find(a => a.id === record.app_id);
+            const prevAp = rKind === 'support'
+              ? (DB.supportTickets || []).find(a => a.id === record.app_id)
+              : [...(prevT?.appeals || []), ...(prevT?.questionAppeals || []), ...(DB.adminQuestionAppeals || [])].find(a => a.id === record.app_id);
             changed = this.mergeAppealRecord(record);
             if (changed) {
-              if (currentSession.role === 'teacher' && action === 'create') {
-                toastMsg = '📩 اعتراض جدیدی از طرف دانش‌آموز ثبت شد!';
-              } else if (currentSession.role === 'student' && record.student_id === currentSession.id && prevAp && prevAp.status !== record.status) {
-                toastMsg = '💬 معلم به اعتراض تو پاسخ داد!';
+              if (rKind === 'support') {
+                if (isAdmin && action === 'create') toastMsg = '🎧 پیام پشتیبانی جدیدی ارسال شد!';
+                else if (!isAdmin && record.student_id === currentSession.id && prevAp && prevAp.adminReply !== record.data?.adminReply && record.data?.adminReply) {
+                  toastMsg = '💬 مدیریت به پیام پشتیبانی شما پاسخ داد!';
+                }
+              } else if (rKind === 'question') {
+                if (isAdmin && action === 'create') toastMsg = '🚩 اعتراض جدیدی به یک سوال ثبت شد!';
+                else if (currentSession.role === 'student' && record.student_id === currentSession.id && prevAp && prevAp.status !== record.status) {
+                  toastMsg = '💬 مدیریت به اعتراض سوال تو پاسخ داد!';
+                }
+              } else {
+                if (currentSession.role === 'teacher' && action === 'create') toastMsg = '📩 اعتراض نمره جدیدی از طرف دانش‌آموز ثبت شد!';
+                else if (currentSession.role === 'student' && record.student_id === currentSession.id && prevAp && prevAp.status !== record.status) {
+                  toastMsg = '💬 معلم به اعتراض تو پاسخ داد!';
+                }
               }
             }
           }
@@ -10031,10 +10411,13 @@
         if (isSafeToRerenderBackground()) {
           if (currentSession.role === 'student') {
             renderStudentView({ preserveScroll: true, fromBackground: true });
+            if (shouldCheckRewardPopup) maybeShowRewardAlertPopup(getCurrentStudent());
             if (shouldCheckAnnouncement) maybeShowAnnouncementPopup(getCurrentStudent(), getCurrentTeacher());
           } else {
             renderTeacherView({ preserveScroll: true, fromBackground: true });
           }
+        } else if (currentSession.role === 'student' && shouldCheckRewardPopup) {
+          maybeShowRewardAlertPopup(getCurrentStudent());
         } else if (currentSession.role === 'teacher' && typeof LivePresence !== 'undefined') {
           LivePresence.patchTeacherOnlineDom();
         }
@@ -10123,6 +10506,464 @@
       if (student && key) localStorage.setItem('pelle_seen_ann_' + student.id, key);
       const modal = document.getElementById('announcementModal');
       if (modal) modal.classList.add('hidden');
+      if (student) setTimeout(() => maybeShowRewardAlertPopup(student), 180);
+    }
+
+    /* =====================================================================
+       TEACHER REWARD / PENALTY STUDENT POPUP ENGINE (تشویق و تنبیه)
+       ===================================================================== */
+    let activeRewardAlertId = null;
+
+    function maybeShowRewardAlertPopup(student) {
+      if (!student || currentSession?.role !== 'student') return;
+      if (typeof onboardingActive !== 'undefined' && onboardingActive) return;
+      if (activeStage && activeStage.mode === 'main_exam_run' && !activeStage.finished) return;
+      const modal = document.getElementById('rewardAlertModal');
+      const box = document.getElementById('rewardAlertModalContent');
+      if (!modal || !box || !modal.classList.contains('hidden')) return;
+
+      const list = Array.isArray(student.rewardAlerts) ? student.rewardAlerts : [];
+      const nextAlert = list.find(a => a && a.id && !a.seen && !localStorage.getItem('pelle_seen_rw_' + student.id + '_' + a.id));
+      if (!nextAlert) return;
+
+      activeRewardAlertId = nextAlert.id;
+      const isReward = nextAlert.type !== 'penalty';
+      const cDelta = Number(nextAlert.coinsDelta || 0);
+      const xDelta = Number(nextAlert.xpDelta || 0);
+      const pills = [];
+      if (cDelta !== 0) {
+        pills.push(`<span class="rw-delta-pill ${cDelta > 0 ? 'pos' : 'neg'}">${cDelta > 0 ? '+' : '−'}${toFaNum(Math.abs(cDelta))} سکه 🪙</span>`);
+      }
+      if (xDelta !== 0) {
+        pills.push(`<span class="rw-delta-pill ${xDelta > 0 ? 'pos' : 'neg'}">${xDelta > 0 ? '+' : '−'}${toFaNum(Math.abs(xDelta))} تجربه ⭐</span>`);
+      }
+
+      box.innerHTML = `
+        <div class="rw-popup-ico ${isReward ? 'reward' : 'penalty'}">${isReward ? '🎉' : '⚠️'}</div>
+        <h3 style="font-size:1.15rem; font-weight:900; margin-bottom:4px; color:${isReward ? 'var(--primary)' : 'var(--danger)'};">
+          ${isReward ? '🌟 تشویق ویژه از طرف معلم!' : '⚠️ کسر امتیاز / تذکر معلم'}
+        </h3>
+        <div class="section-sub" style="margin-bottom:6px;">
+          از طرف <strong>${escapeHtml(nextAlert.teacherName || 'معلم کلاس')}</strong>
+          ${nextAlert.createdAt ? ` • 🕒 ${escapeHtml(nextAlert.createdAt)}` : ''}
+        </div>
+        <div class="rw-popup-deltas">${pills.join('')}</div>
+        <div class="rw-popup-msg ${isReward ? 'reward' : 'penalty'}">${renderRichHtml(nextAlert.reason || (isReward ? 'آفرین به تلاش و پشتکارت! ادامه بده 🌟' : 'لطفاً بیشتر دقت کن و تلاشت را بیشتر کن.'))}</div>
+        <button type="button" class="btn-primary ${isReward ? '' : 'btn-danger'}" onclick="acknowledgeRewardAlertPopup('${escapeHtml(nextAlert.id)}')">
+          ${isReward ? '🎉 ممنون! دریافت کردم' : '✅ متوجه شدم'}
+        </button>
+      `;
+      modal.classList.remove('hidden');
+      if (isReward) SoundFX.buy();
+      else SoundFX.error();
+    }
+
+    function acknowledgeRewardAlertPopup(alertId) {
+      SoundFX.click();
+      const st = getCurrentStudent();
+      const idToAck = alertId || activeRewardAlertId;
+      if (st && idToAck) {
+        localStorage.setItem('pelle_seen_rw_' + st.id + '_' + idToAck, '1');
+        const target = (st.rewardAlerts || []).find(a => a && a.id === idToAck);
+        if (target) {
+          target.seen = true;
+          DataService.save(DB);
+        }
+      }
+      activeRewardAlertId = null;
+      const modal = document.getElementById('rewardAlertModal');
+      if (modal) modal.classList.add('hidden');
+      if (st) setTimeout(() => maybeShowRewardAlertPopup(st), 200);
+    }
+
+    /* =====================================================================
+       ADMIN SECURITY & ACTIVITY AUDIT LOG ENGINE (فقط قابل مشاهده برای ادمین)
+       ===================================================================== */
+    let adminLogCategoryFilter = 'all';
+    let adminLogSearchQuery = '';
+    let adminLogsLoading = false;
+    let adminLogsLastFetchTs = 0;
+
+    const AuditLog = {
+      record(entry) {
+        try {
+          const now = new Date();
+          const timeStr = now.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          const dateStr = getCurrentJalaliDateStr();
+          const clsObj = entry.classId ? (DB.teachers || []).find(t => t.id === entry.classId) : null;
+          const logObj = {
+            id: 'log_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            appealKind: 'audit_log',
+            ts: Date.now(),
+            dateStr,
+            timeStr,
+            category: entry.category || 'security',
+            severity: entry.severity || 'info',
+            actorRole: entry.actorRole || (currentSession?.role || 'system'),
+            actorId: String(entry.actorId || currentSession?.id || 'system'),
+            actorName: String(entry.actorName || 'سیستم'),
+            classId: String(entry.classId || clsObj?.id || 'system'),
+            className: String(entry.className || (clsObj ? `${clsObj.className} (${clsObj.name})` : '')),
+            actionTitle: String(entry.actionTitle || 'فعالیت'),
+            details: String(entry.details || '')
+          };
+          if (!Array.isArray(DB.auditLogs)) DB.auditLogs = [];
+          DB.auditLogs.unshift(logObj);
+          if (DB.auditLogs.length > 350) DB.auditLogs.length = 350;
+          if (typeof CloudSync !== 'undefined') {
+            CloudSync.scheduleLocalSave(350);
+            if (CloudSync.isConfigured()) {
+              CloudSync.pushAppealRecord(logObj.classId, logObj, 'audit_log');
+            }
+          }
+        } catch (e) {}
+      },
+
+      async fetchFromServer(force = false) {
+        const t = getCurrentTeacher();
+        if (!t || !t.isAdmin || !CloudSync.isConfigured()) return;
+        if (adminLogsLoading) return;
+        if (!force && Date.now() - adminLogsLastFetchTs < 15000) return;
+        adminLogsLoading = true;
+        try {
+          const recs = await CloudSync.pbListPage('appeals', 'kind="audit_log"', 250, '-updated_at');
+          recs.forEach(r => CloudSync.mergeAppealRecord(r));
+          adminLogsLastFetchTs = Date.now();
+          CloudSync.scheduleLocalSave(250);
+          if (teacherTab === 'admin_logs') {
+            renderTeacherView({ preserveScroll: true, fromBackground: true });
+          }
+        } catch (e) {
+        } finally {
+          adminLogsLoading = false;
+        }
+      }
+    };
+
+    function exportAuditLogsJson() {
+      SoundFX.click();
+      const logs = DB.auditLogs || [];
+      const blob = new Blob([JSON.stringify(logs, null, 2)], { type: 'application/json;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `pelle-pelle-security-logs-${getTodayKey()}.json`;
+      a.click();
+      showToast('فایل لاگ امنیتی دانلود شد 🛡️');
+    }
+
+    function renderAdminLogsTab(adminTeacher) {
+      if (!adminTeacher || !adminTeacher.isAdmin) return '';
+      const allLogs = Array.isArray(DB.auditLogs) ? DB.auditLogs : [];
+      const q = (adminLogSearchQuery || '').trim().toLowerCase();
+      const filtered = allLogs.filter(l => {
+        if (adminLogCategoryFilter === 'alert' && l.severity !== 'alert') return false;
+        else if (adminLogCategoryFilter !== 'all' && adminLogCategoryFilter !== 'alert' && l.category !== adminLogCategoryFilter) return false;
+        if (q) {
+          const hay = `${l.actorName || ''} ${l.actionTitle || ''} ${l.details || ''} ${l.className || ''} ${l.dateStr || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      const alertCnt = allLogs.filter(l => l.severity === 'alert').length;
+      const cats = [
+        { id: 'all',      label: `همه (${toFaNum(allLogs.length)})` },
+        { id: 'alert',    label: `🚨 هشدارها (${toFaNum(alertCnt)})` },
+        { id: 'security', label: '🔐 امنیت و رمز' },
+        { id: 'economy',  label: '🪙 سکه و امتیاز' },
+        { id: 'teacher',  label: '👨‍🏫 تغییرات معلم' },
+        { id: 'shop',     label: '🛍️ فروشگاه' },
+        { id: 'exam',     label: '🎯 آزمون' }
+      ];
+      const roleLabels = { student: '🎒 دانش‌آموز', teacher: '👨‍🏫 معلم', admin: '👑 ادمین', guest: '❓ مهمان', system: '⚙️ سیستم' };
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🛡️ لاگ فعالیت‌های مهم و امنیت سیستم (فقط ادمین)</div>
+              <div class="section-sub">ثبت لحظه‌ای دریافت سکه و امتیاز، تغییر رمزها، ویرایش‌ها، ورودهای ناموفق و هشدارهای ضدتقلب برای جلوگیری از هک و باگ</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="mini-btn green" onclick="runWithBtnLoader(this, 'در حال دریافت...', async () => { await AuditLog.fetchFromServer(true); showToast('لاگ‌ها از سرور بروزرسانی شد 🛡️'); })">🔄 بروزرسانی از سرور</button>
+              <button type="button" class="mini-btn" onclick="exportAuditLogsJson()">⬇️ خروجی JSON</button>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <input type="text" id="adminLogSearchInput" class="input-field" style="flex:1; min-width:180px; padding:9px 13px; font-size:0.84rem;" placeholder="🔍 جستجو بر اساس نام دانش‌آموز، معلم، تاریخ یا کلمه..." value="${escapeHtml(adminLogSearchQuery)}" oninput="adminLogSearchQuery=this.value; renderTeacherView({ preserveScroll: true }); const el=document.getElementById('adminLogSearchInput'); if(el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); }" />
+          </div>
+
+          <div class="subject-pills" style="margin-bottom:12px;">
+            ${cats.map(c => `<button type="button" class="pill-tab ${adminLogCategoryFilter === c.id ? 'active' : ''}" onclick="SoundFX.click(); adminLogCategoryFilter='${c.id}'; renderTeacherView({ preserveScroll: true });">${c.label}</button>`).join('')}
+          </div>
+
+          ${!filtered.length
+            ? `<div style="text-align:center; padding:26px 10px; color:var(--text-muted); font-size:0.85rem; font-weight:700;">
+                ${adminLogsLoading ? '⏳ در حال دریافت لاگ‌ها از سرور...' : 'فعلاً لاگی در این فیلتر ثبت نشده است. با انجام فعالیت دانش‌آموزان یا معلم‌ها، گزارش‌ها خودکار اینجا ثبت می‌شوند.'}
+              </div>`
+            : filtered.slice(0, 180).map(l => {
+                const sevCls = l.severity === 'alert' ? 'sev-alert' : (l.severity === 'warn' ? 'sev-warn' : '');
+                const roleTag = roleLabels[l.actorRole] || '👤 کاربر';
+                return `
+                  <div class="audit-log-row ${sevCls}">
+                    <div class="audit-log-head">
+                      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <strong style="font-size:0.88rem;">${escapeHtml(l.actionTitle)}</strong>
+                        <span class="badge-tag badge-lock" style="font-size:0.68rem;">${roleTag}: ${escapeHtml(l.actorName)}</span>
+                        ${l.className ? `<span class="badge-tag" style="background:var(--sky-soft); color:var(--sky); font-size:0.68rem;">کلاس ${escapeHtml(l.className)}</span>` : ''}
+                      </div>
+                      <span class="section-sub" style="font-size:0.73rem; font-weight:800;">🗓️ ${escapeHtml(l.dateStr || '')} • 🕒 ${escapeHtml(l.timeStr || '')}</span>
+                    </div>
+                    <div style="font-size:0.83rem; font-weight:700; line-height:1.7;">${escapeHtml(l.details)}</div>
+                  </div>
+                `;
+              }).join('')}
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       SUPPORT TICKET SYSTEM (دانش‌آموز و معلم در سایدبار -> بررسی فقط توسط ادمین)
+       ===================================================================== */
+    let adminSupportRoleFilter = 'all'; // 'all' | 'teacher' | 'student'
+    let adminSupportStatusFilter = 'all'; // 'all' | 'pending' | 'replied'
+
+    function getAllSupportTickets() {
+      return (Array.isArray(DB.supportTickets) ? DB.supportTickets : [])
+        .filter(t => t && t.id && !t.deletedByAdmin)
+        .sort((a, b) => String(b.id).localeCompare(String(a.id)));
+    }
+
+    function getMySupportTickets() {
+      if (!currentSession) return [];
+      return getAllSupportTickets().filter(t => t.senderId === currentSession.id);
+    }
+
+    function openSupportModal() {
+      SoundFX.click();
+      if (!currentSession) return;
+      const isTeacher = currentSession.role === 'teacher';
+      const sender = isTeacher ? getCurrentTeacher() : getCurrentStudent();
+      const cls = getCurrentTeacher();
+      if (!sender) return;
+
+      const myTickets = getMySupportTickets();
+      myTickets.forEach(t => {
+        if (t.status === 'replied' && t.repliedAt) {
+          localStorage.setItem('pelle_seen_sup_' + t.id + '_' + t.repliedAt, '1');
+        }
+      });
+
+      document.getElementById('actionModalContent').innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+          <div>
+            <h3 style="font-size:1.05rem; font-weight:900;">🎧 پشتیبانی و ارسال پیام به مدیریت</h3>
+            <span class="section-sub">پیام شما مستقیم و محرمانه فقط برای مدیر اصلی سایت ارسال می‌شود</span>
+          </div>
+          <button type="button" class="icon-btn" style="width:32px; height:32px;" onclick="closeActionModal()">✕</button>
+        </div>
+
+        <form onsubmit="submitSupportTicket(event)" style="margin-bottom:16px;">
+          <div class="form-group">
+            <label class="form-label" for="supportTitleInput">عنوان پیام / مشکل:</label>
+            <input type="text" id="supportTitleInput" class="input-field" maxlength="90" placeholder="مثلاً: مشکل در نمایش سوال، پیشنهاد جدید، خطا در کارنامه..." required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="supportDescInput">توضیحات کامل:</label>
+            <textarea id="supportDescInput" class="input-field" rows="3" maxlength="800" placeholder="توضیح بده دقیقاً چه مشکلی پیش اومده یا چه پیشنهادی داری..." required></textarea>
+          </div>
+          <button type="submit" id="submitSupportBtn" class="btn-primary ${isTeacher ? 'btn-teacher' : ''}">📨 ارسال پیام به پشتیبانی</button>
+        </form>
+
+        <div style="border-top:2px dashed var(--border-soft); padding-top:12px;">
+          <div style="font-size:0.88rem; font-weight:900; margin-bottom:8px;">📋 پیام‌های قبلی من (${toFaNum(myTickets.length)})</div>
+          ${!myTickets.length
+            ? '<p class="section-sub">هنوز پیامی برای پشتیبانی ارسال نکرده‌اید.</p>'
+            : `<div style="max-height:34vh; overflow-y:auto; padding-left:2px;">
+                ${myTickets.map(tk => {
+                  const stBadge = tk.status === 'replied'
+                    ? '<span class="badge-tag badge-open">✅ پاسخ داده شد</span>'
+                    : (tk.status === 'closed'
+                        ? '<span class="badge-tag badge-lock">✔️ بررسی شد</span>'
+                        : '<span class="badge-tag grade-a">⏳ در انتظار بررسی</span>');
+                  return `
+                    <div class="support-ticket-card ${tk.status}" style="padding:11px; margin-bottom:8px;">
+                      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+                        <strong style="font-size:0.85rem;">${escapeHtml(tk.title)}</strong>
+                        ${stBadge}
+                      </div>
+                      <div style="font-size:0.8rem; font-weight:700; margin-bottom:4px; white-space:pre-line;">${escapeHtml(tk.message)}</div>
+                      <div class="section-sub" style="font-size:0.7rem;">🕒 ${escapeHtml(tk.createdAt || '')}</div>
+                      ${tk.adminReply ? `<div class="appeal-reply-box" style="margin-top:7px;">👑 پاسخ مدیریت: ${escapeHtml(tk.adminReply)}</div>` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>`}
+        </div>
+      `;
+      document.getElementById('actionModal').classList.remove('hidden');
+    }
+
+    async function submitSupportTicket(e) {
+      e.preventDefault();
+      if (!currentSession) return;
+      const isTeacher = currentSession.role === 'teacher';
+      const sender = isTeacher ? getCurrentTeacher() : getCurrentStudent();
+      const cls = getCurrentTeacher();
+      if (!sender) return;
+
+      const title = (document.getElementById('supportTitleInput')?.value || '').trim();
+      const message = (document.getElementById('supportDescInput')?.value || '').trim();
+      if (!title || !message) { SoundFX.error(); showToast('لطفاً عنوان و توضیحات را کامل بنویسید.'); return; }
+
+      const btn = document.getElementById('submitSupportBtn');
+      setBtnLoading(btn, true, 'در حال ارسال...');
+
+      const timeStr = new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+      const ticket = {
+        id: 'sup_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        appealKind: 'support',
+        senderRole: isTeacher ? 'teacher' : 'student',
+        senderId: sender.id,
+        senderName: sender.name,
+        classId: cls ? cls.id : sender.id,
+        className: cls ? cls.className : '',
+        school: cls ? cls.school : '',
+        grade: cls ? cls.grade : '',
+        title,
+        message,
+        status: 'pending',
+        adminReply: '',
+        createdAt: `${getCurrentJalaliDateStr()} ساعت ${timeStr}`,
+        repliedAt: ''
+      };
+
+      if (!Array.isArray(DB.supportTickets)) DB.supportTickets = [];
+      DB.supportTickets.unshift(ticket);
+      localStorage.setItem(DB_KEY, JSON.stringify(DB));
+
+      await CloudSync.pushAppealRecord(ticket.classId, ticket, 'support');
+      AuditLog.record({
+        category: 'security',
+        severity: 'info',
+        actorRole: ticket.senderRole,
+        actorId: ticket.senderId,
+        actorName: ticket.senderName,
+        classId: ticket.classId,
+        actionTitle: 'ارسال پیام پشتیبانی',
+        details: `${ticket.senderName} (${isTeacher ? 'معلم' : 'دانش‌آموز'}) تیکت پشتیبانی با عنوان «${title}» ثبت کرد.`
+      });
+
+      SoundFX.unlock();
+      closeActionModal(false);
+      showToast('🎧 پیام شما با موفقیت برای مدیریت ارسال شد!');
+    }
+
+    async function adminReplySupportTicket(ticketId, btn = null) {
+      const admin = getCurrentTeacher();
+      if (!admin || !admin.isAdmin) return;
+      const tk = (DB.supportTickets || []).find(t => t.id === ticketId);
+      if (!tk) return;
+      const inp = document.getElementById('supReplyInp_' + ticketId);
+      const reply = inp ? inp.value.trim() : '';
+      if (!reply) { SoundFX.error(); showToast('لطفاً متن پاسخ را بنویسید.'); return; }
+      if (btn) setBtnLoading(btn, true, 'در حال ارسال...');
+      const timeStr = new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+      tk.adminReply = reply;
+      tk.status = 'replied';
+      tk.repliedAt = `${getCurrentJalaliDateStr()} ساعت ${timeStr}`;
+      localStorage.setItem(DB_KEY, JSON.stringify(DB));
+      await CloudSync.pushAppealRecord(tk.classId || admin.id, tk, 'support');
+      SoundFX.unlock();
+      renderTeacherView({ preserveScroll: true });
+      showToast('✅ پاسخ پشتیبانی ثبت و برای فرستنده ارسال شد!');
+    }
+
+    async function adminMarkSupportClosed(ticketId, removeCompletely = false) {
+      const admin = getCurrentTeacher();
+      if (!admin || !admin.isAdmin) return;
+      const tk = (DB.supportTickets || []).find(t => t.id === ticketId);
+      if (!tk) return;
+      if (removeCompletely) {
+        tk.deletedByAdmin = true;
+        tk.status = 'closed';
+      } else {
+        tk.status = 'closed';
+      }
+      localStorage.setItem(DB_KEY, JSON.stringify(DB));
+      await CloudSync.pushAppealRecord(tk.classId || admin.id, tk, 'support');
+      SoundFX.whoosh();
+      renderTeacherView({ preserveScroll: true });
+      showToast(removeCompletely ? 'تیکت پشتیبانی بسته و حذف شد 🗑️' : 'تیکت به عنوان بررسی‌شده علامت خورد ✔️');
+    }
+
+    function renderAdminSupportTab(adminTeacher) {
+      if (!adminTeacher || !adminTeacher.isAdmin) return '';
+      const all = getAllSupportTickets();
+      const pendCnt = all.filter(t => t.status === 'pending').length;
+      const teaCnt = all.filter(t => t.senderRole === 'teacher').length;
+      const stuCnt = all.filter(t => t.senderRole === 'student').length;
+
+      const filtered = all.filter(t => {
+        if (adminSupportRoleFilter !== 'all' && t.senderRole !== adminSupportRoleFilter) return false;
+        if (adminSupportStatusFilter === 'pending' && t.status !== 'pending') return false;
+        if (adminSupportStatusFilter === 'replied' && t.status === 'pending') return false;
+        return true;
+      });
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🎧 پیام‌ها و تیکت‌های پشتیبانی (فقط ادمین)</div>
+              <div class="section-sub">تمام پیام‌های ارسال‌شده از طرف معلم‌ها و دانش‌آموزان کل سایت در بخش پشتیبانی سایدبار</div>
+            </div>
+            <span class="badge-tag ${pendCnt > 0 ? 'grade-a' : 'badge-open'}">${toFaNum(pendCnt)} در انتظار بررسی</span>
+          </div>
+
+          <div style="display:flex; gap:7px; flex-wrap:wrap; margin-bottom:12px;">
+            <button type="button" class="pill-tab ${adminSupportRoleFilter === 'all' ? 'active' : ''}" onclick="SoundFX.click(); adminSupportRoleFilter='all'; renderTeacherView({ preserveScroll: true });">همه (${toFaNum(all.length)})</button>
+            <button type="button" class="pill-tab ${adminSupportRoleFilter === 'teacher' ? 'active' : ''}" onclick="SoundFX.click(); adminSupportRoleFilter='teacher'; renderTeacherView({ preserveScroll: true });">👨‍🏫 معلم‌ها (${toFaNum(teaCnt)})</button>
+            <button type="button" class="pill-tab ${adminSupportRoleFilter === 'student' ? 'active' : ''}" onclick="SoundFX.click(); adminSupportRoleFilter='student'; renderTeacherView({ preserveScroll: true });">🎒 دانش‌آموزان (${toFaNum(stuCnt)})</button>
+            <button type="button" class="pill-tab ${adminSupportStatusFilter === 'pending' ? 'active' : ''}" onclick="SoundFX.click(); adminSupportStatusFilter = adminSupportStatusFilter==='pending' ? 'all' : 'pending'; renderTeacherView({ preserveScroll: true });">⏳ فقط جدیدها</button>
+          </div>
+
+          ${!filtered.length
+            ? '<p class="section-sub" style="text-align:center; padding:22px 8px;">فعلاً هیچ تیکت پشتیبانی در این فیلتر وجود ندارد.</p>'
+            : filtered.map(tk => {
+                const isTea = tk.senderRole === 'teacher';
+                const stBadge = tk.status === 'replied'
+                  ? '<span class="badge-tag badge-open">✅ پاسخ داده شد</span>'
+                  : (tk.status === 'closed'
+                      ? '<span class="badge-tag badge-lock">✔️ بررسی شد</span>'
+                      : '<span class="badge-tag grade-a">⏳ جدید</span>');
+                return `
+                  <div class="support-ticket-card ${tk.status}">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <span class="badge-tag ${isTea ? 'badge-open' : 'badge-phase'}">${isTea ? '👨‍🏫 معلم' : '🎒 دانش‌آموز'}</span>
+                        <strong style="font-size:0.93rem;">${escapeHtml(tk.senderName)}</strong>
+                        ${tk.className ? `<span class="section-sub">• ${escapeHtml(tk.school || '')} کلاس ${escapeHtml(tk.className)} (${escapeHtml(tk.grade || '')})</span>` : ''}
+                      </div>
+                      <div style="display:flex; align-items:center; gap:6px;">
+                        ${stBadge}
+                        <button type="button" class="tbl-act-btn del" title="حذف تیکت" onclick="adminMarkSupportClosed('${tk.id}', true)">🗑️</button>
+                      </div>
+                    </div>
+                    <div style="font-size:0.92rem; font-weight:900; color:var(--sky); margin-bottom:4px;">📌 ${escapeHtml(tk.title)}</div>
+                    <div style="font-size:0.85rem; font-weight:700; line-height:1.75; margin-bottom:6px; white-space:pre-line;">${escapeHtml(tk.message)}</div>
+                    <div class="section-sub" style="margin-bottom:9px;">🕒 ${escapeHtml(tk.createdAt || '')}</div>
+                    ${tk.adminReply ? `<div class="appeal-reply-box" style="margin-bottom:9px;">👑 پاسخ ثبت‌شده شما: ${escapeHtml(tk.adminReply)}</div>` : ''}
+                    <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+                      <input type="text" id="supReplyInp_${tk.id}" class="input-field" style="flex:1; min-width:180px; padding:8px 12px; font-size:0.83rem;" placeholder="پاسخ مدیریت به فرستنده..." value="${escapeHtml(tk.adminReply || '')}" />
+                      <button type="button" class="mini-btn green" style="padding:8px 12px;" onclick="adminReplySupportTicket('${tk.id}', this)">💬 ارسال پاسخ</button>
+                      ${tk.status === 'pending' ? `<button type="button" class="mini-btn" style="padding:8px 11px;" onclick="adminMarkSupportClosed('${tk.id}', false)">✔️ بررسی شد</button>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+        </div>
+      `;
     }
 
     function clearClassAnnouncement() {
@@ -10484,8 +11325,10 @@
       return a.appealKind === 'question' || !!a.questionSnapshot || String(a.topic || '').startsWith('[سوال]');
     }
 
-    function getMergedQuestionAppeals(teacher) {
-      if (!teacher) return [];
+    let adminQAppealSubjectFilter = 'all';
+    let adminQAppealStatusFilter = 'open'; // 'open' | 'pending' | 'replied'
+
+    function getAllAdminQuestionAppeals() {
       const map = new Map();
       const addOne = (a) => {
         if (!a || !a.id) return;
@@ -10497,12 +11340,20 @@
           if (score(a) >= score(prev)) map.set(a.id, a);
         }
       };
-      (teacher.questionAppeals || []).forEach(addOne);
-      (teacher.appeals || []).filter(isQuestionAppealObject).forEach(addOne);
-      (DB.students || []).filter(s => s.classId === teacher.id).forEach(st => {
+      (DB.adminQuestionAppeals || []).forEach(addOne);
+      (DB.teachers || []).forEach(t => {
+        (t.questionAppeals || []).forEach(addOne);
+        (t.appeals || []).filter(isQuestionAppealObject).forEach(addOne);
+      });
+      (DB.students || []).forEach(st => {
         (st.questionAppeals || []).forEach(addOne);
       });
       return Array.from(map.values()).sort((a, b) => String(b.id).localeCompare(String(a.id)));
+    }
+
+    function getMergedQuestionAppeals(teacher) {
+      if (!teacher || !teacher.isAdmin) return [];
+      return getAllAdminQuestionAppeals();
     }
 
     function getGradeAppealsOnly(teacher) {
@@ -10513,11 +11364,15 @@
     function applyQuestionOverride(q, teacherObj = null) {
       if (!q || typeof q !== 'object') return q;
       const teacher = teacherObj || (typeof getCurrentTeacher === 'function' ? getCurrentTeacher() : null);
-      const ovMap = teacher && teacher.questionOverrides;
-      if (!ovMap || typeof ovMap !== 'object') return q;
-      const byId = q.id ? ovMap['id:' + q.id] : null;
+      const adminT = (typeof DB !== 'undefined' && DB && Array.isArray(DB.teachers))
+        ? DB.teachers.find(t => t.isAdmin || t.id === 't_akbari')
+        : null;
+      const tMap = (teacher && teacher.questionOverrides && typeof teacher.questionOverrides === 'object') ? teacher.questionOverrides : null;
+      const gMap = (adminT && adminT.questionOverrides && typeof adminT.questionOverrides === 'object') ? adminT.questionOverrides : null;
+      if (!tMap && !gMap) return q;
       const sKey = 'st:' + normalizeQuestionStemKey(q.origStem || q.stem);
-      const ov = byId || ovMap[sKey];
+      const idKey = q.id ? ('id:' + q.id) : '';
+      const ov = (tMap && ((idKey && tMap[idKey]) || tMap[sKey])) || (gMap && ((idKey && gMap[idKey]) || gMap[sKey])) || null;
       if (!ov) return q;
       return {
         ...q,
@@ -10621,6 +11476,10 @@
       const apObj = {
         id: 'qap_' + Date.now(),
         appealKind: 'question',
+        classId: teacher.id,
+        className: teacher.className || '',
+        grade: teacher.grade || '',
+        teacherName: teacher.name || '',
         studentId: student.id,
         studentName: student.name,
         qid: qSnap.id,
@@ -10641,8 +11500,8 @@
         questionSnapshot: qSnap
       };
 
-      if (!Array.isArray(teacher.questionAppeals)) teacher.questionAppeals = [];
-      teacher.questionAppeals.unshift(apObj);
+      if (!Array.isArray(DB.adminQuestionAppeals)) DB.adminQuestionAppeals = [];
+      DB.adminQuestionAppeals.unshift(apObj);
       if (!Array.isArray(student.questionAppeals)) student.questionAppeals = [];
       student.questionAppeals.unshift(apObj);
       CloudSync.pendingNewAppeal = apObj;
@@ -10650,14 +11509,14 @@
       DataService.save(DB);
       SoundFX.unlock();
       closeActionModal(false);
-      showToast('🚩 اعتراض تو به این سوال ثبت شد و برای معلم ارسال گردید!');
+      showToast('🚩 اعتراض تو به این سوال ثبت شد و برای مدیریت سایت ارسال گردید!');
     }
 
     function openEditQuestionModal(appealId) {
       SoundFX.click();
       const teacher = getCurrentTeacher();
-      if (!teacher) return;
-      const list = getMergedQuestionAppeals(teacher);
+      if (!teacher || !teacher.isAdmin) return;
+      const list = getAllAdminQuestionAppeals();
       const ap = list.find(a => a.id === appealId);
       if (!ap || !ap.questionSnapshot) {
         SoundFX.error(); showToast('اطلاعات سوال یافت نشد.'); return;
@@ -10724,14 +11583,14 @@
     function handleSaveQuestionOverride(e, appealId) {
       e.preventDefault();
       const teacher = getCurrentTeacher();
-      if (!teacher) return;
-      if (!Array.isArray(teacher.questionAppeals)) teacher.questionAppeals = [];
-      let ap = teacher.questionAppeals.find(a => a.id === appealId);
+      if (!teacher || !teacher.isAdmin) return;
+      if (!Array.isArray(DB.adminQuestionAppeals)) DB.adminQuestionAppeals = [];
+      let ap = DB.adminQuestionAppeals.find(a => a.id === appealId);
       if (!ap) {
-        const found = getMergedQuestionAppeals(teacher).find(a => a.id === appealId);
+        const found = getAllAdminQuestionAppeals().find(a => a.id === appealId);
         if (!found) return;
         ap = { ...found };
-        teacher.questionAppeals.unshift(ap);
+        DB.adminQuestionAppeals.unshift(ap);
       }
       const q = ap.questionSnapshot;
       const newStem = (document.getElementById('editQStem')?.value || '').trim();
@@ -10797,88 +11656,210 @@
         });
       });
 
+      const origT = ap.classId ? DB.teachers.find(x => x.id === ap.classId) : null;
+      if (origT && origT.id !== teacher.id) {
+        if (!origT.questionOverrides || typeof origT.questionOverrides !== 'object') origT.questionOverrides = {};
+        if (q.id) origT.questionOverrides['id:' + q.id] = override;
+        if (origStemKey) origT.questionOverrides['st:' + origStemKey] = override;
+      }
       ap.questionSnapshot = { ...ap.questionSnapshot, origStem: ap.questionSnapshot.origStem || ap.questionSnapshot.stem, ...override };
       ap.status = 'replied';
       ap.editedQuestion = true;
       ap.teacherReply = replyMsg;
       ap.repliedAt = getCurrentJalaliDateStr();
+      (DB.teachers || []).forEach(tObj => {
+        (tObj.questionAppeals || []).forEach(x => { if (x.id === appealId) Object.assign(x, ap); });
+      });
 
+      CloudSync.pushAppealRecord(ap.classId || teacher.id, ap, 'question');
+      AuditLog.record({
+        category: 'teacher',
+        severity: 'warn',
+        actorRole: 'admin',
+        actorId: teacher.id,
+        actorName: teacher.name,
+        classId: ap.classId || teacher.id,
+        actionTitle: 'ویرایش دستی سوال بانک',
+        details: `${teacher.name} سوال گزارش‌شده در درس «${ap.subjectName || ''}» را ویرایش و اصلاح کرد.`
+      });
       DataService.save(DB);
       SoundFX.unlock();
       closeActionModal(false);
-      renderTeacherView();
-      showToast('✅ سوال و جواب با موفقیت اصلاح شد و برای تمام کلاس اعمال گردید!');
+      renderTeacherView({ preserveScroll: true });
+      showToast('✅ سوال و جواب با موفقیت اصلاح شد و برای کل سایت اعمال گردید!');
     }
 
-    function teacherReplyQuestionAppeal(appealId, btn = null) {
+    function syncQuestionAppealLocalCopies(ap) {
+      if (!ap || !ap.id) return;
+      if (!Array.isArray(DB.adminQuestionAppeals)) DB.adminQuestionAppeals = [];
+      const ai = DB.adminQuestionAppeals.findIndex(x => x.id === ap.id);
+      if (ai !== -1) DB.adminQuestionAppeals[ai] = ap;
+      else DB.adminQuestionAppeals.unshift(ap);
+      (DB.teachers || []).forEach(tObj => {
+        (tObj.questionAppeals || []).forEach(x => { if (x.id === ap.id) Object.assign(x, ap); });
+      });
+      (DB.students || []).forEach(st => {
+        (st.questionAppeals || []).forEach(sa => {
+          if (sa.id === ap.id) {
+            sa.status = ap.status;
+            sa.teacherReply = ap.teacherReply;
+            sa.repliedAt = ap.repliedAt;
+            if (ap.editedQuestion) sa.editedQuestion = true;
+            if (ap.closedByTeacher) sa.closedByTeacher = true;
+          }
+        });
+      });
+    }
+
+    async function teacherReplyQuestionAppeal(appealId, btn = null) {
       const teacher = getCurrentTeacher();
-      if (!teacher) return;
+      if (!teacher || !teacher.isAdmin) return;
       const inp = document.getElementById('qReplyInp_' + appealId);
       const replyText = inp ? inp.value.trim() : '';
       if (!replyText) { SoundFX.error(); showToast('لطفاً متن پاسخ را بنویسید یا اعتراض را رد کنید.'); return; }
-      if (!Array.isArray(teacher.questionAppeals)) teacher.questionAppeals = [];
-      let ap = teacher.questionAppeals.find(a => a.id === appealId);
-      if (!ap) {
-        const found = getMergedQuestionAppeals(teacher).find(a => a.id === appealId);
-        if (!found) return;
-        ap = { ...found };
-        teacher.questionAppeals.unshift(ap);
-      }
-      ap.teacherReply = replyText;
-      ap.status = 'replied';
-      ap.repliedAt = getCurrentJalaliDateStr();
-      DB.students.filter(s => s.classId === teacher.id).forEach(st => {
-        (st.questionAppeals || []).forEach(sa => {
-          if (sa.id === appealId) { sa.status = 'replied'; sa.teacherReply = replyText; sa.repliedAt = ap.repliedAt; }
-        });
-      });
+      const found = getAllAdminQuestionAppeals().find(a => a.id === appealId);
+      if (!found) return;
+      const ap = { ...found, teacherReply: replyText, status: 'replied', repliedAt: getCurrentJalaliDateStr() };
+      syncQuestionAppealLocalCopies(ap);
       if (btn) setBtnLoading(btn, true, 'در حال ارسال...');
+      await CloudSync.pushAppealRecord(ap.classId || teacher.id, ap, 'question');
       DataService.save(DB);
       SoundFX.unlock();
-      renderTeacherView();
+      renderTeacherView({ preserveScroll: true });
       showToast('پاسخ اعتراض سوال ارسال شد ✅');
     }
 
-    function teacherRejectQuestionAppeal(appealId) {
+    async function teacherRejectQuestionAppeal(appealId) {
       const teacher = getCurrentTeacher();
-      if (!teacher) return;
-      if (!Array.isArray(teacher.questionAppeals)) teacher.questionAppeals = [];
-      let ap = teacher.questionAppeals.find(a => a.id === appealId);
-      if (!ap) {
-        const found = getMergedQuestionAppeals(teacher).find(a => a.id === appealId);
-        if (!found) return;
-        ap = { ...found };
-        teacher.questionAppeals.unshift(ap);
-      }
-      ap.status = 'rejected';
-      ap.repliedAt = getCurrentJalaliDateStr();
-      DB.students.filter(s => s.classId === teacher.id).forEach(st => {
-        (st.questionAppeals || []).forEach(sa => {
-          if (sa.id === appealId) { sa.status = 'rejected'; sa.repliedAt = ap.repliedAt; }
-        });
-      });
+      if (!teacher || !teacher.isAdmin) return;
+      const found = getAllAdminQuestionAppeals().find(a => a.id === appealId);
+      if (!found) return;
+      const ap = { ...found, status: 'rejected', repliedAt: getCurrentJalaliDateStr() };
+      syncQuestionAppealLocalCopies(ap);
+      await CloudSync.pushAppealRecord(ap.classId || teacher.id, ap, 'question');
       DataService.save(DB);
       SoundFX.whoosh();
-      renderTeacherView();
+      renderTeacherView({ preserveScroll: true });
       showToast('اعتراض سوال رد شد.');
     }
 
-    function teacherCloseQuestionAppeal(appealId) {
+    async function teacherCloseQuestionAppeal(appealId) {
       const teacher = getCurrentTeacher();
-      if (!teacher) return;
-      if (!Array.isArray(teacher.questionAppeals)) teacher.questionAppeals = [];
-      let ap = teacher.questionAppeals.find(a => a.id === appealId);
-      if (!ap) {
-        const found = getMergedQuestionAppeals(teacher).find(a => a.id === appealId);
-        if (!found) return;
-        ap = { ...found };
-        teacher.questionAppeals.unshift(ap);
-      }
-      ap.closedByTeacher = true;
+      if (!teacher || !teacher.isAdmin) return;
+      const found = getAllAdminQuestionAppeals().find(a => a.id === appealId);
+      if (!found) return;
+      const ap = { ...found, closedByTeacher: true };
+      syncQuestionAppealLocalCopies(ap);
+      await CloudSync.pushAppealRecord(ap.classId || teacher.id, ap, 'question');
       DataService.save(DB);
       SoundFX.whoosh();
-      renderTeacherView();
-      showToast('اعتراض سوال بسته و از پنل معلم حذف شد 🗑️');
+      renderTeacherView({ preserveScroll: true });
+      showToast('اعتراض سوال بسته و از پنل مدیریت حذف شد 🗑️');
+    }
+
+    function renderAdminQuestionAppealsTab(adminTeacher) {
+      if (!adminTeacher || !adminTeacher.isAdmin) return '';
+      const allOpen = getAllAdminQuestionAppeals().filter(a => !a.closedByTeacher);
+      const pendTotal = allOpen.filter(a => a.status === 'pending').length;
+
+      const allBooks = [
+        { id: 'math',    name: 'ریاضی',           icon: '📐' },
+        { id: 'farsi',   name: 'فارسی',           icon: '📖' },
+        { id: 'science', name: 'علوم تجربی',      icon: '🔬' },
+        { id: 'hedyeh',  name: 'هدیه‌های آسمان',  icon: '🌟' },
+        { id: 'social',  name: 'مطالعات اجتماعی', icon: '🌍' }
+      ];
+
+      const visibleQ = allOpen.filter(ap => {
+        if (adminQAppealSubjectFilter !== 'all' && ap.subjectId !== adminQAppealSubjectFilter) return false;
+        if (adminQAppealStatusFilter === 'pending' && ap.status !== 'pending') return false;
+        if (adminQAppealStatusFilter === 'replied' && ap.status === 'pending') return false;
+        return true;
+      });
+
+      return `
+        <div class="card" data-tour="t-question-appeals">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🚩 اعتراضات سوالات کل سایت (فقط ادمین)</div>
+              <div class="section-sub">فقط برای شما قابل مشاهده است • فیلتر بر اساس کتاب درسی + امکان ویرایش سراسری سوال و جواب</div>
+            </div>
+            <span class="badge-tag ${pendTotal > 0 ? 'grade-a' : 'badge-open'}">${toFaNum(pendTotal)} در انتظار بررسی</span>
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <div class="section-sub" style="margin-bottom:6px; font-weight:800;">📚 فیلتر بر اساس کتاب درسی:</div>
+            <div class="subject-pills" style="margin-bottom:6px;">
+              <button type="button" class="pill-tab ${adminQAppealSubjectFilter === 'all' ? 'active' : ''}" onclick="SoundFX.click(); adminQAppealSubjectFilter='all'; renderTeacherView({ preserveScroll: true });">📚 همه کتاب‌ها (${toFaNum(allOpen.length)})</button>
+              ${allBooks.map(bk => {
+                const cnt = allOpen.filter(a => a.subjectId === bk.id).length;
+                return `<button type="button" class="pill-tab ${adminQAppealSubjectFilter === bk.id ? 'active' : ''}" onclick="SoundFX.click(); adminQAppealSubjectFilter='${bk.id}'; renderTeacherView({ preserveScroll: true });">${bk.icon} ${bk.name}${cnt > 0 ? ` (${toFaNum(cnt)})` : ''}</button>`;
+              }).join('')}
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="shop-flt-btn ${adminQAppealStatusFilter === 'open' ? 'active' : ''}" onclick="SoundFX.click(); adminQAppealStatusFilter='open'; renderTeacherView({ preserveScroll: true });">همه موارد باز</button>
+              <button type="button" class="shop-flt-btn ${adminQAppealStatusFilter === 'pending' ? 'active' : ''}" onclick="SoundFX.click(); adminQAppealStatusFilter='pending'; renderTeacherView({ preserveScroll: true });">⏳ در انتظار بررسی (${toFaNum(pendTotal)})</button>
+              <button type="button" class="shop-flt-btn ${adminQAppealStatusFilter === 'replied' ? 'active' : ''}" onclick="SoundFX.click(); adminQAppealStatusFilter='replied'; renderTeacherView({ preserveScroll: true });">✅ بررسی‌شده</button>
+            </div>
+          </div>
+
+          ${!visibleQ.length
+            ? '<p class="section-sub" style="text-align:center; padding:22px 8px;">فعلاً هیچ اعتراضی به سوالات در این کتاب / فیلتر ثبت نشده است.</p>'
+            : visibleQ.map(ap => {
+                const q = ap.questionSnapshot ? applyQuestionOverride(ap.questionSnapshot, adminTeacher) : null;
+                const stBadge = ap.status === 'replied'
+                  ? '<span class="badge-tag badge-open">✅ بررسی شد</span>'
+                  : (ap.status === 'rejected'
+                      ? '<span class="badge-tag grade-n">❌ رد شده</span>'
+                      : '<span class="badge-tag grade-a">⏳ جدید</span>');
+                const clsObj = ap.classId ? DB.teachers.find(t => t.id === ap.classId) : null;
+                const clsLabel = ap.className || clsObj?.className || '';
+                const gradeLabel = ap.grade || clsObj?.grade || '';
+                let ansPreview = '';
+                if (q) {
+                  if (q.type === 'mcq' && Array.isArray(q.options)) {
+                    ansPreview = q.options.map((opt, oi) => `<div style="${oi === Number(q.ans) ? 'color:var(--primary); font-weight:900;' : 'color:var(--text-muted);'}">${oi === Number(q.ans) ? '✅' : '○'} گزینه ${toFaNum(oi + 1)}: ${renderRichHtml(opt)}</div>`).join('');
+                  } else {
+                    ansPreview = `<div style="color:var(--primary); font-weight:900;">✅ پاسخ ثبت‌شده: ${renderRichHtml((q.accepted || []).join(' ، '))}</div>`;
+                  }
+                }
+                return `
+                  <div class="q-appeal-card ${ap.status}">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <strong style="font-size:0.92rem;">👤 ${escapeHtml(ap.studentName)}</strong>
+                        <span class="badge-tag" style="background:var(--sky-soft); color:var(--sky); font-size:0.7rem;">📚 ${escapeHtml(ap.subjectName || '')}</span>
+                        ${clsLabel ? `<span class="badge-tag badge-lock" style="font-size:0.69rem;">کلاس ${escapeHtml(clsLabel)}${gradeLabel ? ' • پایه ' + escapeHtml(gradeLabel) : ''}</span>` : ''}
+                        <span class="section-sub">(${escapeHtml(ap.sourceMode || 'تمرین')})</span>
+                      </div>
+                      <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        ${ap.editedQuestion ? '<span class="q-edited-pill">✏️ اصلاح‌شده</span>' : ''}
+                        ${stBadge}
+                        <button type="button" class="tbl-act-btn del" title="بستن و پاک کردن" onclick="teacherCloseQuestionAppeal('${ap.id}')">🗑️</button>
+                      </div>
+                    </div>
+                    <div class="section-sub" style="margin-bottom:4px;">عنوان اعتراض: <strong style="color:var(--danger);">${escapeHtml(ap.title || String(ap.topic || '').replace(/^\[سوال\]\s*/, ''))}</strong> • ${escapeHtml(ap.createdAt || '')}</div>
+                    ${ap.message ? `<div style="font-size:0.84rem; font-weight:700; margin-bottom:6px;">💬 توضیح دانش‌آموز: ${escapeHtml(ap.message)}</div>` : ''}
+                    ${q ? `
+                      <div class="q-appeal-preview">
+                        <div style="font-weight:900; margin-bottom:5px;">❓ ${renderRichHtml(q.stem)}</div>
+                        <div style="font-size:0.8rem;">${ansPreview}</div>
+                        ${q.exp ? `<div class="section-sub" style="margin-top:4px;">💡 توضیح فعلی: ${renderRichHtml(q.exp)}</div>` : ''}
+                      </div>
+                    ` : ''}
+                    ${ap.teacherReply ? `<div class="appeal-reply-box" style="margin-bottom:10px;">پاسخ ثبت‌شده شما: ${escapeHtml(ap.teacherReply)}</div>` : ''}
+                    <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+                      <button type="button" class="mini-btn" style="padding:8px 12px; background:rgba(124,58,237,0.14); color:#7c3aed;" onclick="openEditQuestionModal('${ap.id}')">✏️ ویرایش دستی سوال و جواب</button>
+                      <input type="text" id="qReplyInp_${ap.id}" class="input-field" style="flex:1; min-width:170px; padding:8px 12px; font-size:0.82rem;" placeholder="پاسخ مدیریت به دانش‌آموز..." value="${escapeHtml(ap.teacherReply || '')}" />
+                      <button type="button" class="mini-btn green" style="padding:8px 12px;" onclick="teacherReplyQuestionAppeal('${ap.id}', this)">💬 ارسال پاسخ</button>
+                      ${ap.status !== 'rejected' ? `<button type="button" class="mini-btn" style="padding:8px 12px; background:var(--danger-soft); color:var(--danger);" onclick="teacherRejectQuestionAppeal('${ap.id}')">✖️ رد</button>` : ''}
+                      <button type="button" class="btn-outline" style="padding:6px 11px; font-size:0.76rem;" onclick="teacherCloseQuestionAppeal('${ap.id}')">🗑️ بستن</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+        </div>
+      `;
     }
 
     function teacherCloseAppeal(appealId) {
@@ -10949,6 +11930,7 @@
             SoundFX.error(); showToast('⚠️ فرمت فایل پشتیبان معتبر نیست.'); return;
           }
           DB = DataService.normalize(parsed);
+          AuditLog.record({ category: 'security', severity: 'alert', actorRole: 'admin', actorId: currentSession?.id || 't_akbari', actorName: getCurrentTeacher()?.name || 'ادمین', classId: 't_akbari', actionTitle: '💾 بازیابی فایل پشتیبان (JSON)', details: 'کل دیتابیس سایت از یک فایل پشتیبان JSON بازیابی و روی سرور ارسال شد.' });
           DataService.save(DB, 'full');
           SoundFX.unlock();
           renderTeacherView();
@@ -11111,9 +12093,9 @@
         desc: 'هر اطلاعیه‌ای که اینجا منتشر کنید، بلافاصله پس از ورود دانش‌آموز به صورت پاپ‌آپ نمایش داده می‌شود و بعد از زدن «متوجه شدم» همچنان در بالای صفحه خانه کلاس باقی می‌ماند.'
       },
       {
-        tab: 'overview', tabLabel: '📌 داشبورد معلم', selector: '[data-tour="t-question-appeals"]', ico: '🚩',
-        title: 'اعتراضات مخصوص سوالات و ویرایش دستی',
-        desc: 'این بخش کاملاً جدا از اعتراضات نمره است! وقتی دانش‌آموز روی هر سوال دکمه «اعتراض به سوال» را بزند، اینجا می‌بینید و می‌توانید با «ویرایش دستی سوال و جواب» متن سوال، گزینه‌ها یا پاسخ درست را برای کل کلاس اصلاح کنید.'
+        tab: 'admin_q_appeals', adminOnly: true, tabLabel: '🚩 اعتراضات سوالات', selector: '[data-tour="t-question-appeals"]', ico: '🚩',
+        title: 'اعتراضات مخصوص سوالات (فقط ادمین)',
+        desc: 'این بخش در تب جداگانه و با فیلتر کتاب درسی فقط برای مدیر اصلی نمایش داده می‌شود و می‌توانید متن سوال، گزینه‌ها یا پاسخ درست را به‌صورت سراسری اصلاح کنید.'
       },
       {
         tab: 'online', tabLabel: '🟢 آنلاین‌ها', selector: '[data-tour="t-online-body"]', ico: '🟢',
@@ -11183,7 +12165,9 @@
       DataService.save(DB);
     }
     function getActiveOnboardingSlides() {
-      return onboardingRole === 'teacher' ? TEACHER_ONBOARDING_SLIDES : ONBOARDING_SLIDES;
+      if (onboardingRole !== 'teacher') return ONBOARDING_SLIDES;
+      const t = getCurrentTeacher();
+      return TEACHER_ONBOARDING_SLIDES.filter(s => !s.adminOnly || (t && t.isAdmin));
     }
     function openOnboardingGuide(startAt = 0, fromSettings = false) {
       const student = getCurrentStudent();
@@ -11590,6 +12574,20 @@
         (teacher.examRooms || []).forEach(rm => { rm.submissions = {}; });
         teacher.appeals = [];
       }
+      const resetLabels = Object.entries(opts).filter(([,v]) => v).map(([k]) => ({
+        coins:'سکه‌ها', xp:'تجربه و رنک', streak:'زنجیره', reports:'کارنامه‌ها',
+        mistakes:'اشتباهات', shop:'آواتار و فروشگاه', asg:'تکالیف', exams:'نتایج آزمون'
+      }[k] || k)).join('، ');
+      AuditLog.record({
+        category: 'security',
+        severity: 'alert',
+        actorRole: teacher.isAdmin ? 'admin' : 'teacher',
+        actorId: teacher.id,
+        actorName: teacher.name,
+        classId: teacher.id,
+        actionTitle: '🧹 صفر کردن انتخابی اطلاعات کلاس',
+        details: `${teacher.name} موارد زیر را برای کل کلاس ${teacher.className} صفر کرد: ${resetLabels}.`
+      });
       DataService.save(DB);
       SoundFX.unlock();
       closeActionModal(false);
@@ -11642,6 +12640,16 @@
       teacher.codeHistory.unshift({
         oldCode, newCode,
         changedAt: getCurrentJalaliDateStr() + ' - ' + new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' })
+      });
+      AuditLog.record({
+        category: 'security',
+        severity: 'warn',
+        actorRole: teacher.isAdmin ? 'admin' : 'teacher',
+        actorId: teacher.id,
+        actorName: teacher.name,
+        classId: teacher.id,
+        actionTitle: '🔑 تغییر رمز ورود معلم',
+        details: `${teacher.name} رمز ورود پنل معلم را از «${oldCode}» به «${newCode}» تغییر داد.`
       });
       DataService.save(DB);
       SoundFX.unlock();
@@ -13270,7 +14278,13 @@
             });
           }
         }
-        db.version = 8;
+        if (!Array.isArray(db.adminQuestionAppeals)) db.adminQuestionAppeals = [];
+        if (!Array.isArray(db.supportTickets)) db.supportTickets = [];
+        if (!Array.isArray(db.auditLogs)) db.auditLogs = [];
+        (db.students || []).forEach(st => {
+          if (!Array.isArray(st.rewardAlerts)) st.rewardAlerts = [];
+        });
+        db.version = 9;
         return db;
       },
       save(db, syncMode = 'auto') { localStorage.setItem(DB_KEY, JSON.stringify(db)); if (typeof CloudSync !== 'undefined') CloudSync.schedulePush(syncMode); },
@@ -13651,7 +14665,20 @@
         if (!student) {
           SoundFX.error();
           failedAttempts++;
-          if (failedAttempts >= 5) { lockoutUntil = Date.now() + 30000; startLockoutCountdown(); }
+          if (failedAttempts >= 5) {
+            lockoutUntil = Date.now() + 30000;
+            startLockoutCountdown();
+            AuditLog.record({
+              category: 'security',
+              severity: 'alert',
+              actorRole: 'guest',
+              actorId: 'guest',
+              actorName: 'ورود ناموفق دانش‌آموز',
+              classId: 'system',
+              actionTitle: '🚨 قفل ورود (۵ تلاش ناموفق)',
+              details: `۵ بار تلاش ناموفق برای ورود دانش‌آموز (آخرین کد واردشده: ${rawCode}). ورود به مدت ۳۰ ثانیه قفل شد.`
+            });
+          }
           else showAuthAlert(`کد ورود اشتباه است (${toFaNum(5 - failedAttempts)} تلاش باقی‌مانده).`, 'danger');
           return;
         }
@@ -13701,7 +14728,21 @@
         if (!teacher) {
           teacher = DB.teachers.find(t => t.code === rawCode);
         }
-        if (!teacher) { SoundFX.error(); showAuthAlert('رمز ورود معلم اشتباه است. لطفاً دوباره بررسی کنید.', 'danger'); return; }
+        if (!teacher) {
+          SoundFX.error();
+          AuditLog.record({
+            category: 'security',
+            severity: 'alert',
+            actorRole: 'guest',
+            actorId: 'guest',
+            actorName: 'ورود ناموفق معلم',
+            classId: 'system',
+            actionTitle: '🚨 رمز اشتباه پنل معلم',
+            details: `تلاش ناموفق برای ورود به پنل معلم با رمز واردشده «${rawCode.slice(0, 16)}».`
+          });
+          showAuthAlert('رمز ورود معلم اشتباه است. لطفاً دوباره بررسی کنید.', 'danger');
+          return;
+        }
         SoundFX.unlock();
         currentSession = { role: 'teacher', id: teacher.id };
         localStorage.setItem(SESSION_KEY, JSON.stringify(currentSession));
@@ -13760,7 +14801,7 @@
       document.body.classList.remove('auth-mode');
       document.getElementById('authView').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
-      if (typeof CloudSync !== 'undefined') CloudSync.updatePill(CloudSync.status);
+      if (typeof CloudSync !== 'undefined') CloudSync.updatePill(CloudSync.status, true);
       if (currentSession.role === 'student') {
         document.body.classList.remove('teacher-mode', 'games-fantasy-mode');
         document.getElementById('studentBottomNav').classList.remove('hidden');
@@ -13788,7 +14829,12 @@
         if (stObj && !isStudentGuideHidden(stObj)) {
           setTimeout(() => openOnboardingGuide(0, false), 220);
         } else if (stObj && tObj) {
-          setTimeout(() => maybeShowAnnouncementPopup(stObj, tObj), 260);
+          setTimeout(() => {
+            maybeShowRewardAlertPopup(stObj);
+            if (document.getElementById('rewardAlertModal')?.classList.contains('hidden')) {
+              maybeShowAnnouncementPopup(stObj, tObj);
+            }
+          }, 260);
         }
       } else {
         teacherTab = 'overview';
@@ -14896,6 +15942,7 @@
       st.avatarConfig.blank = false;
       st.avatarConfig[cat] = partId;
       delete shopPreview.parts[cat];
+      AuditLog.record({ category: 'shop', severity: 'info', actorRole: 'student', actorId: st.id, actorName: st.name, classId: st.classId, actionTitle: '🛍️ خرید از فروشگاه', details: `${st.name} آیتم «${item.name}» را به قیمت ${toFaNum(item.price)} سکه خرید (مانده: ${toFaNum(st.coins)} سکه).` });
       DataService.save(DB); SoundFX.buy(); renderStudentView();
       showToast(`🎉 «${item.name}» خریداری و روی کاراکترت گذاشته شد!`);
     }
@@ -14911,6 +15958,7 @@
       if (st.coins < item.price) { SoundFX.error(); showToast(`🪙 ${toFaNum(item.price - st.coins)} سکه کم داری!`); return; }
       st.coins -= item.price;
       if (!st.ownedBanners.includes(id)) st.ownedBanners.push(id);
+      AuditLog.record({ category: 'shop', severity: 'info', actorRole: 'student', actorId: st.id, actorName: st.name, classId: st.classId, actionTitle: '🛍️ خرید پس‌زمینه', details: `${st.name} پس‌زمینه «${item.name}» را به قیمت ${toFaNum(item.price)} سکه خرید (مانده: ${toFaNum(st.coins)} سکه).` });
       st.bannerTheme = id; shopPreview.banner = null; DataService.save(DB); SoundFX.buy(); renderStudentView();
       showToast(`🎉 پس‌زمینه «${item.name}» خریداری و فعال شد!`);
     }
@@ -14926,6 +15974,7 @@
       if (st.coins < item.price) { SoundFX.error(); showToast(`🪙 ${toFaNum(item.price - st.coins)} سکه کم داری!`); return; }
       st.coins -= item.price;
       if (!st.ownedFonts.includes(id)) st.ownedFonts.push(id);
+      AuditLog.record({ category: 'shop', severity: 'info', actorRole: 'student', actorId: st.id, actorName: st.name, classId: st.classId, actionTitle: '🛍️ خرید فونت اسم', details: `${st.name} فونت «${item.name}» را به قیمت ${toFaNum(item.price)} سکه خرید (مانده: ${toFaNum(st.coins)} سکه).` });
       st.nameStyle = id; shopPreview.font = null; DataService.save(DB); SoundFX.buy(); renderStudentView();
       showToast(`🎉 «${item.name}» خریداری و فعال شد!`);
     }
@@ -15154,6 +16203,7 @@
           shopPreview.font = null;
         }
       });
+      AuditLog.record({ category: 'shop', severity: 'info', actorRole: 'student', actorId: st.id, actorName: st.name, classId: st.classId, actionTitle: '🎁 خرید پکیج فروشگاه', details: `${st.name} پکیج «${bun.name}» را به قیمت ${toFaNum(calc.finalPrice)} سکه خرید (مانده: ${toFaNum(st.coins)} سکه).` });
       DataService.save(DB);
       SoundFX.buy();
       renderStudentView();
@@ -17209,7 +18259,19 @@
         if (!activeStage || activeStage.gameId !== 'wheel') return;
         const prize = WHEEL_SLICES[winIdx];
         st.lastWheelDate = today;
-        if (prize.type === 'coins') st.coins = (st.coins || 0) + prize.val;
+        if (prize.type === 'coins') {
+          st.coins = (st.coins || 0) + prize.val;
+          AuditLog.record({
+            category: 'economy',
+            severity: 'info',
+            actorRole: 'student',
+            actorId: st.id,
+            actorName: st.name,
+            classId: st.classId,
+            actionTitle: '🎡 جایزه چرخه شانس',
+            details: `${st.name} از چرخه شانس ${toFaNum(prize.val)} سکه برنده شد (موجودی فعلی: ${toFaNum(st.coins)} سکه).`
+          });
+        }
         else if (prize.type === 'xp') awardStudentRewards(st, null, 0, prize.val);
         else if (prize.type === 'ticket') grantGameTicket(st, prize.val);
         else if (prize.type === 'ice') st.streakIce = Math.min(3, (st.streakIce || 0) + 1);
@@ -17716,6 +18778,48 @@
               <span class="badge-tag badge-phase">📒 اشتباهات باز: ${toFaNum((st.mistakes || []).length)} مورد</span>
               <span class="badge-tag badge-lock">🎟️ بلیت بازی: ${toFaNum(st.gameTickets || 0)}</span>
             </div>
+
+            <div class="reward-adjust-box">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; gap:6px;">
+                <strong style="font-size:0.88rem;">🎁 تغییر سکه و امتیاز (تشویق / تنبیه)</strong>
+                <span class="section-sub" style="font-size:0.71rem;">با پاپ‌آپ زنده برای دانش‌آموز</span>
+              </div>
+              <form onsubmit="handleTeacherAdjustStudentPoints(event, '${st.id}')">
+                <input type="hidden" id="rwAdjMode" value="reward" />
+                <div class="reward-mode-toggle">
+                  <button type="button" id="rwModeBtnReward" class="reward-mode-btn active-reward" onclick="setRewardAdjustMode('reward')">🌟 تشویق (افزایش)</button>
+                  <button type="button" id="rwModeBtnPenalty" class="reward-mode-btn" onclick="setRewardAdjustMode('penalty')">⚠️ تنبیه (کاهش)</button>
+                </div>
+                <div class="grid-2" style="gap:8px; margin-bottom:9px;">
+                  <div>
+                    <label class="form-label" style="font-size:0.76rem; margin-bottom:4px;" for="rwAdjCoins">🪙 مقدار سکه:</label>
+                    <input type="number" id="rwAdjCoins" class="input-field" style="padding:8px 10px; font-size:0.86rem; direction:ltr; text-align:center;" min="0" max="50000" placeholder="۰" value="0" />
+                    <div class="quick-amt-chips">
+                      <button type="button" class="quick-amt-chip" onclick="document.getElementById('rwAdjCoins').value=25">۲۵</button>
+                      <button type="button" class="quick-amt-chip" onclick="document.getElementById('rwAdjCoins').value=50">۵۰</button>
+                      <button type="button" class="quick-amt-chip" onclick="document.getElementById('rwAdjCoins').value=100">۱۰۰</button>
+                      <button type="button" class="quick-amt-chip" onclick="document.getElementById('rwAdjCoins').value=200">۲۰۰</button>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="form-label" style="font-size:0.76rem; margin-bottom:4px;" for="rwAdjXp">⭐ مقدار تجربه (XP):</label>
+                    <input type="number" id="rwAdjXp" class="input-field" style="padding:8px 10px; font-size:0.86rem; direction:ltr; text-align:center;" min="0" max="50000" placeholder="۰" value="0" />
+                    <div class="quick-amt-chips">
+                      <button type="button" class="quick-amt-chip" onclick="document.getElementById('rwAdjXp').value=50">۵۰</button>
+                      <button type="button" class="quick-amt-chip" onclick="document.getElementById('rwAdjXp').value=100">۱۰۰</button>
+                      <button type="button" class="quick-amt-chip" onclick="document.getElementById('rwAdjXp').value=250">۲۵۰</button>
+                      <button type="button" class="quick-amt-chip" onclick="document.getElementById('rwAdjXp').value=500">۵۰۰</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group" style="margin-bottom:9px;">
+                  <label class="form-label" style="font-size:0.76rem; margin-bottom:4px;" for="rwAdjReason">💬 دلیل / پیام معلم (در پاپ‌آپ دانش‌آموز نمایش داده می‌شود):</label>
+                  <input type="text" id="rwAdjReason" class="input-field" style="padding:8px 11px; font-size:0.83rem;" maxlength="180" placeholder="مثلاً: مشارکت عالی در کلاس امروز 🌟" />
+                </div>
+                <button type="submit" id="rwAdjSubmitBtn" class="btn-primary" style="padding:10px 14px; font-size:0.86rem;">🌟 ثبت تشویق و ارسال پاپ‌آپ</button>
+              </form>
+            </div>
+
             <div style="display:flex; gap:8px; width:100%; max-width:520px; margin-top:13px;">
               <button type="button" class="btn-outline" style="flex:1; padding:10px;" onclick="closeProfileModal(); openEditStudentModal('${st.id}')">✏️ ویرایش نام و کد</button>
               <button type="button" class="btn-primary btn-danger" style="flex:1; padding:10px; font-size:0.86rem;" onclick="closeProfileModal(); openDeleteStudentModal('${st.id}')">🗑️ حذف از کلاس</button>
@@ -17724,6 +18828,98 @@
         </div>
       `;
       document.getElementById('profileModal').classList.remove('hidden');
+    }
+
+    function setRewardAdjustMode(mode) {
+      SoundFX.click();
+      const inp = document.getElementById('rwAdjMode');
+      const bR = document.getElementById('rwModeBtnReward');
+      const bP = document.getElementById('rwModeBtnPenalty');
+      const sub = document.getElementById('rwAdjSubmitBtn');
+      const rsn = document.getElementById('rwAdjReason');
+      if (inp) inp.value = mode;
+      if (bR) bR.className = 'reward-mode-btn' + (mode === 'reward' ? ' active-reward' : '');
+      if (bP) bP.className = 'reward-mode-btn' + (mode === 'penalty' ? ' active-penalty' : '');
+      if (sub) {
+        sub.className = mode === 'reward' ? 'btn-primary' : 'btn-primary btn-danger';
+        sub.textContent = mode === 'reward' ? '🌟 ثبت تشویق و ارسال پاپ‌آپ' : '⚠️ ثبت تنبیه (کسر) و ارسال پاپ‌آپ';
+      }
+      if (rsn && !rsn.value.trim()) {
+        rsn.placeholder = mode === 'reward' ? 'مثلاً: مشارکت عالی در کلاس امروز 🌟' : 'مثلاً: انجام ندادن تکلیف یا بی‌نظمی در کلاس';
+      }
+    }
+
+    function handleTeacherAdjustStudentPoints(e, studentId) {
+      e.preventDefault();
+      const teacher = getCurrentTeacher();
+      const st = DB.students.find(s => s.id === studentId);
+      if (!teacher || !st) return;
+
+      const mode = document.getElementById('rwAdjMode')?.value === 'penalty' ? 'penalty' : 'reward';
+      const coinsVal = Math.max(0, Math.min(50000, Math.round(Number(document.getElementById('rwAdjCoins')?.value || 0))));
+      const xpVal = Math.max(0, Math.min(50000, Math.round(Number(document.getElementById('rwAdjXp')?.value || 0))));
+      const reasonRaw = (document.getElementById('rwAdjReason')?.value || '').trim();
+
+      if (coinsVal <= 0 && xpVal <= 0) {
+        SoundFX.error();
+        showToast('⚠️ لطفاً مقدار سکه یا امتیاز (XP) را بیشتر از صفر وارد کنید.');
+        return;
+      }
+
+      const prevCoins = st.coins || 0;
+      const prevXp = st.xp || 0;
+      let coinsDelta = 0;
+      let xpDelta = 0;
+
+      if (mode === 'reward') {
+        st.coins = prevCoins + coinsVal;
+        st.xp = prevXp + xpVal;
+        coinsDelta = coinsVal;
+        xpDelta = xpVal;
+      } else {
+        st.coins = Math.max(0, prevCoins - coinsVal);
+        st.xp = Math.max(0, prevXp - xpVal);
+        coinsDelta = st.coins - prevCoins;
+        xpDelta = st.xp - prevXp;
+      }
+
+      const timeStr = new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+      const reason = reasonRaw || (mode === 'reward'
+        ? 'تشویق ویژه از طرف معلم بابت تلاش و عملکرد عالی! 🌟'
+        : 'کسر امتیاز و تذکر آموزشی از طرف معلم.');
+
+      if (!Array.isArray(st.rewardAlerts)) st.rewardAlerts = [];
+      st.rewardAlerts.unshift({
+        id: 'rw_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        type: mode,
+        coinsDelta,
+        xpDelta,
+        reason,
+        teacherName: teacher.name,
+        createdAt: `${getCurrentJalaliDateStr()} ساعت ${timeStr}`,
+        seen: false
+      });
+      if (st.rewardAlerts.length > 20) st.rewardAlerts.length = 20;
+
+      AuditLog.record({
+        category: 'teacher',
+        severity: (coinsVal >= 1000 || xpVal >= 2000) ? 'warn' : 'info',
+        actorRole: teacher.isAdmin ? 'admin' : 'teacher',
+        actorId: teacher.id,
+        actorName: teacher.name,
+        classId: teacher.id,
+        actionTitle: mode === 'reward' ? '🌟 تشویق دستی دانش‌آموز' : '⚠️ تنبیه / کسر امتیاز دانش‌آموز',
+        details: `${teacher.name} برای «${st.name}» ${coinsDelta !== 0 ? `${coinsDelta > 0 ? '+' : ''}${toFaNum(coinsDelta)} سکه` : ''}${coinsDelta !== 0 && xpDelta !== 0 ? ' و ' : ''}${xpDelta !== 0 ? `${xpDelta > 0 ? '+' : ''}${toFaNum(xpDelta)} تجربه` : ''} ثبت کرد. دلیل: «${reason}» (موجودی جدید: ${toFaNum(st.coins)} سکه | ${toFaNum(st.xp)} XP)`
+      });
+
+      DataService.save(DB);
+      if (mode === 'reward') SoundFX.buy();
+      else SoundFX.whoosh();
+      openProfileModal(studentId);
+      renderTeacherView({ preserveScroll: true });
+      showToast(mode === 'reward'
+        ? `🌟 تشویق برای «${st.name}» ثبت شد و به‌صورت پاپ‌آپ برایش ارسال می‌گردد!`
+        : `⚠️ کسر امتیاز برای «${st.name}» ثبت شد و به‌صورت پاپ‌آپ برایش ارسال می‌گردد!`);
     }
 
     function teacherClearBio(studentId) {
@@ -17738,7 +18934,13 @@
     /* =====================================================================
        10. TEACHER INTERFACE
        ===================================================================== */
-    function setTeacherTab(tab) { SoundFX.whoosh(); teacherTab = tab; renderTeacherView(); CloudSync.smartSync(); }
+    function setTeacherTab(tab) {
+      SoundFX.whoosh();
+      teacherTab = tab;
+      renderTeacherView();
+      CloudSync.smartSync();
+      if (tab === 'admin_logs') AuditLog.fetchFromServer(false);
+    }
 
     function renderTeacherView(opts = {}) {
       syncActiveCurriculum();
@@ -17755,14 +18957,22 @@
       const onlineNowCount = myStudents.filter(isStudentOnlineNow).length;
       const navHtml = `
         <div class="teacher-nav" data-scroll-id="teacher-nav">
-          ${(() => { const qp = getMergedQuestionAppeals(teacher).filter(a => !a.closedByTeacher && a.status === 'pending').length; const gp = getGradeAppealsOnly(teacher).filter(a => !a.closedByTeacher && a.status === 'pending').length; const tot = qp + gp; return `<button class="pill-tab ${teacherTab === 'overview' ? 'active' : ''}" onclick="setTeacherTab('overview')">📌 داشبورد${tot > 0 ? ` (${toFaNum(tot)})` : ''}</button>`; })()}
+          ${(() => { const gp = getGradeAppealsOnly(teacher).filter(a => !a.closedByTeacher && a.status === 'pending').length; return `<button class="pill-tab ${teacherTab === 'overview' ? 'active' : ''}" onclick="setTeacherTab('overview')">📌 داشبورد${gp > 0 ? ` (${toFaNum(gp)})` : ''}</button>`; })()}
           <button class="pill-tab ${teacherTab === 'online' ? 'active' : ''}" onclick="setTeacherTab('online')"><span class="live-dot ${onlineNowCount === 0 ? 'off' : ''}" style="width:8px; height:8px;"></span> آنلاین‌ها (<span id="liveOnlineCountNav">${toFaNum(onlineNowCount)}</span>)</button>
           <button class="pill-tab ${teacherTab === 'students' ? 'active' : ''}" onclick="setTeacherTab('students')">👥 دانش‌آموزان (${toFaNum(myStudents.length)})</button>
           <button class="pill-tab ${teacherTab === 'chapters' ? 'active' : ''}" onclick="setTeacherTab('chapters')">🔓 دسترسی فصل‌ها</button>
           <button class="pill-tab ${teacherTab === 'exams' ? 'active' : ''}" onclick="setTeacherTab('exams')">🎯 آزمون اصلی و تکالیف</button>
           <button class="pill-tab ${teacherTab === 'reports' ? 'active' : ''}" onclick="setTeacherTab('reports')">📊 کارنامه‌ها و پیشرفت</button>
-          ${teacher.isAdmin ? `<button class="pill-tab ${teacherTab === 'admin_classes' ? 'active' : ''}" onclick="setTeacherTab('admin_classes')">🏫 ساخت کلاس جدید (ادمین)</button>` : ''}
-          ${teacher.isAdmin ? `<button class="pill-tab ${teacherTab === 'admin_cloud' ? 'active' : ''}" onclick="setTeacherTab('admin_cloud')">☁️ اتصال ابری (شیت)</button>` : ''}
+          ${teacher.isAdmin ? (() => {
+            const qp = getAllAdminQuestionAppeals().filter(a => !a.closedByTeacher && a.status === 'pending').length;
+            const sp = getAllSupportTickets().filter(t => t.status === 'pending').length;
+            return `
+              <button class="pill-tab ${teacherTab === 'admin_q_appeals' ? 'active' : ''}" onclick="setTeacherTab('admin_q_appeals')">🚩 اعتراضات سوالات${qp > 0 ? ` (${toFaNum(qp)})` : ''}</button>
+              <button class="pill-tab ${teacherTab === 'admin_support' ? 'active' : ''}" onclick="setTeacherTab('admin_support')">🎧 پشتیبانی${sp > 0 ? ` (${toFaNum(sp)})` : ''}</button>
+              <button class="pill-tab ${teacherTab === 'admin_classes' ? 'active' : ''}" onclick="setTeacherTab('admin_classes')">🏫 کلاس‌ها</button>
+              <button class="pill-tab ${teacherTab === 'admin_cloud' ? 'active' : ''}" onclick="setTeacherTab('admin_cloud')">☁️ سرور PocketBase</button>
+            `;
+          })() : ''}
         </div>
       `;
 
@@ -17773,6 +18983,9 @@
       else if (teacherTab === 'chapters') bodyHtml = renderTeacherChapters(teacher);
       else if (teacherTab === 'exams') bodyHtml = renderTeacherExams(teacher);
       else if (teacherTab === 'reports') bodyHtml = renderTeacherReports(teacher, myStudents);
+      else if (teacherTab === 'admin_q_appeals' && teacher.isAdmin) bodyHtml = renderAdminQuestionAppealsTab(teacher);
+      else if (teacherTab === 'admin_support' && teacher.isAdmin) bodyHtml = renderAdminSupportTab(teacher);
+      else if (teacherTab === 'admin_logs' && teacher.isAdmin) bodyHtml = renderAdminLogsTab(teacher);
       else if (teacherTab === 'admin_classes' && teacher.isAdmin) bodyHtml = renderAdminClassesTab(teacher);
       else if (teacherTab === 'admin_cloud' && teacher.isAdmin) bodyHtml = renderAdminCloudTab(teacher);
 
@@ -17922,72 +19135,6 @@
                     <button class="mini-btn" style="padding:8px 12px;" onclick="teacherOpenAppealReport('${ap.studentId}', '${escapeHtml(ap.reportId)}', '${escapeHtml(ap.reportTitle)}')">📋 کارنامه و اصلاح نمره</button>
                     ${ap.status !== 'rejected' ? `<button class="mini-btn" style="padding:8px 12px; background:var(--danger-soft); color:var(--danger);" onclick="teacherRejectAppeal('${ap.id}')">✖️ رد اعتراض</button>` : ''}
                     <button class="btn-outline" style="padding:6px 11px; font-size:0.76rem;" onclick="teacherCloseAppeal('${ap.id}')">🗑️ بستن اعتراض</button>
-                  </div>
-                </div>
-              `;
-            }).join('');
-          })()}
-        </div>
-
-        <div class="card" data-tour="t-question-appeals">
-          <div class="card-header">
-            <div>
-              <div class="card-title">🚩 اعتراضات مخصوص سوالات (جدا از نمره و کارنامه)</div>
-              <div class="section-sub">سوالات گزارش‌شده در تمرین، شبیه‌ساز، آزمون اصلی و دفترچه اشتباهات • امکان ویرایش دستی سوال و جواب</div>
-            </div>
-            ${(() => {
-              const visQ = getMergedQuestionAppeals(teacher).filter(a => !a.closedByTeacher);
-              const pendQ = visQ.filter(a => a.status === 'pending').length;
-              return `<span class="badge-tag ${pendQ > 0 ? 'grade-a' : 'badge-open'}">${toFaNum(pendQ)} در انتظار بررسی</span>`;
-            })()}
-          </div>
-          ${(() => {
-            const visibleQ = getMergedQuestionAppeals(teacher).filter(a => !a.closedByTeacher);
-            if (!visibleQ.length) return '<p class="section-sub">فعلاً هیچ اعتراضی به سوالات از طرف دانش‌آموزان ثبت نشده است.</p>';
-            return visibleQ.map(ap => {
-              const q = ap.questionSnapshot ? applyQuestionOverride(ap.questionSnapshot, teacher) : null;
-              const stBadge = ap.status === 'replied'
-                ? '<span class="badge-tag badge-open">✅ بررسی شد</span>'
-                : (ap.status === 'rejected'
-                    ? '<span class="badge-tag grade-n">❌ رد شده</span>'
-                    : '<span class="badge-tag grade-a">⏳ جدید</span>');
-              let ansPreview = '';
-              if (q) {
-                if (q.type === 'mcq' && Array.isArray(q.options)) {
-                  ansPreview = q.options.map((opt, oi) => `<div style="${oi === Number(q.ans) ? 'color:var(--primary); font-weight:900;' : 'color:var(--text-muted);'}">${oi === Number(q.ans) ? '✅' : '○'} گزینه ${toFaNum(oi + 1)}: ${renderRichHtml(opt)}</div>`).join('');
-                } else {
-                  ansPreview = `<div style="color:var(--primary); font-weight:900;">✅ پاسخ ثبت‌شده: ${renderRichHtml((q.accepted || []).join(' ، '))}</div>`;
-                }
-              }
-              return `
-                <div class="q-appeal-card ${ap.status}">
-                  <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-                    <div>
-                      <strong style="font-size:0.92rem;">👤 ${escapeHtml(ap.studentName)}</strong>
-                      <span class="section-sub"> • ${escapeHtml(ap.subjectName || '')} (${escapeHtml(ap.sourceMode || 'تمرین')})</span>
-                    </div>
-                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                      ${ap.editedQuestion ? '<span class="q-edited-pill">✏️ اصلاح‌شده</span>' : ''}
-                      ${stBadge}
-                      <button type="button" class="tbl-act-btn del" title="بستن و پاک کردن" onclick="teacherCloseQuestionAppeal('${ap.id}')">🗑️</button>
-                    </div>
-                  </div>
-                  <div class="section-sub" style="margin-bottom:4px;">عنوان اعتراض: <strong style="color:var(--danger);">${escapeHtml(ap.title || String(ap.topic || '').replace(/^\[سوال\]\s*/, ''))}</strong> • ${escapeHtml(ap.createdAt || '')}</div>
-                  ${ap.message ? `<div style="font-size:0.84rem; font-weight:700; margin-bottom:6px;">💬 توضیح دانش‌آموز: ${escapeHtml(ap.message)}</div>` : ''}
-                  ${q ? `
-                    <div class="q-appeal-preview">
-                      <div style="font-weight:900; margin-bottom:5px;">❓ ${renderRichHtml(q.stem)}</div>
-                      <div style="font-size:0.8rem;">${ansPreview}</div>
-                      ${q.exp ? `<div class="section-sub" style="margin-top:4px;">💡 توضیح فعلی: ${renderRichHtml(q.exp)}</div>` : ''}
-                    </div>
-                  ` : ''}
-                  ${ap.teacherReply ? `<div class="appeal-reply-box" style="margin-bottom:10px;">پاسخ ثبت‌شده شما: ${escapeHtml(ap.teacherReply)}</div>` : ''}
-                  <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
-                    <button type="button" class="mini-btn" style="padding:8px 12px; background:rgba(124,58,237,0.14); color:#7c3aed;" onclick="openEditQuestionModal('${ap.id}')">✏️ ویرایش دستی سوال و جواب</button>
-                    <input type="text" id="qReplyInp_${ap.id}" class="input-field" style="flex:1; min-width:170px; padding:8px 12px; font-size:0.82rem;" placeholder="پاسخ معلم به دانش‌آموز..." value="${escapeHtml(ap.teacherReply || '')}" />
-                    <button type="button" class="mini-btn green" style="padding:8px 12px;" onclick="teacherReplyQuestionAppeal('${ap.id}', this)">💬 ارسال پاسخ</button>
-                    ${ap.status !== 'rejected' ? `<button type="button" class="mini-btn" style="padding:8px 12px; background:var(--danger-soft); color:var(--danger);" onclick="teacherRejectQuestionAppeal('${ap.id}')">✖️ رد</button>` : ''}
-                    <button type="button" class="btn-outline" style="padding:6px 11px; font-size:0.76rem;" onclick="teacherCloseQuestionAppeal('${ap.id}')">🗑️ بستن</button>
                   </div>
                 </div>
               `;
@@ -18159,7 +19306,18 @@
       const name = document.getElementById('newStudentName').value.trim();
       if (!name) return;
       const code = DataService.generateUniqueStudentCode(DB);
-      DB.students.push(createStudentRecord('s_' + Date.now(), teacher.id, name, code, DB.students.length));
+      const newStId = 's_' + Date.now();
+      DB.students.push(createStudentRecord(newStId, teacher.id, name, code, DB.students.length));
+      AuditLog.record({
+        category: 'teacher',
+        severity: 'info',
+        actorRole: teacher.isAdmin ? 'admin' : 'teacher',
+        actorId: teacher.id,
+        actorName: teacher.name,
+        classId: teacher.id,
+        actionTitle: '➕ افزودن دانش‌آموز جدید',
+        details: `${teacher.name} دانش‌آموز «${name}» را با کد ورود ${code} به کلاس اضافه کرد.`
+      });
       DataService.save(DB);
       SoundFX.unlock();
       renderTeacherView();
@@ -18206,8 +19364,21 @@
       const duplicate = DB.students.some(s => s.id !== studentId && s.code === newCode) || DB.teachers.some(t => t.code === newCode);
       if (duplicate) { SoundFX.error(); showToast('⚠️ این کد ۴ رقمی قبلاً برای کاربر دیگری ثبت شده است!'); return; }
 
+      const prevStName = st.name;
+      const prevStCode = st.code;
+      const editorT = getCurrentTeacher();
       st.name = newName;
       st.code = newCode;
+      AuditLog.record({
+        category: 'security',
+        severity: prevStCode !== newCode ? 'warn' : 'info',
+        actorRole: editorT?.isAdmin ? 'admin' : 'teacher',
+        actorId: editorT?.id || st.classId,
+        actorName: editorT?.name || 'معلم',
+        classId: st.classId,
+        actionTitle: prevStCode !== newCode ? '🔑 تغییر کد ورود دانش‌آموز' : '✏️ ویرایش نام دانش‌آموز',
+        details: `${editorT?.name || 'معلم'} اطلاعات «${prevStName}» (کد ${prevStCode}) را به «${newName}» (کد ${newCode}) تغییر داد.`
+      });
       DataService.save(DB);
       SoundFX.unlock();
       closeActionModal(false);
@@ -18239,6 +19410,17 @@
       const idx = DB.students.findIndex(s => s.id === studentId);
       if (idx === -1) return;
       const removed = DB.students.splice(idx, 1)[0];
+      const delT = getCurrentTeacher();
+      AuditLog.record({
+        category: 'security',
+        severity: 'warn',
+        actorRole: delT?.isAdmin ? 'admin' : 'teacher',
+        actorId: delT?.id || removed.classId,
+        actorName: delT?.name || 'معلم',
+        classId: removed.classId,
+        actionTitle: '🗑️ حذف دانش‌آموز از کلاس',
+        details: `${delT?.name || 'معلم'} دانش‌آموز «${removed.name}» (کد ${removed.code} | ${toFaNum(removed.coins || 0)} سکه) را از کلاس حذف کرد.`
+      });
       DataService.save(DB);
       SoundFX.whoosh();
       closeActionModal(false);
