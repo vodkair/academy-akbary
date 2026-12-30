@@ -5561,6 +5561,122 @@
     }
     @media (max-width: 640px) { .eb-key-mode-grid { grid-template-columns: 1fr; } }
 
+    /* ===== ENHANCED STACKED & MIXED FRACTIONS (STANDARD VERTICAL MATH) ===== */
+    .frac {
+      display: inline-flex !important;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 1px 5px;
+      line-height: 1.08;
+      font-weight: 900;
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .frac .num {
+      display: block;
+      border-bottom: 2px solid currentColor;
+      padding: 0 6px 2px;
+      font-size: 0.9em;
+      min-width: 20px;
+      line-height: 1.1;
+    }
+    .frac .den {
+      display: block;
+      padding: 2px 6px 0;
+      font-size: 0.9em;
+      min-width: 20px;
+      line-height: 1.1;
+    }
+    .mixed-frac {
+      display: inline-flex !important;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      gap: 2px;
+      margin: 0 4px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-weight: 900;
+    }
+    .mixed-frac .whole {
+      font-size: 1.05em;
+      line-height: 1;
+      padding-right: 1px;
+    }
+
+    /* ===== MODERN DUOTONE SVG UI ICONS ===== */
+    .ui-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: -0.18em;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .ui-ico svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .ui-ico-xs { width: 15px; height: 15px; }
+    .ui-ico-sm { width: 18px; height: 18px; }
+    .ui-ico-md { width: 22px; height: 22px; }
+    .ui-ico-lg { width: 27px; height: 27px; }
+    .nav-item .nav-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+    }
+    .nav-item.active .nav-ico .ui-ico svg {
+      filter: drop-shadow(0 2px 5px rgba(255, 255, 255, 0.35));
+    }
+    .action-icon .ui-ico { width: 28px; height: 28px; }
+    .sb-ico-badge .ui-ico { width: 20px; height: 20px; }
+    .icon-btn .ui-ico { width: 20px; height: 20px; }
+    .pass-eye-btn .ui-ico { width: 19px; height: 19px; }
+    .pill-tab .ui-ico { width: 17px; height: 17px; }
+    .btn-primary .ui-ico, .btn-outline .ui-ico, .mini-btn .ui-ico { width: 17px; height: 17px; }
+    .tbl-act-btn .ui-ico { width: 17px; height: 17px; }
+    .card-title .ui-ico { width: 22px; height: 22px; }
+    .role-btn .ui-ico { width: 20px; height: 20px; }
+    .stat-pill .ui-ico { width: 17px; height: 17px; }
+    .tg-stat-ico .ui-ico { width: 24px; height: 24px; margin: 0 auto; }
+
+    /* Auth Username/Password Input Polish */
+    .auth-user-input {
+      direction: ltr;
+      text-align: center;
+      font-size: 1.08rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      padding: 12px 14px;
+    }
+    .auth-hint-strip {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 13px;
+      background: var(--sky-soft);
+      border: 1.5px solid rgba(14, 165, 233, 0.28);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      line-height: 1.65;
+      text-align: center;
+    }
+    .cred-box {
+      background: var(--bg-card-inner);
+      border: 2px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
     /* ===== ANTI-FLICKER OVERRIDE (ZERO TWITCH ON REFRESH / REALTIME / TOGGLES) ===== */
     .card, .student-hero, .tg-profile-card, .bulletin-banner,
     .q-box, .explain-box, .streak-hero, .report-acc-body {
@@ -5583,36 +5699,49 @@
       </div>
 
       <div class="role-switcher">
-        <button class="role-btn active" id="tabRoleStudent" onclick="SoundFX.whoosh(); switchAuthRole('student')">🎒 ورود دانش‌آموز</button>
-        <button class="role-btn teacher-tab" id="tabRoleTeacher" onclick="SoundFX.whoosh(); switchAuthRole('teacher')">👨‍🏫 پنل معلم</button>
+        <button class="role-btn active" id="tabRoleStudent" onclick="SoundFX.whoosh(); switchAuthRole('student')"><span data-ui-ico="student"></span><span>ورود دانش‌آموز</span></button>
+        <button class="role-btn teacher-tab" id="tabRoleTeacher" onclick="SoundFX.whoosh(); switchAuthRole('teacher')"><span data-ui-ico="teacher"></span><span>پنل معلم</span></button>
       </div>
 
       <div id="authAlert" class="hidden"></div>
 
-      <!-- Student Login -->
+      <!-- Student Login (Username & Password) -->
       <form id="studentLoginForm" onsubmit="handleStudentLogin(event)">
         <div class="form-group">
-          <label class="form-label" for="studentCodeInput">کد ورود ۴ رقمی اختصاصی خودت را وارد کن:</label>
-          <input type="text" inputmode="numeric" maxlength="4" id="studentCodeInput" class="input-field code-input" placeholder="••••" autocomplete="off" required />
+          <label class="form-label" for="studentUsernameInput">نام کاربری:</label>
+          <input type="text" maxlength="24" id="studentUsernameInput" class="input-field auth-user-input" placeholder="نام کاربری یا کد ۴ رقمی فعلی" autocomplete="username" required />
         </div>
-        <button type="submit" class="btn-primary" id="studentLoginBtn">🚀 ورود به کلاس من</button>
-
-
+        <div class="form-group">
+          <label class="form-label" for="studentPasswordInput">رمز عبور:</label>
+          <div class="pass-field-wrap">
+            <input type="password" maxlength="24" id="studentPasswordInput" class="input-field teacher-pass-input" placeholder="••••" autocomplete="current-password" required />
+            <button type="button" id="studentPassEyeBtn" class="pass-eye-btn" onclick="togglePassVisibility('studentPasswordInput', 'studentPassEyeBtn')" title="نمایش / مخفی کردن رمز عبور" aria-label="نمایش یا مخفی کردن رمز عبور"><span data-ui-ico="eye"></span></button>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" id="studentLoginBtn"><span data-ui-ico="login"></span><span>ورود به کلاس من</span></button>
+        <div class="auth-hint-strip">
+          💡 اگر هنوز نام کاربری و رمزت را عوض نکرده‌ای، هر دو فعلاً همان <strong>کد ۴ رقمی ورود قبلی</strong> توست. بعد از ورود می‌توانی در پروفایل تغییرشان بدهی.
+        </div>
       </form>
 
-      <!-- Teacher Auth -->
+      <!-- Teacher Auth (Username & Password) -->
       <div id="teacherAuthArea" class="hidden">
         <form id="teacherLoginForm" onsubmit="handleTeacherLogin(event)">
           <div class="form-group">
-            <label class="form-label" for="teacherCodeInput">رمز اختصاصی معلم / مدیر:</label>
+            <label class="form-label" for="teacherUsernameInput">نام کاربری معلم / مدیر:</label>
+            <input type="text" maxlength="24" id="teacherUsernameInput" class="input-field auth-user-input" placeholder="نام کاربری یا رمز فعلی پنل" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="teacherPasswordInput">رمز عبور:</label>
             <div class="pass-field-wrap">
-              <input type="password" maxlength="16" id="teacherCodeInput" class="input-field teacher-pass-input" placeholder="••••••" autocomplete="off" required />
-              <button type="button" id="teacherPassEyeBtn" class="pass-eye-btn" onclick="toggleTeacherLoginPass()" title="نمایش / مخفی کردن رمز" aria-label="نمایش یا مخفی کردن رمز">👁️</button>
+              <input type="password" maxlength="24" id="teacherPasswordInput" class="input-field teacher-pass-input" placeholder="••••••" autocomplete="current-password" required />
+              <button type="button" id="teacherPassEyeBtn" class="pass-eye-btn" onclick="togglePassVisibility('teacherPasswordInput', 'teacherPassEyeBtn')" title="نمایش / مخفی کردن رمز عبور" aria-label="نمایش یا مخفی کردن رمز عبور"><span data-ui-ico="eye"></span></button>
             </div>
           </div>
-          <button type="submit" class="btn-primary btn-teacher" id="teacherLoginBtn">🔐 ورود به داشبورد معلم</button>
-
-
+          <button type="submit" class="btn-primary btn-teacher" id="teacherLoginBtn"><span data-ui-ico="lock"></span><span>ورود به داشبورد معلم</span></button>
+          <div class="auth-hint-strip">
+            💡 اگر هنوز نام کاربری و رمزتان را تغییر نداده‌اید، هر دو فعلاً همان <strong>رمز ورود فعلی پنل</strong> است و از داشبورد قابل ویرایش است.
+          </div>
         </form>
       </div>
     </div>
@@ -5624,7 +5753,7 @@
       <div class="topbar-bar-bg" aria-hidden="true"></div>
       <div class="topbar-inner">
         <div class="topbar-right">
-          <button type="button" class="icon-btn sidebar-toggle-btn" id="sidebarToggleBtn" onclick="openSidebar()" title="منو و تماس با طراح سایت" aria-label="باز کردن منو">☰</button>
+          <button type="button" class="icon-btn sidebar-toggle-btn" id="sidebarToggleBtn" onclick="openSidebar()" title="منو و تماس با طراح سایت" aria-label="باز کردن منو"><span data-ui-ico="menu" data-ui-size="md"></span></button>
           <button type="button" id="cloudSyncPill" class="sync-pill offline hidden" onclick="manualCloudRefresh()" title="وضعیت اتصال زنده و همگام‌سازی (فقط مدیر)">☁️ محلی</button>
         </div>
         <div class="topbar-center">
@@ -5635,14 +5764,14 @@
         <div class="topbar-actions">
           <!-- Student topbar: ONLY Streak & Coins (Theme & Logout moved to Profile -> Settings!) -->
           <div id="studentTopStats" style="display:flex; align-items:center; gap:6px;">
-            <button type="button" id="topStreakBtn" class="stat-pill streak-pill" onclick="openStreakPage()" title="مشاهده صفحه زنجیره تمرین روزانه"><span id="topStreakIco">🔥</span> <span id="topStreak">۰</span></button>
-            <button type="button" id="topCoinsBtn" class="stat-pill coin-pill" onclick="openShopShortcut()" title="ورود به فروشگاه سکه">🪙 <span id="topCoins">۰</span></button>
+            <button type="button" id="topStreakBtn" class="stat-pill streak-pill" onclick="openStreakPage()" title="مشاهده صفحه زنجیره تمرین روزانه"><span id="topStreakIco" data-ui-ico="flame"></span> <span id="topStreak">۰</span></button>
+            <button type="button" id="topCoinsBtn" class="stat-pill coin-pill" onclick="openShopShortcut()" title="ورود به فروشگاه سکه"><span data-ui-ico="coin"></span> <span id="topCoins">۰</span></button>
           </div>
           <!-- Teacher topbar controls -->
           <div id="teacherTopActions" class="hidden" style="display:flex; align-items:center; gap:6px;">
-            <button type="button" class="icon-btn teacher-guide-btn" onclick="openTeacherOnboardingGuide(0, true)" id="teacherGuideBtn" title="راهنمای پنل معلم">🧭</button>
-            <button class="icon-btn" onclick="toggleTheme()" id="teacherThemeBtn" title="تغییر تم">🌙</button>
-            <button class="icon-btn danger" onclick="logout()" title="خروج">🚪</button>
+            <button type="button" class="icon-btn teacher-guide-btn" onclick="openTeacherOnboardingGuide(0, true)" id="teacherGuideBtn" title="راهنمای پنل معلم"><span data-ui-ico="compass"></span></button>
+            <button class="icon-btn" onclick="toggleTheme()" id="teacherThemeBtn" title="تغییر تم"><span data-ui-ico="moon"></span></button>
+            <button class="icon-btn danger" onclick="logout()" title="خروج"><span data-ui-ico="logout"></span></button>
           </div>
         </div>
       </div>
@@ -5654,19 +5783,19 @@
     <nav id="studentBottomNav" class="bottom-nav hidden">
       <div class="bottom-nav-inner">
         <button class="nav-item active" data-tab="home" onclick="setStudentTab('home')">
-          <span class="nav-ico">🏠</span><span>خانه</span>
+          <span class="nav-ico" data-ui-ico="home" data-ui-size="md"></span><span>خانه</span>
         </button>
         <button class="nav-item" data-tab="exam" onclick="setStudentTab('exam')">
-          <span class="nav-ico">🎯</span><span>آزمون اصلی</span>
+          <span class="nav-ico" data-ui-ico="exam" data-ui-size="md"></span><span>آزمون اصلی</span>
         </button>
         <button class="nav-item" data-tab="report" onclick="setStudentTab('report')">
-          <span class="nav-ico">📊</span><span>کارنامه</span>
+          <span class="nav-ico" data-ui-ico="report" data-ui-size="md"></span><span>کارنامه</span>
         </button>
         <button class="nav-item" data-tab="leaderboard" onclick="setStudentTab('leaderboard')">
-          <span class="nav-ico">🏆</span><span>امتیازات</span>
+          <span class="nav-ico" data-ui-ico="trophy" data-ui-size="md"></span><span>امتیازات</span>
         </button>
         <button class="nav-item" data-tab="profile" onclick="setStudentTab('profile')">
-          <span class="nav-ico">👤</span><span>پروفایل</span>
+          <span class="nav-ico" data-ui-ico="profile" data-ui-size="md"></span><span>پروفایل</span>
         </button>
       </div>
     </nav>
@@ -5838,6 +5967,82 @@
         osc.start(now); osc.stop(now + 0.16);
       }
     };
+
+    /* =====================================================================
+       1.5. MODERN DUOTONE SVG ICON SYSTEM (ALL SITE UI ELEMENTS)
+       ===================================================================== */
+    const UI_ICONS = {
+      home: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 10.5L12 4l8 6.5V19a2 2 0 0 1-2 2h-4v-5a2 2 0 0 0-4 0v5H6a2 2 0 0 1-2-2v-8.5Z" fill="#38bdf8" fill-opacity=".28" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 21v-5a2 2 0 0 1 4 0v5" fill="#0ea5e9" fill-opacity=".45" stroke="#0284c7" stroke-width="2"/></svg>`,
+      exam: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#ef4444" fill-opacity=".16" stroke="#dc2626" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="#f97316" fill-opacity=".26" stroke="#ea580c" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="#dc2626"/><path d="M15.5 8.5L20 4m0 0h-3m3 0v3" stroke="#b91c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      report: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="12" width="4" height="8" rx="1.5" fill="#38bdf8" stroke="#0284c7" stroke-width="1.8"/><rect x="10" y="8" width="4" height="12" rx="1.5" fill="#34d399" stroke="#059669" stroke-width="1.8"/><rect x="17" y="4" width="4" height="16" rx="1.5" fill="#a78bfa" stroke="#7c3aed" stroke-width="1.8"/></svg>`,
+      trophy: `<svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" fill="#facc15" fill-opacity=".42" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/><path d="M7 6H4.5a1.5 1.5 0 0 0-1.5 1.5v1A3.5 3.5 0 0 0 6.5 12H7m10-6h2.5A1.5 1.5 0 0 1 21 7.5v1a3.5 3.5 0 0 1-3.5 3.5H17" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/><path d="M12 14v4m-4 2h8" stroke="#b45309" stroke-width="2" stroke-linecap="round"/></svg>`,
+      profile: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="#818cf8" fill-opacity=".35" stroke="#4f46e5" stroke-width="2"/><path d="M5 20a7 7 0 0 1 14 0" fill="#818cf8" fill-opacity=".22" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/></svg>`,
+      notes: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z" fill="#ffffff" fill-opacity=".32" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2V5.5Z" fill="#ffffff" fill-opacity=".18" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 8h2M7.5 11.5h2M14.5 8h2M14.5 11.5h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      simulator: `<svg viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13.5H11l-1 8.5 9.5-12H13l0-8Z" fill="#fde047" fill-opacity=".45" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+      mistakes: `<svg viewBox="0 0 24 24" fill="none"><rect x="5" y="3" width="14" height="18" rx="2.5" fill="#ffffff" fill-opacity=".28" stroke="currentColor" stroke-width="2"/><path d="M9 8h6M9 12h6M9 16h3.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="17.5" cy="16.5" r="3" fill="#ef4444" stroke="#ffffff" stroke-width="1.4"/></svg>`,
+      practice: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 19.5h4.2L19.5 8.2a2.1 2.1 0 0 0-3-3L5.2 16.5 4 19.5Z" fill="#ffffff" fill-opacity=".3" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 6.8l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+      edit: `<svg viewBox="0 0 24 24" fill="none"><path d="M15.2 4.8l4 4L9 19H5v-4L15.2 4.8Z" fill="#38bdf8" fill-opacity=".26" stroke="#0284c7" stroke-width="2" stroke-linejoin="round"/><path d="M13.2 6.8l4 4" stroke="#0284c7" stroke-width="2"/></svg>`,
+      trash: `<svg viewBox="0 0 24 24" fill="none"><path d="M5 7h14l-1.1 12.2a2 2 0 0 1-2 1.8H8.1a2 2 0 0 1-2-1.8L5 7Z" fill="#ef4444" fill-opacity=".2" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/><path d="M3.5 7h17M9.5 7V4.8A1.3 1.3 0 0 1 10.8 3.5h2.4a1.3 1.3 0 0 1 1.3 1.3V7M10 11.5v5M14 11.5v5" stroke="#dc2626" stroke-width="1.9" stroke-linecap="round"/></svg>`,
+      eye: `<svg viewBox="0 0 24 24" fill="none"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" fill="#38bdf8" fill-opacity=".22" stroke="#0284c7" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="#0284c7"/></svg>`,
+      eyeOff: `<svg viewBox="0 0 24 24" fill="none"><path d="M3 12s3.5-6 9-6c2.1 0 3.9.7 5.3 1.7M21 12s-3.5 6-9 6c-2.1 0-3.9-.7-5.3-1.7" stroke="#64748b" stroke-width="2" stroke-linecap="round"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" stroke="#64748b" stroke-width="2" stroke-linecap="round"/><path d="M4 4l16 16" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/></svg>`,
+      key: `<svg viewBox="0 0 24 24" fill="none"><circle cx="8.5" cy="12" r="4.5" fill="#facc15" fill-opacity=".35" stroke="#d97706" stroke-width="2"/><path d="M13 12h8m-3 0v3m3-3v2.5" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      lock: `<svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="#14b8a6" fill-opacity=".26" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor"/></svg>`,
+      unlock: `<svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="#22c55e" fill-opacity=".24" stroke="#16a34a" stroke-width="2"/><path d="M8 10.5V7.5a4 4 0 0 1 7.6-1.7" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.4" fill="#16a34a"/></svg>`,
+      dashboard: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="2" fill="#14b8a6" fill-opacity=".3" stroke="#0f766e" stroke-width="2"/><rect x="13" y="3" width="8" height="5" rx="2" fill="#38bdf8" fill-opacity=".3" stroke="#0284c7" stroke-width="2"/><rect x="13" y="10" width="8" height="11" rx="2" fill="#14b8a6" fill-opacity=".22" stroke="#0f766e" stroke-width="2"/><rect x="3" y="13" width="8" height="8" rx="2" fill="#f59e0b" fill-opacity=".26" stroke="#d97706" stroke-width="2"/></svg>`,
+      students: `<svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8.5" r="3.5" fill="#38bdf8" fill-opacity=".3" stroke="#0284c7" stroke-width="2"/><path d="M3 19.5a6 6 0 0 1 12 0" fill="#38bdf8" fill-opacity=".18" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/><circle cx="16.5" cy="9.5" r="2.7" fill="#34d399" fill-opacity=".3" stroke="#059669" stroke-width="1.8"/><path d="M16 14.5a4.8 4.8 0 0 1 5 5" stroke="#059669" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      printer: `<svg viewBox="0 0 24 24" fill="none"><path d="M7 8V4h10v4" stroke="#475569" stroke-width="2" stroke-linejoin="round"/><rect x="4" y="8" width="16" height="8" rx="2.5" fill="#38bdf8" fill-opacity=".24" stroke="#0284c7" stroke-width="2"/><rect x="7" y="13" width="10" height="7" rx="1.2" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/><circle cx="17" cy="11" r="1" fill="#0284c7"/></svg>`,
+      books: `<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="5" height="16" rx="1.4" fill="#38bdf8" fill-opacity=".35" stroke="#0284c7" stroke-width="1.9"/><rect x="9.5" y="5.5" width="5" height="14.5" rx="1.4" fill="#34d399" fill-opacity=".35" stroke="#059669" stroke-width="1.9"/><path d="M15.2 6l4.6-1 2.2 14-4.6 1-2.2-14Z" fill="#fbbf24" fill-opacity=".35" stroke="#d97706" stroke-width="1.9" stroke-linejoin="round"/></svg>`,
+      games: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="7.5" width="18" height="11" rx="5.5" fill="#a78bfa" fill-opacity=".3" stroke="#7c3aed" stroke-width="2"/><path d="M8.5 11v4M6.5 13h4" stroke="#6d28d9" stroke-width="2" stroke-linecap="round"/><circle cx="15.5" cy="11.8" r="1.2" fill="#ec4899"/><circle cx="17.5" cy="14" r="1.2" fill="#0ea5e9"/></svg>`,
+      shop: `<svg viewBox="0 0 24 24" fill="none"><path d="M5 8.5h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8.5Z" fill="#f472b6" fill-opacity=".26" stroke="#db2777" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5V6.5a3 3 0 0 1 6 0v2" stroke="#db2777" stroke-width="2" stroke-linecap="round"/></svg>`,
+      shield: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 2.8V11c0 4.8-3 8.2-7 10-4-1.8-7-5.2-7-10V5.8L12 3Z" fill="#f59e0b" fill-opacity=".28" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 12l1.8 1.8 3.6-3.8" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      settings: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.2" fill="#94a3b8" fill-opacity=".3" stroke="#475569" stroke-width="2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z" stroke="#475569" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+      logout: `<svg viewBox="0 0 24 24" fill="none"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/><path d="M15 8l4 4-4 4m4-4H9" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      sun: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" fill="#facc15" fill-opacity=".55" stroke="#d97706" stroke-width="2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6" stroke="#d97706" stroke-width="2" stroke-linecap="round"/></svg>`,
+      moon: `<svg viewBox="0 0 24 24" fill="none"><path d="M20 14.5A8 8 0 0 1 9.5 4a7.5 7.5 0 1 0 10.5 10.5Z" fill="#818cf8" fill-opacity=".35" stroke="#4f46e5" stroke-width="2" stroke-linejoin="round"/></svg>`,
+      soundOn: `<svg viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H3v6h3l5 4V5Z" fill="#38bdf8" fill-opacity=".3" stroke="#0284c7" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/></svg>`,
+      soundOff: `<svg viewBox="0 0 24 24" fill="none"><path d="M11 5L6 9H3v6h3l5 4V5Z" fill="#94a3b8" fill-opacity=".28" stroke="#64748b" stroke-width="2" stroke-linejoin="round"/><path d="M16 9l5 6m0-6l-5 6" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/></svg>`,
+      compass: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#38bdf8" fill-opacity=".2" stroke="#0284c7" stroke-width="2"/><polygon points="15.5,8.5 13.4,13.4 8.5,15.5 10.6,10.6" fill="#0ea5e9" stroke="#0369a1" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
+      support: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 13a8 8 0 0 1 16 0" stroke="#059669" stroke-width="2" stroke-linecap="round"/><rect x="3" y="12.5" width="4" height="6.5" rx="2" fill="#34d399" fill-opacity=".35" stroke="#059669" stroke-width="1.9"/><rect x="17" y="12.5" width="4" height="6.5" rx="2" fill="#34d399" fill-opacity=".35" stroke="#059669" stroke-width="1.9"/><path d="M19 19a3 3 0 0 1-3 2.5h-2.5" stroke="#059669" stroke-width="1.9" stroke-linecap="round"/></svg>`,
+      megaphone: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 10v4h3.5l8.5 4V6L7.5 10H4Z" fill="#f59e0b" fill-opacity=".3" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/><path d="M19 9.5a3.5 3.5 0 0 1 0 5M7.5 14l1.2 4.5" stroke="#d97706" stroke-width="2" stroke-linecap="round"/></svg>`,
+      flag: `<svg viewBox="0 0 24 24" fill="none"><path d="M5 4v17" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/><path d="M5 5h12l-2.5 4 2.5 4H5V5Z" fill="#ef4444" fill-opacity=".3" stroke="#dc2626" stroke-width="2" stroke-linejoin="round"/></svg>`,
+      school: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 4l9 4.5-9 4.5-9-4.5L12 4Z" fill="#f59e0b" fill-opacity=".3" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/><path d="M6.5 10.5v6c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-6" stroke="#d97706" stroke-width="2" stroke-linecap="round"/></svg>`,
+      cloud: `<svg viewBox="0 0 24 24" fill="none"><path d="M7 18h10.5a4 4 0 0 0 .7-7.9A5.5 5.5 0 0 0 7.4 8.5 4.2 4.2 0 0 0 7 18Z" fill="#38bdf8" fill-opacity=".28" stroke="#0284c7" stroke-width="2" stroke-linejoin="round"/></svg>`,
+      plus: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="#22c55e" fill-opacity=".22" stroke="#16a34a" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+      refresh: `<svg viewBox="0 0 24 24" fill="none"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8m0 0V4m0 4h4M4 13a8 8 0 0 0 14.3 4.9L20 16m0 0v4m0-4h-4" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      save: `<svg viewBox="0 0 24 24" fill="none"><path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4Z" fill="#ffffff" fill-opacity=".22" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="8" y="13" width="8" height="7" rx="1" stroke="currentColor" stroke-width="1.8"/><path d="M8 4v4h7V4" stroke="currentColor" stroke-width="1.8"/></svg>`,
+      student: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 4L3 8.5 12 13l9-4.5L12 4Z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 11v4.5c0 1.4 2.2 2.8 5 2.8s5-1.4 5-2.8V11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+      teacher: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="12" rx="2.5" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="2"/><path d="M8 20h8M12 16v4M7.5 9.5h5M7.5 12.5h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+      login: `<svg viewBox="0 0 24 24" fill="none"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 8l4 4-4 4m4-4H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      flame: `<svg viewBox="0 0 24 24" fill="none"><path d="M12.5 2.5c.6 3.5-2.2 5.2-2.2 8 0 1.2.8 2 1.7 2 1.2 0 2.2-1 2.5-2.8 2.4 1.6 3.8 4.2 3.8 6.8A6.3 6.3 0 0 1 12 22a6.3 6.3 0 0 1-6.3-6.3c0-4.2 2.8-8.1 6.8-13.2Z" fill="#fb923c" fill-opacity=".42" stroke="#ea580c" stroke-width="1.9" stroke-linejoin="round"/></svg>`,
+      ice: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="3" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/></svg>`,
+      coin: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" fill="#fde047" fill-opacity=".55" stroke="#d97706" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke="#b45309" stroke-width="1.5" stroke-dasharray="2.5 2"/><path d="M12 9.2v5.6" stroke="#b45309" stroke-width="2" stroke-linecap="round"/></svg>`,
+      menu: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h11" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>`,
+      star: `<svg viewBox="0 0 24 24" fill="none"><polygon points="12,3 14.9,8.9 21.4,9.8 16.7,14.4 17.8,20.8 12,17.8 6.2,20.8 7.3,14.4 2.6,9.8 9.1,8.9" fill="#fde047" fill-opacity=".55" stroke="#d97706" stroke-width="1.9" stroke-linejoin="round"/></svg>`,
+      user: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.8" fill="#38bdf8" fill-opacity=".3" stroke="#0284c7" stroke-width="2"/><path d="M5 20a7 7 0 0 1 14 0" fill="#38bdf8" fill-opacity=".18" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/></svg>`
+    };
+
+    function uiIcon(name, size = 'sm', extraCls = '') {
+      const svg = UI_ICONS[name] || UI_ICONS.star;
+      return `<span class="ui-ico ui-ico-${size} ${extraCls}" aria-hidden="true">${svg}</span>`;
+    }
+
+    function hydrateStaticUiIcons() {
+      document.querySelectorAll('[data-ui-ico]').forEach(el => {
+        const name = el.getAttribute('data-ui-ico');
+        const size = el.getAttribute('data-ui-size') || 'sm';
+        el.innerHTML = uiIcon(name, size);
+      });
+    }
+
+    function togglePassVisibility(inputId, btnId) {
+      SoundFX.click();
+      const inp = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      if (!inp) return;
+      const showNow = inp.type === 'password';
+      inp.type = showNow ? 'text' : 'password';
+      if (btn) btn.innerHTML = uiIcon(showNow ? 'eyeOff' : 'eye', 'sm');
+    }
 
     /* =====================================================================
        2. 7 BESPOKE ANIMATED RANK SHIELDS (NO TEXT NAMES — PURE VISUAL ART!)
@@ -6715,21 +6920,32 @@
     }
 
     function formatMathFractionsSegment(segment, isDecimalOnlyContext, inMathBox = false) {
-      const raw = String(segment || '');
+      const raw = String(segment || '').replace(/[⁄／]/g, '/');
       if (!raw.includes('/')) return inMathBox ? raw : isolateBidiNumbersInText(raw);
-      const fracRe = /(?<![0-9۰-۹\/\\])([0-9۰-۹]{1,3})\s*\/\s*([0-9۰-۹]{1,3})(?![0-9۰-۹\/])/g;
+      // Matches optional whole part (mixed numbers like "۲ ۳/۴") + standard fraction "a/b" (1-6 digits), skipping 3-part dates like 1405/02/15 or URLs
+      const fracRe = /(?<![0-9۰-۹\/\\])(?:([0-9۰-۹]{1,3})\s+)?([0-9۰-۹]{1,6})\s*\/\s*([0-9۰-۹]{1,6})(?![0-9۰-۹\/])/g;
       let out = '';
       let lastIdx = 0;
       let m;
       while ((m = fracRe.exec(raw)) !== null) {
-        const before = raw.slice(lastIdx, m.index);
-        out += inMathBox ? before : isolateBidiNumbersInText(before);
-        const numRaw = m[1];
-        const denRaw = m[2];
+        const wholeRaw = m[1] || '';
+        const numRaw = m[2];
+        const denRaw = m[3];
         const numEn = toEnDigits(numRaw);
         const denEn = toEnDigits(denRaw);
-        if (numEn === '0' || /^0/.test(numEn) || denEn === '0' || isDecimalOnlyContext) {
+        const before = raw.slice(lastIdx, m.index);
+        out += inMathBox ? before : isolateBidiNumbersInText(before);
+
+        // Zero-prefixed (e.g., ۰/۵ or ۰/۷۵) or zero denominator -> Persian decimal momayyez
+        const looksLikeZeroDec = (numEn === '0' || /^0\d/.test(numEn) || denEn === '0');
+        // Only treat non-zero a/b as decimal if context explicitly asks about decimal arithmetic (not fraction conversion!)
+        const treatAsDecimal = looksLikeZeroDec || (isDecimalOnlyContext && !wholeRaw);
+
+        if (treatAsDecimal) {
+          if (wholeRaw) out += `<bdi class="bidi-num">${wholeRaw}</bdi> `;
           out += `<bdi class="bidi-num">${numRaw}٫${denRaw}</bdi>`;
+        } else if (wholeRaw) {
+          out += `<span class="mixed-frac"><span class="whole">${wholeRaw}</span><span class="frac"><span class="num">${numRaw}</span><span class="den">${denRaw}</span></span></span>`;
         } else {
           out += `<span class="frac"><span class="num">${numRaw}</span><span class="den">${denRaw}</span></span>`;
         }
@@ -6743,7 +6959,8 @@
     function renderRichHtml(str) {
       const s = String(str || '');
       const plainCtx = s.replace(/<[^>]+>/g, ' ');
-      const isDecimalOnlyContext = /(اعشار|ممیز|دهم|صدم|هزارم)/.test(plainCtx) && !/(کسر|معکوس|مخرج|صورت|مخلوط)/.test(plainCtx);
+      // Only treat '/' as decimal momayyez if explicitly talking about momayyez/decimal numbers AND NOT fractions
+      const isDecimalOnlyContext = /(عدد\s*اعشاری|اعداد\s*اعشاری|ممیز)/.test(plainCtx) && !/(کسر|معکوس|مخرج|صورت|مخلوط|ساده|نسبت)/.test(plainCtx);
       if (!/[<>]/.test(s)) {
         return formatMathFractionsSegment(escapeHtml(s), isDecimalOnlyContext, false);
       }
@@ -6759,7 +6976,7 @@
         if (part.startsWith('<')) {
           if (/^<svg\b/i.test(part)) fracOrSvgDepth++;
           else if (/^<\/svg>/i.test(part) && fracOrSvgDepth > 0) fracOrSvgDepth--;
-          else if (/^<span[^>]+class=["'][^"']*\b(frac|coord)\b/i.test(part)) fracOrSvgDepth++;
+          else if (/^<span[^>]+class=["'][^"']*\b(frac|mixed-frac|coord)\b/i.test(part)) fracOrSvgDepth++;
           else if (/^<span[^>]+class=["'][^"']*\bmath\b/i.test(part)) mathDepth++;
           else if (/^<\/span>/i.test(part)) {
             if (fracOrSvgDepth > 0) fracOrSvgDepth--;
@@ -7497,8 +7714,8 @@
             ${details.map((d, i) => `
               <div class="explain-box ${d.ok ? 'ok' : 'bad'}" style="margin-top:0; margin-bottom:9px; padding:11px 12px;">
                 <div class="explain-title" style="font-size:0.86rem;">${d.ok ? '✅' : '❌'} سوال ${toFaNum(i + 1)}: ${renderRichHtml(d.stem)}</div>
-                <div style="font-size:0.81rem;">پاسخ دانش‌آموز: <strong>${escapeHtml(d.userAnsText)}</strong> ${d.typoForgiven ? '<span class="badge-tag badge-open">بخشش ۱ غلط املایی</span>' : ''}</div>
-                ${!d.ok ? `<div style="font-size:0.81rem;">پاسخ صحیح: <strong>${escapeHtml(d.correctAnsText)}</strong></div>` : ''}
+                <div style="font-size:0.81rem;">پاسخ دانش‌آموز: <strong>${renderRichHtml(d.userAnsText)}</strong> ${d.typoForgiven ? '<span class="badge-tag badge-open">بخشش ۱ غلط املایی</span>' : ''}</div>
+                ${!d.ok ? `<div style="font-size:0.81rem;">پاسخ صحیح: <strong>${renderRichHtml(d.correctAnsText)}</strong></div>` : ''}
                 ${d.exp ? `<div style="font-size:0.78rem; margin-top:4px; opacity:0.9;">💡 ${renderRichHtml(d.exp)}</div>` : ''}
                 <div style="margin-top:6px;">
                   <button type="button" class="mini-btn" style="padding:4px 9px; font-size:0.73rem; background:var(--bg-surface);" onclick="SoundFX.click(); const bx=document.getElementById('mdDet_${i}'); if(bx){ bx.classList.toggle('hidden'); this.textContent = bx.classList.contains('hidden') ? '🔍 جواب جزئی‌تر' : '🔼 بستن جزئیات'; }">🔍 جواب جزئی‌تر</button>
@@ -9526,9 +9743,9 @@
             ${r.details.map((d, i) => `
               <div class="explain-box ${d.ok ? 'ok' : 'bad'}" style="margin-top:0; margin-bottom:9px;">
                 <div class="explain-title">${d.ok ? '✅' : '❌'} سوال ${toFaNum(i + 1)}: ${renderRichHtml(d.stem)}</div>
-                <div>پاسخ تو: <strong>${escapeHtml(d.userAnsText)}</strong></div>
-                ${!d.ok ? `<div>پاسخ درست: <strong>${escapeHtml(d.correctAnsText)}</strong></div>` : ''}
-                ${d.exp ? `<div style="margin-top:4px;">💡 ${escapeHtml(d.exp)}</div>` : ''}
+                <div>پاسخ تو: <strong>${renderRichHtml(d.userAnsText)}</strong></div>
+                ${!d.ok ? `<div>پاسخ درست: <strong>${renderRichHtml(d.correctAnsText)}</strong></div>` : ''}
+                ${d.exp ? `<div style="margin-top:4px;">💡 ${renderRichHtml(d.exp)}</div>` : ''}
               </div>
             `).join('')}
           </div>
@@ -9872,7 +10089,7 @@
             </div>
           ` : `
             <div style="display:flex; flex-direction:column; gap:8px;">
-              <div class="input-field" style="background:var(--bg-surface-2);">پاسخ تو: <strong>${escapeHtml(d.userAnsText || 'بی‌پاسخ')}</strong></div>
+              <div class="input-field" style="background:var(--bg-surface-2);">پاسخ تو: <strong>${renderRichHtml(d.userAnsText || 'بی‌پاسخ')}</strong></div>
               ${!d.ok ? `<div class="input-field" style="border-color:var(--primary); background:var(--primary-soft); color:var(--primary);">پاسخ صحیح: <strong>${renderRichHtml(d.correctAnsText || '')}</strong></div>` : ''}
             </div>
           `}
@@ -10070,11 +10287,18 @@
                 <input type="text" id="adminRegClassName" class="input-field" placeholder="مثلاً: ۶/۲" required />
               </div>
               <div class="form-group">
-                <label class="form-label">رمز ورود معلم (۴ تا ۱۶ کاراکتر یا عدد)</label>
-                <input type="text" minlength="4" maxlength="16" id="adminRegTeacherCode" class="input-field" style="direction:ltr; text-align:center;" placeholder="مثلاً: a12345 یا 5544" required />
+                <label class="form-label">نام کاربری معلم (یکتا)</label>
+                <input type="text" minlength="3" maxlength="24" id="adminRegTeacherUser" class="input-field auth-user-input" placeholder="مثلاً: rezaei یا 5544" required />
               </div>
             </div>
-            <button type="submit" class="btn-primary btn-teacher">✨ ایجاد کلاس مستقل جدید</button>
+            <div class="form-group">
+              <label class="form-label">رمز عبور اولیه معلم (۴ تا ۲۴ کاراکتر)</label>
+              <div class="pass-field-wrap">
+                <input type="password" minlength="4" maxlength="24" id="adminRegTeacherCode" class="input-field teacher-pass-input" placeholder="مثلاً: 5544 یا رمز دلخواه" required />
+                <button type="button" id="adminRegPassEye" class="pass-eye-btn" onclick="togglePassVisibility('adminRegTeacherCode', 'adminRegPassEye')" title="نمایش / مخفی کردن رمز">${uiIcon('eye', 'sm')}</button>
+              </div>
+            </div>
+            <button type="submit" id="adminCreateClassBtn" class="btn-primary btn-teacher">${uiIcon('plus', 'sm')} ایجاد کلاس مستقل جدید</button>
           </form>
         </div>
 
@@ -10083,7 +10307,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>نام معلم</th><th>مدرسه</th><th>پایه و کلاس</th><th>کد ورود</th><th>دانش‌آموزان</th><th>عملیات</th></tr>
+                <tr><th>نام معلم</th><th>مدرسه</th><th>پایه و کلاس</th><th>نام کاربری / رمز</th><th>دانش‌آموزان</th><th>عملیات</th></tr>
               </thead>
               <tbody>
                 ${DB.teachers.map(t => {
@@ -10093,7 +10317,7 @@
                       <td><strong>${escapeHtml(t.name)}</strong> ${t.isAdmin ? '<span class="badge-tag badge-open">مدیر</span>' : ''}</td>
                       <td>${escapeHtml(t.school)}</td>
                       <td>${escapeHtml(t.grade)} • ${escapeHtml(t.className)}</td>
-                      <td><span class="code-pill">${escapeHtml(t.code)}</span></td>
+                      <td><span class="code-pill" style="letter-spacing:0.03em; font-size:0.8rem;">@${escapeHtml(getUserUsername(t))}</span> <span class="section-sub" style="direction:ltr; display:inline-block;">(${escapeHtml(getUserPassword(t))})</span></td>
                       <td>${toFaNum(stCnt)} نفر</td>
                       <td>
                         ${t.isAdmin
@@ -10137,37 +10361,48 @@
       `;
     }
 
-    function handleAdminCreateClass(e) {
+    async function handleAdminCreateClass(e) {
       e.preventDefault();
+      const btn = document.getElementById('adminCreateClassBtn');
       const name = document.getElementById('adminRegTeacherName').value.trim();
       const school = document.getElementById('adminRegSchoolName').value.trim();
       const grade = document.getElementById('adminRegGrade').value;
       const className = document.getElementById('adminRegClassName').value.trim();
-      const code = toEnDigits(document.getElementById('adminRegTeacherCode').value);
+      const rawUser = document.getElementById('adminRegTeacherUser')?.value || '';
+      const rawPass = document.getElementById('adminRegTeacherCode')?.value || '';
 
-      if (code.length < 4 || code.length > 16 || /\s/.test(code)) { SoundFX.error(); showToast('⚠️ رمز معلم باید ۴ تا ۱۶ کاراکتر (حرف یا عدد و بدون فاصله) باشد.'); return; }
-      if (DB.teachers.some(t => t.code === code) || DB.students.some(s => s.code === code)) {
-        SoundFX.error(); showToast('⚠️ این کد قبلاً در سیستم ثبت شده؛ کد دیگری انتخاب کنید.'); return;
+      const uCheck = validateUsernameFormat(rawUser);
+      if (!uCheck.ok) { SoundFX.error(); showToast('⚠️ ' + uCheck.msg); return; }
+      const pCheck = validatePasswordFormat(rawPass);
+      if (!pCheck.ok) { SoundFX.error(); showToast('⚠️ ' + pCheck.msg); return; }
+
+      setBtnLoading(btn, true, 'در حال بررسی نام کاربری...');
+      try {
+        const dup = await isUsernameTakenAnywhere(uCheck.value);
+        if (dup) { SoundFX.error(); showToast('⚠️ این نام کاربری قبلاً در سیستم ثبت شده؛ نام دیگری انتخاب کنید.'); return; }
+
+        DB.teachers.push({
+          id: 't_' + Date.now(), name, school, grade, className,
+          code: uCheck.value, username: uCheck.value, password: pCheck.value, isAdmin: false,
+          subscriptionTier: 'free', chapterLocks: buildDefaultLocks(grade), examRooms: [], assignments: [], appeals: []
+        });
+        AuditLog.record({
+          category: 'security',
+          severity: 'info',
+          actorRole: 'admin',
+          actorId: currentSession?.id || 't_akbari',
+          actorName: getCurrentTeacher()?.name || 'ادمین',
+          classId: 't_akbari',
+          actionTitle: '🏫 ایجاد کلاس جدید',
+          details: `کلاس ${className} (${name} - پایه ${grade} - مدرسه ${school}) با نام کاربری «${uCheck.value}» ساخته شد.`
+        });
+        DataService.save(DB, 'full');
+        SoundFX.unlock();
+        renderTeacherView();
+        showToast(`کلاس ${className} (${name}) با نام کاربری ${uCheck.value} ساخته شد ✨`);
+      } finally {
+        setBtnLoading(btn, false);
       }
-
-      DB.teachers.push({
-        id: 't_' + Date.now(), name, school, grade, className, code, isAdmin: false,
-        subscriptionTier: 'free', chapterLocks: buildDefaultLocks(grade), examRooms: [], assignments: [], appeals: []
-      });
-      AuditLog.record({
-        category: 'security',
-        severity: 'info',
-        actorRole: 'admin',
-        actorId: currentSession?.id || 't_akbari',
-        actorName: getCurrentTeacher()?.name || 'ادمین',
-        classId: 't_akbari',
-        actionTitle: '🏫 ایجاد کلاس جدید',
-        details: `کلاس ${className} (${name} - پایه ${grade} - مدرسه ${school}) با رمز ورود «${code}» ساخته شد.`
-      });
-      DataService.save(DB, 'full');
-      SoundFX.unlock();
-      renderTeacherView();
-      showToast(`کلاس ${className} (${name}) با کد ${code} ساخته شد ✨`);
     }
 
     function adminDeleteClass(teacherId) {
@@ -10362,31 +10597,31 @@
 
           <div class="sidebar-section-lbl">دسترسی سریع</div>
           <button type="button" class="sidebar-item-btn ${!activeStage && studentTab === 'home' ? 'active' : ''}" onclick="closeSidebar(true); setStudentTab('home');">
-            <span class="sidebar-item-main"><span class="sb-ico-badge">🏠</span><span>خانه و کتاب‌ها</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge">${uiIcon('home', 'sm')}</span><span>خانه و کتاب‌ها</span></span>
             <span class="sb-chevron">‹</span>
           </button>
           <button type="button" class="sidebar-item-btn ${activeStage && (activeStage.mode === 'games_hub' || activeStage.mode === 'game_play') ? 'active' : ''}" onclick="closeSidebar(true); openGamesHub();">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-indigo">🎮</span><span>زنگ تفریح و بازی‌ها</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-indigo">${uiIcon('games', 'sm')}</span><span>زنگ تفریح و بازی‌ها</span></span>
             <span class="badge-tag badge-phase" style="font-size:0.7rem;">🎟️ ${toFaNum(tickets)}</span>
           </button>
           <button type="button" class="sidebar-item-btn ${!activeStage && studentTab === 'exam' ? 'active' : ''}" onclick="closeSidebar(true); setStudentTab('exam');">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-green">🎯</span><span>آزمون اصلی</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-green">${uiIcon('exam', 'sm')}</span><span>آزمون اصلی</span></span>
             <span class="sb-chevron">‹</span>
           </button>
           <button type="button" class="sidebar-item-btn ${!activeStage && studentTab === 'report' ? 'active' : ''}" onclick="closeSidebar(true); setStudentTab('report');">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-teal">📊</span><span>کارنامه و پیشرفت</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-teal">${uiIcon('report', 'sm')}</span><span>کارنامه و پیشرفت</span></span>
             <span class="sb-chevron">‹</span>
           </button>
           <button type="button" class="sidebar-item-btn ${!activeStage && studentTab === 'leaderboard' ? 'active' : ''}" onclick="closeSidebar(true); setStudentTab('leaderboard');">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-gold">🏆</span><span>جدول امتیازات</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-gold">${uiIcon('trophy', 'sm')}</span><span>جدول امتیازات</span></span>
             <span class="sb-chevron">‹</span>
           </button>
           <button type="button" class="sidebar-item-btn ${!activeStage && studentTab === 'profile' ? 'active' : ''}" onclick="closeSidebar(true); setStudentTab('profile');">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-indigo">🛍️</span><span>پروفایل و فروشگاه</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-indigo">${uiIcon('shop', 'sm')}</span><span>پروفایل و فروشگاه</span></span>
             <span class="sb-chevron">‹</span>
           </button>
           <button type="button" class="sidebar-item-btn ${activeStage?.mode === 'streak_hub' ? 'active' : ''}" onclick="closeSidebar(true); openStreakPage();">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-flame">🔥</span><span>زنجیره روزانه</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-flame">${uiIcon('flame', 'sm')}</span><span>زنجیره روزانه</span></span>
             <span class="badge-tag badge-phase" style="font-size:0.7rem;">${toFaNum(streakVal)} روز</span>
           </button>
 
@@ -10395,24 +10630,24 @@
             const myTix = typeof getMySupportTickets === 'function' ? getMySupportTickets() : [];
             const repliedCnt = myTix.filter(t => t.status === 'replied' && !localStorage.getItem('pelle_seen_sup_' + t.id + '_' + (t.repliedAt || ''))).length;
             return `<button type="button" class="sidebar-item-btn" onclick="closeSidebar(true); openSupportModal();">
-              <span class="sidebar-item-main"><span class="sb-ico-badge ic-green">🎧</span><span>پشتیبانی و پیام به مدیریت</span></span>
+              <span class="sidebar-item-main"><span class="sb-ico-badge ic-green">${uiIcon('support', 'sm')}</span><span>پشتیبانی و پیام به مدیریت</span></span>
               ${repliedCnt > 0 ? `<span class="badge-tag badge-open" style="font-size:0.7rem;">${toFaNum(repliedCnt)} پاسخ جدید</span>` : '<span class="sb-chevron">‹</span>'}
             </button>`;
           })()}
           <button type="button" class="sidebar-item-btn" onclick="toggleTheme()">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-slate">${isDark ? '☀️' : '🌙'}</span><span>ظاهر برنامه</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-slate">${uiIcon(isDark ? 'sun' : 'moon', 'sm')}</span><span>ظاهر برنامه</span></span>
             <span class="sb-status-chip">${isDark ? 'تاریک' : 'روشن'}</span>
           </button>
           <button type="button" class="sidebar-item-btn" onclick="SoundFX.setEnabled(!SoundFX.enabled); renderSidebarContent(); showToast(SoundFX.enabled ? 'صداهای سایت روشن شد 🔊' : 'صداهای سایت خاموش شد 🔇');">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-slate">${SoundFX.enabled ? '🔊' : '🔇'}</span><span>صداهای سایت</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-slate">${uiIcon(SoundFX.enabled ? 'soundOn' : 'soundOff', 'sm')}</span><span>صداهای سایت</span></span>
             <span class="sb-status-chip ${SoundFX.enabled ? 'on' : ''}">${SoundFX.enabled ? 'روشن' : 'خاموش'}</span>
           </button>
           <button type="button" class="sidebar-item-btn" onclick="closeSidebar(true); openOnboardingGuide(0, true);">
-            <span class="sidebar-item-main"><span class="sb-ico-badge">🧭</span><span>راهنمای تعاملی سایت</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge">${uiIcon('compass', 'sm')}</span><span>راهنمای تعاملی سایت</span></span>
             <span class="sb-chevron">‹</span>
           </button>
           <button type="button" class="sidebar-item-btn danger" onclick="closeSidebar(true); logout();">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-red">🚪</span><span>خروج از حساب</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-red">${uiIcon('logout', 'sm')}</span><span>خروج از حساب</span></span>
             <span class="sb-chevron">‹</span>
           </button>
         `;
@@ -10423,7 +10658,7 @@
           ${teacher ? `
             <div class="sidebar-user-card" onclick="closeSidebar(true); setTeacherTab('overview');">
               <div class="sidebar-user-top">
-                <div class="sidebar-teacher-badge">👨‍🏫</div>
+                <div class="sidebar-teacher-badge">${uiIcon('teacher', 'lg')}</div>
                 <div class="sidebar-user-meta">
                   <div class="sidebar-user-name">${escapeHtml(teacher.name)}</div>
                   <div class="sidebar-user-sub">${escapeHtml(teacher.school)} • کلاس ${escapeHtml(teacher.className)}</div>
@@ -10438,31 +10673,31 @@
 
           <div class="sidebar-section-lbl">مدیریت پنل معلم</div>
           <button type="button" class="sidebar-item-btn ${teacherTab === 'overview' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('overview');">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-teal">📌</span><span>داشبورد و اعتراضات</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-teal">${uiIcon('dashboard', 'sm')}</span><span>داشبورد و اعتراضات</span></span>
             <span class="sb-chevron">‹</span>
           </button>
           <button type="button" class="sidebar-item-btn ${teacherTab === 'online' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('online');">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-green">🟢</span><span>آنلاین‌های کلاس</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-green"><span class="live-dot ${onlineCount === 0 ? 'off' : ''}"></span></span><span>آنلاین‌های کلاس</span></span>
             <span class="badge-tag badge-open" style="font-size:0.7rem;">${toFaNum(onlineCount)}</span>
           </button>
           <button type="button" class="sidebar-item-btn ${teacherTab === 'students' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('students');">
-            <span class="sidebar-item-main"><span class="sb-ico-badge">👥</span><span>لیست دانش‌آموزان</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge">${uiIcon('students', 'sm')}</span><span>لیست دانش‌آموزان</span></span>
             <span class="sb-chevron">‹</span>
           </button>
           <button type="button" class="sidebar-item-btn ${teacherTab === 'chapters' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('chapters');">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-gold">🔓</span><span>دسترسی فصل‌ها و بازی</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-gold">${uiIcon('unlock', 'sm')}</span><span>دسترسی فصل‌ها و بازی</span></span>
             <span class="sb-chevron">‹</span>
           </button>
           <button type="button" class="sidebar-item-btn ${teacherTab === 'exams' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('exams');">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-indigo">🎯</span><span>آزمون اصلی و تکالیف</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-indigo">${uiIcon('exam', 'sm')}</span><span>آزمون اصلی و تکالیف</span></span>
             <span class="sb-chevron">‹</span>
           </button>
           <button type="button" class="sidebar-item-btn ${teacherTab === 'exam_builder' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('exam_builder');">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-gold">🖨️</span><span>آزمون‌ساز (PDF)</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-gold">${uiIcon('printer', 'sm')}</span><span>آزمون‌ساز (PDF)</span></span>
             <span class="sb-chevron">‹</span>
           </button>
           <button type="button" class="sidebar-item-btn ${teacherTab === 'reports' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('reports');">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-teal">📊</span><span>کارنامه‌ها و پیشرفت</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-teal">${uiIcon('report', 'sm')}</span><span>کارنامه‌ها و پیشرفت</span></span>
             <span class="sb-chevron">‹</span>
           </button>
           ${isAdmin ? (() => {
@@ -10474,23 +10709,23 @@
             return `
           <div class="sidebar-section-lbl">مدیریت کل (فقط ادمین)</div>
           <button type="button" class="sidebar-item-btn ${teacherTab === 'admin_q_appeals' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('admin_q_appeals');">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-red">🚩</span><span>اعتراضات سوالات</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-red">${uiIcon('flag', 'sm')}</span><span>اعتراضات سوالات</span></span>
             ${pendQA > 0 ? `<span class="badge-tag badge-phase" style="font-size:0.7rem;">${toFaNum(pendQA)}</span>` : '<span class="sb-chevron">‹</span>'}
           </button>
           <button type="button" class="sidebar-item-btn ${teacherTab === 'admin_support' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('admin_support');">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-green">🎧</span><span>پشتیبانی و تیکت‌ها</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-green">${uiIcon('support', 'sm')}</span><span>پشتیبانی و تیکت‌ها</span></span>
             ${pendSup > 0 ? `<span class="badge-tag badge-phase" style="font-size:0.7rem;">${toFaNum(pendSup)}</span>` : '<span class="sb-chevron">‹</span>'}
           </button>
           <button type="button" class="sidebar-item-btn ${teacherTab === 'admin_logs' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('admin_logs');">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-indigo">🛡️</span><span>لاگ فعالیت‌ها و امنیت</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-indigo">${uiIcon('shield', 'sm')}</span><span>لاگ فعالیت‌ها و امنیت</span></span>
             ${alertLogs > 0 ? `<span class="badge-tag grade-n" style="font-size:0.7rem;">🚨 ${toFaNum(alertLogs)}</span>` : '<span class="sb-chevron">‹</span>'}
           </button>
           <button type="button" class="sidebar-item-btn ${teacherTab === 'admin_classes' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('admin_classes');">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-gold">🏫</span><span>مدیریت کلاس‌ها</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-gold">${uiIcon('school', 'sm')}</span><span>مدیریت کلاس‌ها</span></span>
             <span class="sb-chevron">‹</span>
           </button>
           <button type="button" class="sidebar-item-btn ${teacherTab === 'admin_cloud' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('admin_cloud');">
-            <span class="sidebar-item-main"><span class="sb-ico-badge">☁️</span><span>سرور و اتصال ابری</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge">${uiIcon('cloud', 'sm')}</span><span>سرور و اتصال ابری</span></span>
             <span class="sb-chevron">‹</span>
           </button>`;
           })() : (() => {
@@ -10499,18 +10734,18 @@
             return `
           <div class="sidebar-section-lbl">پشتیبانی</div>
           <button type="button" class="sidebar-item-btn" onclick="closeSidebar(true); openSupportModal();">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-green">🎧</span><span>پشتیبانی و پیام به مدیریت</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-green">${uiIcon('support', 'sm')}</span><span>پشتیبانی و پیام به مدیریت</span></span>
             ${repliedCnt > 0 ? `<span class="badge-tag badge-open" style="font-size:0.7rem;">${toFaNum(repliedCnt)} پاسخ جدید</span>` : '<span class="sb-chevron">‹</span>'}
           </button>`;
           })()}
 
           <div class="sidebar-section-lbl">تنظیمات و راهنما</div>
           <button type="button" class="sidebar-item-btn" onclick="toggleTheme()">
-            <span class="sidebar-item-main"><span class="sb-ico-badge ic-slate">${isDark ? '☀️' : '🌙'}</span><span>ظاهر پنل</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-slate">${uiIcon(isDark ? 'sun' : 'moon', 'sm')}</span><span>ظاهر پنل</span></span>
             <span class="sb-status-chip">${isDark ? 'تاریک' : 'روشن'}</span>
           </button>
           <button type="button" class="sidebar-item-btn" onclick="closeSidebar(true); openTeacherOnboardingGuide(0, true);">
-            <span class="sidebar-item-main"><span class="sb-ico-badge">🧭</span><span>راهنمای پنل معلم</span></span>
+            <span class="sidebar-item-main"><span class="sb-ico-badge">${uiIcon('compass', 'sm')}</span><span>راهنمای پنل معلم</span></span>
             <span class="sb-chevron">‹</span>
           </button>
           <button type="button" class="sidebar-item-btn danger" onclick="closeSidebar(true); logout();">
@@ -10942,10 +11177,13 @@
       },
 
       classToPbPayload(t) {
-        const dataObj = this.serializeClassData(t);
+        const uname = getUserUsername(t);
+        const upass = getUserPassword(t);
+        const enriched = { ...t, username: uname, password: upass, code: uname };
+        const dataObj = this.serializeClassData(enriched);
         return {
           app_id: String(t.id),
-          code: String(t.code || ''),
+          code: normalizeUsername(uname),
           name: String(t.name || ''),
           school: String(t.school || ''),
           grade: String(t.grade || 'ششم'),
@@ -10957,15 +11195,18 @@
       },
 
       studentToPbPayload(st) {
+        const uname = getUserUsername(st);
+        const upass = getUserPassword(st);
+        const enriched = { ...st, username: uname, password: upass, code: uname };
         return {
           app_id: String(st.id),
           class_id: String(st.classId || ''),
-          code: String(st.code || ''),
+          code: normalizeUsername(uname),
           name: String(st.name || ''),
           xp: Number(st.xp || 0),
           coins: Number(st.coins || 0),
           streak: Number(st.streak || 0),
-          data: st,
+          data: enriched,
           updated_at: Date.now()
         };
       },
@@ -11018,7 +11259,9 @@
         this.pbIdMap.classes[rec.app_id] = rec.id;
         const incoming = (rec.data && typeof rec.data === 'object') ? { ...rec.data } : {};
         incoming.id = rec.app_id;
-        if (rec.code) incoming.code = rec.code;
+        if (!incoming.username) incoming.username = rec.code || incoming.code || '';
+        if (!incoming.password) incoming.password = incoming.code || rec.code || '';
+        if (rec.code && !incoming.code) incoming.code = rec.code;
         if (rec.name) incoming.name = rec.name;
         if (rec.school) incoming.school = rec.school;
         if (rec.grade) incoming.grade = rec.grade;
@@ -11065,7 +11308,9 @@
         const incoming = (rec.data && typeof rec.data === 'object') ? { ...rec.data } : {};
         incoming.id = rec.app_id;
         incoming.classId = rec.class_id || incoming.classId;
-        if (rec.code) incoming.code = rec.code;
+        if (!incoming.username) incoming.username = rec.code || incoming.code || '';
+        if (!incoming.password) incoming.password = incoming.code || rec.code || '';
+        if (rec.code && !incoming.code) incoming.code = rec.code;
         if (rec.name) incoming.name = rec.name;
 
         const fp = this.fpOf(incoming);
@@ -11215,34 +11460,74 @@
         return changed;
       },
 
-      // --- Targeted Fast Login Lookups (Scales to 10,000+ students!) ---
-      async findStudentByCode(rawCode) {
-        if (!this.isConfigured()) return null;
+      // --- Targeted Fast Login & Global Uniqueness Lookups (Scales to 10,000+ users!) ---
+      async isUsernameTakenRemote(rawUser, excludeRole = null, excludeId = null) {
+        if (!this.isConfigured()) return false;
+        const clean = toEnDigits(String(rawUser || '')).trim();
+        const norm = normalizeUsername(clean);
+        if (!norm) return false;
+        const flt = norm === clean
+          ? `code=${this.pbQuote(norm)}`
+          : `(code=${this.pbQuote(norm)} || code=${this.pbQuote(clean)})`;
         try {
-          const qs = new URLSearchParams({ page: '1', perPage: '1', skipTotal: '1', filter: `code=${this.pbQuote(rawCode)}` });
-          const data = await this.pbFetch(`/api/collections/students/records?${qs.toString()}`, {}, 8000);
-          const rec = data && data.items && data.items[0];
-          if (!rec) return null;
-          this.mergeStudentRecord(rec, false);
-          await this.pullScopeForClass(rec.class_id, rec.app_id, false);
-          return DB.students.find(s => s.id === rec.app_id) || null;
+          const [stuRes, clsRes] = await Promise.all([
+            this.pbFetch(`/api/collections/students/records?${new URLSearchParams({ page: '1', perPage: '5', skipTotal: '1', filter: flt }).toString()}`, {}, 6000),
+            this.pbFetch(`/api/collections/classes/records?${new URLSearchParams({ page: '1', perPage: '5', skipTotal: '1', filter: flt }).toString()}`, {}, 6000)
+          ]);
+          const stuHit = (stuRes?.items || []).some(r => !(excludeRole === 'student' && r.app_id === excludeId));
+          if (stuHit) return true;
+          const clsHit = (clsRes?.items || []).some(r => !(excludeRole === 'teacher' && r.app_id === excludeId));
+          return clsHit;
         } catch (err) {
-          return null;
+          return false;
         }
       },
 
-      async findTeacherByCode(rawCode) {
-        if (!this.isConfigured()) return null;
+      async findStudentByCredentials(rawUser, rawPass) {
+        if (!this.isConfigured()) return { status: 'offline', user: null };
+        const cleanUser = toEnDigits(String(rawUser || '')).trim();
+        const normUser = normalizeUsername(cleanUser);
+        const cleanPass = toEnDigits(String(rawPass || '')).trim();
+        const flt = normUser === cleanUser
+          ? `code=${this.pbQuote(normUser)}`
+          : `(code=${this.pbQuote(normUser)} || code=${this.pbQuote(cleanUser)})`;
         try {
-          const qs = new URLSearchParams({ page: '1', perPage: '1', skipTotal: '1', filter: `code=${this.pbQuote(rawCode)}` });
+          const qs = new URLSearchParams({ page: '1', perPage: '5', skipTotal: '1', filter: flt });
+          const data = await this.pbFetch(`/api/collections/students/records?${qs.toString()}`, {}, 8000);
+          const items = (data && data.items) || [];
+          const rec = items.find(r => normalizeUsername(r.data?.username || r.code) === normUser) || items[0];
+          if (!rec) return { status: 'not_found', user: null };
+          const storedPass = toEnDigits(String(rec.data?.password || rec.data?.code || rec.code || '')).trim();
+          if (storedPass !== cleanPass) return { status: 'wrong_password', user: null };
+          this.mergeStudentRecord(rec, false);
+          await this.pullScopeForClass(rec.class_id, rec.app_id, false);
+          return { status: 'ok', user: DB.students.find(s => s.id === rec.app_id) || null };
+        } catch (err) {
+          return { status: 'error', user: null };
+        }
+      },
+
+      async findTeacherByCredentials(rawUser, rawPass) {
+        if (!this.isConfigured()) return { status: 'offline', user: null };
+        const cleanUser = toEnDigits(String(rawUser || '')).trim();
+        const normUser = normalizeUsername(cleanUser);
+        const cleanPass = toEnDigits(String(rawPass || '')).trim();
+        const flt = normUser === cleanUser
+          ? `code=${this.pbQuote(normUser)}`
+          : `(code=${this.pbQuote(normUser)} || code=${this.pbQuote(cleanUser)})`;
+        try {
+          const qs = new URLSearchParams({ page: '1', perPage: '5', skipTotal: '1', filter: flt });
           const data = await this.pbFetch(`/api/collections/classes/records?${qs.toString()}`, {}, 8000);
-          const rec = data && data.items && data.items[0];
-          if (!rec) return null;
+          const items = (data && data.items) || [];
+          const rec = items.find(r => normalizeUsername(r.data?.username || r.code) === normUser) || items[0];
+          if (!rec) return { status: 'not_found', user: null };
+          const storedPass = toEnDigits(String(rec.data?.password || rec.data?.code || rec.code || '')).trim();
+          if (storedPass !== cleanPass) return { status: 'wrong_password', user: null };
           this.mergeClassRecord(rec);
           await this.pullScopeForClass(rec.app_id, null, !!rec.is_admin || rec.app_id === 't_akbari');
-          return DB.teachers.find(t => t.id === rec.app_id) || null;
+          return { status: 'ok', user: DB.teachers.find(t => t.id === rec.app_id) || null };
         } catch (err) {
-          return null;
+          return { status: 'error', user: null };
         }
       },
 
@@ -14262,30 +14547,43 @@
       showToast('✅ موارد انتخاب‌شده فوری صفر شد (در حال همگام‌سازی ابری...)');
     }
 
-    /* ===== TEACHER: EDIT OWN PANEL CODE + ADMIN AUDIT LOG ===== */
+    /* ===== TEACHER: EDIT OWN USERNAME & PASSWORD + ADMIN AUDIT LOG ===== */
     function openEditTeacherCodeModal() {
       SoundFX.click();
       const teacher = getCurrentTeacher();
       if (!teacher) return;
+      const curUser = getUserUsername(teacher);
+      const curPass = getUserPassword(teacher);
       document.getElementById('actionModalContent').innerHTML = `
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
           <div>
-            <h3 style="font-size:1.04rem; font-weight:900;">🔑 ویرایش رمز پنل معلم</h3>
-            <span class="section-sub">رمز جدید می‌تواند هر حرف، عدد یا علامتی (۴ تا ۱۶ کاراکتر) باشد</span>
+            <h3 style="font-size:1.04rem; font-weight:900; display:flex; align-items:center; gap:6px;">${uiIcon('key', 'sm')} ویرایش نام کاربری و رمز عبور معلم</h3>
+            <span class="section-sub">نام کاربری باید در کل سایت یکتا (غیرتکراری) باشد</span>
           </div>
           <button class="icon-btn" style="width:32px; height:32px;" onclick="closeActionModal()">✕</button>
         </div>
         <form onsubmit="handleSaveTeacherOwnCode(event)">
           <div class="form-group">
-            <label class="form-label">رمز فعلی شما: <span class="code-pill">${escapeHtml(teacher.code)}</span></label>
+            <label class="form-label" for="newTeacherOwnUserInput">نام کاربری (۳ تا ۲۴ کاراکتر بدون فاصله):</label>
+            <input type="text" minlength="3" maxlength="24" id="newTeacherOwnUserInput" class="input-field auth-user-input" value="${escapeHtml(curUser)}" required />
           </div>
           <div class="form-group">
-            <label class="form-label" for="newTeacherOwnCodeInput">رمز ورود جدید (۴ تا ۱۶ کاراکتر):</label>
-            <input type="text" minlength="4" maxlength="16" id="newTeacherOwnCodeInput" class="input-field teacher-pass-input" value="${escapeHtml(teacher.code)}" required />
+            <label class="form-label" for="newTeacherOwnPassInput">رمز عبور جدید (۴ تا ۲۴ کاراکتر):</label>
+            <div class="pass-field-wrap">
+              <input type="password" minlength="4" maxlength="24" id="newTeacherOwnPassInput" class="input-field teacher-pass-input" value="${escapeHtml(curPass)}" required />
+              <button type="button" id="tOwnPassEye" class="pass-eye-btn" onclick="togglePassVisibility('newTeacherOwnPassInput', 'tOwnPassEye')" title="نمایش / مخفی کردن رمز">${uiIcon('eye', 'sm')}</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="newTeacherOwnPassConf">تکرار رمز عبور جدید:</label>
+            <div class="pass-field-wrap">
+              <input type="password" minlength="4" maxlength="24" id="newTeacherOwnPassConf" class="input-field teacher-pass-input" value="${escapeHtml(curPass)}" required />
+              <button type="button" id="tOwnPassConfEye" class="pass-eye-btn" onclick="togglePassVisibility('newTeacherOwnPassConf', 'tOwnPassConfEye')" title="نمایش / مخفی کردن رمز">${uiIcon('eye', 'sm')}</button>
+            </div>
           </div>
           <div style="display:flex; gap:8px; margin-top:14px;">
             <button type="button" class="btn-outline" style="flex:1;" onclick="closeActionModal()">انصراف</button>
-            <button type="submit" id="saveTeacherCodeBtn" class="btn-primary btn-teacher" style="flex:1.4;">💾 ذخیره کد جدید</button>
+            <button type="submit" id="saveTeacherCodeBtn" class="btn-primary btn-teacher" style="flex:1.4;">${uiIcon('save', 'sm')} ذخیره اطلاعات ورود</button>
           </div>
         </form>
       `;
@@ -14296,33 +14594,57 @@
       e.preventDefault();
       const teacher = getCurrentTeacher();
       if (!teacher) return;
-      const newCode = toEnDigits(document.getElementById('newTeacherOwnCodeInput').value);
-      if (newCode.length < 4 || newCode.length > 16 || /\s/.test(newCode)) { SoundFX.error(); showToast('⚠️ رمز معلم باید ۴ تا ۱۶ کاراکتر (بدون فاصله) باشد.'); return; }
-      if (newCode === teacher.code) { closeActionModal(); return; }
-      const dup = DB.teachers.some(t => t.id !== teacher.id && t.code === newCode) || DB.students.some(s => s.code === newCode);
-      if (dup) { SoundFX.error(); showToast('⚠️ این کد قبلاً در سیستم ثبت شده؛ کد دیگری انتخاب کنید.'); return; }
-      const oldCode = teacher.code;
-      teacher.code = newCode;
-      if (!Array.isArray(teacher.codeHistory)) teacher.codeHistory = [];
-      teacher.codeHistory.unshift({
-        oldCode, newCode,
-        changedAt: getCurrentJalaliDateStr() + ' - ' + new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' })
-      });
-      AuditLog.record({
-        category: 'security',
-        severity: 'warn',
-        actorRole: teacher.isAdmin ? 'admin' : 'teacher',
-        actorId: teacher.id,
-        actorName: teacher.name,
-        classId: teacher.id,
-        actionTitle: '🔑 تغییر رمز ورود معلم',
-        details: `${teacher.name} رمز ورود پنل معلم را از «${oldCode}» به «${newCode}» تغییر داد.`
-      });
-      DataService.save(DB);
-      SoundFX.unlock();
-      closeActionModal(false);
-      renderTeacherView();
-      showToast(`✅ کد پنل شما فوری به ${newCode} تغییر یافت!`);
+      const btn = document.getElementById('saveTeacherCodeBtn');
+      const rawUser = document.getElementById('newTeacherOwnUserInput')?.value || '';
+      const rawPass = document.getElementById('newTeacherOwnPassInput')?.value || '';
+      const rawConf = document.getElementById('newTeacherOwnPassConf')?.value || '';
+
+      const uCheck = validateUsernameFormat(rawUser);
+      if (!uCheck.ok) { SoundFX.error(); showToast('⚠️ ' + uCheck.msg); return; }
+      const pCheck = validatePasswordFormat(rawPass);
+      if (!pCheck.ok) { SoundFX.error(); showToast('⚠️ ' + pCheck.msg); return; }
+      if (toEnDigits(rawConf).trim() !== pCheck.value) {
+        SoundFX.error();
+        showToast('⚠️ رمز عبور جدید با تکرار آن مطابقت ندارد.');
+        return;
+      }
+
+      const oldUser = getUserUsername(teacher);
+      const oldPass = getUserPassword(teacher);
+      if (uCheck.value === oldUser && pCheck.value === oldPass) { closeActionModal(); return; }
+
+      setBtnLoading(btn, true, 'در حال بررسی یکتا بودن نام کاربری...');
+      try {
+        if (normalizeUsername(uCheck.value) !== normalizeUsername(oldUser)) {
+          const dup = await isUsernameTakenAnywhere(uCheck.value, 'teacher', teacher.id);
+          if (dup) { SoundFX.error(); showToast('⚠️ این نام کاربری قبلاً در سیستم ثبت شده؛ نام کاربری دیگری انتخاب کنید.'); return; }
+        }
+        teacher.username = uCheck.value;
+        teacher.password = pCheck.value;
+        teacher.code = uCheck.value;
+        if (!Array.isArray(teacher.codeHistory)) teacher.codeHistory = [];
+        teacher.codeHistory.unshift({
+          oldCode: oldUser, newCode: uCheck.value,
+          changedAt: getCurrentJalaliDateStr() + ' - ' + new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' })
+        });
+        AuditLog.record({
+          category: 'security',
+          severity: 'warn',
+          actorRole: teacher.isAdmin ? 'admin' : 'teacher',
+          actorId: teacher.id,
+          actorName: teacher.name,
+          classId: teacher.id,
+          actionTitle: '🔑 تغییر نام کاربری / رمز معلم',
+          details: `${teacher.name} اطلاعات ورود پنل معلم را تغییر داد (نام کاربری: ${oldUser} ← ${uCheck.value}).`
+        });
+        DataService.save(DB);
+        SoundFX.unlock();
+        closeActionModal(false);
+        renderTeacherView();
+        showToast(`✅ نام کاربری و رمز عبور شما با موفقیت ذخیره شد!`);
+      } finally {
+        setBtnLoading(btn, false);
+      }
     }
 
     function updateAsgChaptersDropdown(subjectId) {
@@ -15750,9 +16072,48 @@
       return locks;
     }
 
+    function normalizeUsername(raw) {
+      return toEnDigits(String(raw || '')).trim().toLowerCase();
+    }
+    function validateUsernameFormat(raw) {
+      const clean = toEnDigits(String(raw || '')).trim();
+      if (clean.length < 3 || clean.length > 24) return { ok: false, msg: 'نام کاربری باید بین ۳ تا ۲۴ کاراکتر باشد.' };
+      if (/\s/.test(clean)) return { ok: false, msg: 'نام کاربری نباید فاصله (اسپیس) داشته باشد.' };
+      if (!/^[a-zA-Z0-9؀-ۿ._\-]+$/.test(clean)) return { ok: false, msg: 'در نام کاربری فقط از حروف، اعداد و علامت‌های ( _ . - ) استفاده کنید.' };
+      return { ok: true, value: clean, norm: normalizeUsername(clean) };
+    }
+    function validatePasswordFormat(raw) {
+      const clean = toEnDigits(String(raw || '')).trim();
+      if (clean.length < 4 || clean.length > 24) return { ok: false, msg: 'رمز عبور باید بین ۴ تا ۲۴ کاراکتر باشد.' };
+      if (/\s/.test(clean)) return { ok: false, msg: 'رمز عبور نباید فاصله (اسپیس) داشته باشد.' };
+      return { ok: true, value: clean };
+    }
+    function getUserUsername(u) {
+      return String((u && (u.username || u.code)) || '').trim();
+    }
+    function getUserPassword(u) {
+      return String((u && (u.password || u.code)) || '').trim();
+    }
+    function isUsernameTakenLocal(rawUser, excludeRole = null, excludeId = null) {
+      const target = normalizeUsername(rawUser);
+      if (!target) return false;
+      const inStu = (DB.students || []).some(s => !(excludeRole === 'student' && s.id === excludeId) && normalizeUsername(getUserUsername(s)) === target);
+      if (inStu) return true;
+      const inTch = (DB.teachers || []).some(t => !(excludeRole === 'teacher' && t.id === excludeId) && normalizeUsername(getUserUsername(t)) === target);
+      return inTch;
+    }
+    async function isUsernameTakenAnywhere(rawUser, excludeRole = null, excludeId = null) {
+      if (isUsernameTakenLocal(rawUser, excludeRole, excludeId)) return true;
+      if (typeof CloudSync !== 'undefined' && CloudSync.isConfigured() && navigator.onLine !== false) {
+        return await CloudSync.isUsernameTakenRemote(rawUser, excludeRole, excludeId);
+      }
+      return false;
+    }
+
     function createStudentRecord(id, classId, name, code, idx = 0) {
+      const cStr = String(code || '').trim();
       return {
-        id, classId, name, code,
+        id, classId, name, code: cStr, username: cStr, password: cStr,
         xp: 0, coins: 50, streak: 1,
         avatarConfig: createBlankAvatarConfig(),
         ownedParts: [...DEFAULT_FREE_PARTS],
@@ -15835,6 +16196,10 @@
           st.ownedFonts = Array.from(new Set(['normal', ...prevFt, st.nameStyle]));
 
           if (typeof st.bio !== 'string') st.bio = '';
+          const fallbackCode = toEnDigits(String(st.code || '')).trim();
+          if (!st.username || !String(st.username).trim()) st.username = fallbackCode;
+          if (!st.password || !String(st.password).trim()) st.password = fallbackCode;
+          if (!st.code || !String(st.code).trim()) st.code = st.username;
         });
         (db.teachers || []).forEach(t => {
           if (t.id === 't_akbari') {
@@ -15844,6 +16209,10 @@
             t.isAdmin = !!t.isAdmin;
           }
           if (!Array.isArray(t.codeHistory)) t.codeHistory = [];
+          const tFallback = toEnDigits(String(t.code || '')).trim();
+          if (!t.username || !String(t.username).trim()) t.username = tFallback;
+          if (!t.password || !String(t.password).trim()) t.password = tFallback;
+          if (!t.code || !String(t.code).trim()) t.code = t.username;
           const gradeSubjs = getSubjectsForGrade(t.grade);
           if (!t.chapterLocks || typeof t.chapterLocks !== 'object') t.chapterLocks = buildDefaultLocks(t.grade);
           gradeSubjs.forEach(s => {
@@ -16232,11 +16601,11 @@
       const mtc = document.getElementById('metaThemeColor');
       if (mtc) mtc.setAttribute('content', clean === 'dark' ? '#0d1117' : '#edf4fb');
       localStorage.setItem(THEME_KEY, clean);
-      const icon = clean === 'dark' ? '☀️' : '🌙';
+      const iconHtml = uiIcon(clean === 'dark' ? 'sun' : 'moon', 'sm');
       const b1 = document.getElementById('authThemeBtn');
       const b2 = document.getElementById('teacherThemeBtn');
-      if (b1) b1.textContent = icon;
-      if (b2) b2.textContent = icon;
+      if (b1) b1.innerHTML = iconHtml;
+      if (b2) b2.innerHTML = iconHtml;
       if (typeof renderSidebarContent === 'function' && document.getElementById('appSidebar')?.classList.contains('open')) {
         renderSidebarContent();
       }
@@ -16260,8 +16629,20 @@
       document.getElementById('teacherAuthArea').classList.toggle('hidden', role !== 'teacher');
       
     }
-    function fillStudentCode(code) { document.getElementById('studentCodeInput').value = code; document.getElementById('studentCodeInput').focus(); }
-    function fillTeacherCode(code) { document.getElementById('teacherCodeInput').value = code; document.getElementById('teacherCodeInput').focus(); }
+    function fillStudentCode(code) {
+      const u = document.getElementById('studentUsernameInput');
+      const p = document.getElementById('studentPasswordInput');
+      if (u) u.value = code;
+      if (p) p.value = code;
+      if (u) u.focus();
+    }
+    function fillTeacherCode(code) {
+      const u = document.getElementById('teacherUsernameInput');
+      const p = document.getElementById('teacherPasswordInput');
+      if (u) u.value = code;
+      if (p) p.value = code;
+      if (u) u.focus();
+    }
 
     function startLockoutCountdown() {
       const btn = document.getElementById('studentLoginBtn');
@@ -16281,24 +16662,41 @@
       e.preventDefault();
       if (Date.now() < lockoutUntil) return;
       const btn = document.getElementById('studentLoginBtn');
-      const rawCode = toEnDigits(document.getElementById('studentCodeInput').value);
-      if (!/^\d{4}$/.test(rawCode)) { SoundFX.error(); showAuthAlert('لطفاً یک کد ۴ رقمی معتبر وارد کن.', 'danger'); return; }
+      const rawUser = toEnDigits(document.getElementById('studentUsernameInput')?.value || '').trim();
+      const rawPass = toEnDigits(document.getElementById('studentPasswordInput')?.value || '').trim();
+      const normUser = normalizeUsername(rawUser);
+      if (!normUser || !rawPass) {
+        SoundFX.error();
+        showAuthAlert('لطفاً نام کاربری و رمز عبور خودت را کامل وارد کن.', 'danger');
+        return;
+      }
       setBtnLoading(btn, true, 'در حال ورود به کلاس...');
       try {
-        
         let student = null;
         let fetchedFromServer = false;
-        if (CloudSync.isConfigured()) {
+        let serverStatus = 'offline';
+        if (CloudSync.isConfigured() && navigator.onLine !== false) {
           setBtnLoading(btn, true, 'در حال اتصال سریع به سرور...');
-          student = await CloudSync.findStudentByCode(rawCode);
-          if (student) fetchedFromServer = true;
+          const res = await CloudSync.findStudentByCredentials(rawUser, rawPass);
+          serverStatus = res.status;
+          if (res.status === 'ok' && res.user) {
+            student = res.user;
+            fetchedFromServer = true;
+          }
         }
-        if (!student) {
-          student = DB.students.find(s => s.code === rawCode);
+        // Local fallback ONLY when server didn't explicitly reject password
+        let localWrongPass = false;
+        if (!student && serverStatus !== 'wrong_password') {
+          const cand = DB.students.find(s => normalizeUsername(getUserUsername(s)) === normUser);
+          if (cand) {
+            if (toEnDigits(getUserPassword(cand)) === rawPass) student = cand;
+            else localWrongPass = true;
+          }
         }
         if (!student) {
           SoundFX.error();
           failedAttempts++;
+          const isWrongPass = serverStatus === 'wrong_password' || localWrongPass;
           if (failedAttempts >= 5) {
             lockoutUntil = Date.now() + 30000;
             startLockoutCountdown();
@@ -16310,10 +16708,14 @@
               actorName: 'ورود ناموفق دانش‌آموز',
               classId: 'system',
               actionTitle: '🚨 قفل ورود (۵ تلاش ناموفق)',
-              details: `۵ بار تلاش ناموفق برای ورود دانش‌آموز (آخرین کد واردشده: ${rawCode}). ورود به مدت ۳۰ ثانیه قفل شد.`
+              details: `۵ بار تلاش ناموفق برای ورود دانش‌آموز (نام کاربری واردشده: ${rawUser.slice(0, 24)}). ورود به مدت ۳۰ ثانیه قفل شد.`
             });
+          } else {
+            const errTxt = isWrongPass
+              ? `رمز عبور اشتباه است (${toFaNum(5 - failedAttempts)} تلاش باقی‌مانده).`
+              : `نام کاربری یا رمز عبور اشتباه است (${toFaNum(5 - failedAttempts)} تلاش باقی‌مانده).`;
+            showAuthAlert(errTxt, 'danger');
           }
-          else showAuthAlert(`کد ورود اشتباه است (${toFaNum(5 - failedAttempts)} تلاش باقی‌مانده).`, 'danger');
           return;
         }
         SoundFX.unlock();
@@ -16331,13 +16733,7 @@
 
     let teacherDashCodeVisible = false;
     function toggleTeacherLoginPass() {
-      SoundFX.click();
-      const inp = document.getElementById('teacherCodeInput');
-      const btn = document.getElementById('teacherPassEyeBtn');
-      if (!inp) return;
-      const isPass = inp.type === 'password';
-      inp.type = isPass ? 'text' : 'password';
-      if (btn) btn.textContent = isPass ? '🙈' : '👁️';
+      togglePassVisibility('teacherPasswordInput', 'teacherPassEyeBtn');
     }
     function toggleTeacherDashCode() {
       SoundFX.click();
@@ -16348,19 +16744,35 @@
     async function handleTeacherLogin(e) {
       e.preventDefault();
       const btn = document.getElementById('teacherLoginBtn');
-      const rawCode = toEnDigits(document.getElementById('teacherCodeInput').value);
+      const rawUser = toEnDigits(document.getElementById('teacherUsernameInput')?.value || '').trim();
+      const rawPass = toEnDigits(document.getElementById('teacherPasswordInput')?.value || '').trim();
+      const normUser = normalizeUsername(rawUser);
+      if (!normUser || !rawPass) {
+        SoundFX.error();
+        showAuthAlert('لطفاً نام کاربری و رمز عبور معلم را کامل وارد کنید.', 'danger');
+        return;
+      }
       setBtnLoading(btn, true, 'در حال ورود به داشبورد...');
       try {
-        
         let teacher = null;
         let fetchedFromServer = false;
-        if (CloudSync.isConfigured()) {
+        let serverStatus = 'offline';
+        if (CloudSync.isConfigured() && navigator.onLine !== false) {
           setBtnLoading(btn, true, 'در حال اتصال سریع به سرور...');
-          teacher = await CloudSync.findTeacherByCode(rawCode);
-          if (teacher) fetchedFromServer = true;
+          const res = await CloudSync.findTeacherByCredentials(rawUser, rawPass);
+          serverStatus = res.status;
+          if (res.status === 'ok' && res.user) {
+            teacher = res.user;
+            fetchedFromServer = true;
+          }
         }
-        if (!teacher) {
-          teacher = DB.teachers.find(t => t.code === rawCode);
+        let localWrongPass = false;
+        if (!teacher && serverStatus !== 'wrong_password') {
+          const cand = DB.teachers.find(t => normalizeUsername(getUserUsername(t)) === normUser);
+          if (cand) {
+            if (toEnDigits(getUserPassword(cand)) === rawPass) teacher = cand;
+            else localWrongPass = true;
+          }
         }
         if (!teacher) {
           SoundFX.error();
@@ -16371,10 +16783,15 @@
             actorId: 'guest',
             actorName: 'ورود ناموفق معلم',
             classId: 'system',
-            actionTitle: '🚨 رمز اشتباه پنل معلم',
-            details: `تلاش ناموفق برای ورود به پنل معلم با رمز واردشده «${rawCode.slice(0, 16)}».`
+            actionTitle: '🚨 ورود ناموفق پنل معلم',
+            details: `تلاش ناموفق برای ورود به پنل معلم با نام کاربری «${rawUser.slice(0, 24)}».`
           });
-          showAuthAlert('رمز ورود معلم اشتباه است. لطفاً دوباره بررسی کنید.', 'danger');
+          showAuthAlert(
+            (serverStatus === 'wrong_password' || localWrongPass)
+              ? 'رمز عبور معلم اشتباه است. لطفاً دوباره بررسی کنید.'
+              : 'نام کاربری یا رمز عبور معلم اشتباه است.',
+            'danger'
+          );
           return;
         }
         SoundFX.unlock();
@@ -16415,9 +16832,12 @@
       document.body.classList.add('auth-mode');
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('authView').classList.remove('hidden');
-      document.getElementById('studentCodeInput').value = '';
-      const tci = document.getElementById('teacherCodeInput'); tci.value = ''; tci.type = 'password';
-      const tpe = document.getElementById('teacherPassEyeBtn'); if (tpe) tpe.textContent = '👁️';
+      const su = document.getElementById('studentUsernameInput'); if (su) su.value = '';
+      const sp = document.getElementById('studentPasswordInput'); if (sp) { sp.value = ''; sp.type = 'password'; }
+      const spe = document.getElementById('studentPassEyeBtn'); if (spe) spe.innerHTML = uiIcon('eye', 'sm');
+      const tu = document.getElementById('teacherUsernameInput'); if (tu) tu.value = '';
+      const tp = document.getElementById('teacherPasswordInput'); if (tp) { tp.value = ''; tp.type = 'password'; }
+      const tpe = document.getElementById('teacherPassEyeBtn'); if (tpe) tpe.innerHTML = uiIcon('eye', 'sm');
       teacherDashCodeVisible = false;
       hideAuthAlert();
       closeSidebar(true);
@@ -16525,7 +16945,7 @@
       const sIco = document.getElementById('topStreakIco');
       if (sBtn && sIco) {
         sBtn.classList.toggle('frozen', !!student.streakFrozen);
-        sIco.textContent = student.streakFrozen ? '🧊' : '🔥';
+        sIco.innerHTML = uiIcon(student.streakFrozen ? 'ice' : 'flame', 'sm');
       }
 
       // Always sync bottom navigation active highlight to prevent desync bugs!
@@ -16607,26 +17027,26 @@
 
         <div class="grid-4" data-tour="home-quick-actions" style="margin-bottom:16px;">
           <button class="action-tile" onclick="openLessonNotes(selectedSubject, 0)">
-            <div class="action-icon" style="background:var(--sky-soft);">🗂️</div>
+            <div class="action-icon" style="background:var(--sky-soft); color:#0284c7;">${uiIcon('notes', 'lg')}</div>
             <div><h4>درس‌نامه جیبی</h4><p>فلش‌کارت سریع</p></div>
           </button>
           <button class="action-tile" onclick="openSimulatorSetup()">
-            <div class="action-icon" style="background:var(--primary-soft);">⚡</div>
+            <div class="action-icon" style="background:var(--primary-soft); color:#16a34a;">${uiIcon('simulator', 'lg')}</div>
             <div><h4>شبیه‌ساز امتحان</h4><p>سوالات بی‌نهایت</p></div>
           </button>
           <button class="action-tile" onclick="openMistakesNotebook()">
-            <div class="action-icon" style="background:var(--gold-soft);">📒</div>
+            <div class="action-icon" style="background:var(--gold-soft); color:#d97706;">${uiIcon('mistakes', 'lg')}</div>
             <div><h4>دفترچه اشتباهات</h4><p>${toFaNum(student.mistakesCount)} سوال</p></div>
           </button>
           <button class="action-tile" onclick="openPracticeSetup(selectedSubject, null)">
-            <div class="action-icon" style="background:var(--flame-soft);">📝</div>
+            <div class="action-icon" style="background:var(--flame-soft); color:#4f46e5;">${uiIcon('practice', 'lg')}</div>
             <div><h4>تمرین هوشمند</h4><p>انتخاب کتاب، سطح و تعداد</p></div>
           </button>
         </div>
 
         <div class="card" data-tour="home-assignments">
           <div class="card-header">
-            <div class="card-title">📌 تکالیف من (کلاس ${escapeHtml(teacher.className)})</div>
+            <div class="card-title">${uiIcon('exam', 'md')} تکالیف من (کلاس ${escapeHtml(teacher.className)})</div>
             <span class="badge-tag badge-phase">پاداش ویژه: ۴۰ 🪙 + ۷۰ XP</span>
           </div>
           ${teacher.assignments && teacher.assignments.length
@@ -16660,7 +17080,7 @@
 
         <div class="card" data-tour="home-books">
           <div class="card-header">
-            <div class="card-title">📚 کتاب‌های درسی پایه ${escapeHtml(teacher.grade)}</div>
+            <div class="card-title">${uiIcon('books', 'md')} کتاب‌های درسی پایه ${escapeHtml(teacher.grade)}</div>
             <span class="badge-tag badge-open">${getCurrentInfiniteBank(teacher.grade) ? '♾️ بانک سوالات بی‌نهایت' : 'همگام با پنل معلم'}</span>
           </div>
           ${renderStudentDropdown(
@@ -17442,11 +17862,44 @@
           </div>
         `;
       } else {
-        // Settings Tab (Sound Toggle, Theme Toggle, Logout)
+        // Settings Tab (Username & Password Change + Sound + Theme + Guide)
         subBodyHtml = `
           <div class="card">
             <div class="card-header">
-              <div class="card-title">⚙️ تنظیمات حساب و برنامه</div>
+              <div>
+                <div class="card-title">${uiIcon('key', 'md')} نام کاربری و رمز عبور من</div>
+                <div class="section-sub">می‌توانی نام کاربری و رمز عبور خودت را تغییر بدهی (نام کاربری باید یکتا و غیرتکراری باشد)</div>
+              </div>
+              <span class="code-pill">@${escapeHtml(getUserUsername(student))}</span>
+            </div>
+            <form onsubmit="handleStudentSaveCredentials(event)" class="cred-box" style="margin-bottom:0;">
+              <div class="form-group">
+                <label class="form-label" for="stuCredUsername">نام کاربری جدید (۳ تا ۲۴ کاراکتر بدون فاصله):</label>
+                <input type="text" id="stuCredUsername" minlength="3" maxlength="24" class="input-field auth-user-input" value="${escapeHtml(getUserUsername(student))}" required />
+              </div>
+              <div class="grid-2">
+                <div class="form-group" style="margin-bottom:10px;">
+                  <label class="form-label" for="stuCredPass">رمز عبور جدید (۴ تا ۲۴ کاراکتر):</label>
+                  <div class="pass-field-wrap">
+                    <input type="password" id="stuCredPass" minlength="4" maxlength="24" class="input-field teacher-pass-input" value="${escapeHtml(getUserPassword(student))}" required />
+                    <button type="button" id="stuCredPassEye" class="pass-eye-btn" onclick="togglePassVisibility('stuCredPass', 'stuCredPassEye')" title="نمایش / مخفی کردن رمز">${uiIcon('eye', 'sm')}</button>
+                  </div>
+                </div>
+                <div class="form-group" style="margin-bottom:10px;">
+                  <label class="form-label" for="stuCredPassConfirm">تکرار رمز عبور جدید:</label>
+                  <div class="pass-field-wrap">
+                    <input type="password" id="stuCredPassConfirm" minlength="4" maxlength="24" class="input-field teacher-pass-input" value="${escapeHtml(getUserPassword(student))}" required />
+                    <button type="button" id="stuCredPassConfEye" class="pass-eye-btn" onclick="togglePassVisibility('stuCredPassConfirm', 'stuCredPassConfEye')" title="نمایش / مخفی کردن رمز">${uiIcon('eye', 'sm')}</button>
+                  </div>
+                </div>
+              </div>
+              <button type="submit" id="stuCredSaveBtn" class="btn-primary">${uiIcon('save', 'sm')} ذخیره نام کاربری و رمز عبور</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">${uiIcon('settings', 'md')} تنظیمات برنامه</div>
             </div>
 
             <div class="setting-row">
@@ -17503,33 +17956,36 @@
                 <div class="tg-name ${getFontClass(topCardFont)}">${escapeHtml(student.name)}</div>
               </div>
               <div class="tg-handle-pill">
-                <div class="tg-handle">${escapeHtml(teacher.school)} • کلاس ${escapeHtml(teacher.className)} • کد ${escapeHtml(student.code)}</div>
+                <div class="tg-handle">${escapeHtml(teacher.school)} • کلاس ${escapeHtml(teacher.className)} • <span style="direction:ltr; display:inline-block;">@${escapeHtml(getUserUsername(student))}</span></div>
               </div>
             </div>
           </div>
           <div class="tg-profile-body-below">
             <div class="tg-stats-bar" style="margin-top:0;">
-              <div class="tg-stat-item clickable" onclick="openRanksShortcut()" title="مشاهده مسیر ۷ سپر رنک"><span class="tg-stat-ico">⭐</span><span class="tg-stat-val">${toFaNum(student.xp)}</span><span class="tg-stat-lbl">تجربه (۷ رنک)</span></div>
-              <div class="tg-stat-item clickable" onclick="openShopShortcut()" title="ورود به فروشگاه سکه"><span class="tg-stat-ico">🪙</span><span class="tg-stat-val">${toFaNum(student.coins)}</span><span class="tg-stat-lbl">سکه (فروشگاه)</span></div>
-              <div class="tg-stat-item clickable" onclick="openStreakPage()" title="مشاهده صفحه زنجیره"><span class="tg-stat-ico">${student.streakFrozen ? '🧊' : '🔥'}</span><span class="tg-stat-val">${toFaNum(student.streak)} روز</span><span class="tg-stat-lbl">زنجیره</span></div>
+              <div class="tg-stat-item clickable" onclick="openRanksShortcut()" title="مشاهده مسیر ۷ سپر رنک"><span class="tg-stat-ico">${uiIcon('star', 'md')}</span><span class="tg-stat-val">${toFaNum(student.xp)}</span><span class="tg-stat-lbl">تجربه (۷ رنک)</span></div>
+              <div class="tg-stat-item clickable" onclick="openShopShortcut()" title="ورود به فروشگاه سکه"><span class="tg-stat-ico">${uiIcon('coin', 'md')}</span><span class="tg-stat-val">${toFaNum(student.coins)}</span><span class="tg-stat-lbl">سکه (فروشگاه)</span></div>
+              <div class="tg-stat-item clickable" onclick="openStreakPage()" title="مشاهده صفحه زنجیره"><span class="tg-stat-ico">${uiIcon(student.streakFrozen ? 'ice' : 'flame', 'md')}</span><span class="tg-stat-val">${toFaNum(student.streak)} روز</span><span class="tg-stat-lbl">زنجیره</span></div>
             </div>
 
             <div class="tg-bio-section">
               <div class="tg-bio-header">
                 <span class="tg-bio-label">💬 بیوگرافی (درباره من)</span>
-                ${!editingBio ? `<button class="mini-btn" onclick="SoundFX.click(); editingBio=true; renderStudentView();">✏️ ویرایش</button>` : ''}
+                ${!editingBio ? `<button class="mini-btn" onclick="SoundFX.click(); editingBio=true; renderStudentView();">${uiIcon('edit', 'xs')} ویرایش</button>` : ''}
               </div>
               ${bioContentHtml}
             </div>
 
-            <button class="btn-primary btn-danger" style="max-width:520px; margin-top:12px; padding:11px 16px;" onclick="logout()">🚪 خروج از پنل</button>
+            <div style="display:flex; gap:8px; width:100%; max-width:520px; margin-top:12px;">
+              <button type="button" class="btn-outline" style="flex:1.1; padding:10px;" onclick="SoundFX.whoosh(); profileSubTab='settings'; renderStudentView(); setTimeout(()=>document.getElementById('profileSubSectionAnchor')?.scrollIntoView({behavior:'smooth'}), 60);">${uiIcon('key', 'sm')} نام کاربری و رمز</button>
+              <button type="button" class="btn-primary btn-danger" style="flex:0.9; padding:10px 14px;" onclick="logout()">${uiIcon('logout', 'sm')} خروج از پنل</button>
+            </div>
           </div>
         </div>
 
         <div id="profileSubSectionAnchor" data-tour="profile-subtabs" class="sub-tabs-3">
-          <button class="pill-tab ${profileSubTab === 'shop' ? 'active' : ''}" style="justify-content:center;" onclick="SoundFX.whoosh(); profileSubTab='shop'; renderStudentView();">🛍️ فروشگاه</button>
-          <button class="pill-tab ${profileSubTab === 'ranks' ? 'active' : ''}" style="justify-content:center;" onclick="SoundFX.whoosh(); profileSubTab='ranks'; renderStudentView();">🛡️ ۷ رنک</button>
-          <button class="pill-tab ${profileSubTab === 'settings' ? 'active' : ''}" style="justify-content:center;" onclick="SoundFX.whoosh(); profileSubTab='settings'; renderStudentView();">⚙️ تنظیمات</button>
+          <button class="pill-tab ${profileSubTab === 'shop' ? 'active' : ''}" style="justify-content:center;" onclick="SoundFX.whoosh(); profileSubTab='shop'; renderStudentView();">${uiIcon('shop', 'sm')} فروشگاه</button>
+          <button class="pill-tab ${profileSubTab === 'ranks' ? 'active' : ''}" style="justify-content:center;" onclick="SoundFX.whoosh(); profileSubTab='ranks'; renderStudentView();">${uiIcon('shield', 'sm')} ۷ رنک</button>
+          <button class="pill-tab ${profileSubTab === 'settings' ? 'active' : ''}" style="justify-content:center;" onclick="SoundFX.whoosh(); profileSubTab='settings'; renderStudentView();">${uiIcon('settings', 'sm')} تنظیمات</button>
         </div>
 
         ${subBodyHtml}
@@ -17546,6 +18002,64 @@
       editingBio = false;
       renderStudentView();
       showToast('بیوگرافی پروفایلت ذخیره شد ✨');
+    }
+
+    async function handleStudentSaveCredentials(e) {
+      e.preventDefault();
+      const student = getCurrentStudent();
+      if (!student) return;
+      const btn = document.getElementById('stuCredSaveBtn');
+      const rawUser = document.getElementById('stuCredUsername')?.value || '';
+      const rawPass = document.getElementById('stuCredPass')?.value || '';
+      const rawConf = document.getElementById('stuCredPassConfirm')?.value || '';
+
+      const uCheck = validateUsernameFormat(rawUser);
+      if (!uCheck.ok) { SoundFX.error(); showToast('⚠️ ' + uCheck.msg); return; }
+      const pCheck = validatePasswordFormat(rawPass);
+      if (!pCheck.ok) { SoundFX.error(); showToast('⚠️ ' + pCheck.msg); return; }
+      if (toEnDigits(rawConf).trim() !== pCheck.value) {
+        SoundFX.error();
+        showToast('⚠️ رمز عبور جدید با تکرار آن یکسان نیست!');
+        return;
+      }
+
+      const oldUser = getUserUsername(student);
+      const oldPass = getUserPassword(student);
+      if (uCheck.value === oldUser && pCheck.value === oldPass) {
+        showToast('تغییری در نام کاربری یا رمز عبور داده نشد.');
+        return;
+      }
+
+      setBtnLoading(btn, true, 'در حال بررسی یکتا بودن نام کاربری...');
+      try {
+        if (normalizeUsername(uCheck.value) !== normalizeUsername(oldUser)) {
+          const taken = await isUsernameTakenAnywhere(uCheck.value, 'student', student.id);
+          if (taken) {
+            SoundFX.error();
+            showToast('⚠️ این نام کاربری قبلاً توسط فرد دیگری انتخاب شده! نام کاربری دیگری انتخاب کن.');
+            return;
+          }
+        }
+        student.username = uCheck.value;
+        student.password = pCheck.value;
+        student.code = uCheck.value;
+        AuditLog.record({
+          category: 'security',
+          severity: 'info',
+          actorRole: 'student',
+          actorId: student.id,
+          actorName: student.name,
+          classId: student.classId,
+          actionTitle: '🔑 تغییر نام کاربری / رمز عبور دانش‌آموز',
+          details: `${student.name} اطلاعات ورودش را بروزرسانی کرد (نام کاربری: ${oldUser} ← ${uCheck.value}).`
+        });
+        DataService.save(DB);
+        SoundFX.unlock();
+        renderStudentView();
+        showToast('✅ نام کاربری و رمز عبور جدیدت با موفقیت ذخیره شد!');
+      } finally {
+        setBtnLoading(btn, false);
+      }
     }
 
     function resetToFaceless() {
@@ -20385,7 +20899,7 @@
               <div class="tg-name ${getFontClass(st.nameStyle)}" style="font-size:1.15rem;">${escapeHtml(st.name)}</div>
             </div>
             <div class="tg-handle-pill">
-              <div class="tg-handle">${escapeHtml(teacher.school)} • کلاس ${escapeHtml(teacher.className)}${isTeacherViewer ? ` • کد ${escapeHtml(st.code)}` : ''}</div>
+              <div class="tg-handle">${escapeHtml(teacher.school)} • کلاس ${escapeHtml(teacher.className)}${isTeacherViewer ? ` • کاربر: <span style="direction:ltr; display:inline-block;">@${escapeHtml(getUserUsername(st))}</span> • رمز: <span style="direction:ltr; display:inline-block;">${escapeHtml(getUserPassword(st))}</span>` : ''}</div>
             </div>
           </div>
         </div>
@@ -20455,8 +20969,8 @@
             </div>
 
             <div style="display:flex; gap:8px; width:100%; max-width:520px; margin-top:13px;">
-              <button type="button" class="btn-outline" style="flex:1; padding:10px;" onclick="closeProfileModal(); openEditStudentModal('${st.id}')">✏️ ویرایش نام و کد</button>
-              <button type="button" class="btn-primary btn-danger" style="flex:1; padding:10px; font-size:0.86rem;" onclick="closeProfileModal(); openDeleteStudentModal('${st.id}')">🗑️ حذف از کلاس</button>
+              <button type="button" class="btn-outline" style="flex:1; padding:10px;" onclick="closeProfileModal(); openEditStudentModal('${st.id}')">${uiIcon('edit', 'sm')} ویرایش اطلاعات ورود</button>
+              <button type="button" class="btn-primary btn-danger" style="flex:1; padding:10px; font-size:0.86rem;" onclick="closeProfileModal(); openDeleteStudentModal('${st.id}')">${uiIcon('trash', 'sm')} حذف از کلاس</button>
             </div>
           ` : ''}
         </div>
@@ -20592,21 +21106,21 @@
       const onlineNowCount = myStudents.filter(isStudentOnlineNow).length;
       const navHtml = `
         <div class="teacher-nav" data-scroll-id="teacher-nav">
-          ${(() => { const gp = getGradeAppealsOnly(teacher).filter(a => !a.closedByTeacher && a.status === 'pending').length; return `<button class="pill-tab ${teacherTab === 'overview' ? 'active' : ''}" onclick="setTeacherTab('overview')">📌 داشبورد${gp > 0 ? ` (${toFaNum(gp)})` : ''}</button>`; })()}
+          ${(() => { const gp = getGradeAppealsOnly(teacher).filter(a => !a.closedByTeacher && a.status === 'pending').length; return `<button class="pill-tab ${teacherTab === 'overview' ? 'active' : ''}" onclick="setTeacherTab('overview')">${uiIcon('dashboard', 'sm')} داشبورد${gp > 0 ? ` (${toFaNum(gp)})` : ''}</button>`; })()}
           <button class="pill-tab ${teacherTab === 'online' ? 'active' : ''}" onclick="setTeacherTab('online')"><span id="liveOnlineDotNav" class="live-dot ${onlineNowCount === 0 ? 'off' : ''}" style="width:8px; height:8px;"></span> آنلاین‌ها (<span id="liveOnlineCountNav">${toFaNum(onlineNowCount)}</span>)</button>
-          <button class="pill-tab ${teacherTab === 'students' ? 'active' : ''}" onclick="setTeacherTab('students')">👥 دانش‌آموزان (${toFaNum(myStudents.length)})</button>
-          <button class="pill-tab ${teacherTab === 'chapters' ? 'active' : ''}" onclick="setTeacherTab('chapters')">🔓 دسترسی فصل‌ها</button>
-          <button class="pill-tab ${teacherTab === 'exams' ? 'active' : ''}" onclick="setTeacherTab('exams')">🎯 آزمون اصلی و تکالیف</button>
-          <button class="pill-tab ${teacherTab === 'exam_builder' ? 'active' : ''}" onclick="setTeacherTab('exam_builder')">🖨️ آزمون‌ساز</button>
-          <button class="pill-tab ${teacherTab === 'reports' ? 'active' : ''}" onclick="setTeacherTab('reports')">📊 کارنامه‌ها و پیشرفت</button>
+          <button class="pill-tab ${teacherTab === 'students' ? 'active' : ''}" onclick="setTeacherTab('students')">${uiIcon('students', 'sm')} دانش‌آموزان (${toFaNum(myStudents.length)})</button>
+          <button class="pill-tab ${teacherTab === 'chapters' ? 'active' : ''}" onclick="setTeacherTab('chapters')">${uiIcon('unlock', 'sm')} دسترسی فصل‌ها</button>
+          <button class="pill-tab ${teacherTab === 'exams' ? 'active' : ''}" onclick="setTeacherTab('exams')">${uiIcon('exam', 'sm')} آزمون اصلی و تکالیف</button>
+          <button class="pill-tab ${teacherTab === 'exam_builder' ? 'active' : ''}" onclick="setTeacherTab('exam_builder')">${uiIcon('printer', 'sm')} آزمون‌ساز</button>
+          <button class="pill-tab ${teacherTab === 'reports' ? 'active' : ''}" onclick="setTeacherTab('reports')">${uiIcon('report', 'sm')} کارنامه‌ها و پیشرفت</button>
           ${teacher.isAdmin ? (() => {
             const qp = getAllAdminQuestionAppeals().filter(a => !a.closedByTeacher && a.status === 'pending').length;
             const sp = getAllSupportTickets().filter(t => t.status === 'pending').length;
             return `
-              <button class="pill-tab ${teacherTab === 'admin_q_appeals' ? 'active' : ''}" onclick="setTeacherTab('admin_q_appeals')">🚩 اعتراضات سوالات${qp > 0 ? ` (${toFaNum(qp)})` : ''}</button>
-              <button class="pill-tab ${teacherTab === 'admin_support' ? 'active' : ''}" onclick="setTeacherTab('admin_support')">🎧 پشتیبانی${sp > 0 ? ` (${toFaNum(sp)})` : ''}</button>
-              <button class="pill-tab ${teacherTab === 'admin_classes' ? 'active' : ''}" onclick="setTeacherTab('admin_classes')">🏫 کلاس‌ها</button>
-              <button class="pill-tab ${teacherTab === 'admin_cloud' ? 'active' : ''}" onclick="setTeacherTab('admin_cloud')">☁️ سرور PocketBase</button>
+              <button class="pill-tab ${teacherTab === 'admin_q_appeals' ? 'active' : ''}" onclick="setTeacherTab('admin_q_appeals')">${uiIcon('flag', 'sm')} اعتراضات سوالات${qp > 0 ? ` (${toFaNum(qp)})` : ''}</button>
+              <button class="pill-tab ${teacherTab === 'admin_support' ? 'active' : ''}" onclick="setTeacherTab('admin_support')">${uiIcon('support', 'sm')} پشتیبانی${sp > 0 ? ` (${toFaNum(sp)})` : ''}</button>
+              <button class="pill-tab ${teacherTab === 'admin_classes' ? 'active' : ''}" onclick="setTeacherTab('admin_classes')">${uiIcon('school', 'sm')} کلاس‌ها</button>
+              <button class="pill-tab ${teacherTab === 'admin_cloud' ? 'active' : ''}" onclick="setTeacherTab('admin_cloud')">${uiIcon('cloud', 'sm')} سرور PocketBase</button>
             `;
           })() : ''}
         </div>
@@ -20653,13 +21167,16 @@
           </div>
           <div class="stat-card">
             <div class="s-label" style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
-              <span>کد پنل معلم</span>
+              <span>حساب ورود معلم</span>
               <div style="display:flex; align-items:center; gap:4px;">
-                <button type="button" class="mini-btn" style="padding:3px 7px; font-size:0.76rem;" onclick="toggleTeacherDashCode()" title="نمایش / مخفی کردن رمز">${teacherDashCodeVisible ? '🙈' : '👁️'}</button>
-                <button type="button" class="mini-btn" style="padding:3px 8px; font-size:0.7rem;" onclick="openEditTeacherCodeModal()">✏️ ویرایش</button>
+                <button type="button" class="mini-btn" style="padding:3px 7px;" onclick="toggleTeacherDashCode()" title="نمایش / مخفی کردن رمز عبور">${uiIcon(teacherDashCodeVisible ? 'eyeOff' : 'eye', 'xs')}</button>
+                <button type="button" class="mini-btn" style="padding:3px 8px; font-size:0.72rem;" onclick="openEditTeacherCodeModal()">${uiIcon('edit', 'xs')} ویرایش</button>
               </div>
             </div>
-            <div class="s-val" style="direction:ltr; text-align:right; letter-spacing:${teacherDashCodeVisible ? '0.06em' : '0.18em'};">${teacherDashCodeVisible ? escapeHtml(teacher.code) : '•'.repeat(Math.max(4, String(teacher.code || '').length))}</div>
+            <div style="font-size:0.8rem; font-weight:900; color:var(--teacher-accent); direction:ltr; text-align:right; margin-top:4px; overflow:hidden; text-overflow:ellipsis;">@${escapeHtml(getUserUsername(teacher))}</div>
+            <div style="font-size:0.95rem; font-weight:900; direction:ltr; text-align:right; letter-spacing:${teacherDashCodeVisible ? '0.05em' : '0.16em'}; color:var(--text-main);">
+              ${teacherDashCodeVisible ? escapeHtml(getUserPassword(teacher)) : '•'.repeat(Math.max(4, getUserPassword(teacher).length))}
+            </div>
           </div>
           <div class="stat-card clickable" onclick="setTeacherTab('chapters')" title="مدیریت قفل فصل‌ها">
             <div class="s-label">فصل‌های باز</div>
@@ -20675,7 +21192,7 @@
         <div class="card" data-tour="t-bulletin">
           <div class="card-header">
             <div>
-              <div class="card-title">📢 تابلو اعلانات کلاس ${escapeHtml(teacher.className)}</div>
+              <div class="card-title">${uiIcon('megaphone', 'md')} تابلو اعلانات کلاس ${escapeHtml(teacher.className)}</div>
               <div class="section-sub">پیام مهمی بنویسید تا بلافاصله بالای صفحه خانه همه‌ی دانش‌آموزان کلاس نمایش داده شود.</div>
             </div>
             ${(teacher.announcement && teacher.announcement.text)
@@ -20699,7 +21216,7 @@
         <div class="card">
           <div class="card-header" style="margin-bottom:0;">
             <div>
-              <div class="card-title">⚙️ مدیریت داده‌های کلاس ${escapeHtml(teacher.className)}</div>
+              <div class="card-title">${uiIcon('settings', 'md')} مدیریت داده‌های کلاس ${escapeHtml(teacher.className)}</div>
               <div class="section-sub">در صورت نیاز می‌توانید سکه، تجربه، کارنامه‌ها یا سایر اطلاعات کلاس را به صورت انتخابی صفر کنید.</div>
             </div>
             <button class="btn-primary btn-danger" style="width:auto;" onclick="openResetDataModal()">🧹 صفر کردن اطلاعات</button>
@@ -20709,7 +21226,7 @@
         <div class="card" data-tour="t-grade-appeals">
           <div class="card-header">
             <div>
-              <div class="card-title">📩 اعتراضات نمره و کارنامه دانش‌آموزان</div>
+              <div class="card-title">${uiIcon('flag', 'md')} اعتراضات نمره و کارنامه دانش‌آموزان</div>
               <div class="section-sub">جدا از اعتراضات سوالات — پاسخ دهید، اعتراض را رد کنید، یا کارنامه را اصلاح کنید.</div>
             </div>
             ${(() => {
@@ -20899,13 +21416,13 @@
           <div class="students-compact-wrap">
             <table class="students-compact-table">
               <thead>
-                <tr><th class="col-name">نام دانش‌آموز</th><th class="col-code">کد ورود</th><th class="col-rank">رنک</th></tr>
+                <tr><th class="col-name">نام دانش‌آموز</th><th class="col-code">نام کاربری</th><th class="col-rank">رنک</th></tr>
               </thead>
               <tbody>
                 ${myStudents.map((st) => `
                   <tr style="cursor:pointer;" onclick="openProfileModal('${st.id}')">
                     <td class="col-name"><div class="stu-name-cell">${renderAvatar(st.avatarConfig, 'lb-avatar')}<span class="stu-name-text ${getFontClass(st.nameStyle)}">${escapeHtml(st.name)}</span></div></td>
-                    <td class="col-code"><span class="code-pill">${escapeHtml(st.code)}</span></td>
+                    <td class="col-code"><span class="code-pill" style="letter-spacing:0.03em; font-size:0.8rem;">${escapeHtml(getUserUsername(st))}</span></td>
                     <td class="col-rank">${renderRankShield(st.xp, 'sm')}</td>
                   </tr>
                 `).join('')}
@@ -20946,60 +21463,83 @@
       if (!st) return;
       document.getElementById('actionModalContent').innerHTML = `
         <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
-          <h3 style="font-size:1.05rem; font-weight:900;">✏️ ویرایش اطلاعات دانش‌آموز</h3>
+          <h3 style="font-size:1.05rem; font-weight:900; display:flex; align-items:center; gap:6px;">${uiIcon('edit', 'sm')} ویرایش اطلاعات ورود و نام دانش‌آموز</h3>
           <button class="icon-btn" style="width:32px; height:32px;" onclick="closeActionModal()">✕</button>
         </div>
         <form onsubmit="handleSaveEditStudent(event, '${st.id}')">
           <div class="form-group">
-            <label class="form-label">نام و نام خانوادگی</label>
+            <label class="form-label" for="editStudentName">نام و نام خانوادگی</label>
             <input type="text" id="editStudentName" class="input-field" value="${escapeHtml(st.name)}" required />
           </div>
           <div class="form-group">
-            <label class="form-label">کد ورود ۴ رقمی اختصاصی</label>
-            <input type="text" inputmode="numeric" maxlength="4" id="editStudentCode" class="input-field code-input" value="${escapeHtml(st.code)}" required />
+            <label class="form-label" for="editStudentUsername">نام کاربری (۳ تا ۲۴ کاراکتر یکتا بدون فاصله)</label>
+            <input type="text" minlength="3" maxlength="24" id="editStudentUsername" class="input-field auth-user-input" value="${escapeHtml(getUserUsername(st))}" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editStudentPassword">رمز عبور (۴ تا ۲۴ کاراکتر)</label>
+            <div class="pass-field-wrap">
+              <input type="password" minlength="4" maxlength="24" id="editStudentPassword" class="input-field teacher-pass-input" value="${escapeHtml(getUserPassword(st))}" required />
+              <button type="button" id="editStuPassEye" class="pass-eye-btn" onclick="togglePassVisibility('editStudentPassword', 'editStuPassEye')" title="نمایش / مخفی کردن رمز">${uiIcon('eye', 'sm')}</button>
+            </div>
           </div>
           <div style="display:flex; gap:8px; margin-top:16px;">
             <button type="button" class="btn-outline" style="flex:1;" onclick="closeActionModal()">انصراف</button>
-            <button type="submit" class="btn-primary btn-teacher" style="flex:1.4;">💾 ذخیره تغییرات</button>
+            <button type="submit" id="saveEditStuBtn" class="btn-primary btn-teacher" style="flex:1.4;">${uiIcon('save', 'sm')} ذخیره تغییرات</button>
           </div>
         </form>
       `;
       document.getElementById('actionModal').classList.remove('hidden');
     }
 
-    function handleSaveEditStudent(e, studentId) {
+    async function handleSaveEditStudent(e, studentId) {
       e.preventDefault();
       const st = DB.students.find(s => s.id === studentId);
       if (!st) return;
-      const newName = document.getElementById('editStudentName').value.trim();
-      const newCode = toEnDigits(document.getElementById('editStudentCode').value);
+      const btn = document.getElementById('saveEditStuBtn');
+      const newName = (document.getElementById('editStudentName')?.value || '').trim();
+      const rawUser = document.getElementById('editStudentUsername')?.value || '';
+      const rawPass = document.getElementById('editStudentPassword')?.value || '';
 
       if (!newName) { SoundFX.error(); showToast('⚠️ نام دانش‌آموز نمی‌تواند خالی باشد.'); return; }
-      if (!/^\d{4}$/.test(newCode)) { SoundFX.error(); showToast('⚠️ کد ورود باید دقیقاً ۴ رقم عددی باشد.'); return; }
-
-      const duplicate = DB.students.some(s => s.id !== studentId && s.code === newCode) || DB.teachers.some(t => t.code === newCode);
-      if (duplicate) { SoundFX.error(); showToast('⚠️ این کد ۴ رقمی قبلاً برای کاربر دیگری ثبت شده است!'); return; }
+      const uCheck = validateUsernameFormat(rawUser);
+      if (!uCheck.ok) { SoundFX.error(); showToast('⚠️ ' + uCheck.msg); return; }
+      const pCheck = validatePasswordFormat(rawPass);
+      if (!pCheck.ok) { SoundFX.error(); showToast('⚠️ ' + pCheck.msg); return; }
 
       const prevStName = st.name;
-      const prevStCode = st.code;
-      const editorT = getCurrentTeacher();
-      st.name = newName;
-      st.code = newCode;
-      AuditLog.record({
-        category: 'security',
-        severity: prevStCode !== newCode ? 'warn' : 'info',
-        actorRole: editorT?.isAdmin ? 'admin' : 'teacher',
-        actorId: editorT?.id || st.classId,
-        actorName: editorT?.name || 'معلم',
-        classId: st.classId,
-        actionTitle: prevStCode !== newCode ? '🔑 تغییر کد ورود دانش‌آموز' : '✏️ ویرایش نام دانش‌آموز',
-        details: `${editorT?.name || 'معلم'} اطلاعات «${prevStName}» (کد ${prevStCode}) را به «${newName}» (کد ${newCode}) تغییر داد.`
-      });
-      DataService.save(DB);
-      SoundFX.unlock();
-      closeActionModal(false);
-      renderTeacherView();
-      showToast(`اطلاعات «${newName}» با موفقیت ویرایش شد ✅`);
+      const prevUser = getUserUsername(st);
+      const prevPass = getUserPassword(st);
+
+      setBtnLoading(btn, true, 'در حال بررسی و ذخیره...');
+      try {
+        if (normalizeUsername(uCheck.value) !== normalizeUsername(prevUser)) {
+          const duplicate = await isUsernameTakenAnywhere(uCheck.value, 'student', studentId);
+          if (duplicate) { SoundFX.error(); showToast('⚠️ این نام کاربری قبلاً برای کاربر دیگری ثبت شده است!'); return; }
+        }
+        const editorT = getCurrentTeacher();
+        st.name = newName;
+        st.username = uCheck.value;
+        st.password = pCheck.value;
+        st.code = uCheck.value;
+        const credChanged = prevUser !== uCheck.value || prevPass !== pCheck.value;
+        AuditLog.record({
+          category: 'security',
+          severity: credChanged ? 'warn' : 'info',
+          actorRole: editorT?.isAdmin ? 'admin' : 'teacher',
+          actorId: editorT?.id || st.classId,
+          actorName: editorT?.name || 'معلم',
+          classId: st.classId,
+          actionTitle: credChanged ? '🔑 تغییر نام کاربری/رمز دانش‌آموز' : '✏️ ویرایش نام دانش‌آموز',
+          details: `${editorT?.name || 'معلم'} اطلاعات «${prevStName}» (@${prevUser}) را به «${newName}» (@${uCheck.value}) تغییر داد.`
+        });
+        DataService.save(DB);
+        SoundFX.unlock();
+        closeActionModal(false);
+        renderTeacherView();
+        showToast(`اطلاعات «${newName}» با موفقیت ویرایش شد ✅`);
+      } finally {
+        setBtnLoading(btn, false);
+      }
     }
 
     function openDeleteStudentModal(studentId) {
@@ -22436,11 +22976,11 @@
         ? listToShow.map((q, idx) => {
             const tools = showTools ? `
               <span class="eb-q-preview-tools">
-                <button type="button" class="eb-q-tool-btn" onclick="openEbEditQuestionModal(${idx})" title="ویرایش متن و پاسخ این سوال">✏️ ویرایش</button>
-                <button type="button" class="eb-q-tool-btn" onclick="ebSwapSingleQuestion(${idx})" title="تعویض این سوال">🔄</button>
-                <button type="button" class="eb-q-tool-btn" onclick="ebMoveQuestion(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="بالا بردن">⬆️</button>
-                <button type="button" class="eb-q-tool-btn" onclick="ebMoveQuestion(${idx}, 1)" ${idx === st.questions.length - 1 ? 'disabled' : ''} title="پایین آوردن">⬇️</button>
-                <button type="button" class="eb-q-tool-btn del" onclick="ebDeleteSingleQuestion(${idx})" title="حذف از برگه">🗑️</button>
+                <button type="button" class="eb-q-tool-btn" onclick="openEbEditQuestionModal(${idx})" title="ویرایش متن و پاسخ این سوال">${uiIcon('edit', 'xs')} ویرایش</button>
+                <button type="button" class="eb-q-tool-btn" onclick="ebSwapSingleQuestion(${idx})" title="تعویض این سوال">${uiIcon('refresh', 'xs')}</button>
+                <button type="button" class="eb-q-tool-btn" onclick="ebMoveQuestion(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="بالا بردن">▲</button>
+                <button type="button" class="eb-q-tool-btn" onclick="ebMoveQuestion(${idx}, 1)" ${idx === st.questions.length - 1 ? 'disabled' : ''} title="پایین آوردن">▼</button>
+                <button type="button" class="eb-q-tool-btn del" onclick="ebDeleteSingleQuestion(${idx})" title="حذف از برگه">${uiIcon('trash', 'xs')}</button>
               </span>
             ` : '';
             const numSpan = `<span class="eb-q-num">${toFaNum(idx + 1)}</span>`;
@@ -22707,6 +23247,8 @@
     .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 4px; line-height: 1.05; font-weight: 900; direction: ltr; unicode-bidi: isolate; text-align: center; }
     .frac .num { border-bottom: 1.8px solid #0f172a; padding: 0 5px 2px; font-size: 0.88em; min-width: 16px; }
     .frac .den { padding: 2px 5px 0; font-size: 0.88em; min-width: 16px; }
+    .mixed-frac { display: inline-flex; align-items: center; vertical-align: middle; gap: 2px; margin: 0 3px; direction: ltr; unicode-bidi: isolate; font-weight: 900; }
+    .mixed-frac .whole { font-size: 1.05em; }
     .poem-box { display: block; margin: 6px auto; padding: 7px 11px; border-radius: 9px; background: #f8fafc; border: 1px solid #cbd5e1; text-align: center; font-weight: 800; }
     @media print {
       body { background: #ffffff !important; padding: 0 !important; }
@@ -23225,6 +23767,7 @@
     /* =====================================================================
        11. BOOTSTRAP
        ===================================================================== */
+    hydrateStaticUiIcons();
     initTheme();
     CloudSync.snapshotLocalFingerprints();
     CloudSync.bindNetworkListeners();
