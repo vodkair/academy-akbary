@@ -5300,6 +5300,267 @@
     .eb-q-tool-btn:hover { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
     .eb-q-tool-btn.del:hover { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
 
+    /* ===== TEACHER STICKY TABS GAP FILL (SEAMLESS BACKGROUND MASK UNDER CURVED HEADER) ===== */
+    body.teacher-mode::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 86px;
+      background-color: var(--bg-app);
+      background-image: radial-gradient(var(--bg-dot) 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+      z-index: 34;
+      pointer-events: none;
+    }
+    [data-theme="light"] body.teacher-mode::before {
+      background-color: #edf4fb;
+      background-image: radial-gradient(rgba(2, 132, 199, 0.09) 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+    }
+    body.teacher-mode .teacher-nav {
+      top: 82px !important;
+      margin: -6px -12px 14px !important;
+      padding: 8px 12px 10px !important;
+      background-color: var(--bg-app) !important;
+      background-image: radial-gradient(var(--bg-dot) 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+      z-index: 35 !important;
+    }
+    [data-theme="light"] body.teacher-mode .teacher-nav {
+      background-color: #edf4fb !important;
+      background-image: radial-gradient(rgba(2, 132, 199, 0.09) 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+    }
+    @media (min-width: 600px) {
+      body.teacher-mode::before { height: 94px; }
+      body.teacher-mode .teacher-nav { top: 90px !important; }
+    }
+
+    /* ===== CRISP VERTICAL STACKED FRACTIONS (DISTINCT FROM PERSIAN MOMAYYEZ) ===== */
+    .frac {
+      display: inline-flex !important;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 5px;
+      line-height: 1.05;
+      font-weight: 900;
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: center;
+    }
+    .frac .num {
+      border-bottom: 2px solid currentColor;
+      padding: 0 6px 2px;
+      font-size: 0.88em;
+      min-width: 18px;
+    }
+    .frac .den {
+      padding: 2px 6px 0;
+      font-size: 0.88em;
+      min-width: 18px;
+    }
+
+    /* ===== 5-STEP EXAM BUILDER WIZARD UI ===== */
+    .eb-wizard-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) {
+      .eb-wizard-steps { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    }
+    .eb-step-pill {
+      border: 2px solid var(--border-soft);
+      border-bottom-width: 3.5px;
+      background: var(--bg-card-inner);
+      color: var(--text-muted);
+      border-radius: 14px;
+      padding: 8px 5px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+    .eb-step-pill:hover { border-color: var(--teacher-accent); color: var(--teacher-accent); }
+    .eb-step-pill.done {
+      background: var(--primary-soft);
+      border-color: rgba(22, 163, 74, 0.45);
+      color: var(--primary);
+    }
+    .eb-step-pill.active {
+      background: var(--teacher-accent);
+      border-color: var(--teacher-accent);
+      border-bottom-color: var(--teacher-lip);
+      color: #ffffff;
+    }
+    .eb-step-num {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.08);
+      display: grid; place-items: center;
+      font-size: 0.72rem;
+    }
+    .eb-step-pill.active .eb-step-num { background: rgba(255,255,255,0.24); color: #fff; }
+    @media (max-width: 520px) {
+      .eb-step-pill { font-size: 0.65rem; padding: 6px 3px; }
+    }
+
+    .eb-wizard-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 2px dashed var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    .eb-disabled-block {
+      opacity: 0.46;
+      filter: grayscale(0.5);
+      pointer-events: none;
+      user-select: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .eb-opt-dropdown {
+      border: 2px solid var(--border-soft);
+      border-radius: 18px;
+      background: var(--bg-card-inner);
+      overflow: hidden;
+      margin-top: 12px;
+      transition: border-color 0.2s ease;
+    }
+    .eb-opt-dropdown.open {
+      border-color: var(--teacher-accent);
+    }
+    .eb-opt-dd-head {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      background: var(--bg-surface);
+      user-select: none;
+    }
+    .eb-opt-dd-body {
+      padding: 12px 14px 14px;
+      border-top: 1.5px dashed var(--border-soft);
+      background: var(--bg-card-inner);
+    }
+
+    /* Step 3: Live Header-only Preview Box */
+    .eb-header-preview-shell {
+      background: #cbd5e1;
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 14px;
+      border: 2px solid var(--border-soft);
+      color-scheme: only light !important;
+      forced-color-adjust: none !important;
+    }
+    [data-theme="dark"] .eb-header-preview-shell { background: #1e293b; }
+    .eb-header-preview-paper {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Step 4: Side-by-Side Split with Miniature Scaled Page 1 (Zero Scroll!) */
+    .eb-style-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 760px) {
+      .eb-style-split {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .eb-mini-preview-col {
+        order: -1;
+        position: sticky;
+        top: 136px;
+        z-index: 12;
+      }
+    }
+    .eb-mini-preview-col {
+      background: #cbd5e1;
+      border-radius: 18px;
+      padding: 10px;
+      border: 2px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color-scheme: only light !important;
+      forced-color-adjust: none !important;
+    }
+    [data-theme="dark"] .eb-mini-preview-col { background: #1e293b; }
+    .eb-mini-viewport {
+      width: 100%;
+      max-width: 360px;
+      height: 440px;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+      position: relative;
+      direction: ltr;
+    }
+    @media (max-width: 760px) {
+      .eb-mini-viewport { max-width: 100%; height: 260px; }
+    }
+    .eb-mini-scaler {
+      width: 720px;
+      transform-origin: top left;
+      transform: scale(0.49);
+      direction: rtl;
+      text-align: right;
+      background: #ffffff;
+      color: #0f172a;
+      padding: 12px;
+      pointer-events: none;
+    }
+    @media (max-width: 760px) {
+      .eb-mini-scaler { transform: scale(0.44); }
+    }
+    .eb-style-controls-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg-card-inner);
+      border: 2px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 13px;
+    }
+
+    /* Step 5: Answer Key Export Mode Cards */
+    .eb-key-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    @media (max-width: 640px) { .eb-key-mode-grid { grid-template-columns: 1fr; } }
+
     /* ===== ANTI-FLICKER OVERRIDE (ZERO TWITCH ON REFRESH / REALTIME / TOGGLES) ===== */
     .card, .student-hero, .tg-profile-card, .bulletin-banner,
     .q-box, .explain-box, .streak-hero, .report-acc-body {
@@ -6206,7 +6467,7 @@
           ],
           questions: [
             { id: 'm1_1', diff: 'easy', type: 'mcq', stem: 'حاصل ضرب ۲/۳ × ۳/۵ برابر کدام است؟', options: ['۲/۵', '۵/۸', '۶/۸', '۱/۵'], ans: 0, exp: 'عدد ۳ در صورت و مخرج با هم ساده می‌شوند و ۲/۵ باقی می‌ماند.' },
-            { id: 'm1_2', diff: 'easy', type: 'mcq', stem: 'معکوس عدد ۴ کدام کسر است؟', options: ['۴/۱', '۱/۴', '۰/۴', '۲/۴'], ans: 1, exp: 'مخرج عدد ۴ برابر ۱ است (۴/۱)، پس معکوس آن ۱/۴ می‌شود.' },
+            { id: 'm1_2', diff: 'easy', type: 'mcq', stem: 'معکوس عدد ۴ کدام کسر است؟', options: ['۴/۱', '۱/۴', '۰٫۴', '۲/۴'], ans: 1, exp: 'مخرج عدد ۴ برابر ۱ است (۴/۱)، پس معکوس آن ۱/۴ می‌شود.' },
             { id: 'm1_3', diff: 'medium', type: 'text', stem: '۳/۴ از عدد ۲۰ چند می‌شود؟ (عدد را بنویس)', accepted: ['15', 'پانزده'], exp: '۲۰ تقسیم بر ۴ برابر ۵ است و ۵ × ۳ = ۱۵ می‌شود.' },
             { id: 'm1_4', diff: 'medium', type: 'mcq', stem: 'حاصل تقسیم ۳/۴ ÷ ۱/۲ کدام است؟', options: ['۳/۸', '۳/۲', '۲/۳', '۱/۴'], ans: 1, exp: '۳/۴ × ۲/۱ = ۶/۴ که با ساده کردن برابر ۳/۲ می‌شود.' },
             { id: 'm1_5', diff: 'hard', type: 'mcq', stem: 'علی ۲/۵ پولش را کتاب خرید و ۱۸ هزار تومان برایش باقی ماند. کل پول علی چقدر بوده است؟', options: ['۳۰ هزار تومان', '۴۵ هزار تومان', '۲۵ هزار تومان', '۳۶ هزار تومان'], ans: 0, exp: 'وقتی ۲/۵ خرج شده، ۳/۵ باقی مانده که برابر ۱۸ هزار تومان است. پس هر ۱/۵ برابر ۶ هزار تومان و کل پول (۵/۵) برابر ۳۰ هزار تومان است.' }
@@ -6216,16 +6477,16 @@
           notes: [
             'در جمع و تفریق اعداد اعشاری، ممیزها باید دقیقاً زیر هم قرار بگیرند.',
             'هرگاه عدد اعشاری در ۱۰ ضرب شود، ممیز یک رقم به راست می‌رود و در تقسیم بر ۱۰ یک رقم به چپ می‌رود.',
-            'قرار دادن صفر در سمت راست آخرین رقم اعشاری، مقدار عدد را تغییر نمی‌دهد (مثلاً ۰/۵ = ۰/۵۰).'
+            'قرار دادن صفر در سمت راست آخرین رقم اعشاری، مقدار عدد را تغییر نمی‌دهد (مثلاً ۰٫۵ = ۰٫۵۰).'
           ],
           flashcards: [
-            { q: 'حاصل ۳/۴۵ × ۱۰ چند می‌شود؟', a: '۳۴/۵ (ممیز یک رقم به سمت راست حرکت می‌کند).' },
-            { q: 'کسر ۳/۴ به صورت اعشاری چگونه نوشته می‌شود؟', a: '۰/۷۵ (صورت و مخرج را در ۲۵ ضرب می‌کنیم تا مخرج ۱۰۰ شود).' }
+            { q: 'حاصل ۳٫۴۵ × ۱۰ چند می‌شود؟', a: '۳۴٫۵ (ممیز یک رقم به سمت راست حرکت می‌کند).' },
+            { q: 'کسر ۳/۴ به صورت اعشاری چگونه نوشته می‌شود؟', a: '۰٫۷۵ (صورت و مخرج را در ۲۵ ضرب می‌کنیم تا مخرج ۱۰۰ شود).' }
           ],
           questions: [
-            { id: 'm2_1', diff: 'easy', type: 'mcq', stem: 'حاصل جمع ۲/۵ + ۱/۳۵ کدام است؟', options: ['۳/۴۰', '۳/۸۵', '۴/۸۵', '۳/۶۰'], ans: 1, exp: '۲/۵۰ + ۱/۳۵ = ۳/۸۵ (ممیزها زیر هم قرار می‌گیرند).' },
-            { id: 'm2_2', diff: 'medium', type: 'text', stem: 'حاصل ۴/۲ × ۱۰ چند است؟', accepted: ['42', 'چهل و دو'], exp: 'در ضرب در ۱۰، ممیز یک رقم به راست می‌رود و عدد ۴۲ به دست می‌آید.' },
-            { id: 'm2_3', diff: 'hard', type: 'mcq', stem: 'کدام عدد از بقیه بزرگ‌تر است؟', options: ['۰/۴۵', '۰/۵', '۰/۴۹۹', '۰/۰۹'], ans: 1, exp: '۰/۵ برابر ۰/۵۰۰ است که از ۰/۴۹۹ و ۰/۴۵ بزرگ‌تر است.' }
+            { id: 'm2_1', diff: 'easy', type: 'mcq', stem: 'حاصل جمع ۲٫۵ + ۱٫۳۵ کدام است؟', options: ['۳٫۴۰', '۳٫۸۵', '۴٫۸۵', '۳٫۶۰'], ans: 1, exp: '۲٫۵۰ + ۱٫۳۵ = ۳٫۸۵ (ممیزها زیر هم قرار می‌گیرند).' },
+            { id: 'm2_2', diff: 'medium', type: 'text', stem: 'حاصل ۴٫۲ × ۱۰ چند است؟', accepted: ['42', 'چهل و دو'], exp: 'در ضرب در ۱۰، ممیز یک رقم به راست می‌رود و عدد ۴۲ به دست می‌آید.' },
+            { id: 'm2_3', diff: 'hard', type: 'mcq', stem: 'کدام عدد از بقیه بزرگ‌تر است؟', options: ['۰٫۴۵', '۰٫۵', '۰٫۴۹۹', '۰٫۰۹'], ans: 1, exp: '۰٫۵ برابر ۰٫۵۰۰ است که از ۰٫۴۹۹ و ۰٫۴۵ بزرگ‌تر است.' }
           ]
         }
       },
@@ -6453,23 +6714,61 @@
       );
     }
 
+    function formatMathFractionsSegment(segment, isDecimalOnlyContext, inMathBox = false) {
+      const raw = String(segment || '');
+      if (!raw.includes('/')) return inMathBox ? raw : isolateBidiNumbersInText(raw);
+      const fracRe = /(?<![0-9۰-۹\/\\])([0-9۰-۹]{1,3})\s*\/\s*([0-9۰-۹]{1,3})(?![0-9۰-۹\/])/g;
+      let out = '';
+      let lastIdx = 0;
+      let m;
+      while ((m = fracRe.exec(raw)) !== null) {
+        const before = raw.slice(lastIdx, m.index);
+        out += inMathBox ? before : isolateBidiNumbersInText(before);
+        const numRaw = m[1];
+        const denRaw = m[2];
+        const numEn = toEnDigits(numRaw);
+        const denEn = toEnDigits(denRaw);
+        if (numEn === '0' || /^0/.test(numEn) || denEn === '0' || isDecimalOnlyContext) {
+          out += `<bdi class="bidi-num">${numRaw}٫${denRaw}</bdi>`;
+        } else {
+          out += `<span class="frac"><span class="num">${numRaw}</span><span class="den">${denRaw}</span></span>`;
+        }
+        lastIdx = m.index + m[0].length;
+      }
+      const tail = raw.slice(lastIdx);
+      out += inMathBox ? tail : isolateBidiNumbersInText(tail);
+      return out;
+    }
+
     function renderRichHtml(str) {
       const s = String(str || '');
-      if (!/[<>]/.test(s)) return isolateBidiNumbersInText(escapeHtml(s));
+      const plainCtx = s.replace(/<[^>]+>/g, ' ');
+      const isDecimalOnlyContext = /(اعشار|ممیز|دهم|صدم|هزارم)/.test(plainCtx) && !/(کسر|معکوس|مخرج|صورت|مخلوط)/.test(plainCtx);
+      if (!/[<>]/.test(s)) {
+        return formatMathFractionsSegment(escapeHtml(s), isDecimalOnlyContext, false);
+      }
       const clean = s
         .replace(/<script[\s\S]*?<\/script>/gi, '')
         .replace(/\son\w+\s*=\s*(['"]).*?\1/gi, '')
         .replace(/javascript:/gi, '');
       const parts = clean.split(/(<[^>]+>)/g);
       let mathDepth = 0;
+      let fracOrSvgDepth = 0;
       return parts.map(part => {
         if (!part) return '';
         if (part.startsWith('<')) {
-          if (/^<span[^>]+class=["'][^"']*\b(math|frac|coord)\b/i.test(part)) mathDepth++;
-          else if (/^<\/span>/i.test(part) && mathDepth > 0) mathDepth--;
+          if (/^<svg\b/i.test(part)) fracOrSvgDepth++;
+          else if (/^<\/svg>/i.test(part) && fracOrSvgDepth > 0) fracOrSvgDepth--;
+          else if (/^<span[^>]+class=["'][^"']*\b(frac|coord)\b/i.test(part)) fracOrSvgDepth++;
+          else if (/^<span[^>]+class=["'][^"']*\bmath\b/i.test(part)) mathDepth++;
+          else if (/^<\/span>/i.test(part)) {
+            if (fracOrSvgDepth > 0) fracOrSvgDepth--;
+            else if (mathDepth > 0) mathDepth--;
+          }
           return part;
         }
-        return mathDepth > 0 ? part : isolateBidiNumbersInText(part);
+        if (fracOrSvgDepth > 0) return part;
+        return formatMathFractionsSegment(part, isDecimalOnlyContext, mathDepth > 0);
       }).join('');
     }
 
@@ -7701,14 +8000,14 @@
             tableData: {
               headers: ['کسر', 'عدد اعشاری', 'درصد'],
               rows: [
-                ['۱/۲', '۰/۵', null],
+                ['۱/۲', '۰٫۵', null],
                 ['۱/۴', null, '۲۵٪']
               ],
-              answers: { '0_2': '50%', '1_1': '0.25' },
-              altAnswers: { '0_2': ['50', '50%', '۵۰', '۵۰٪', '50 درصد'], '1_1': ['0.25', '۰/۲۵', '0/25'] }
+              answers: { '0_2': '۵۰٪', '1_1': '۰٫۲۵' },
+              altAnswers: { '0_2': ['50', '50%', '۵۰', '۵۰٪', '50 درصد'], '1_1': ['0.25', '۰٫۲۵', '۰/۲۵', '0/25'] }
             },
-            accepted: ['۵۰٪ و ۰/۲۵'],
-            exp: '۱/۲ برابر ۵۰٪ و ۱/۴ برابر ۰/۲۵ (بیست‌وپنج صدم) است.'
+            accepted: ['۵۰٪ و ۰٫۲۵'],
+            exp: '۱/۲ برابر ۵۰٪ و ۱/۴ برابر ۰٫۲۵ (بیست‌وپنج صدم) است.'
           };
         }
         return {
@@ -8211,7 +8510,7 @@
                 ${(q.tableData.rows || []).map((row, ri) => `
                   <tr>
                     ${row.map((cell, ci) => {
-                      if (cell !== null) return `<td><strong>${escapeHtml(cell)}</strong></td>`;
+                      if (cell !== null) return `<td><strong>${renderRichHtml(cell)}</strong></td>`;
                       const key = `${ri}_${ci}`;
                       const v = ansObj[key] || '';
                       if (isMain) {
@@ -8253,7 +8552,7 @@
                    </select>`;
               return `
                 <div class="q-match-row">
-                  <div class="q-match-left">${toFaNum(i + 1)}) ${escapeHtml(p.left)}</div>
+                  <div class="q-match-left">${toFaNum(i + 1)}) ${renderRichHtml(p.left)}</div>
                   ${selectCtrl}
                 </div>
               `;
@@ -11736,7 +12035,12 @@
             if (shouldCheckRewardPopup) maybeShowRewardAlertPopup(getCurrentStudent());
             if (shouldCheckAnnouncement) maybeShowAnnouncementPopup(getCurrentStudent(), getCurrentTeacher());
           } else {
-            renderTeacherView({ preserveScroll: true, fromBackground: true });
+            if (collection === 'students' && teacherTab === 'online' && typeof LivePresence !== 'undefined') {
+              LivePresence.lastLivePullTimeStr = new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+              LivePresence.patchTeacherOnlineDom();
+            } else {
+              renderTeacherView({ preserveScroll: true, fromBackground: true });
+            }
           }
         } else if (currentSession.role === 'student' && shouldCheckRewardPopup) {
           maybeShowRewardAlertPopup(getCurrentStudent());
@@ -12379,15 +12683,19 @@
     function isStudentOnlineNow(st) {
       if (!st || !st.liveStatus || st.liveStatus.offline) return false;
       const at = Number(st.liveStatus.at || 0);
-      return at > 0 && (Date.now() - at) < 95000; // 95s live window (tolerates 45s heartbeat + mobile jitter)
+      return at > 0 && (Date.now() - at) < 65000; // 65s live window paired with 20s heartbeat
     }
 
     const LivePresence = {
       studentTimer: null,
       teacherTimer: null,
+      teacherFastPollTimer: null,
+      queuedBeatTimer: null,
       lastSentAt: 0,
       lastSentText: '',
       inFlightBeat: false,
+      inFlightLivePull: false,
+      lastLivePullTimeStr: '',
 
       start() {
         this.stop();
@@ -12399,19 +12707,26 @@
             if (!document.hidden && currentSession?.role === 'student') {
               this.reportStudentActivity(false);
             }
-          }, 45000);
+          }, 20000);
         } else if (currentSession.role === 'teacher') {
           this.teacherTimer = setInterval(() => {
-            if (!document.hidden && currentSession?.role === 'teacher' && (teacherTab === 'overview' || teacherTab === 'online')) {
+            if (!document.hidden && currentSession?.role === 'teacher') {
               this.patchTeacherOnlineDom();
             }
-          }, 20000);
+          }, 2500);
+          this.teacherFastPollTimer = setInterval(() => {
+            if (!document.hidden && currentSession?.role === 'teacher' && teacherTab === 'online') {
+              this.pullStudentsLiveOnly();
+            }
+          }, 6000);
         }
       },
 
       stop() {
         if (this.studentTimer) { clearInterval(this.studentTimer); this.studentTimer = null; }
         if (this.teacherTimer) { clearInterval(this.teacherTimer); this.teacherTimer = null; }
+        if (this.teacherFastPollTimer) { clearInterval(this.teacherFastPollTimer); this.teacherFastPollTimer = null; }
+        if (this.queuedBeatTimer) { clearTimeout(this.queuedBeatTimer); this.queuedBeatTimer = null; }
       },
 
       reportStudentActivity(forceImmediate = false) {
@@ -12427,14 +12742,24 @@
           category: act.category,
           offline: false
         };
-        CloudSync.scheduleLocalSave(900);
+        CloudSync.scheduleLocalSave(700);
 
         const textChanged = act.text !== this.lastSentText;
         const elapsed = now - this.lastSentAt;
         if (!CloudSync.isConfigured() || navigator.onLine === false) return;
-        if (!forceImmediate && !textChanged && elapsed < 42000) return;
-        if (textChanged && elapsed < 4000 && !forceImmediate) return;
-        if (this.inFlightBeat || CloudSync.inFlightPush || CloudSync.pushTimer) return;
+        if (!forceImmediate && !textChanged && elapsed < 18000) return;
+        if (textChanged && elapsed < 1200 && !forceImmediate) {
+          clearTimeout(this.queuedBeatTimer);
+          this.queuedBeatTimer = setTimeout(() => this.reportStudentActivity(true), 1300);
+          return;
+        }
+        if (this.inFlightBeat || CloudSync.inFlightPush) {
+          if (textChanged) {
+            clearTimeout(this.queuedBeatTimer);
+            this.queuedBeatTimer = setTimeout(() => this.reportStudentActivity(true), 1600);
+          }
+          return;
+        }
 
         this.lastSentAt = now;
         this.lastSentText = act.text;
@@ -12443,6 +12768,23 @@
         CloudSync.pushStudentLiveStatus(st).finally(() => {
           this.inFlightBeat = false;
         });
+      },
+
+      async pullStudentsLiveOnly() {
+        if (currentSession?.role !== 'teacher' || !CloudSync.isConfigured() || navigator.onLine === false) return;
+        if (this.inFlightLivePull) return;
+        const teacher = getCurrentTeacher();
+        if (!teacher) return;
+        this.inFlightLivePull = true;
+        try {
+          const recs = await CloudSync.pbListPage('students', `class_id=${CloudSync.pbQuote(teacher.id)}`, 120, '-updated_at');
+          recs.forEach(r => CloudSync.mergeStudentRecord(r, true));
+          this.lastLivePullTimeStr = new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          this.patchTeacherOnlineDom();
+        } catch (e) {
+        } finally {
+          this.inFlightLivePull = false;
+        }
       },
 
       markStudentOfflineBeacon() {
@@ -12479,16 +12821,14 @@
         const navCount = document.getElementById('liveOnlineCountNav');
         if (navCount) navCount.textContent = toFaNum(onlineList.length);
 
-        const ovCount = document.getElementById('liveOnlineOvCount');
-        if (ovCount) ovCount.textContent = `${toFaNum(onlineList.length)} نفر آنلاین`;
+        const navDot = document.getElementById('liveOnlineDotNav');
+        if (navDot) navDot.classList.toggle('off', onlineList.length === 0);
 
-        const ovBody = document.getElementById('liveOnlineOverviewBody');
-        if (ovBody) {
-          const nextOv = buildOnlineCardsHtml(onlineList, true);
-          if (ovBody.dataset.lastHtml !== nextOv) {
-            ovBody.innerHTML = nextOv;
-            ovBody.dataset.lastHtml = nextOv;
-          }
+        const lastEl = document.getElementById('liveOnlineLastTick');
+        if (lastEl) {
+          lastEl.textContent = this.lastLivePullTimeStr
+            ? `⚡ آخرین همگام‌سازی زنده: ${this.lastLivePullTimeStr}`
+            : '⚡ اتصال لحظه‌ای برقرار است';
         }
 
         const tabBody = document.getElementById('liveOnlineTabBody');
@@ -12611,7 +12951,7 @@
           <div class="card-header">
             <div>
               <div class="card-title"><span class="live-dot"></span> رصد زنده دانش‌آموزان آنلاین کلاس ${escapeHtml(teacher.className)}</div>
-              <div class="section-sub">در لحظه ببینید کدام دانش‌آموزان در سایت هستند و مشغول چه آزمون یا تمرینی‌اند (بروزرسانی خودکار هر ۱۲ ثانیه)</div>
+              <div class="section-sub">به‌صورت لحظه‌ای و بدون نیاز به رفرش، حضور و فعالیت دقیق دانش‌آموزان را ببینید • <span id="liveOnlineLastTick" style="color:var(--primary); font-weight:900;">⚡ اتصال لحظه‌ای برقرار است</span></div>
             </div>
             <button type="button" class="btn-outline" onclick="runWithBtnLoader(this, 'در حال بروزرسانی...', () => LivePresence.refreshTeacherOnline(false))">🔄 بروزرسانی لحظه‌ای</button>
           </div>
@@ -20234,6 +20574,7 @@
       renderTeacherView();
       CloudSync.smartSync();
       if (tab === 'admin_logs') AuditLog.fetchFromServer(false);
+      if (tab === 'online') LivePresence.pullStudentsLiveOnly();
     }
 
     function renderTeacherView(opts = {}) {
@@ -20252,7 +20593,7 @@
       const navHtml = `
         <div class="teacher-nav" data-scroll-id="teacher-nav">
           ${(() => { const gp = getGradeAppealsOnly(teacher).filter(a => !a.closedByTeacher && a.status === 'pending').length; return `<button class="pill-tab ${teacherTab === 'overview' ? 'active' : ''}" onclick="setTeacherTab('overview')">📌 داشبورد${gp > 0 ? ` (${toFaNum(gp)})` : ''}</button>`; })()}
-          <button class="pill-tab ${teacherTab === 'online' ? 'active' : ''}" onclick="setTeacherTab('online')"><span class="live-dot ${onlineNowCount === 0 ? 'off' : ''}" style="width:8px; height:8px;"></span> آنلاین‌ها (<span id="liveOnlineCountNav">${toFaNum(onlineNowCount)}</span>)</button>
+          <button class="pill-tab ${teacherTab === 'online' ? 'active' : ''}" onclick="setTeacherTab('online')"><span id="liveOnlineDotNav" class="live-dot ${onlineNowCount === 0 ? 'off' : ''}" style="width:8px; height:8px;"></span> آنلاین‌ها (<span id="liveOnlineCountNav">${toFaNum(onlineNowCount)}</span>)</button>
           <button class="pill-tab ${teacherTab === 'students' ? 'active' : ''}" onclick="setTeacherTab('students')">👥 دانش‌آموزان (${toFaNum(myStudents.length)})</button>
           <button class="pill-tab ${teacherTab === 'chapters' ? 'active' : ''}" onclick="setTeacherTab('chapters')">🔓 دسترسی فصل‌ها</button>
           <button class="pill-tab ${teacherTab === 'exams' ? 'active' : ''}" onclick="setTeacherTab('exams')">🎯 آزمون اصلی و تکالیف</button>
@@ -20354,27 +20695,6 @@
               : ''}
           </form>
         </div>
-
-        <!-- Live Online Students Widget -->
-        ${(() => {
-          const onlineList = myStudents.filter(isStudentOnlineNow).sort((a, b) => (b.liveStatus?.at || 0) - (a.liveStatus?.at || 0));
-          return `
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <div class="card-title"><span class="live-dot ${onlineList.length === 0 ? 'off' : ''}"></span> دانش‌آموزان آنلاین همین لحظه</div>
-                  <div class="section-sub">ببینید چه کسانی الان در سایت هستند و مشغول چه کاری‌اند</div>
-                </div>
-                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                  <span id="liveOnlineOvCount" class="badge-tag ${onlineList.length > 0 ? 'badge-open' : 'badge-lock'}">${toFaNum(onlineList.length)} نفر آنلاین</span>
-                  <button type="button" class="mini-btn" onclick="runWithBtnLoader(this, '...', () => LivePresence.refreshTeacherOnline(false))">🔄 بروزرسانی</button>
-                  <button type="button" class="mini-btn green" onclick="setTeacherTab('online')">رصد کامل ←</button>
-                </div>
-              </div>
-              <div id="liveOnlineOverviewBody">${buildOnlineCardsHtml(onlineList, true)}</div>
-            </div>
-          `;
-        })()}
 
         <div class="card">
           <div class="card-header" style="margin-bottom:0;">
@@ -20686,23 +21006,38 @@
       SoundFX.click();
       const st = DB.students.find(s => s.id === studentId);
       if (!st) return;
+      const repCnt = (st.reports || []).length;
       document.getElementById('actionModalContent').innerHTML = `
         <div style="text-align:center;">
-          <div style="font-size:40px; margin-bottom:8px;">⚠️</div>
-          <h3 style="font-size:1.08rem; font-weight:900; margin-bottom:8px;">حذف دانش‌آموز از کلاس</h3>
-          <p class="section-sub" style="margin-bottom:18px; line-height:1.7;">
-            آیا مطمئن هستید که می‌خواهید <strong>«${escapeHtml(st.name)}»</strong> (کد ${escapeHtml(st.code)}) را همراه با تمام امتیازها و کارنامه‌هایش از کلاس حذف کنید؟
-          </p>
+          <div style="font-size:44px; margin-bottom:8px;">🚨</div>
+          <h3 style="font-size:1.1rem; font-weight:900; margin-bottom:8px; color:var(--danger);">تأیید نهایی حذف دانش‌آموز</h3>
+          <div style="background:var(--danger-soft); border:2px solid rgba(239,68,68,0.4); border-radius:16px; padding:12px 13px; margin-bottom:14px; text-align:right; font-size:0.84rem; font-weight:700; line-height:1.75;">
+            آیا کاملاً مطمئن هستید که می‌خواهید <strong>«${escapeHtml(st.name)}»</strong> (کد ورود: <span class="code-pill">${escapeHtml(st.code)}</span>) را از کلاس حذف کنید؟
+            <div class="section-sub" style="margin-top:6px; color:var(--danger); font-weight:800;">
+              ⚠️ با حذف، ${toFaNum(st.xp || 0)} تجربه، ${toFaNum(st.coins || 0)} سکه و ${toFaNum(repCnt)} کارنامه برای همیشه پاک می‌شود و قابل بازگشت نیست!
+            </div>
+          </div>
+          <label class="reset-check-row" style="text-align:right; margin-bottom:15px;">
+            <input type="checkbox" id="confirmDeleteStuCheck" onchange="const b=document.getElementById('confirmDeleteStuBtn'); if(b) b.disabled=!this.checked;" />
+            <span>بله، مطمئن هستم که می‌خواهم «${escapeHtml(st.name)}» حذف شود</span>
+          </label>
           <div style="display:flex; gap:8px;">
-            <button type="button" class="btn-outline" style="flex:1;" onclick="closeActionModal()">انصراف</button>
-            <button type="button" class="btn-primary btn-danger" style="flex:1.2;" onclick="confirmDeleteStudent('${st.id}')">🗑️ بله، حذف شود</button>
+            <button type="button" class="btn-outline" style="flex:1.1;" onclick="closeActionModal()">❌ انصراف (پاک نشود)</button>
+            <button type="button" id="confirmDeleteStuBtn" class="btn-primary btn-danger" style="flex:1.1;" disabled onclick="confirmDeleteStudent('${st.id}', true)">🗑️ تأیید و حذف دائمی</button>
           </div>
         </div>
       `;
       document.getElementById('actionModal').classList.remove('hidden');
     }
 
-    function confirmDeleteStudent(studentId) {
+    function confirmDeleteStudent(studentId, confirmed = false) {
+      if (!confirmed) { openDeleteStudentModal(studentId); return; }
+      const chk = document.getElementById('confirmDeleteStuCheck');
+      if (chk && !chk.checked) {
+        SoundFX.error();
+        showToast('ابتدا تیک تأیید حذف را بزنید.');
+        return;
+      }
       const idx = DB.students.findIndex(s => s.id === studentId);
       if (idx === -1) return;
       const removed = DB.students.splice(idx, 1)[0];
@@ -21296,7 +21631,7 @@
     }
 
     /* =====================================================================
-       TEACHER DEDICATED EXAM BUILDER TAB (آزمون‌ساز حرفه‌ای با پیش‌نمایش زنده A4)
+       TEACHER DEDICATED 5-STEP EXAM BUILDER WIZARD (آزمون‌ساز مرحله‌ای + کلید دقیق)
        ===================================================================== */
     const EB_COLOR_THEMES = [
       { id: 'navy',    name: 'سرمه‌ای رسمی',     primary: '#1e3a8a', soft: '#eff6ff', border: '#93c5fd', dark: '#172554' },
@@ -21333,7 +21668,6 @@
 
     function ensureExamBuilderState(teacher) {
       if (examBuilderState && examBuilderState.teacherId === teacher.id) {
-        // Make sure current subject exists in active grade's SUBJECTS
         if (!SUBJECTS.some(s => s.id === examBuilderState.subjectId)) {
           examBuilderState.subjectId = SUBJECTS[0].id;
           examBuilderState.chapterIdxs = [0];
@@ -21344,11 +21678,14 @@
       const defSubj = SUBJECTS[0];
       examBuilderState = {
         teacherId: teacher.id,
+        step: 1,
         subjectId: defSubj.id,
         chapterIdxs: [0, 1].filter(i => i < defSubj.chapters.length && !defSubj.chapters[i].includes('درس آزاد')),
         diff: 'all',
+        totalCount: 10,
+        useCustomTypes: false,
         typeCounts: { mcq: 2, desc: 2, tf: 2, fill: 2, table: 1, match: 1, visual: 1 },
-        // Optional header metadata
+        needsRegen: true,
         showBasmala: true,
         basmalaText: 'باسمه تعالی',
         examTitle: `آزمون ارزشیابی ${defSubj.name}`,
@@ -21366,35 +21703,55 @@
         durationText: '۴۵ دقیقه',
         showStudentBox: true,
         showGradeScale: true,
-        includeAnswerKey: false,
         footerNote: 'موفق و پیروز باشید 🌟',
-        // Visual appearance
         colorId: 'navy',
         borderStyle: 'classic',
         fontStyle: 'standard',
         headerStyle: 'boxed',
-        fontSize: 'md', // 'sm' | 'md' | 'lg'
+        fontSize: 'md',
+        answerKeyMode: 'combined',
+        addBankType: 'mcq',
         questions: []
       };
       if (!examBuilderState.chapterIdxs.length) examBuilderState.chapterIdxs = [0];
-      ebRegenerateQuestions(teacher, true);
       return examBuilderState;
+    }
+
+    function ebSetStep(newStep) {
+      const t = getCurrentTeacher();
+      if (!t) return;
+      const st = ensureExamBuilderState(t);
+      const clamped = Math.max(1, Math.min(5, Number(newStep) || 1));
+      if (clamped >= 2 && !st.chapterIdxs.length) {
+        SoundFX.error();
+        showToast('⚠️ ابتدا حداقل یک فصل یا درس را در مرحله اول تیک بزنید.');
+        return;
+      }
+      if (clamped >= 3 && (st.needsRegen || !st.questions.length)) {
+        ebRegenerateQuestions(t, true);
+      }
+      SoundFX.whoosh();
+      st.step = clamped;
+      renderTeacherView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function ebRegenerateQuestions(teacher = null, silent = false) {
       const t = teacher || getCurrentTeacher();
       if (!t) return;
       const st = examBuilderState || ensureExamBuilderState(t);
-      const tcSum = sumTypeCounts(st.typeCounts);
+      const useCustom = !!st.useCustomTypes && sumTypeCounts(st.typeCounts) > 0;
+      const countToMake = useCustom ? sumTypeCounts(st.typeCounts) : Math.max(1, Math.min(50, Number(st.totalCount) || 10));
       st.questions = generateTypedQuestionsForSelection(
         t,
         st.subjectId,
         st.chapterIdxs.length ? st.chapterIdxs : [0],
         st.diff,
-        tcSum > 0 ? st.typeCounts : null,
-        tcSum > 0 ? tcSum : 10,
+        useCustom ? st.typeCounts : null,
+        countToMake,
         'eb_' + Date.now() + '_' + Math.random()
       );
+      st.needsRegen = false;
       if (!silent) {
         SoundFX.unlock();
         ebRefreshPreviewDom();
@@ -21406,6 +21763,7 @@
       const t = getCurrentTeacher();
       if (!t) return;
       const st = ensureExamBuilderState(t);
+      st.useCustomTypes = true;
       if (presetId === 'standard') {
         st.typeCounts = { mcq: 2, desc: 3, tf: 2, fill: 2, table: 0, match: 1, visual: 0 };
       } else if (presetId === 'full') {
@@ -21413,10 +21771,10 @@
       } else {
         st.typeCounts = { mcq: 2, desc: 1, tf: 1, fill: 1, table: 0, match: 0, visual: 1 };
       }
-      ebRegenerateQuestions(t, true);
+      st.needsRegen = true;
       SoundFX.click();
       renderTeacherView({ preserveScroll: true });
-      showToast('الگوی سوالات اعمال و پیش‌نمایش بروزرسانی شد ✨');
+      showToast('الگوی سوالات روی انتخاب دستی اعمال شد ✨');
     }
 
     function ebChangeSubject(subjectId) {
@@ -21427,7 +21785,7 @@
       st.subjectId = subj.id;
       st.chapterIdxs = [0];
       st.examTitle = `آزمون ارزشیابی ${subj.name}`;
-      ebRegenerateQuestions(t, true);
+      st.needsRegen = true;
       SoundFX.click();
       renderTeacherView({ preserveScroll: true });
     }
@@ -21440,8 +21798,7 @@
       if (checked) set.add(chIdx);
       else set.delete(chIdx);
       st.chapterIdxs = Array.from(set).sort((a, b) => a - b);
-      if (st.chapterIdxs.length) ebRegenerateQuestions(t, true);
-      ebRefreshPreviewDom();
+      st.needsRegen = true;
     }
 
     function ebToggleAllChapters(allOn) {
@@ -21452,9 +21809,33 @@
       st.chapterIdxs = allOn
         ? subj.chapters.map((c, i) => (c.includes('درس آزاد') ? -1 : i)).filter(i => i >= 0)
         : [];
-      if (st.chapterIdxs.length) ebRegenerateQuestions(t, true);
+      st.needsRegen = true;
       SoundFX.click();
       renderTeacherView({ preserveScroll: true });
+    }
+
+    function ebToggleCustomTypes(enable) {
+      const t = getCurrentTeacher();
+      if (!t) return;
+      const st = ensureExamBuilderState(t);
+      st.useCustomTypes = !!enable;
+      st.needsRegen = true;
+      SoundFX.click();
+      renderTeacherView({ preserveScroll: true });
+    }
+
+    function ebSetTotalCount(val) {
+      const t = getCurrentTeacher();
+      if (!t) return;
+      const st = ensureExamBuilderState(t);
+      st.totalCount = Math.max(1, Math.min(50, Number(toEnDigits(val)) || 10));
+      st.needsRegen = true;
+      const rng = document.getElementById('ebTotalSlider');
+      const inp = document.getElementById('ebTotalNumInp');
+      const bdg = document.getElementById('ebTotalCountBadge');
+      if (rng) rng.value = st.totalCount;
+      if (inp) inp.value = st.totalCount;
+      if (bdg) bdg.textContent = `${toFaNum(st.totalCount)} سوال`;
     }
 
     function ebSyncTypesFromDom() {
@@ -21462,8 +21843,7 @@
       if (!t) return;
       const st = ensureExamBuilderState(t);
       st.typeCounts = readTypeCountsFromDom('eb');
-      ebRegenerateQuestions(t, true);
-      ebRefreshPreviewDom();
+      st.needsRegen = true;
     }
 
     function ebUpdateField(key, val, rerenderFull = false) {
@@ -21471,6 +21851,7 @@
       if (!t) return;
       const st = ensureExamBuilderState(t);
       st[key] = val;
+      if (key === 'diff') st.needsRegen = true;
       if (rerenderFull) {
         SoundFX.click();
         renderTeacherView({ preserveScroll: true });
@@ -21501,6 +21882,19 @@
       }
     }
 
+    function ebMoveQuestion(qIndex, delta) {
+      const t = getCurrentTeacher();
+      if (!t) return;
+      const st = ensureExamBuilderState(t);
+      const target = qIndex + delta;
+      if (target < 0 || target >= st.questions.length) return;
+      const tmp = st.questions[qIndex];
+      st.questions[qIndex] = st.questions[target];
+      st.questions[target] = tmp;
+      SoundFX.click();
+      ebRefreshPreviewDom();
+    }
+
     function ebDeleteSingleQuestion(qIndex) {
       const t = getCurrentTeacher();
       if (!t) return;
@@ -21508,6 +21902,166 @@
       st.questions.splice(qIndex, 1);
       SoundFX.click();
       ebRefreshPreviewDom();
+      showToast('سوال از برگه حذف شد 🗑️');
+    }
+
+    function ebAddOneFromBank() {
+      const t = getCurrentTeacher();
+      if (!t) return;
+      const st = ensureExamBuilderState(t);
+      const selEl = document.getElementById('ebAddBankTypeSel');
+      const kind = selEl ? selEl.value : (st.addBankType || 'mcq');
+      st.addBankType = kind;
+      const oneMap = { mcq: 0, desc: 0, tf: 0, fill: 0, table: 0, match: 0, visual: 0 };
+      oneMap[kind] = 3;
+      const cands = generateTypedQuestionsForSelection(
+        t, st.subjectId, st.chapterIdxs.length ? st.chapterIdxs : [0], st.diff, oneMap, 3, 'add_' + Date.now()
+      );
+      const existing = new Set(st.questions.map(x => normalizeQuestionStemKey(x.stem)));
+      const pick = cands.find(c => !existing.has(normalizeQuestionStemKey(c.stem))) || cands[0];
+      if (!pick) {
+        SoundFX.error();
+        showToast('سوال تازه‌ای از این نوع برای فصل‌های انتخاب‌شده یافت نشد.');
+        return;
+      }
+      st.questions.push(pick);
+      SoundFX.unlock();
+      ebRefreshPreviewDom();
+      showToast(`➕ یک سوال جدید (${getQuestionTypeBadgeLabel(pick)}) به انتهای برگه اضافه شد!`);
+    }
+
+    function openEbEditQuestionModal(qIndex = -1) {
+      SoundFX.click();
+      const t = getCurrentTeacher();
+      if (!t) return;
+      const st = ensureExamBuilderState(t);
+      const isNew = qIndex < 0;
+      const q = isNew ? { type: 'desc', stem: '', options: ['', '', '', ''], ans: 0, accepted: [''], exp: '', detailedExp: '' } : st.questions[qIndex];
+      if (!q) return;
+
+      const curType = (q.type === 'tf' || q.isTf) ? 'tf' : (q.type === 'mcq' ? 'mcq' : (q.type === 'fill' ? 'fill' : 'desc'));
+      const opts = Array.isArray(q.options) && q.options.length >= 2 ? q.options : ['', '', '', ''];
+      const ansTxt = Array.isArray(q.accepted) ? (q.accepted[0] || '') : '';
+
+      document.getElementById('actionModalContent').innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+          <div>
+            <h3 style="font-size:1.03rem; font-weight:900;">${isNew ? '✍️ افزودن سوال دستی به برگه امتحان' : `✏️ ویرایش سوال شماره ${toFaNum(qIndex + 1)}`}</h3>
+            <span class="section-sub">تغییرات بلافاصله در برگه و کلید پاسخ‌نامه اعمال می‌شود (برای کسرها مثل ۳/۵ بنویسید)</span>
+          </div>
+          <button type="button" class="icon-btn" style="width:32px; height:32px;" onclick="closeActionModal()">✕</button>
+        </div>
+
+        <form onsubmit="handleSaveEbQuestionModal(event, ${qIndex})">
+          <div class="form-group">
+            <label class="form-label" for="ebEditQType">نوع سوال:</label>
+            <select id="ebEditQType" class="input-field" onchange="toggleEbEditQTypeFields(this.value)">
+              <option value="desc" ${curType === 'desc' ? 'selected' : ''}>✍️ تشریحی / پاسخ کوتاه</option>
+              <option value="mcq" ${curType === 'mcq' ? 'selected' : ''}>☑️ تستی (۴ گزینه‌ای)</option>
+              <option value="tf" ${curType === 'tf' ? 'selected' : ''}>⚖️ صحیح و غلط</option>
+              <option value="fill" ${curType === 'fill' ? 'selected' : ''}>🧩 جای خالی</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="ebEditQStem">صورت سوال:</label>
+            <textarea id="ebEditQStem" class="input-field" rows="3" required placeholder="متن سوال را بنویسید...">${escapeHtml(stripHtmlPlain(q.stem || ''))}</textarea>
+          </div>
+
+          <div id="ebEditMcqBox" class="${curType === 'mcq' ? '' : 'hidden'}" style="margin-bottom:12px;">
+            <label class="form-label">گزینه‌ها (گزینه درست را تیک بزنید):</label>
+            ${[0, 1, 2, 3].map(i => `
+              <div class="q-edit-opt-row">
+                <input type="radio" name="ebEditCorrectOpt" value="${i}" ${Number(q.ans || 0) === i ? 'checked' : ''} />
+                <input type="text" id="ebEditOpt_${i}" class="input-field" value="${escapeHtml(stripHtmlPlain(opts[i] || ''))}" placeholder="گزینه ${toFaNum(i + 1)}" />
+              </div>
+            `).join('')}
+          </div>
+
+          <div id="ebEditTfBox" class="${curType === 'tf' ? '' : 'hidden'}" style="margin-bottom:12px;">
+            <label class="form-label">پاسخ درست (صحیح یا غلط):</label>
+            <div style="display:flex; gap:10px;">
+              <label class="ch-check-item" style="flex:1;"><input type="radio" name="ebEditTfAns" value="true" ${q.tfAns !== false && q.ans !== 1 ? 'checked' : ''} /><span>✅ صحیح (درست)</span></label>
+              <label class="ch-check-item" style="flex:1;"><input type="radio" name="ebEditTfAns" value="false" ${q.tfAns === false || q.ans === 1 ? 'checked' : ''} /><span>❌ غلط (نادرست)</span></label>
+            </div>
+          </div>
+
+          <div id="ebEditTextBox" class="${(curType === 'desc' || curType === 'fill') ? '' : 'hidden'}" style="margin-bottom:12px;">
+            <label class="form-label" for="ebEditAnsText">پاسخ صحیح (برای کلید پاسخ‌نامه):</label>
+            <input type="text" id="ebEditAnsText" class="input-field" value="${escapeHtml(ansTxt)}" placeholder="پاسخ کوتاه یا نمونه پاسخ درست..." />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="ebEditQExp">راه‌حل گام‌به‌گام و توضیح کلید (اختیاری ولی برای کلید بسیار مفید):</label>
+            <textarea id="ebEditQExp" class="input-field" rows="2" placeholder="راه‌حل دقیق و جزئی برای درج در کلید پاسخ‌نامه...">${escapeHtml(stripHtmlPlain(q.detailedExp || q.exp || ''))}</textarea>
+          </div>
+
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn-outline" style="flex:1;" onclick="closeActionModal()">انصراف</button>
+            <button type="submit" class="btn-primary btn-teacher" style="flex:1.4;">💾 ذخیره در برگه امتحان</button>
+          </div>
+        </form>
+      `;
+      document.getElementById('actionModal').classList.remove('hidden');
+    }
+
+    function toggleEbEditQTypeFields(val) {
+      document.getElementById('ebEditMcqBox')?.classList.toggle('hidden', val !== 'mcq');
+      document.getElementById('ebEditTfBox')?.classList.toggle('hidden', val !== 'tf');
+      document.getElementById('ebEditTextBox')?.classList.toggle('hidden', val !== 'desc' && val !== 'fill');
+    }
+
+    function handleSaveEbQuestionModal(e, qIndex) {
+      e.preventDefault();
+      const t = getCurrentTeacher();
+      if (!t) return;
+      const st = ensureExamBuilderState(t);
+      const type = document.getElementById('ebEditQType')?.value || 'desc';
+      const stem = (document.getElementById('ebEditQStem')?.value || '').trim();
+      const exp = (document.getElementById('ebEditQExp')?.value || '').trim();
+      if (!stem) { SoundFX.error(); showToast('لطفاً صورت سوال را بنویسید.'); return; }
+
+      const existing = qIndex >= 0 ? (st.questions[qIndex] || {}) : {};
+      const updated = {
+        ...existing,
+        id: existing.id || ('eb_custom_' + Date.now()),
+        subjectId: st.subjectId,
+        type,
+        stem,
+        exp,
+        detailedExp: exp
+      };
+
+      if (type === 'mcq') {
+        const opts = [0, 1, 2, 3].map(i => (document.getElementById('ebEditOpt_' + i)?.value || '').trim()).filter(Boolean);
+        if (opts.length < 2) { SoundFX.error(); showToast('حداقل ۲ گزینه برای سوال تستی بنویسید.'); return; }
+        const checkedAns = Number(document.querySelector('input[name="ebEditCorrectOpt"]:checked')?.value || 0);
+        updated.options = opts;
+        updated.ans = Math.min(checkedAns, opts.length - 1);
+        updated.isTf = false;
+      } else if (type === 'tf') {
+        const isTrue = document.querySelector('input[name="ebEditTfAns"]:checked')?.value !== 'false';
+        updated.isTf = true;
+        updated.tfAns = isTrue;
+        updated.options = ['صحیح (درست)', 'غلط (نادرست)'];
+        updated.ans = isTrue ? 0 : 1;
+        updated.accepted = isTrue ? ['صحیح', 'درست'] : ['غلط', 'نادرست'];
+      } else {
+        const ansText = (document.getElementById('ebEditAnsText')?.value || '').trim();
+        updated.options = null;
+        updated.ans = null;
+        updated.isTf = false;
+        updated.accepted = ansText ? [ansText] : [];
+        updated.pdfLines = type === 'desc' ? 3 : 1;
+      }
+
+      if (qIndex < 0) st.questions.push(updated);
+      else st.questions[qIndex] = updated;
+
+      SoundFX.unlock();
+      closeActionModal(false);
+      ebRefreshPreviewDom();
+      showToast(qIndex < 0 ? '➕ سوال دستی شما به برگه اضافه شد!' : '✅ ویرایش سوال ذخیره شد!');
     }
 
     function buildExamSheetCss(st) {
@@ -21543,7 +22097,7 @@
           font-family: ${fontMap[st.fontStyle] || fontMap.standard};
           font-size: ${baseSize};
           color: #0f172a;
-          line-height: 1.75;
+          line-height: 1.8;
           ${frameCss}
           padding: 18px 20px 16px;
           background: #ffffff;
@@ -21628,20 +22182,6 @@
           border: 1.5px solid ${pal.border};
           font-size: 0.9em;
           font-weight: 800;
-        }
-        .eb-sec-hdr {
-          margin: 10px 0 8px;
-          padding: 5px 11px;
-          border-radius: ${st.fontStyle === 'fantasy' ? '999px' : '8px'};
-          background: ${pal.soft};
-          border: 1.5px solid ${pal.border};
-          border-right: 4.5px solid ${pal.primary};
-          color: ${pal.dark};
-          font-family: ${headFont};
-          font-weight: 900;
-          font-size: 0.96em;
-          page-break-after: avoid;
-          break-after: avoid;
         }
         .eb-q-item {
           padding: 8px 10px;
@@ -21751,31 +22291,44 @@
           color: #334155;
           page-break-inside: avoid;
         }
+        .eb-key-card {
+          border: 1.4px solid ${pal.border};
+          border-right: 4.5px solid ${pal.primary};
+          border-radius: 10px;
+          padding: 9px 12px;
+          margin-bottom: 9px;
+          background: #ffffff;
+          page-break-inside: avoid;
+          break-inside: avoid;
+        }
+        .eb-key-ans-box {
+          margin-top: 5px;
+          padding: 6px 10px;
+          border-radius: 8px;
+          background: #f0fdf4;
+          border: 1.2px solid #86efac;
+          color: #14532d;
+          font-weight: 800;
+          font-size: 0.94em;
+        }
+        .eb-key-exp-box {
+          margin-top: 5px;
+          padding: 6px 10px;
+          border-radius: 8px;
+          background: ${pal.soft};
+          border: 1px dashed ${pal.border};
+          color: #1e293b;
+          font-size: 0.88em;
+          line-height: 1.8;
+          white-space: pre-line;
+        }
       `;
     }
 
-    function buildExamSheetInnerHtml(st, teacher, forPrint = false) {
+    function buildExamHeaderBlockHtml(st, teacher) {
       const subj = SUBJECTS.find(s => s.id === st.subjectId) || SUBJECTS[0];
       const chSummary = formatChaptersSummary(subj, st.chapterIdxs);
       const isFan = st.fontStyle === 'fantasy';
-
-      // Corner ornaments for fantasy / ornate borders
-      let cornersHtml = '';
-      if (st.borderStyle === 'fantasy') {
-        cornersHtml = `
-          <span class="eb-corner-deco" style="top:6px; right:10px;">⭐</span>
-          <span class="eb-corner-deco" style="top:6px; left:10px;">🌟</span>
-          <span class="eb-corner-deco" style="bottom:6px; right:10px;">✏️</span>
-          <span class="eb-corner-deco" style="bottom:6px; left:10px;">📚</span>
-        `;
-      } else if (st.borderStyle === 'ornate') {
-        cornersHtml = `
-          <span class="eb-corner-deco" style="top:4px; right:8px;">✦</span>
-          <span class="eb-corner-deco" style="top:4px; left:8px;">✦</span>
-          <span class="eb-corner-deco" style="bottom:4px; right:8px;">✦</span>
-          <span class="eb-corner-deco" style="bottom:4px; left:8px;">✦</span>
-        `;
-      }
 
       const metaBits = [];
       if (st.showSchoolName && st.schoolName.trim()) metaBits.push(`🏫 آموزشگاه: <strong>${escapeHtml(st.schoolName)}</strong>`);
@@ -21823,7 +22376,7 @@
                 <div style="font-size:0.83em; color:#475569;">درس: ${escapeHtml(subj.name)} • ${escapeHtml(chSummary)}</div>
               </div>
               <div style="text-align:left; font-size:0.84em; font-weight:800;">
-                تعداد کل سوالات: ${toFaNum(st.questions.length)}
+                تعداد سوالات: ${toFaNum(st.questions.length || st.totalCount)}
               </div>
             </div>
             ${metaBits.length ? `<div class="eb-meta-strip">${metaBits.map(m => `<span>${m}</span>`).join('')}</div>` : ''}
@@ -21838,15 +22391,58 @@
         </div>
       ` : '';
 
+      return `
+        ${st.showBasmala && st.basmalaText.trim() ? `<div class="eb-bismillah">${escapeHtml(st.basmalaText)}</div>` : ''}
+        ${headerBlock}
+        ${stuBar}
+      `;
+    }
+
+    function buildExamSheetInnerHtml(st, teacher, mode = 'full_edit') {
+      const forPrint = mode === 'print';
+      const showTools = mode === 'full_edit';
+      const isMini = mode === 'mini_page1';
+
+      let cornersHtml = '';
+      if (st.borderStyle === 'fantasy') {
+        cornersHtml = `
+          <span class="eb-corner-deco" style="top:6px; right:10px;">⭐</span>
+          <span class="eb-corner-deco" style="top:6px; left:10px;">🌟</span>
+          <span class="eb-corner-deco" style="bottom:6px; right:10px;">✏️</span>
+          <span class="eb-corner-deco" style="bottom:6px; left:10px;">📚</span>
+        `;
+      } else if (st.borderStyle === 'ornate') {
+        cornersHtml = `
+          <span class="eb-corner-deco" style="top:4px; right:8px;">✦</span>
+          <span class="eb-corner-deco" style="top:4px; left:8px;">✦</span>
+          <span class="eb-corner-deco" style="bottom:4px; right:8px;">✦</span>
+          <span class="eb-corner-deco" style="bottom:4px; left:8px;">✦</span>
+        `;
+      }
+
+      if (mode === 'header_only') {
+        return `
+          <style id="ebHeaderOnlyStyle">${buildExamSheetCss(st)}</style>
+          <div class="eb-sheet-root" style="padding:14px 16px;">
+            ${cornersHtml}
+            ${buildExamHeaderBlockHtml(st, teacher)}
+          </div>
+        `;
+      }
+
+      const listToShow = isMini ? st.questions.slice(0, 5) : st.questions;
       const letters = ['الف', 'ب', 'ج', 'د'];
-      const qsHtml = st.questions.length
-        ? st.questions.map((q, idx) => {
-            const tools = forPrint ? '' : `
+      const qsHtml = listToShow.length
+        ? listToShow.map((q, idx) => {
+            const tools = showTools ? `
               <span class="eb-q-preview-tools">
+                <button type="button" class="eb-q-tool-btn" onclick="openEbEditQuestionModal(${idx})" title="ویرایش متن و پاسخ این سوال">✏️ ویرایش</button>
                 <button type="button" class="eb-q-tool-btn" onclick="ebSwapSingleQuestion(${idx})" title="تعویض این سوال">🔄</button>
+                <button type="button" class="eb-q-tool-btn" onclick="ebMoveQuestion(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="بالا بردن">⬆️</button>
+                <button type="button" class="eb-q-tool-btn" onclick="ebMoveQuestion(${idx}, 1)" ${idx === st.questions.length - 1 ? 'disabled' : ''} title="پایین آوردن">⬇️</button>
                 <button type="button" class="eb-q-tool-btn del" onclick="ebDeleteSingleQuestion(${idx})" title="حذف از برگه">🗑️</button>
               </span>
-            `;
+            ` : '';
             const numSpan = `<span class="eb-q-num">${toFaNum(idx + 1)}</span>`;
 
             if (q.type === 'tf' || q.isTf) {
@@ -21876,9 +22472,9 @@
                 <div class="eb-q-item">
                   <div class="eb-q-stem">${numSpan}${renderRichHtml(q.stem)}${tools}</div>
                   <table class="eb-tbl">
-                    <thead><tr>${(q.tableData.headers || []).map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+                    <thead><tr>${(q.tableData.headers || []).map(h => `<th>${renderRichHtml(h)}</th>`).join('')}</tr></thead>
                     <tbody>
-                      ${(q.tableData.rows || []).map(row => `<tr>${row.map(c => `<td>${c !== null ? escapeHtml(c) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'}</td>`).join('')}</tr>`).join('')}
+                      ${(q.tableData.rows || []).map(row => `<tr>${row.map(c => `<td>${c !== null ? renderRichHtml(c) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'}</td>`).join('')}</tr>`).join('')}
                     </tbody>
                   </table>
                 </div>
@@ -21892,10 +22488,10 @@
                   <div class="eb-q-stem">${numSpan}${renderRichHtml(q.stem)}${tools}</div>
                   <div class="eb-match-grid">
                     <div style="display:flex; flex-direction:column; gap:5px;">
-                      ${q.pairs.map((p, pi) => `<div class="eb-match-box"><span>${toFaNum(pi + 1)}) ${escapeHtml(p.left)}</span><span>●</span></div>`).join('')}
+                      ${q.pairs.map((p, pi) => `<div class="eb-match-box"><span>${toFaNum(pi + 1)}) ${renderRichHtml(p.left)}</span><span>●</span></div>`).join('')}
                     </div>
                     <div style="display:flex; flex-direction:column; gap:5px;">
-                      ${rightCol.map((r, ri) => `<div class="eb-match-box"><span>○</span><span>${letters[ri] || toFaNum(ri + 1)}) ${escapeHtml(r)}</span></div>`).join('')}
+                      ${rightCol.map((r, ri) => `<div class="eb-match-box"><span>○</span><span>${letters[ri] || toFaNum(ri + 1)}) ${renderRichHtml(r)}</span></div>`).join('')}
                     </div>
                   </div>
                 </div>
@@ -21931,7 +22527,7 @@
               </div>
             `;
           }).join('')
-        : '<div style="text-align:center; padding:26px; color:#64748b; font-weight:800;">هنوز سوالی انتخاب نشده است؛ حداقل یک نوع سوال را افزایش دهید و «تولید سوالات» را بزنید.</div>';
+        : '<div style="text-align:center; padding:26px; color:#64748b; font-weight:800;">هنوز سوالی در برگه وجود ندارد؛ با دکمه افزودن یا تولید سوالات برگه را بسازید.</div>';
 
       const gradeScaleHtml = st.showGradeScale ? `
         <div class="eb-grade-scale">
@@ -21952,67 +22548,153 @@
       `;
 
       return `
-        <style id="${forPrint ? 'ebPrintStyle' : 'ebLivePreviewStyle'}">${buildExamSheetCss(st)}</style>
+        <style id="${forPrint ? 'ebPrintStyle' : 'ebLivePreviewStyle_' + mode}">${buildExamSheetCss(st)}</style>
         <div class="eb-sheet-root">
           ${cornersHtml}
-          ${st.showBasmala && st.basmalaText.trim() ? `<div class="eb-bismillah">${escapeHtml(st.basmalaText)}</div>` : ''}
-          ${headerBlock}
-          ${stuBar}
+          ${buildExamHeaderBlockHtml(st, teacher)}
           <div>${qsHtml}</div>
-          ${gradeScaleHtml}
-          ${footerHtml}
+          ${!isMini ? gradeScaleHtml + footerHtml : ''}
+        </div>
+      `;
+    }
+
+    function buildDetailedAnswerKeyHtml(st, teacher, standalone = false) {
+      const subj = SUBJECTS.find(s => s.id === st.subjectId) || SUBJECTS[0];
+      const chSummary = formatChaptersSummary(subj, st.chapterIdxs);
+      const letters = ['الف', 'ب', 'ج', 'د'];
+
+      const cardsHtml = st.questions.map((q, idx) => {
+        const typeLbl = getQuestionTypeBadgeLabel(q);
+        let ansBlock = '';
+        let stepGuide = '';
+
+        if (q.type === 'tf' || q.isTf) {
+          const isTrue = (typeof q.ans === 'number') ? (q.ans === 0) : (q.tfAns !== false);
+          ansBlock = `پاسخ دقیق: <strong>${isTrue ? '✅ صحیح (درست)' : '❌ غلط (نادرست)'}</strong>`;
+          stepGuide = q.detailedExp || q.exp || (isTrue ? 'عبارت مطرح‌شده مطابق متن کتاب درسی کاملاً درست است.' : 'این عبارت نادرست است؛ در تصحیح، دقت به کلیدواژه اصلی جمله مد نظر قرار گیرد.');
+        } else if ((q.type === 'mcq' || q.type === 'visual') && Array.isArray(q.options) && q.options.length) {
+          const cIdx = Math.max(0, Math.min(q.options.length - 1, Number(q.ans || 0)));
+          const letter = letters[cIdx] || toFaNum(cIdx + 1);
+          ansBlock = `پاسخ صحیح: گزینه <strong>«${letter}) ${renderRichHtml(q.options[cIdx])}»</strong>`;
+          stepGuide = q.detailedExp || q.exp || `از میان گزینه‌های مطرح‌شده، گزینه «${letter}» پاسخ درست است.`;
+        } else if (q.type === 'table' && q.tableData) {
+          const filledTable = `
+            <table class="eb-tbl" style="margin-top:6px;">
+              <thead><tr>${(q.tableData.headers || []).map(h => `<th>${renderRichHtml(h)}</th>`).join('')}</tr></thead>
+              <tbody>
+                ${(q.tableData.rows || []).map((row, ri) => `
+                  <tr>
+                    ${row.map((cell, ci) => {
+                      if (cell !== null) return `<td>${renderRichHtml(cell)}</td>`;
+                      const val = (q.tableData.answers && q.tableData.answers[`${ri}_${ci}`]) || '—';
+                      return `<td style="background:#dcfce7; color:#14532d; font-weight:900;">✅ ${renderRichHtml(val)}</td>`;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          `;
+          ansBlock = `جدول تکمیل‌شده (خانه‌های سبز پاسخ‌های دانش‌آموز هستند):${filledTable}`;
+          stepGuide = q.detailedExp || q.exp || 'تکمیل درست تمام خانه‌های خالی جدول ملاک نمره کامل است.';
+        } else if (q.type === 'match' && Array.isArray(q.pairs)) {
+          ansBlock = `تطبیق کامل و دقیق موارد:<div style="margin-top:4px; line-height:1.9;">${q.pairs.map((p, pi) => `<div>${toFaNum(pi + 1)}) <strong>${renderRichHtml(p.left)}</strong> &nbsp;⟵&nbsp; <strong style="color:#15803d;">${renderRichHtml(p.right)}</strong></div>`).join('')}</div>`;
+          stepGuide = q.detailedExp || q.exp || 'وصل کردن صحیح هر مورد ستون راست به همتای دقیق آن در ستون چپ.';
+        } else {
+          const accList = Array.isArray(q.accepted) ? q.accepted.filter(Boolean) : [];
+          const primaryAns = accList[0] || (q.exp ? stripHtmlPlain(q.exp) : 'پاسخ تشریحی مطابق کتاب درسی');
+          const alts = accList.slice(1, 4);
+          ansBlock = `پاسخ کلیدی و دقیق: <strong>${renderRichHtml(primaryAns)}</strong>${alts.length ? `<div style="font-size:0.86em; color:#166534; margin-top:3px;">پاسخ‌های معادل قابل قبول: ${alts.map(a => renderRichHtml(a)).join(' ، ')}</div>` : ''}`;
+          stepGuide = q.detailedExp || q.exp || 'در تصحیح پاسخ تشریحی، بیان درست مفهوم اصلی به زبان خود دانش‌آموز نیز قابل قبول است.';
+        }
+
+        const extraNote = (q.detailedExp && q.exp && q.detailedExp !== q.exp)
+          ? `<strong>خلاصه:</strong> ${renderRichHtml(q.exp)}\n<strong>توضیح گام‌به‌گام:</strong> ${renderRichHtml(q.detailedExp)}`
+          : renderRichHtml(stepGuide);
+
+        return `
+          <div class="eb-key-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+              <div><span class="eb-q-num">${toFaNum(idx + 1)}</span> <strong>${renderRichHtml(q.stem)}</strong></div>
+              <span style="font-size:0.76em; font-weight:900; padding:2px 8px; border-radius:99px; background:#f1f5f9; color:#334155;">${typeLbl}</span>
+            </div>
+            <div class="eb-key-ans-box">${ansBlock}</div>
+            <div class="eb-key-exp-box">💡 <strong>راهنمای تصحیح و راه‌حل دقیق:</strong> ${extraNote}</div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        ${standalone ? `<style id="ebPrintKeyStyle">${buildExamSheetCss(st)}</style>` : ''}
+        <div class="eb-sheet-root" style="${standalone ? '' : 'page-break-before: always; break-before: page; margin-top: 16px;'}">
+          <div class="eb-bismillah">🔑 کلید پاسخ‌نامه و راهنمای تفصیلی تصحیح معلم</div>
+          <div class="eb-hdr-boxed">
+            <div class="eb-hdr-boxed-top">
+              <div>
+                <div class="eb-exam-title">${escapeHtml(st.examTitle || subj.name)}</div>
+                <div style="font-size:0.84em; color:#475569;">کتاب ${escapeHtml(subj.name)} • ${escapeHtml(chSummary)}</div>
+              </div>
+              <div style="text-align:left; font-size:0.83em; font-weight:800;">
+                ${st.teacherName ? `<div>آموزگار: ${escapeHtml(st.teacherName)}</div>` : ''}
+                ${st.examDate ? `<div>تاریخ: ${escapeHtml(st.examDate)}</div>` : ''}
+              </div>
+            </div>
+          </div>
+          ${cardsHtml}
         </div>
       `;
     }
 
     function ebRefreshPreviewDom() {
       const t = getCurrentTeacher();
-      const box = document.getElementById('ebLivePreviewPaper');
-      if (!t || !box) return;
+      if (!t) return;
       const st = ensureExamBuilderState(t);
-      box.innerHTML = buildExamSheetInnerHtml(st, t, false);
+
+      const hdrBox = document.getElementById('ebHeaderLivePreview');
+      if (hdrBox) hdrBox.innerHTML = buildExamSheetInnerHtml(st, t, 'header_only');
+
+      const miniBox = document.getElementById('ebMiniPage1Paper');
+      if (miniBox) miniBox.innerHTML = buildExamSheetInnerHtml(st, t, 'mini_page1');
+
+      const fullBox = document.getElementById('ebLivePreviewPaper');
+      if (fullBox) fullBox.innerHTML = buildExamSheetInnerHtml(st, t, 'full_edit');
+
       const cntBadge = document.getElementById('ebPreviewCountBadge');
       if (cntBadge) cntBadge.textContent = `${toFaNum(st.questions.length)} سوال آماده چاپ`;
     }
 
-    function ebExportPdf() {
+    function ebExportPdf(exportTarget = 'auto') {
       const t = getCurrentTeacher();
       if (!t) return;
       const st = ensureExamBuilderState(t);
       if (!st.questions.length) {
         SoundFX.error();
-        showToast('⚠️ هیچ سوالی در برگه وجود ندارد! ابتدا سوالات را تولید کنید.');
+        showToast('⚠️ هیچ سوالی در برگه وجود ندارد! ابتدا سوالات را تولید یا اضافه کنید.');
         return;
       }
       SoundFX.unlock();
       const win = window.open('', '_blank');
       if (!win) { SoundFX.error(); showToast('لطفاً اجازه باز شدن پنجره چاپ (Popup) را در مرورگر بدهید.'); return; }
 
-      const sheetHtml = buildExamSheetInnerHtml(st, t, true);
-      let ansKeyHtml = '';
-      if (st.includeAnswerKey) {
-        const keyRows = st.questions.map((q, idx) => {
-          const ev = evaluateQuestionAnswer(q, null);
-          return `<tr><td style="width:45px; font-weight:900;">${toFaNum(idx + 1)}</td><td style="text-align:right;"><strong>${escapeHtml(ev.correctAnsText || '—')}</strong>${q.exp ? `<div style="font-size:0.84em; color:#475569; margin-top:2px;">${escapeHtml(stripHtmlPlain(q.exp))}</div>` : ''}</td></tr>`;
-        }).join('');
-        ansKeyHtml = `
-          <div style="page-break-before: always; break-before: page; margin-top: 16px;">
-            <div class="eb-sheet-root">
-              <div class="eb-bismillah">🔑 کلید پاسخ‌نامه معلم — ${escapeHtml(st.examTitle || '')}</div>
-              <table class="eb-tbl" style="margin-top:10px;">
-                <thead><tr><th>شماره</th><th>پاسخ صحیح و راهنمای تصحیح</th></tr></thead>
-                <tbody>${keyRows}</tbody>
-              </table>
-            </div>
-          </div>
-        `;
+      const mode = exportTarget === 'auto'
+        ? (st.answerKeyMode === 'combined' ? 'combined' : 'exam_only')
+        : exportTarget;
+
+      let bodyInner = '';
+      let docTitle = st.examTitle || 'برگه آزمون';
+      if (mode === 'key_only') {
+        docTitle = `کلید پاسخ‌نامه - ${st.examTitle || 'آزمون'}`;
+        bodyInner = buildDetailedAnswerKeyHtml(st, t, true);
+      } else if (mode === 'combined') {
+        bodyInner = buildExamSheetInnerHtml(st, t, 'print') + buildDetailedAnswerKeyHtml(st, t, false);
+      } else {
+        bodyInner = buildExamSheetInnerHtml(st, t, 'print');
       }
 
       const printDoc = `<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <title>${escapeHtml(st.examTitle || 'برگه آزمون')} - پله پله</title>
+  <title>${escapeHtml(docTitle)} - پله پله</title>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;700;900&family=Lalezar&display=swap" rel="stylesheet">
   <style>
     @page { size: A4 portrait; margin: 10mm 11mm; }
@@ -22022,9 +22704,9 @@
     .p-btn { border: none; border-radius: 10px; padding: 9px 18px; background: #0f766e; color: #fff; font-family: inherit; font-weight: 900; font-size: 0.88rem; cursor: pointer; }
     .print-sheet-wrap { max-width: 210mm; margin: 0 auto; background: #ffffff; padding: 10mm; border-radius: 10px; box-shadow: 0 12px 32px rgba(15,23,42,0.16); }
     .math { direction: ltr; unicode-bidi: isolate; display: inline-block; font-weight: 900; }
-    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.1; font-weight: 900; direction: ltr; }
-    .frac .num { border-bottom: 1.5px solid #0f172a; padding: 0 4px; font-size: 0.9em; }
-    .frac .den { padding: 0 4px; font-size: 0.9em; }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 4px; line-height: 1.05; font-weight: 900; direction: ltr; unicode-bidi: isolate; text-align: center; }
+    .frac .num { border-bottom: 1.8px solid #0f172a; padding: 0 5px 2px; font-size: 0.88em; min-width: 16px; }
+    .frac .den { padding: 2px 5px 0; font-size: 0.88em; min-width: 16px; }
     .poem-box { display: block; margin: 6px auto; padding: 7px 11px; border-radius: 9px; background: #f8fafc; border: 1px solid #cbd5e1; text-align: center; font-weight: 800; }
     @media print {
       body { background: #ffffff !important; padding: 0 !important; }
@@ -22035,12 +22717,11 @@
 </head>
 <body>
   <div class="print-bar">
-    <span style="font-size:0.84rem; font-weight:800;">🖨️ برگه A4 آماده چاپ و ذخیره PDF (تیک Background graphics را در پنجره چاپ روشن نگه دارید)</span>
+    <span style="font-size:0.84rem; font-weight:800;">🖨️ ${escapeHtml(docTitle)} • برگه A4 آماده چاپ و ذخیره PDF (تیک Background graphics روشن باشد)</span>
     <button class="p-btn" onclick="window.print()">🖨️ چاپ / ذخیره PDF</button>
   </div>
   <div class="print-sheet-wrap">
-    ${sheetHtml}
-    ${ansKeyHtml}
+    ${bodyInner}
   </div>
 </body>
 </html>`;
@@ -22055,18 +22736,38 @@
       const subj = SUBJECTS.find(s => s.id === st.subjectId) || SUBJECTS[0];
       const chSet = new Set(st.chapterIdxs);
 
-      return `
-        <div class="card" data-tour="t-exam-builder">
-          <div class="card-header">
-            <div>
-              <div class="card-title">🖨️ آزمون‌ساز حرفه‌ای و طراحی زنده برگه امتحان (PDF)</div>
-              <div class="section-sub">کتاب، فصل‌ها، ترکیب انواع سوالات، مشخصات سربرگ و ظاهر برگه (فونت، کادر و رنگ) را انتخاب کنید و در لحظه نتیجه را پایین صفحه ببینید!</div>
-            </div>
-            <button type="button" class="btn-primary btn-teacher" style="width:auto; padding:10px 18px;" onclick="ebExportPdf()">🖨️ خروجی PDF / چاپ A4</button>
+      const wizardSteps = [
+        { n: 1, title: 'کتاب و درس' },
+        { n: 2, title: 'تعداد و نوع' },
+        { n: 3, title: 'سربرگ برگه' },
+        { n: 4, title: 'ظاهر و فونت' },
+        { n: 5, title: 'ویرایش و PDF' }
+      ];
+
+      const stepperHtml = `
+        <div class="eb-wizard-steps">
+          ${wizardSteps.map(ws => {
+            const cls = st.step === ws.n ? 'active' : (st.step > ws.n ? 'done' : '');
+            return `
+              <button type="button" class="eb-step-pill ${cls}" onclick="ebSetStep(${ws.n})">
+                <span class="eb-step-num">${st.step > ws.n ? '✓' : toFaNum(ws.n)}</span>
+                <span>${ws.title}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      let stepBody = '';
+
+      if (st.step === 1) {
+        stepBody = `
+          <div style="margin-bottom:12px;">
+            <div class="card-title" style="margin-bottom:4px;">📚 مرحله ۱: انتخاب کتاب درسی، درس‌ها و سطح سختی</div>
+            <div class="section-sub">ابتدا کتاب و فصل‌هایی که می‌خواهید از آن‌ها امتحان بگیرید را انتخاب کنید.</div>
           </div>
 
-          <!-- ۱. کتاب، درس‌ها و سطح -->
-          <div class="grid-2" style="margin-bottom:10px;">
+          <div class="grid-2" style="margin-bottom:12px;">
             <div>
               <label class="form-label" for="ebSubjectSel">📚 انتخاب کتاب درسی:</label>
               <select id="ebSubjectSel" class="input-field book-select-highlight" onchange="ebChangeSubject(this.value)">
@@ -22074,8 +22775,8 @@
               </select>
             </div>
             <div>
-              <label class="form-label" for="ebDiffSel">⚡ سطح دشواری سوالات:</label>
-              <select id="ebDiffSel" class="input-field" onchange="ebUpdateField('diff', this.value, false); ebRegenerateQuestions(null, true); ebRefreshPreviewDom();">
+              <label class="form-label" for="ebDiffSel">⚡ سطح سختی سوالات:</label>
+              <select id="ebDiffSel" class="input-field" onchange="ebUpdateField('diff', this.value, false)">
                 <option value="all" ${st.diff === 'all' ? 'selected' : ''}>🌟 همه سطوح (متعادل)</option>
                 <option value="easy" ${st.diff === 'easy' ? 'selected' : ''}>🌱 آسان</option>
                 <option value="medium" ${st.diff === 'medium' ? 'selected' : ''}>⚡ متوسط</option>
@@ -22086,13 +22787,13 @@
 
           <div class="ch-picker-box">
             <div class="ch-picker-head">
-              <span class="form-label" style="margin-bottom:0;">📖 انتخاب فصل‌ها / درس‌های آزمون:</span>
+              <span class="form-label" style="margin-bottom:0;">📖 انتخاب فصل‌ها / درس‌های آزمون (چندانتخابی):</span>
               <div style="display:flex; gap:5px;">
                 <button type="button" class="mini-btn" onclick="ebToggleAllChapters(true)">انتخاب همه</button>
                 <button type="button" class="mini-btn" style="background:var(--bg-surface-2); color:var(--text-muted);" onclick="ebToggleAllChapters(false)">هیچ‌کدام</button>
               </div>
             </div>
-            <div class="ch-picker-grid">
+            <div class="ch-picker-grid" style="max-height:240px;">
               ${subj.chapters.map((ch, idx) => {
                 const isFree = ch.includes('درس آزاد');
                 const checked = !isFree && chSet.has(idx);
@@ -22106,30 +22807,77 @@
             </div>
           </div>
 
-          <!-- ۲. ترکیب دقیق انواع سوالات -->
-          <div class="qtype-mix-box">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-              <span class="form-label" style="margin-bottom:0;">🎛️ انتخاب دقیق تعداد هر نوع سوال در برگه امتحان:</span>
-              <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
-                <button type="button" class="mini-btn" onclick="ebApplyPreset('quiz')">⚡ کوئیز ۶ سوال</button>
-                <button type="button" class="mini-btn" onclick="ebApplyPreset('standard')">📄 استاندارد ۱۰ سوال</button>
-                <button type="button" class="mini-btn green" onclick="ebApplyPreset('full')">🌟 جامع ۱۵ سوال همه‌نوع</button>
-              </div>
+          <div class="eb-wizard-footer">
+            <span class="section-sub">کتاب انتخابی: <strong>${subj.icon} ${subj.name}</strong></span>
+            <button type="button" class="btn-primary btn-teacher" style="width:auto; padding:11px 22px;" onclick="ebSetStep(2)">مرحله بعدی: تعداد و نوع سوالات ←</button>
+          </div>
+        `;
+      } else if (st.step === 2) {
+        const customSum = sumTypeCounts(st.typeCounts);
+        stepBody = `
+          <div style="margin-bottom:12px;">
+            <div class="card-title" style="margin-bottom:4px;">🔢 مرحله ۲: تعداد سوالات و انتخاب اختیاری نوع سوالات</div>
+            <div class="section-sub">یا تعداد کل سوالات را بالا انتخاب کنید، یا بخش اختیاری پایین را باز کنید تا دقیقاً مشخص کنید چند سوال تستی، تشریحی، صحیح‌غلط، جدولی و... باشد.</div>
+          </div>
+
+          <div class="qtype-mix-box ${st.useCustomTypes ? 'eb-disabled-block' : ''}" style="margin-bottom:10px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <label class="form-label" style="margin-bottom:0;" for="ebTotalNumInp">🔢 تعداد کل سوالات آزمون (حالت خودکار):</label>
+              ${st.useCustomTypes
+                ? `<span class="badge-tag grade-a">🔒 غیرفعال — تعداد از انتخاب دستی پایین محاسبه می‌شود</span>`
+                : `<span id="ebTotalCountBadge" class="badge-tag badge-open">${toFaNum(st.totalCount)} سوال</span>`}
             </div>
-            ${renderTypeCountsGridHtml('eb', st.typeCounts, 'ebSyncTypesFromDom()')}
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:10px;">
-              <span id="ebTypeTotalBadge" class="badge-tag badge-open">جمع انتخابی: ${toFaNum(sumTypeCounts(st.typeCounts))} سوال</span>
-              <button type="button" class="btn-outline" onclick="ebRegenerateQuestions()">🔄 تولید سوالات جدید و تصادفی</button>
+            <div class="q-slider-row">
+              <input type="range" id="ebTotalSlider" min="1" max="50" value="${st.totalCount}" ${st.useCustomTypes ? 'disabled' : ''} oninput="ebSetTotalCount(this.value)" />
+              <input type="number" id="ebTotalNumInp" min="1" max="50" class="input-field" style="width:76px; text-align:center; direction:ltr; padding:7px;" value="${st.totalCount}" ${st.useCustomTypes ? 'disabled' : ''} oninput="ebSetTotalCount(this.value)" />
+            </div>
+            <div class="quick-amt-chips">
+              ${[6, 10, 12, 15, 20, 25].map(n => `<button type="button" class="quick-amt-chip" ${st.useCustomTypes ? 'disabled' : ''} onclick="SoundFX.click(); ebSetTotalCount(${n})">${toFaNum(n)} سوال</button>`).join('')}
             </div>
           </div>
-        </div>
 
-        <!-- ۳. مشخصات سربرگ و طراحی زنده ظاهر برگه -->
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">🎨 تنظیمات سربرگ و طراحی ظاهر برگه امتحان (تغییر زنده روی برگه)</div>
-              <div class="section-sub">هر گزینه را که نمی‌خواهید تیکش را بردارید؛ تغییر فونت، رنگ و کادر بلافاصله در پیش‌نمایش پایین اعمال می‌شود.</div>
+          <div class="eb-opt-dropdown ${st.useCustomTypes ? 'open' : ''}">
+            <div class="eb-opt-dd-head" onclick="ebToggleCustomTypes(${!st.useCustomTypes})">
+              <div style="display:flex; align-items:center; gap:9px;">
+                <input type="checkbox" style="width:19px; height:19px; accent-color:var(--teacher-accent); pointer-events:none;" ${st.useCustomTypes ? 'checked' : ''} />
+                <div>
+                  <strong style="font-size:0.9rem; display:block;">🎛️ انتخاب دستی تعداد هر نوع سوال (اختیاری)</strong>
+                  <span class="section-sub" style="font-size:0.74rem;">تستی، تشریحی، صحیح‌غلط، جای خالی، جدولی، وصل‌کردنی، شکلی — با فعال‌سازی، بخش تعداد کل بالا غیرفعال می‌شود</span>
+                </div>
+              </div>
+              <span class="badge-tag ${st.useCustomTypes ? 'badge-open' : 'badge-lock'}">${st.useCustomTypes ? `فعال (${toFaNum(customSum)} سوال) ▴` : 'باز کردن ▾'}</span>
+            </div>
+
+            ${st.useCustomTypes ? `
+              <div class="eb-opt-dd-body">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                  <span id="ebTypeTotalBadge" class="badge-tag badge-open">جمع انتخابی: ${toFaNum(customSum)} سوال</span>
+                  <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                    <button type="button" class="mini-btn" onclick="ebApplyPreset('quiz')">⚡ کوئیز ۶ سوال</button>
+                    <button type="button" class="mini-btn" onclick="ebApplyPreset('standard')">📄 استاندارد ۱۰ سوال</button>
+                    <button type="button" class="mini-btn green" onclick="ebApplyPreset('full')">🌟 جامع ۱۵ سوال همه‌نوع</button>
+                  </div>
+                </div>
+                ${renderTypeCountsGridHtml('eb', st.typeCounts, 'ebSyncTypesFromDom()')}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="eb-wizard-footer">
+            <button type="button" class="btn-outline" onclick="ebSetStep(1)">→ مرحله قبلی</button>
+            <button type="button" class="btn-primary btn-teacher" style="width:auto; padding:11px 22px;" onclick="ebSetStep(3)">مرحله بعدی: تنظیم سربرگ برگه ←</button>
+          </div>
+        `;
+      } else if (st.step === 3) {
+        stepBody = `
+          <div style="margin-bottom:10px;">
+            <div class="card-title" style="margin-bottom:4px;">📋 مرحله ۳: طراحی و ویرایش بالای برگه آزمون (سربرگ)</div>
+            <div class="section-sub">بالای برگه آزمون را زنده ببینید و هر موردی را که می‌خواهید تیک بزنید یا متن آن را ویرایش کنید.</div>
+          </div>
+
+          <div class="eb-header-preview-shell">
+            <div id="ebHeaderLivePreview" class="eb-header-preview-paper">
+              ${buildExamSheetInnerHtml(st, teacher, 'header_only')}
             </div>
           </div>
 
@@ -22168,50 +22916,64 @@
             </div>
           </div>
 
-          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:14px; font-size:0.82rem; font-weight:800;">
-            <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-              <input type="checkbox" style="width:17px; height:17px; accent-color:var(--teacher-accent);" ${st.showStudentBox ? 'checked' : ''} onchange="ebUpdateField('showStudentBox', this.checked)" />
-              <span>کادر نام و نام خانوادگی دانش‌آموز</span>
-            </label>
-            <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-              <input type="checkbox" style="width:17px; height:17px; accent-color:var(--teacher-accent);" ${st.showGradeScale ? 'checked' : ''} onchange="ebUpdateField('showGradeScale', this.checked)" />
-              <span>جدول ارزیابی توصیفی پایین برگه</span>
-            </label>
-            <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
-              <input type="checkbox" style="width:17px; height:17px; accent-color:var(--teacher-accent);" ${st.includeAnswerKey ? 'checked' : ''} onchange="ebUpdateField('includeAnswerKey', this.checked)" />
-              <span>🔑 چاپ کلید پاسخ‌نامه معلم در صفحه جدا</span>
-            </label>
+          <div class="grid-2" style="gap:8px; margin-bottom:10px;">
+            <div class="eb-meta-row">
+              <span style="font-size:0.78rem; font-weight:900; white-space:nowrap;">پیام پایانی:</span>
+              <input type="text" class="input-field" value="${escapeHtml(st.footerNote)}" placeholder="موفق باشید 🌟" oninput="ebUpdateField('footerNote', this.value)" />
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:4px 6px; font-size:0.81rem; font-weight:800;">
+              <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" style="width:17px; height:17px; accent-color:var(--teacher-accent);" ${st.showStudentBox ? 'checked' : ''} onchange="ebUpdateField('showStudentBox', this.checked)" />
+                <span>کادر نام دانش‌آموز</span>
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                <input type="checkbox" style="width:17px; height:17px; accent-color:var(--teacher-accent);" ${st.showGradeScale ? 'checked' : ''} onchange="ebUpdateField('showGradeScale', this.checked)" />
+                <span>جدول ارزیابی پایین برگه</span>
+              </label>
+            </div>
           </div>
 
-          <div style="border-top:2px dashed var(--border-soft); padding-top:12px; display:flex; flex-direction:column; gap:11px;">
-            <div>
-              <div class="form-label" style="margin-bottom:2px;">🎨 رنگ‌بندی کادر و سربرگ برگه:</div>
-              <div class="eb-color-swatches">
-                ${EB_COLOR_THEMES.map(c => `
-                  <button type="button" class="eb-swatch ${st.colorId === c.id ? 'active' : ''}" style="background:${c.primary};" title="${c.name}" onclick="ebUpdateField('colorId', '${c.id}', true)"></button>
-                `).join('')}
-              </div>
-            </div>
+          <div class="eb-wizard-footer">
+            <button type="button" class="btn-outline" onclick="ebSetStep(2)">→ مرحله قبلی</button>
+            <button type="button" class="btn-primary btn-teacher" style="width:auto; padding:11px 22px;" onclick="ebSetStep(4)">مرحله بعدی: ظاهر، رنگ و فونت ←</button>
+          </div>
+        `;
+      } else if (st.step === 4) {
+        stepBody = `
+          <div style="margin-bottom:10px;">
+            <div class="card-title" style="margin-bottom:4px;">🎨 مرحله ۴: ظاهر برگه امتحان (فونت، کادر و رنگ‌بندی زنده بدون اسکرول)</div>
+            <div class="section-sub">صفحه اول برگه در حالت کوچک‌شده کنار ابزارها نمایش داده شده تا در لحظه بهترین طرح را انتخاب کنید.</div>
+          </div>
 
-            <div>
-              <div class="form-label" style="margin-bottom:2px;">🖼️ مدل حاشیه و کادر دور برگه:</div>
-              <div class="eb-style-chips">
-                ${EB_BORDER_STYLES.map(b => `
-                  <button type="button" class="eb-style-chip ${st.borderStyle === b.id ? 'active' : ''}" onclick="ebUpdateField('borderStyle', '${b.id}', true)">${b.label}</button>
-                `).join('')}
+          <div class="eb-style-split">
+            <div class="eb-style-controls-col">
+              <div>
+                <div class="form-label" style="margin-bottom:2px;">🎨 رنگ‌آمیزی دور برگه و سربرگ:</div>
+                <div class="eb-color-swatches">
+                  ${EB_COLOR_THEMES.map(c => `
+                    <button type="button" class="eb-swatch ${st.colorId === c.id ? 'active' : ''}" style="background:${c.primary};" title="${c.name}" onclick="ebUpdateField('colorId', '${c.id}', true)"></button>
+                  `).join('')}
+                </div>
               </div>
-            </div>
 
-            <div>
-              <div class="form-label" style="margin-bottom:2px;">🔤 سبک فونت و حال‌وهوای برگه:</div>
-              <div class="eb-style-chips">
-                ${EB_FONT_STYLES.map(f => `
-                  <button type="button" class="eb-style-chip ${st.fontStyle === f.id ? 'active' : ''}" onclick="ebUpdateField('fontStyle', '${f.id}', true)">${f.label}</button>
-                `).join('')}
+              <div>
+                <div class="form-label" style="margin-bottom:2px;">🖼️ مدل کادر و حاشیه برگه:</div>
+                <div class="eb-style-chips">
+                  ${EB_BORDER_STYLES.map(b => `
+                    <button type="button" class="eb-style-chip ${st.borderStyle === b.id ? 'active' : ''}" onclick="ebUpdateField('borderStyle', '${b.id}', true)">${b.label}</button>
+                  `).join('')}
+                </div>
               </div>
-            </div>
 
-            <div class="grid-2">
+              <div>
+                <div class="form-label" style="margin-bottom:2px;">🔤 سبک فونت برگه:</div>
+                <div class="eb-style-chips">
+                  ${EB_FONT_STYLES.map(f => `
+                    <button type="button" class="eb-style-chip ${st.fontStyle === f.id ? 'active' : ''}" onclick="ebUpdateField('fontStyle', '${f.id}', true)">${f.label}</button>
+                  `).join('')}
+                </div>
+              </div>
+
               <div>
                 <div class="form-label" style="margin-bottom:2px;">🏷️ چیدمان سربرگ:</div>
                 <div class="eb-style-chips">
@@ -22220,37 +22982,108 @@
                   `).join('')}
                 </div>
               </div>
+
               <div>
-                <div class="form-label" style="margin-bottom:2px;">🔎 اندازه خط و فاصله خطوط:</div>
+                <div class="form-label" style="margin-bottom:2px;">🔎 اندازه فونت و فاصله خطوط:</div>
                 <div class="eb-style-chips">
-                  <button type="button" class="eb-style-chip ${st.fontSize === 'sm' ? 'active' : ''}" onclick="ebUpdateField('fontSize', 'sm', true)">فشرده (کوچک)</button>
+                  <button type="button" class="eb-style-chip ${st.fontSize === 'sm' ? 'active' : ''}" onclick="ebUpdateField('fontSize', 'sm', true)">فشرده</button>
                   <button type="button" class="eb-style-chip ${st.fontSize === 'md' ? 'active' : ''}" onclick="ebUpdateField('fontSize', 'md', true)">استاندارد</button>
                   <button type="button" class="eb-style-chip ${st.fontSize === 'lg' ? 'active' : ''}" onclick="ebUpdateField('fontSize', 'lg', true)">درشت و راحت</button>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
 
-        <!-- ۴. پیش‌نمایش زنده و لحظه‌ای برگه امتحان (A4) -->
-        <div class="card">
-          <div class="card-header">
+            <div class="eb-mini-preview-col">
+              <div style="font-size:0.75rem; font-weight:900; color:#334155; margin-bottom:6px;">📄 پیش‌نمایش زنده صفحه اول (مقیاس کوچک‌شده A4)</div>
+              <div class="eb-mini-viewport">
+                <div id="ebMiniPage1Paper" class="eb-mini-scaler">
+                  ${buildExamSheetInnerHtml(st, teacher, 'mini_page1')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="eb-wizard-footer">
+            <button type="button" class="btn-outline" onclick="ebSetStep(3)">→ مرحله قبلی</button>
+            <button type="button" class="btn-primary btn-teacher" style="width:auto; padding:11px 22px;" onclick="ebSetStep(5)">مرحله آخر: ویرایش سوالات و خروجی PDF ←</button>
+          </div>
+        `;
+      } else {
+        stepBody = `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
             <div>
-              <div class="card-title">👁️ پیش‌نمایش زنده برگه امتحان (دقیقاً مطابق خروجی PDF)</div>
-              <div class="section-sub">روی دکمه‌ی 🔄 کنار هر سوال بزنید تا فقط همان سوال عوض شود، یا 🗑️ را بزنید تا حذف شود (این دکمه‌ها در چاپ PDF نمایش داده نمی‌شوند)</div>
+              <div class="card-title" style="margin-bottom:2px;">✏️ مرحله ۵ (نهایی): پیش‌نمایش، ویرایش سوالات و خروجی PDF</div>
+              <div class="section-sub">می‌توانید هر سوال را ویرایش (✏️)، تعویض (🔄)، جابه‌جا (⬆️⬇️) یا حذف (🗑️) کنید و سوال جدید اضافه نمایید.</div>
             </div>
-            <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
-              <span id="ebPreviewCountBadge" class="badge-tag badge-open">${toFaNum(st.questions.length)} سوال آماده چاپ</span>
-              <button type="button" class="mini-btn" onclick="ebRegenerateQuestions()">🔄 تعویض کل سوالات</button>
-              <button type="button" class="btn-primary btn-teacher" style="width:auto; padding:9px 16px; font-size:0.86rem;" onclick="ebExportPdf()">🖨️ ذخیره PDF / چاپ</button>
+            <span id="ebPreviewCountBadge" class="badge-tag badge-open">${toFaNum(st.questions.length)} سوال آماده چاپ</span>
+          </div>
+
+          <div class="qtype-mix-box" style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; flex:1;">
+              <select id="ebAddBankTypeSel" class="input-field" style="width:auto; min-width:150px; padding:7px 10px; font-size:0.82rem;" onchange="ebUpdateField('addBankType', this.value, false)">
+                ${QUESTION_TYPE_CATALOG.map(c => `<option value="${c.id}" ${st.addBankType === c.id ? 'selected' : ''}>${c.icon} ${c.label}</option>`).join('')}
+              </select>
+              <button type="button" class="mini-btn green" style="padding:8px 12px;" onclick="ebAddOneFromBank()">➕ افزودن سوال از بانک</button>
+              <button type="button" class="mini-btn" style="padding:8px 12px;" onclick="openEbEditQuestionModal(-1)">✍️ نوشتن سوال دستی معلم</button>
+            </div>
+            <button type="button" class="btn-outline" style="padding:7px 12px; font-size:0.78rem;" onclick="ebRegenerateQuestions()">🔄 تولید مجدد کل سوالات</button>
+          </div>
+
+          <div class="eb-preview-stage" style="margin-bottom:14px;">
+            <div id="ebLivePreviewPaper" class="eb-paper">
+              ${buildExamSheetInnerHtml(st, teacher, 'full_edit')}
             </div>
           </div>
 
-          <div class="eb-preview-stage">
-            <div id="ebLivePreviewPaper" class="eb-paper">
-              ${buildExamSheetInnerHtml(st, teacher, false)}
+          <div class="qtype-mix-box" style="margin-bottom:0;">
+            <div class="form-label" style="margin-bottom:4px;">🔑 نحوه خروجی کلید پاسخ‌نامه تفصیلی و دقیق:</div>
+            <div class="eb-key-mode-grid">
+              <label class="room-mode-opt ${st.answerKeyMode === 'combined' ? 'selected' : ''}">
+                <input type="radio" name="ebKeyMode" value="combined" ${st.answerKeyMode === 'combined' ? 'checked' : ''} onchange="ebUpdateField('answerKeyMode', 'combined', true)" />
+                <div>
+                  <strong style="font-size:0.82rem; display:block;">📄 داخل خود فایل PDF</strong>
+                  <span class="section-sub" style="font-size:0.71rem;">کلید دقیق در صفحه آخر فایل برگه آزمون چاپ شود</span>
+                </div>
+              </label>
+              <label class="room-mode-opt ${st.answerKeyMode === 'separate' ? 'selected' : ''}">
+                <input type="radio" name="ebKeyMode" value="separate" ${st.answerKeyMode === 'separate' ? 'checked' : ''} onchange="ebUpdateField('answerKeyMode', 'separate', true)" />
+                <div>
+                  <strong style="font-size:0.82rem; display:block;">📁 جداجدا دانلود شوند</strong>
+                  <span class="section-sub" style="font-size:0.71rem;">یک فایل PDF فقط سوالات + یک فایل PDF مجزا برای کلید</span>
+                </div>
+              </label>
+              <label class="room-mode-opt ${st.answerKeyMode === 'none' ? 'selected' : ''}">
+                <input type="radio" name="ebKeyMode" value="none" ${st.answerKeyMode === 'none' ? 'checked' : ''} onchange="ebUpdateField('answerKeyMode', 'none', true)" />
+                <div>
+                  <strong style="font-size:0.82rem; display:block;">📝 فقط برگه امتحان</strong>
+                  <span class="section-sub" style="font-size:0.71rem;">خروجی PDF فقط سوالات بدون کلید پاسخ‌نامه</span>
+                </div>
+              </label>
+            </div>
+
+            <div style="display:flex; gap:9px; flex-wrap:wrap; margin-top:10px;">
+              ${st.answerKeyMode === 'separate' ? `
+                <button type="button" class="btn-primary btn-teacher" style="flex:1; min-width:185px;" onclick="ebExportPdf('exam_only')">🖨️ خروجی PDF برگه امتحان</button>
+                <button type="button" class="btn-primary" style="flex:1; min-width:185px;" onclick="ebExportPdf('key_only')">🔑 خروجی PDF کلید پاسخ‌نامه (جدا)</button>
+              ` : (st.answerKeyMode === 'combined' ? `
+                <button type="button" class="btn-primary btn-teacher" style="flex:1;" onclick="ebExportPdf('combined')">🖨️ خروجی PDF برگه امتحان + کلید پاسخ‌نامه (در یک فایل)</button>
+              ` : `
+                <button type="button" class="btn-primary btn-teacher" style="flex:1;" onclick="ebExportPdf('exam_only')">🖨️ خروجی PDF برگه امتحان</button>
+              `)}
             </div>
           </div>
+
+          <div class="eb-wizard-footer">
+            <button type="button" class="btn-outline" onclick="ebSetStep(4)">→ بازگشت به ظاهر و فونت</button>
+            <button type="button" class="btn-outline" onclick="ebSetStep(1)">🔁 شروع آزمون جدید</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="card" data-tour="t-exam-builder">
+          ${stepperHtml}
+          ${stepBody}
         </div>
       `;
     }
