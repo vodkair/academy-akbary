@@ -4195,6 +4195,668 @@
       opacity: 1 !important;
     }
 
+
+    /* =====================================================================
+       FANTASY KID-FRIENDLY ARCADE THEME (ONLY INSIDE GAMES ZONE!)
+       Uses `html[data-theme] body.games-fantasy-mode` so specificity cleanly
+       overrides both light/dark site themes & phone force-dark media queries.
+       ===================================================================== */
+    html[data-theme] body.games-fantasy-mode {
+      color-scheme: only light !important;
+      forced-color-adjust: none !important;
+      background-color: #fff3fb !important;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(251, 191, 36, 0.34) 0%, transparent 32%),
+        radial-gradient(circle at 88% 12%, rgba(236, 72, 153, 0.25) 0%, transparent 34%),
+        radial-gradient(circle at 86% 82%, rgba(56, 189, 248, 0.28) 0%, transparent 36%),
+        radial-gradient(circle at 14% 84%, rgba(168, 85, 247, 0.26) 0%, transparent 36%),
+        radial-gradient(circle, rgba(236, 72, 153, 0.16) 2px, transparent 2px),
+        radial-gradient(circle, rgba(245, 158, 11, 0.18) 2px, transparent 2px) !important;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 34px 34px, 52px 52px !important;
+      background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 17px 17px !important;
+      color: #2e1065 !important;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #fce7f3;
+      --bg-card-inner: #fdf4ff;
+      --text-main: #2e1065;
+      --text-muted: #6b21a8;
+      --border-soft: #f5d0fe;
+      --border-lip: #d946ef;
+    }
+
+    html[data-theme] body.games-fantasy-mode .topbar-bar-bg {
+      background: linear-gradient(90deg, #9333ea 0%, #ec4899 52%, #f59e0b 100%) !important;
+      border-bottom: 3px solid #fde047 !important;
+      box-shadow: 0 10px 26px rgba(147, 51, 234, 0.28) !important;
+    }
+    html[data-theme] body.games-fantasy-mode .brand-logo-cradle {
+      background: #fffbeb !important;
+      border: 3px solid #f59e0b !important;
+      border-top: none !important;
+      box-shadow: 0 10px 24px rgba(236, 72, 153, 0.28) !important;
+    }
+    html[data-theme] body.games-fantasy-mode .sidebar-toggle-btn {
+      background: #fef08a !important;
+      border-color: #f59e0b !important;
+      border-bottom-color: #b45309 !important;
+      color: #78350f !important;
+    }
+    html[data-theme] body.games-fantasy-mode .stat-pill.coin-pill {
+      background: #fef08a !important;
+      border-color: #ffffff !important;
+      border-bottom-color: #d97706 !important;
+      color: #92400e !important;
+    }
+    html[data-theme] body.games-fantasy-mode .stat-pill.streak-pill {
+      background: #ffedd5 !important;
+      border-color: #ffffff !important;
+      border-bottom-color: #ea580c !important;
+      color: #9a3412 !important;
+    }
+    html[data-theme] body.games-fantasy-mode .bottom-nav {
+      background: #ffffff !important;
+      border-top: 3px solid #e879f9 !important;
+      box-shadow: 0 -8px 26px rgba(147, 51, 234, 0.16) !important;
+    }
+    html[data-theme] body.games-fantasy-mode .nav-item { color: #7e22ce !important; }
+    html[data-theme] body.games-fantasy-mode .nav-item.active {
+      background: linear-gradient(135deg, #9333ea, #ec4899) !important;
+      color: #ffffff !important;
+      box-shadow: 0 6px 14px rgba(236, 72, 153, 0.35) !important;
+    }
+
+    html[data-theme] body.games-fantasy-mode .games-hero {
+      background: linear-gradient(135deg, #7c3aed 0%, #db2777 52%, #f97316 100%) !important;
+      border: 3px solid #fde047 !important;
+      border-bottom: 7px solid #b45309 !important;
+      border-radius: 30px !important;
+      box-shadow: 0 16px 34px rgba(219, 39, 119, 0.28) !important;
+      position: relative;
+      overflow: hidden;
+    }
+    html[data-theme] body.games-fantasy-mode .games-hero::before {
+      content: '✨ ⭐ 🎮 🎪 ✨';
+      position: absolute;
+      top: 8px; left: 16px;
+      font-size: 0.9rem;
+      opacity: 0.45;
+      letter-spacing: 6px;
+      pointer-events: none;
+    }
+
+    html[data-theme] body.games-fantasy-mode .game-card {
+      background: #ffffff !important;
+      border: 3px solid #f0abfc !important;
+      border-bottom: 7px solid #c026d3 !important;
+      border-radius: 26px !important;
+      box-shadow: 0 12px 26px rgba(147, 51, 234, 0.14) !important;
+      transition: transform 0.24s var(--spring), box-shadow 0.24s !important;
+    }
+    html[data-theme] body.games-fantasy-mode .game-card:hover {
+      transform: translateY(-6px) scale(1.015) !important;
+      box-shadow: 0 18px 36px rgba(219, 39, 119, 0.24) !important;
+    }
+    html[data-theme] body.games-fantasy-mode .games-grid .game-card:nth-child(6n+1) { border-color: #c4b5fd !important; border-bottom-color: #7c3aed !important; }
+    html[data-theme] body.games-fantasy-mode .games-grid .game-card:nth-child(6n+2) { border-color: #6ee7b7 !important; border-bottom-color: #059669 !important; }
+    html[data-theme] body.games-fantasy-mode .games-grid .game-card:nth-child(6n+3) { border-color: #fcd34d !important; border-bottom-color: #d97706 !important; }
+    html[data-theme] body.games-fantasy-mode .games-grid .game-card:nth-child(6n+4) { border-color: #7dd3fc !important; border-bottom-color: #0284c7 !important; }
+    html[data-theme] body.games-fantasy-mode .games-grid .game-card:nth-child(6n+5) { border-color: #f9a8d4 !important; border-bottom-color: #db2777 !important; }
+    html[data-theme] body.games-fantasy-mode .games-grid .game-card:nth-child(6n+6) { border-color: #5eead4 !important; border-bottom-color: #0f766e !important; }
+
+    html[data-theme] body.games-fantasy-mode .game-champ-strip {
+      background: #fef9c3 !important;
+      border: 2px solid #fde047 !important;
+      color: #854d0e !important;
+      border-radius: 14px !important;
+    }
+    html[data-theme] body.games-fantasy-mode .game-wheel-banner {
+      background: #fffbeb !important;
+      border: 3px solid #fbbf24 !important;
+      border-bottom: 7px solid #d97706 !important;
+      border-radius: 26px !important;
+      box-shadow: 0 12px 26px rgba(245, 158, 11, 0.22) !important;
+    }
+    html[data-theme] body.games-fantasy-mode .game-stage-card {
+      background: #ffffff !important;
+      border: 3px solid #e879f9 !important;
+      border-bottom: 7px solid #9333ea !important;
+      border-radius: 28px !important;
+      box-shadow: 0 14px 32px rgba(147, 51, 234, 0.16) !important;
+      color: #2e1065 !important;
+    }
+    html[data-theme] body.games-fantasy-mode .game-hud {
+      background: linear-gradient(135deg, #fef3c7 0%, #fce7f3 55%, #e0f2fe 100%) !important;
+      border: 2.5px solid #f472b6 !important;
+      border-radius: 18px !important;
+      color: #4c1d95 !important;
+      padding: 10px 14px !important;
+    }
+    html[data-theme] body.games-fantasy-mode .game-lb-card {
+      background: #fffdf5 !important;
+      border: 3px solid #fbbf24 !important;
+      border-bottom: 6px solid #d97706 !important;
+      border-radius: 26px !important;
+      box-shadow: 0 12px 26px rgba(245, 158, 11, 0.16) !important;
+    }
+    html[data-theme] body.games-fantasy-mode .game-lb-row {
+      background: #ffffff !important;
+      border: 2px solid #fde68a !important;
+      border-radius: 16px !important;
+    }
+    html[data-theme] body.games-fantasy-mode .game-lb-row.me {
+      background: #dcfce7 !important;
+      border-color: #22c55e !important;
+    }
+    html[data-theme] body.games-fantasy-mode .stage-topbar .btn-outline {
+      background: #ffffff !important;
+      border: 2.5px solid #c084fc !important;
+      border-bottom: 4.5px solid #9333ea !important;
+      color: #6b21a8 !important;
+      border-radius: 16px !important;
+      font-weight: 900 !important;
+    }
+    html[data-theme] body.games-fantasy-mode .stage-topbar .btn-outline:hover {
+      background: #f3e8ff !important;
+      color: #581c87 !important;
+    }
+    html[data-theme] body.games-fantasy-mode .card {
+      background: #ffffff !important;
+      border: 3px solid #e879f9 !important;
+      border-bottom: 6px solid #9333ea !important;
+      border-radius: 26px !important;
+    }
+    html[data-theme] body.games-fantasy-mode .stat-card {
+      background: #fdf4ff !important;
+      border: 2.5px solid #f0abfc !important;
+      border-bottom: 4.5px solid #c026d3 !important;
+      color: #4c1d95 !important;
+    }
+    html[data-theme] body.games-fantasy-mode .blitz-opt-btn,
+    html[data-theme] body.games-fantasy-mode .climb-ctrl-btn {
+      background: #fdf4ff !important;
+      border-color: #d8b4fe !important;
+      border-bottom-color: #9333ea !important;
+      color: #4c1d95 !important;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html[data-theme] body.games-fantasy-mode {
+        color-scheme: only light !important;
+        forced-color-adjust: none !important;
+        background-color: #fff3fb !important;
+        color: #2e1065 !important;
+      }
+      html[data-theme] body.games-fantasy-mode .topbar-bar-bg {
+        background: linear-gradient(90deg, #9333ea 0%, #ec4899 52%, #f59e0b 100%) !important;
+      }
+      html[data-theme] body.games-fantasy-mode .brand-logo-cradle {
+        background: #fffbeb !important;
+      }
+      html[data-theme] body.games-fantasy-mode .game-card,
+      html[data-theme] body.games-fantasy-mode .game-stage-card,
+      html[data-theme] body.games-fantasy-mode .bottom-nav,
+      html[data-theme] body.games-fantasy-mode .card {
+        background-color: #ffffff !important;
+        color: #2e1065 !important;
+      }
+      html[data-theme] body.games-fantasy-mode .game-lb-card {
+        background-color: #fffdf5 !important;
+        color: #2e1065 !important;
+      }
+    }
+
+    /* =====================================================================
+       AMIRZA GAME UI (آمیرزای پله‌پله — چرخ حروف فارسی کتاب درسی)
+       ===================================================================== */
+    .amirza-stage-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 2px 8px;
+      margin-bottom: 10px;
+    }
+    .amirza-stage-chip {
+      border: 2px solid #f0abfc;
+      border-bottom-width: 3.5px;
+      background: #fdf4ff;
+      color: #7e22ce;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s var(--spring), background 0.15s;
+    }
+    .amirza-stage-chip.active {
+      background: #9333ea;
+      border-color: #7e22ce;
+      border-bottom-color: #581c87;
+      color: #ffffff;
+    }
+    .amirza-stage-chip.done {
+      background: #dcfce7;
+      border-color: #4ade80;
+      color: #15803d;
+    }
+    .amirza-board-panel {
+      background: linear-gradient(180deg, #4c1d95 0%, #6d28d9 52%, #7c3aed 100%);
+      border: 3px solid #fde047;
+      border-bottom: 6px solid #b45309;
+      border-radius: 24px;
+      padding: 14px 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.14), 0 10px 24px rgba(109, 40, 217, 0.28);
+    }
+    .amirza-lesson-tag {
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: #fef08a;
+      margin-bottom: 10px;
+    }
+    .amirza-slots-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 12px;
+    }
+    .amirza-word-box {
+      background: rgba(15, 23, 42, 0.26);
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      border-radius: 15px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.16s var(--spring), border-color 0.16s;
+    }
+    .amirza-word-box:hover { transform: translateY(-2px); border-color: #fde047; }
+    .amirza-word-box.solved {
+      background: rgba(34, 197, 94, 0.26);
+      border-color: #86efac;
+    }
+    .amirza-word-letters {
+      display: flex;
+      gap: 4px;
+      direction: rtl;
+    }
+    .amirza-slot-cell {
+      width: 30px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.36);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      font-weight: 900;
+      transition: transform 0.22s var(--spring), background 0.2s;
+    }
+    .amirza-slot-cell.revealed {
+      background: #fef08a;
+      border-color: #f59e0b;
+      color: #78350f;
+      box-shadow: 0 3px 0 #b45309;
+    }
+    .amirza-word-box.solved .amirza-slot-cell {
+      background: #22c55e;
+      border-color: #ffffff;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #15803d;
+    }
+    .amirza-word-hint-mini {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: #e9d5ff;
+      max-width: 155px;
+      text-align: center;
+      line-height: 1.35;
+    }
+    .amirza-word-box.solved .amirza-word-hint-mini { color: #dcfce7; }
+
+    .amirza-preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      margin: 10px 0;
+      flex-wrap: wrap;
+    }
+    .amirza-preview-pill {
+      min-width: 138px;
+      min-height: 42px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: #fef3c7;
+      border: 2.5px solid #f59e0b;
+      color: #92400e;
+      font-size: 1.24rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.24);
+    }
+    .amirza-preview-pill.empty {
+      background: #fdf4ff;
+      border-color: #e879f9;
+      color: #a21caf;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .amirza-wheel-container {
+      position: relative;
+      width: 248px;
+      height: 248px;
+      margin: 8px auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 42%, #fffbeb 0%, #fde68a 62%, #fbbf24 100%);
+      border: 5px solid #f59e0b;
+      box-shadow: 0 12px 28px rgba(217, 119, 6, 0.30), inset 0 4px 12px rgba(255, 255, 255, 0.78);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .amirza-wheel-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .amirza-wheel-center-btn {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      border: 2.5px solid #f59e0b;
+      background: #ffffff;
+      color: #9333ea;
+      font-size: 1.25rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 4;
+      box-shadow: 0 4px 10px rgba(147, 51, 234, 0.22);
+      transition: transform 0.22s var(--spring);
+    }
+    .amirza-wheel-center-btn:hover { transform: translate(-50%, -50%) scale(1.1) rotate(90deg); }
+    .amirza-node {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      margin-left: -28px;
+      margin-top: -28px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #9333ea;
+      border-bottom: 5px solid #6b21a8;
+      color: #4c1d95;
+      font-size: 1.38rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 3;
+      box-shadow: 0 6px 14px rgba(107, 33, 168, 0.24);
+      transition: transform 0.14s var(--spring), background 0.14s, color 0.14s;
+      touch-action: none;
+    }
+    .amirza-node.selected {
+      background: #ec4899;
+      border-color: #ffffff;
+      border-bottom-color: #9d174d;
+      color: #ffffff;
+      transform: scale(1.18);
+      box-shadow: 0 0 18px rgba(236, 72, 153, 0.65);
+    }
+    .amirza-tools {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    /* =====================================================================
+       PERSIAN CROSSWORD GAME UI (جدول کلمات فارسی هر پایه)
+       ===================================================================== */
+    .cw-clue-banner {
+      background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+      color: #ffffff;
+      border: 2.5px solid #bae6fd;
+      border-bottom: 5px solid #3730a3;
+      border-radius: 18px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cw-clue-dir {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      font-size: 0.74rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .cw-clue-text {
+      font-size: 0.92rem;
+      font-weight: 900;
+      flex: 1;
+      line-height: 1.55;
+    }
+    .cw-grid-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 8px auto 12px;
+      overflow-x: auto;
+      padding: 6px 2px;
+    }
+    .cw-grid {
+      display: grid;
+      direction: rtl;
+      gap: 4px;
+      padding: 8px;
+      border-radius: 18px;
+      background: #4c1d95;
+      border: 3px solid #a855f7;
+      box-shadow: 0 10px 24px rgba(76, 29, 149, 0.26);
+    }
+    .cw-cell {
+      position: relative;
+      width: 37px;
+      height: 37px;
+      border-radius: 9px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-bottom: 3.5px solid #94a3b8;
+      color: #0f172a;
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease, background 0.14s, border-color 0.14s;
+    }
+    @media (max-width: 420px) {
+      .cw-cell { width: 32px; height: 32px; font-size: 0.94rem; border-radius: 7px; }
+      .cw-grid { gap: 3px; padding: 6px; }
+    }
+    .cw-cell.blocked {
+      background: rgba(15, 23, 42, 0.34);
+      border-color: transparent;
+      border-bottom-color: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+    .cw-cell.in-word {
+      background: #fef9c3;
+      border-color: #fbbf24;
+      border-bottom-color: #d97706;
+    }
+    .cw-cell.active-cell {
+      background: #ec4899;
+      border-color: #ffffff;
+      border-bottom-color: #9d174d;
+      color: #ffffff;
+      transform: scale(1.08);
+      z-index: 3;
+      box-shadow: 0 0 14px rgba(236, 72, 153, 0.55);
+    }
+    .cw-cell.solved-cell {
+      background: #dcfce7;
+      border-color: #22c55e;
+      border-bottom-color: #15803d;
+      color: #15803d;
+    }
+    .cw-cell.solved-cell.active-cell {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #fef08a;
+    }
+    .cw-cell.wrong-cell {
+      background: #fee2e2 !important;
+      border-color: #ef4444 !important;
+      color: #b91c1c !important;
+    }
+    .cw-cell-num {
+      position: absolute;
+      top: 1px;
+      right: 3px;
+      font-size: 0.56rem;
+      font-weight: 900;
+      line-height: 1;
+      color: #7c3aed;
+      pointer-events: none;
+    }
+    .cw-cell.active-cell .cw-cell-num { color: #fef08a; }
+
+    .cw-kbd {
+      background: #fdf4ff;
+      border: 2.5px solid #e879f9;
+      border-radius: 18px;
+      padding: 8px 6px;
+      margin: 8px auto 12px;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .cw-kbd-row {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+    .cw-key {
+      flex: 1;
+      min-width: 0;
+      max-width: 40px;
+      height: 39px;
+      border-radius: 10px;
+      border: 1.5px solid #d8b4fe;
+      border-bottom: 3.5px solid #a855f7;
+      background: #ffffff;
+      color: #4c1d95;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      transition: transform 0.1s ease, background 0.12s;
+    }
+    .cw-key:active {
+      transform: translateY(2px);
+      background: #f3e8ff;
+      border-bottom-width: 1.5px;
+    }
+    .cw-key.key-wide {
+      flex: 1.7;
+      max-width: 78px;
+      background: #fee2e2;
+      border-color: #fca5a5;
+      border-bottom-color: #ef4444;
+      color: #b91c1c;
+      font-size: 0.8rem;
+    }
+    .cw-key.key-hint {
+      flex: 1.7;
+      max-width: 82px;
+      background: #fef3c7;
+      border-color: #fcd34d;
+      border-bottom-color: #d97706;
+      color: #92400e;
+      font-size: 0.78rem;
+    }
+
+    .cw-clues-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 560px) { .cw-clues-grid { grid-template-columns: 1fr; } }
+    .cw-clues-col {
+      background: #fdf4ff;
+      border: 2px solid #f0abfc;
+      border-radius: 16px;
+      padding: 10px;
+    }
+    .cw-clues-col h4 {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #7e22ce;
+      margin-bottom: 7px;
+      padding-bottom: 5px;
+      border-bottom: 1.5px dashed #e879f9;
+    }
+    .cw-clue-item {
+      width: 100%;
+      text-align: right;
+      border: 1.5px solid #f3e8ff;
+      background: #ffffff;
+      color: #2e1065;
+      border-radius: 11px;
+      padding: 7px 9px;
+      margin-bottom: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      line-height: 1.55;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .cw-clue-item.active {
+      background: #fef9c3;
+      border-color: #f59e0b;
+    }
+    .cw-clue-item.solved {
+      background: #dcfce7;
+      border-color: #4ade80;
+      color: #15803d;
+      text-decoration: line-through;
+    }
+
   </style>
 </head>
 <body class="auth-mode">
@@ -7711,12 +8373,11 @@
 
 
     /* =====================================================================
-       PHASE 4: GOOGLE SHEETS CLOUD SYNC ENGINE (ONLINE / OFFLINE HYBRID)
+       PHASE 4: POCKETBASE REALTIME CLOUD SYNC ENGINE (LIARA IRAN — SSE + REST)
        ===================================================================== */
-    // اگر می‌خواهید برای همه دانش‌آموزان به‌صورت خودکار آنلاین باشد،
-    // لینک Web App گوگل اپس اسکریپت را داخل کوتیشن زیر قرار دهید:
-    const DEFAULT_CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbzOFwpeh-OPZmnXyaxfFe1zZVDGeQ8C42_BfgObsl4A78fU8WSC8nARtXQ7NnOp3QPUsw/exec';
-    const CLOUD_URL_KEY = 'marefat_academy_cloud_url_v1';
+    // آدرس سرور PocketBase روی لیارا (همگام‌سازی لحظه‌ای زیر نیم ثانیه برای ۲٬۰۰۰+ کاربر):
+    const DEFAULT_CLOUD_API_URL = 'https://pelle-api-vxdamptovg.liara.run';
+    const CLOUD_URL_KEY = 'pelle_pelle_pb_url_v2';
     // ===== تنظیمات آیدی طراح سایت (شاد و بله) =====
     // آیدی شاد و بله خود را بدون علامت @ داخل کوتیشن‌ها وارد کنید (مثلاً: 'ali_akbari')
     const DEFAULT_DESIGNER_CONTACT = {
@@ -8117,57 +8778,491 @@
 
     const CloudSync = {
       status: 'offline',
+      realtimeConnected: false,
       lastSyncAt: null,
       lastPullTs: 0,
       lastDbFingerprint: '',
       pushTimer: null,
       retryTimer: null,
+      reconnectTimer: null,
+      safetyPollTimer: null,
       retryCount: 0,
+      reconnectAttempt: 0,
       maxRetries: 5,
       dirtyPushMode: null,
       inFlightPull: null,
       inFlightPush: null,
       pendingExamSubmission: null,
       pendingNewAppeal: null,
+      eventSource: null,
+      activeSubScopeKey: '',
+      pbIdMap: { classes: {}, students: {}, exam_submissions: {}, appeals: {} },
+      pbFingerprints: { classes: {}, students: {}, exam_submissions: {}, appeals: {} },
+      pbKnownClassStudents: {},
+      pbKnownClasses: new Set(),
 
       getUrl() {
         const saved = (localStorage.getItem(CLOUD_URL_KEY) || '').trim();
-        return saved || DEFAULT_CLOUD_API_URL.trim();
+        const raw = saved || DEFAULT_CLOUD_API_URL.trim();
+        return raw.replace(/\/+$/, '');
       },
 
       setUrl(url) {
-        const clean = String(url || '').trim();
+        const clean = String(url || '').trim().replace(/\/+$/, '');
         if (clean) localStorage.setItem(CLOUD_URL_KEY, clean);
         else localStorage.removeItem(CLOUD_URL_KEY);
+        this.pbIdMap = { classes: {}, students: {}, exam_submissions: {}, appeals: {} };
+        this.pbFingerprints = { classes: {}, students: {}, exam_submissions: {}, appeals: {} };
+        this.stopRealtime();
         this.updatePill(this.isConfigured() ? 'online' : 'offline');
+        if (this.isConfigured() && currentSession) this.startRealtime();
       },
 
       isConfigured() {
-        return /^https:\/\/script\.google\.com\/macros\/s\//.test(this.getUrl());
+        const u = this.getUrl();
+        return /^https?:\/\/.+/i.test(u) && !/script\.google\.com/i.test(u);
       },
 
       updatePill(state) {
         this.status = state;
         const pill = document.getElementById('cloudSyncPill');
         if (!pill) return;
-        const isAdminViewer = currentSession?.role === 'teacher' && !!getCurrentTeacher()?.isAdmin;
-        if (!this.isConfigured() || !isAdminViewer) {
+        const isTeacherViewer = currentSession?.role === 'teacher';
+        if (!this.isConfigured() || !isTeacherViewer) {
           pill.classList.add('hidden');
           return;
         }
         pill.classList.remove('hidden', 'online', 'syncing', 'offline', 'error');
         pill.classList.add(state);
         if (state === 'syncing') pill.textContent = '🔄 همگام‌سازی...';
-        else if (state === 'online') pill.textContent = '🟢 آنلاین';
+        else if (state === 'online') pill.textContent = this.realtimeConnected ? '⚡ زنده' : '🟢 آنلاین';
         else if (state === 'error') pill.textContent = '🔁 تلاش مجدد...';
         else pill.textContent = '☁️ آفلاین';
+      },
+
+      pbQuote(val) {
+        return '"' + String(val || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
+      },
+
+      async pbFetch(path, options = {}, timeoutMs = 10000) {
+        const base = this.getUrl();
+        if (!base) throw new Error('آدرس سرور تنظیم نشده است.');
+        const headers = { ...(options.headers || {}) };
+        if (options.body && !headers['Content-Type']) {
+          headers['Content-Type'] = 'application/json';
+        }
+        const res = await fetchWithTimeout(base + path, { ...options, headers }, timeoutMs);
+        const text = await res.text();
+        let json = null;
+        try { json = text ? JSON.parse(text) : null; } catch (e) {}
+        if (!res.ok) {
+          const err = new Error((json && json.message) || `HTTP ${res.status}`);
+          err.status = res.status;
+          err.data = json;
+          throw err;
+        }
+        return json;
+      },
+
+      async pbListAll(collection, filter = '', perPage = 500) {
+        const items = [];
+        let page = 1;
+        while (page <= 40) {
+          const qs = new URLSearchParams({ page: String(page), perPage: String(perPage) });
+          if (filter) qs.set('filter', filter);
+          const data = await this.pbFetch(`/api/collections/${collection}/records?${qs.toString()}`, {}, 12000);
+          const batch = (data && Array.isArray(data.items)) ? data.items : [];
+          items.push(...batch);
+          if (!data || page >= (data.totalPages || 1) || batch.length === 0) break;
+          page++;
+        }
+        return items;
+      },
+
+      async pbFindByAppId(collection, appId) {
+        const qs = new URLSearchParams({ page: '1', perPage: '1', filter: `app_id=${this.pbQuote(appId)}` });
+        const data = await this.pbFetch(`/api/collections/${collection}/records?${qs.toString()}`, {}, 9000);
+        const rec = data && data.items && data.items[0];
+        if (rec && rec.id) {
+          this.pbIdMap[collection][appId] = rec.id;
+          return rec;
+        }
+        return null;
+      },
+
+      async pbUpsert(collection, appId, payload) {
+        const knownId = this.pbIdMap[collection][appId];
+        if (knownId) {
+          try {
+            const updated = await this.pbFetch(`/api/collections/${collection}/records/${knownId}`, {
+              method: 'PATCH',
+              body: JSON.stringify(payload)
+            }, 10000);
+            if (updated && updated.id) this.pbIdMap[collection][appId] = updated.id;
+            return updated;
+          } catch (err) {
+            if (err.status !== 404) throw err;
+            delete this.pbIdMap[collection][appId];
+          }
+        }
+        try {
+          const created = await this.pbFetch(`/api/collections/${collection}/records`, {
+            method: 'POST',
+            body: JSON.stringify(payload)
+          }, 10000);
+          if (created && created.id) this.pbIdMap[collection][appId] = created.id;
+          return created;
+        } catch (err) {
+          if (err.status === 400) {
+            const existing = await this.pbFindByAppId(collection, appId);
+            if (existing && existing.id) {
+              const patched = await this.pbFetch(`/api/collections/${collection}/records/${existing.id}`, {
+                method: 'PATCH',
+                body: JSON.stringify(payload)
+              }, 10000);
+              return patched;
+            }
+          }
+          throw err;
+        }
+      },
+
+      async pbDelete(collection, appId) {
+        let pbId = this.pbIdMap[collection][appId];
+        if (!pbId) {
+          const ex = await this.pbFindByAppId(collection, appId);
+          pbId = ex && ex.id;
+        }
+        if (!pbId) return;
+        try {
+          await this.pbFetch(`/api/collections/${collection}/records/${pbId}`, { method: 'DELETE' }, 9000);
+        } catch (err) {
+          if (err.status !== 404) throw err;
+        }
+        delete this.pbIdMap[collection][appId];
+        delete this.pbFingerprints[collection][appId];
+      },
+
+      async runPool(items, worker, concurrency = 6) {
+        const queue = items.slice();
+        const runners = Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
+          while (queue.length) {
+            const item = queue.shift();
+            await worker(item);
+          }
+        });
+        await Promise.all(runners);
+      },
+
+      // --- Entity Serialization & Merge (Zero-Conflict Separation!) ---
+      serializeClassData(t) {
+        const cleanRooms = (t.examRooms || []).map(r => {
+          const copy = { ...r };
+          delete copy.submissions; // stored independently in exam_submissions!
+          return copy;
+        });
+        const clone = { ...t, examRooms: cleanRooms };
+        delete clone.appeals;          // stored independently in appeals!
+        delete clone.questionAppeals;  // stored independently in appeals!
+        return clone;
+      },
+
+      classToPbPayload(t) {
+        const dataObj = this.serializeClassData(t);
+        return {
+          app_id: String(t.id),
+          code: String(t.code || ''),
+          name: String(t.name || ''),
+          school: String(t.school || ''),
+          grade: String(t.grade || 'ششم'),
+          class_name: String(t.className || ''),
+          is_admin: !!t.isAdmin,
+          data: dataObj,
+          updated_at: Date.now()
+        };
+      },
+
+      studentToPbPayload(st) {
+        return {
+          app_id: String(st.id),
+          class_id: String(st.classId || ''),
+          code: String(st.code || ''),
+          name: String(st.name || ''),
+          xp: Number(st.xp || 0),
+          coins: Number(st.coins || 0),
+          streak: Number(st.streak || 0),
+          data: st,
+          updated_at: Date.now()
+        };
+      },
+
+      submissionToPbPayload(classId, roomId, studentId, subData) {
+        return {
+          app_id: `${roomId}__${studentId}`,
+          class_id: String(classId),
+          room_id: String(roomId),
+          student_id: String(studentId),
+          data: subData,
+          updated_at: Date.now()
+        };
+      },
+
+      appealToPbPayload(classId, ap, kind) {
+        const finalKind = kind || (ap.appealKind === 'question' || ap.questionSnapshot || String(ap.topic || '').startsWith('[سوال]') ? 'question' : 'grade');
+        return {
+          app_id: String(ap.id),
+          class_id: String(classId),
+          student_id: String(ap.studentId || ''),
+          kind: finalKind,
+          status: String(ap.status || 'pending'),
+          data: { ...ap, appealKind: finalKind },
+          updated_at: Date.now()
+        };
+      },
+
+      fpOf(obj) {
+        try { return JSON.stringify(obj); } catch (e) { return String(Date.now()); }
+      },
+
+      snapshotLocalFingerprints() {
+        (DB.teachers || []).forEach(t => {
+          this.pbKnownClasses.add(t.id);
+          this.pbFingerprints.classes[t.id] = this.fpOf(this.serializeClassData(t));
+          (t.examRooms || []).forEach(rm => {
+            Object.entries(rm.submissions || {}).forEach(([sid, sub]) => {
+              this.pbFingerprints.exam_submissions[`${rm.id}__${sid}`] = this.fpOf(sub);
+            });
+          });
+          (t.appeals || []).forEach(ap => {
+            this.pbFingerprints.appeals[ap.id] = this.fpOf({ ...ap, appealKind: 'grade' });
+          });
+          (t.questionAppeals || []).forEach(ap => {
+            this.pbFingerprints.appeals[ap.id] = this.fpOf({ ...ap, appealKind: 'question' });
+          });
+        });
+        this.pbKnownClassStudents = {};
+        (DB.students || []).forEach(st => {
+          if (!this.pbKnownClassStudents[st.classId]) this.pbKnownClassStudents[st.classId] = new Set();
+          this.pbKnownClassStudents[st.classId].add(st.id);
+          this.pbFingerprints.students[st.id] = this.fpOf(st);
+        });
+      },
+
+      mergeClassRecord(rec) {
+        if (!rec || !rec.app_id) return false;
+        this.pbIdMap.classes[rec.app_id] = rec.id;
+        const incoming = (rec.data && typeof rec.data === 'object') ? { ...rec.data } : {};
+        incoming.id = rec.app_id;
+        if (rec.code) incoming.code = rec.code;
+        if (rec.name) incoming.name = rec.name;
+        if (rec.school) incoming.school = rec.school;
+        if (rec.grade) incoming.grade = rec.grade;
+        if (rec.class_name) incoming.className = rec.class_name;
+        incoming.isAdmin = !!rec.is_admin || incoming.id === 't_akbari';
+
+        const fp = this.fpOf(this.serializeClassData(incoming));
+        const idx = DB.teachers.findIndex(t => t.id === incoming.id);
+        if (idx !== -1) {
+          const prev = DB.teachers[idx];
+          const prevFp = this.fpOf(this.serializeClassData(prev));
+          if (prevFp === fp) {
+            this.pbFingerprints.classes[incoming.id] = fp;
+            return false;
+          }
+          // Preserve existing room submissions & appeals (owned by their own collections!)
+          const prevSubsByRoom = {};
+          (prev.examRooms || []).forEach(r => { prevSubsByRoom[r.id] = r.submissions || {}; });
+          incoming.examRooms = (incoming.examRooms || []).map(r => ({
+            ...r,
+            submissions: prevSubsByRoom[r.id] || r.submissions || {}
+          }));
+          incoming.appeals = prev.appeals || [];
+          incoming.questionAppeals = prev.questionAppeals || [];
+          DB.teachers[idx] = incoming;
+        } else {
+          incoming.examRooms = (incoming.examRooms || []).map(r => ({ ...r, submissions: r.submissions || {} }));
+          incoming.appeals = [];
+          incoming.questionAppeals = [];
+          DB.teachers.push(incoming);
+        }
+        this.pbKnownClasses.add(incoming.id);
+        this.pbFingerprints.classes[incoming.id] = fp;
+        return true;
+      },
+
+      mergeStudentRecord(rec, respectOwnDirty = true) {
+        if (!rec || !rec.app_id) return false;
+        this.pbIdMap.students[rec.app_id] = rec.id;
+        // Never overwrite current student's unsaved local changes mid-action!
+        if (respectOwnDirty && currentSession?.role === 'student' && currentSession.id === rec.app_id && (this.dirtyPushMode || this.pushTimer || this.inFlightPush)) {
+          return false;
+        }
+        const incoming = (rec.data && typeof rec.data === 'object') ? { ...rec.data } : {};
+        incoming.id = rec.app_id;
+        incoming.classId = rec.class_id || incoming.classId;
+        if (rec.code) incoming.code = rec.code;
+        if (rec.name) incoming.name = rec.name;
+
+        const fp = this.fpOf(incoming);
+        const idx = DB.students.findIndex(s => s.id === incoming.id);
+        if (idx !== -1) {
+          if (this.fpOf(DB.students[idx]) === fp) {
+            this.pbFingerprints.students[incoming.id] = fp;
+            return false;
+          }
+          DB.students[idx] = incoming;
+        } else {
+          DB.students.push(incoming);
+        }
+        if (!this.pbKnownClassStudents[incoming.classId]) this.pbKnownClassStudents[incoming.classId] = new Set();
+        this.pbKnownClassStudents[incoming.classId].add(incoming.id);
+        this.pbFingerprints.students[incoming.id] = fp;
+        return true;
+      },
+
+      mergeSubmissionRecord(rec) {
+        if (!rec || !rec.app_id || !rec.class_id || !rec.room_id || !rec.student_id) return false;
+        this.pbIdMap.exam_submissions[rec.app_id] = rec.id;
+        const teacher = DB.teachers.find(t => t.id === rec.class_id);
+        if (!teacher) return false;
+        const room = (teacher.examRooms || []).find(r => r.id === rec.room_id);
+        if (!room) return false;
+        if (!room.submissions || typeof room.submissions !== 'object') room.submissions = {};
+        const subData = rec.data || {};
+        const fp = this.fpOf(subData);
+        if (this.fpOf(room.submissions[rec.student_id]) === fp) {
+          this.pbFingerprints.exam_submissions[rec.app_id] = fp;
+          return false;
+        }
+        room.submissions[rec.student_id] = subData;
+        this.pbFingerprints.exam_submissions[rec.app_id] = fp;
+        return true;
+      },
+
+      mergeAppealRecord(rec) {
+        if (!rec || !rec.app_id || !rec.class_id) return false;
+        this.pbIdMap.appeals[rec.app_id] = rec.id;
+        const teacher = DB.teachers.find(t => t.id === rec.class_id);
+        if (!teacher) return false;
+        const isQ = rec.kind === 'question' || rec.data?.appealKind === 'question' || !!rec.data?.questionSnapshot;
+        const ap = { ...(rec.data || {}), id: rec.app_id, status: rec.status || rec.data?.status || 'pending', appealKind: isQ ? 'question' : 'grade' };
+        const fp = this.fpOf(ap);
+        const targetArr = isQ ? (teacher.questionAppeals = teacher.questionAppeals || []) : (teacher.appeals = teacher.appeals || []);
+        const idx = targetArr.findIndex(a => a.id === ap.id);
+        let changed = false;
+        if (idx !== -1) {
+          if (this.fpOf(targetArr[idx]) !== fp) {
+            targetArr[idx] = ap;
+            changed = true;
+          }
+        } else {
+          targetArr.unshift(ap);
+          changed = true;
+        }
+        if (isQ && ap.studentId) {
+          const st = DB.students.find(s => s.id === ap.studentId);
+          if (st) {
+            if (!Array.isArray(st.questionAppeals)) st.questionAppeals = [];
+            const si = st.questionAppeals.findIndex(a => a.id === ap.id);
+            if (si !== -1) st.questionAppeals[si] = ap;
+            else st.questionAppeals.unshift(ap);
+          }
+        }
+        this.pbFingerprints.appeals[rec.app_id] = fp;
+        return changed;
+      },
+
+      // --- Targeted Fast Login Lookups (Scales to 10,000+ students!) ---
+      async findStudentByCode(rawCode) {
+        if (!this.isConfigured()) return null;
+        try {
+          const qs = new URLSearchParams({ page: '1', perPage: '1', filter: `code=${this.pbQuote(rawCode)}` });
+          const data = await this.pbFetch(`/api/collections/students/records?${qs.toString()}`, {}, 8000);
+          const rec = data && data.items && data.items[0];
+          if (!rec) return null;
+          this.mergeStudentRecord(rec, false);
+          await this.pullScopeForClass(rec.class_id, rec.app_id, false);
+          return DB.students.find(s => s.id === rec.app_id) || null;
+        } catch (err) {
+          return null;
+        }
+      },
+
+      async findTeacherByCode(rawCode) {
+        if (!this.isConfigured()) return null;
+        try {
+          const qs = new URLSearchParams({ page: '1', perPage: '1', filter: `code=${this.pbQuote(rawCode)}` });
+          const data = await this.pbFetch(`/api/collections/classes/records?${qs.toString()}`, {}, 8000);
+          const rec = data && data.items && data.items[0];
+          if (!rec) return null;
+          this.mergeClassRecord(rec);
+          await this.pullScopeForClass(rec.app_id, null, !!rec.is_admin || rec.app_id === 't_akbari');
+          return DB.teachers.find(t => t.id === rec.app_id) || null;
+        } catch (err) {
+          return null;
+        }
+      },
+
+      async pullScopeForClass(classId, studentId = null, isAdmin = false) {
+        const classFilter = isAdmin ? '' : `app_id=${this.pbQuote(classId)}`;
+        const stuFilter = isAdmin && teacherTab === 'admin_classes' ? '' : `class_id=${this.pbQuote(classId)}`;
+        const subFilter = `class_id=${this.pbQuote(classId)}`;
+        const apFilter = studentId
+          ? `class_id=${this.pbQuote(classId)} && student_id=${this.pbQuote(studentId)}`
+          : `class_id=${this.pbQuote(classId)}`;
+
+        const [clsList, stuList, subList, apList] = await Promise.all([
+          this.pbListAll('classes', classFilter),
+          this.pbListAll('students', stuFilter),
+          this.pbListAll('exam_submissions', subFilter),
+          this.pbListAll('appeals', apFilter)
+        ]);
+
+        if (clsList.length === 0 && stuList.length === 0) {
+          return { empty: true, changed: false };
+        }
+
+        let changed = false;
+        const seenClassIds = new Set();
+        clsList.forEach(r => {
+          seenClassIds.add(r.app_id);
+          if (this.mergeClassRecord(r)) changed = true;
+        });
+        if (isAdmin && seenClassIds.size > 0) {
+          const prevLen = DB.teachers.length;
+          DB.teachers = DB.teachers.filter(t => seenClassIds.has(t.id));
+          if (DB.teachers.length !== prevLen) changed = true;
+        }
+
+        const seenStuByClass = {};
+        stuList.forEach(r => {
+          if (!seenStuByClass[r.class_id]) seenStuByClass[r.class_id] = new Set();
+          seenStuByClass[r.class_id].add(r.app_id);
+          if (this.mergeStudentRecord(r, true)) changed = true;
+        });
+
+        // Remove students deleted by teacher from this class
+        if (seenStuByClass[classId] && seenStuByClass[classId].size > 0) {
+          const prevLen = DB.students.length;
+          DB.students = DB.students.filter(s => s.classId !== classId || seenStuByClass[classId].has(s.id));
+          if (DB.students.length !== prevLen) changed = true;
+          this.pbKnownClassStudents[classId] = seenStuByClass[classId];
+        }
+
+        subList.forEach(r => { if (this.mergeSubmissionRecord(r)) changed = true; });
+        apList.forEach(r => { if (this.mergeAppealRecord(r)) changed = true; });
+
+        DB = DataService.normalize(DB);
+        localStorage.setItem(DB_KEY, JSON.stringify(DB));
+        this.lastDbFingerprint = computeDbFingerprint(DB);
+        return { empty: false, changed };
       },
 
       scheduleRetry(mode = 'auto') {
         if (!this.isConfigured()) return;
         this.dirtyPushMode = (this.dirtyPushMode === 'full' || mode === 'full') ? 'full' : mode;
         if (this.retryCount >= this.maxRetries) return;
-        const delays = [2500, 5000, 10000, 18000, 30000];
+        const delays = [2000, 4000, 8000, 15000, 25000];
         const waitMs = delays[Math.min(this.retryCount, delays.length - 1)];
         this.retryCount++;
         clearTimeout(this.retryTimer);
@@ -8180,23 +9275,30 @@
       },
 
       async ping(customUrl = null) {
-        const url = (customUrl || this.getUrl()).trim();
-        if (!url) return { ok: false, error: 'آدرس وارد نشده است.' };
+        const url = String(customUrl || this.getUrl()).trim().replace(/\/+$/, '');
+        if (!url) return { ok: false, error: 'آدرس سرور وارد نشده است.' };
         try {
-          const res = await fetchWithTimeout(`${url}?action=ping&_t=${Date.now()}`, {}, 7000);
-          return await res.json();
+          const hRes = await fetchWithTimeout(`${url}/api/health`, {}, 7000);
+          if (!hRes.ok) return { ok: false, error: `سرور پاسخ نامعتبر داد (کد ${hRes.status}).` };
+          const cRes = await fetchWithTimeout(`${url}/api/collections/classes/records?perPage=1`, {}, 7000);
+          if (cRes.status === 404) {
+            return { ok: false, error: 'سرور PocketBase وصل است اما فایل pb_schema.json هنوز ایمپورت نشده است! ابتدا در Settings ← Import collections ایمپورت کنید.' };
+          }
+          if (!cRes.ok) {
+            return { ok: false, error: 'دسترسی API جدول classes باز نیست. لطفاً فایل pb_schema.json را ایمپورت کنید.' };
+          }
+          return { ok: true };
         } catch (err) {
-          return { ok: false, error: 'اتصال برقرار نشد. اینترنت یا دسترسی Anyone وب‌اپ را بررسی کنید.' };
+          return { ok: false, error: 'اتصال به سرور PocketBase برقرار نشد. روشن بودن برنامه در لیارا و اینترنت را بررسی کنید.' };
         }
       },
 
       async pull(silent = false, force = false) {
         if (!this.isConfigured()) return false;
         if (this.inFlightPull) return this.inFlightPull;
-        if (!force && Date.now() - this.lastPullTs < 2500) return true;
+        if (!force && Date.now() - this.lastPullTs < 2000) return true;
 
         this.inFlightPull = (async () => {
-          // If we have unsynced local changes, push them FIRST so cloud doesn't overwrite fresh edits!
           if (this.dirtyPushMode || this.pushTimer) {
             const pMode = this.dirtyPushMode || 'auto';
             clearTimeout(this.pushTimer); this.pushTimer = null;
@@ -8208,42 +9310,56 @@
 
           this.updatePill('syncing');
           try {
-            const res = await fetchWithTimeout(`${this.getUrl()}?action=pull&_t=${Date.now()}`, {}, 9000);
-            const data = await res.json();
-            if (data && data.ok && data.db) {
-              const remoteTeachers = data.db.teachers || [];
-              const remoteStudents = data.db.students || [];
-              let changed = false;
-              if (remoteTeachers.length > 0 || remoteStudents.length > 0) {
-                const normalized = DataService.normalize({ version: 8, teachers: remoteTeachers, students: remoteStudents });
-                const nextFp = computeDbFingerprint(normalized);
-                if (nextFp !== this.lastDbFingerprint) {
-                  changed = true;
-                  this.lastDbFingerprint = nextFp;
-                  DB = normalized;
-                  localStorage.setItem(DB_KEY, JSON.stringify(DB));
-                }
-              } else {
-                await this.pushFull(true);
+            let classId = null;
+            let studentId = null;
+            let isAdmin = false;
+
+            if (currentSession?.role === 'student') {
+              const st = getCurrentStudent();
+              studentId = currentSession.id;
+              classId = st ? st.classId : null;
+              if (!classId) {
+                const rec = await this.pbFindByAppId('students', studentId);
+                if (rec) { this.mergeStudentRecord(rec, false); classId = rec.class_id; }
               }
-              this.lastPullTs = Date.now();
-              this.lastSyncAt = new Date().toLocaleTimeString('fa-IR');
-              this.updatePill('online');
-              if (!silent) showToast('☁️ اطلاعات با سرور همگام شد!');
-              if (changed && isSafeToRerenderBackground()) {
-                if (currentSession.role === 'student') {
-                  renderStudentView();
-                  maybeShowAnnouncementPopup(getCurrentStudent(), getCurrentTeacher());
-                } else {
-                  renderTeacherView();
-                }
-              } else if (currentSession?.role === 'teacher' && typeof LivePresence !== 'undefined') {
-                LivePresence.patchTeacherOnlineDom();
-              }
-              return true;
+            } else if (currentSession?.role === 'teacher') {
+              const t = getCurrentTeacher();
+              classId = currentSession.id;
+              isAdmin = !!(t && t.isAdmin) || classId === 't_akbari';
             }
-            this.updatePill('error');
-            return false;
+
+            let res = { empty: false, changed: false };
+            if (classId) {
+              res = await this.pullScopeForClass(classId, studentId, isAdmin);
+            } else {
+              // Not logged in yet — just check server health lightly without downloading 2000 users!
+              const clsCheck = await this.pbListAll('classes', '', 100);
+              clsCheck.forEach(r => { if (this.mergeClassRecord(r)) res.changed = true; });
+              res.empty = clsCheck.length === 0;
+            }
+
+            // First-time auto-seed when Admin logs into a brand-new empty PocketBase!
+            if (res.empty && currentSession?.role === 'teacher' && isAdmin) {
+              await this.pushFull(true);
+              if (!silent) showToast('🚀 اطلاعات اولیه کلاس‌ها با موفقیت روی PocketBase ثبت شد!');
+            }
+
+            this.lastPullTs = Date.now();
+            this.lastSyncAt = new Date().toLocaleTimeString('fa-IR');
+            this.updatePill('online');
+            if (!silent && !res.empty) showToast('⚡ اطلاعات با سرور PocketBase همگام شد!');
+
+            if (res.changed && isSafeToRerenderBackground()) {
+              if (currentSession?.role === 'student') {
+                renderStudentView();
+                maybeShowAnnouncementPopup(getCurrentStudent(), getCurrentTeacher());
+              } else if (currentSession?.role === 'teacher') {
+                renderTeacherView();
+              }
+            } else if (currentSession?.role === 'teacher' && typeof LivePresence !== 'undefined') {
+              LivePresence.patchTeacherOnlineDom();
+            }
+            return true;
           } catch (err) {
             this.updatePill('error');
             if (!silent) showToast('⚠️ همگام‌سازی ناموفق بود؛ به زودی خودکار دوباره تلاش می‌شود.');
@@ -8264,7 +9380,7 @@
         this.pushTimer = setTimeout(() => {
           this.pushTimer = null;
           this.pushNow(this.dirtyPushMode || mode);
-        }, 320);
+        }, 220);
       },
 
       async pushNow(mode = 'auto') {
@@ -8278,9 +9394,58 @@
 
         const task = (async () => {
           try {
-            let payload;
             if (mode === 'full') {
-              payload = { action: 'sync_full', db: DB };
+              const allTeachers = DB.teachers || [];
+              const allStudents = DB.students || [];
+              const curClassIds = new Set(allTeachers.map(t => t.id));
+              const deletedClasses = Array.from(this.pbKnownClasses).filter(cid => !curClassIds.has(cid));
+
+              await this.runPool(allTeachers, async (t) => {
+                const payload = this.classToPbPayload(t);
+                await this.pbUpsert('classes', t.id, payload);
+                this.pbFingerprints.classes[t.id] = this.fpOf(payload.data);
+                this.pbKnownClasses.add(t.id);
+              }, 6);
+
+              await this.runPool(allStudents, async (st) => {
+                const payload = this.studentToPbPayload(st);
+                await this.pbUpsert('students', st.id, payload);
+                this.pbFingerprints.students[st.id] = this.fpOf(st);
+                if (!this.pbKnownClassStudents[st.classId]) this.pbKnownClassStudents[st.classId] = new Set();
+                this.pbKnownClassStudents[st.classId].add(st.id);
+              }, 6);
+
+              const allSubs = [];
+              const allAppeals = [];
+              allTeachers.forEach(t => {
+                (t.examRooms || []).forEach(rm => {
+                  Object.entries(rm.submissions || {}).forEach(([sid, sub]) => {
+                    allSubs.push({ classId: t.id, roomId: rm.id, studentId: sid, sub });
+                  });
+                });
+                (t.appeals || []).forEach(ap => allAppeals.push({ classId: t.id, ap, kind: 'grade' }));
+                (t.questionAppeals || []).forEach(ap => allAppeals.push({ classId: t.id, ap, kind: 'question' }));
+              });
+
+              await this.runPool(allSubs, async (x) => {
+                const p = this.submissionToPbPayload(x.classId, x.roomId, x.studentId, x.sub);
+                await this.pbUpsert('exam_submissions', p.app_id, p);
+                this.pbFingerprints.exam_submissions[p.app_id] = this.fpOf(x.sub);
+              }, 6);
+
+              await this.runPool(allAppeals, async (x) => {
+                const p = this.appealToPbPayload(x.classId, x.ap, x.kind);
+                await this.pbUpsert('appeals', p.app_id, p);
+                this.pbFingerprints.appeals[p.app_id] = this.fpOf(p.data);
+              }, 6);
+
+              for (const delCid of deletedClasses) {
+                const staleStus = await this.pbListAll('students', `class_id=${this.pbQuote(delCid)}`);
+                await this.runPool(staleStus, async (r) => this.pbDelete('students', r.app_id), 6);
+                await this.pbDelete('classes', delCid);
+                this.pbKnownClasses.delete(delCid);
+                delete this.pbKnownClassStudents[delCid];
+              }
             } else if (!currentSession) {
               this.dirtyPushMode = null;
               this.updatePill('online');
@@ -8288,48 +9453,126 @@
             } else if (currentSession.role === 'student') {
               const st = getCurrentStudent();
               if (!st) return false;
-              payload = {
-                action: 'sync_student',
-                student: st,
-                teacherId: st.classId,
-                examSubmission: this.pendingExamSubmission,
-                newAppeal: this.pendingNewAppeal
-              };
+              const ops = [];
+              const stuFp = this.fpOf(st);
+              if (this.pbFingerprints.students[st.id] !== stuFp) {
+                ops.push((async () => {
+                  await this.pbUpsert('students', st.id, this.studentToPbPayload(st));
+                  this.pbFingerprints.students[st.id] = stuFp;
+                })());
+              }
+              if (this.pendingExamSubmission) {
+                const subSnap = this.pendingExamSubmission;
+                ops.push((async () => {
+                  const p = this.submissionToPbPayload(st.classId, subSnap.roomId, st.id, subSnap.data);
+                  await this.pbUpsert('exam_submissions', p.app_id, p);
+                  this.pbFingerprints.exam_submissions[p.app_id] = this.fpOf(subSnap.data);
+                  this.pendingExamSubmission = null;
+                })());
+              }
+              if (this.pendingNewAppeal) {
+                const apSnap = this.pendingNewAppeal;
+                ops.push((async () => {
+                  const p = this.appealToPbPayload(st.classId, apSnap);
+                  await this.pbUpsert('appeals', p.app_id, p);
+                  this.pbFingerprints.appeals[p.app_id] = this.fpOf(p.data);
+                  this.pendingNewAppeal = null;
+                })());
+              }
+              await Promise.all(ops);
             } else {
+              // TEACHER SURGICAL DIFF PUSH — ONLY pushes changed entities! Never overwrites live students!
               const t = getCurrentTeacher();
               if (!t) return false;
+
               if (t.isAdmin && teacherTab === 'admin_classes') {
-                payload = { action: 'sync_full', db: DB };
-              } else {
-                payload = {
-                  action: 'sync_teacher',
-                  teacher: t,
-                  classStudents: DB.students.filter(s => s.classId === t.id)
-                };
+                return await this.pushNow('full');
               }
+
+              const ops = [];
+              // 1. Class settings (chapterLocks, announcement, assignments, examRooms metadata, gameSettings, questionOverrides)
+              const clsData = this.serializeClassData(t);
+              const clsFp = this.fpOf(clsData);
+              if (this.pbFingerprints.classes[t.id] !== clsFp) {
+                ops.push((async () => {
+                  await this.pbUpsert('classes', t.id, this.classToPbPayload(t));
+                  this.pbFingerprints.classes[t.id] = clsFp;
+                })());
+              }
+
+              // 2. Only changed or newly added students of this class
+              const classStudents = DB.students.filter(s => s.classId === t.id);
+              const curStuIds = new Set(classStudents.map(s => s.id));
+              const changedStudents = classStudents.filter(s => this.pbFingerprints.students[s.id] !== this.fpOf(s));
+              if (changedStudents.length) {
+                ops.push(this.runPool(changedStudents, async (st) => {
+                  const fp = this.fpOf(st);
+                  await this.pbUpsert('students', st.id, this.studentToPbPayload(st));
+                  this.pbFingerprints.students[st.id] = fp;
+                }, 6));
+              }
+
+              // 3. Deleted students in this class
+              const prevKnown = this.pbKnownClassStudents[t.id] || new Set();
+              const removedIds = Array.from(prevKnown).filter(sid => !curStuIds.has(sid));
+              if (removedIds.length) {
+                ops.push(this.runPool(removedIds, async (sid) => {
+                  await this.pbDelete('students', sid);
+                }, 4));
+              }
+              this.pbKnownClassStudents[t.id] = curStuIds;
+
+              // 4. Changed exam_submissions (e.g., teacher manually overrode a student's grade)
+              const changedSubs = [];
+              (t.examRooms || []).forEach(rm => {
+                Object.entries(rm.submissions || {}).forEach(([sid, sub]) => {
+                  const key = `${rm.id}__${sid}`;
+                  if (this.pbFingerprints.exam_submissions[key] !== this.fpOf(sub)) {
+                    changedSubs.push({ roomId: rm.id, studentId: sid, sub, key });
+                  }
+                });
+              });
+              if (changedSubs.length) {
+                ops.push(this.runPool(changedSubs, async (x) => {
+                  const p = this.submissionToPbPayload(t.id, x.roomId, x.studentId, x.sub);
+                  await this.pbUpsert('exam_submissions', p.app_id, p);
+                  this.pbFingerprints.exam_submissions[x.key] = this.fpOf(x.sub);
+                }, 4));
+              }
+
+              // 5. Changed appeals (e.g., teacher replied / rejected / edited questioned item)
+              const changedAppeals = [];
+              (t.appeals || []).forEach(ap => {
+                const normAp = { ...ap, appealKind: 'grade' };
+                if (this.pbFingerprints.appeals[ap.id] !== this.fpOf(normAp)) {
+                  changedAppeals.push({ ap: normAp, kind: 'grade' });
+                }
+              });
+              (t.questionAppeals || []).forEach(ap => {
+                const normAp = { ...ap, appealKind: 'question' };
+                if (this.pbFingerprints.appeals[ap.id] !== this.fpOf(normAp)) {
+                  changedAppeals.push({ ap: normAp, kind: 'question' });
+                }
+              });
+              if (changedAppeals.length) {
+                ops.push(this.runPool(changedAppeals, async (x) => {
+                  const p = this.appealToPbPayload(t.id, x.ap, x.kind);
+                  await this.pbUpsert('appeals', p.app_id, p);
+                  this.pbFingerprints.appeals[p.app_id] = this.fpOf(p.data);
+                }, 4));
+              }
+
+              await Promise.all(ops);
             }
 
-            const res = await fetchWithTimeout(this.getUrl(), {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify(payload)
-            }, 10000);
-            const data = await res.json();
-            if (data && data.ok) {
-              this.pendingExamSubmission = null;
-              this.pendingNewAppeal = null;
-              this.dirtyPushMode = null;
-              this.retryCount = 0;
-              clearTimeout(this.retryTimer); this.retryTimer = null;
-              this.lastDbFingerprint = computeDbFingerprint(DB);
-              this.lastPullTs = Date.now();
-              this.lastSyncAt = new Date().toLocaleTimeString('fa-IR');
-              this.updatePill('online');
-              return true;
-            }
-            this.updatePill('error');
-            this.scheduleRetry(mode);
-            return false;
+            this.dirtyPushMode = null;
+            this.retryCount = 0;
+            clearTimeout(this.retryTimer); this.retryTimer = null;
+            this.lastDbFingerprint = computeDbFingerprint(DB);
+            this.lastPullTs = Date.now();
+            this.lastSyncAt = new Date().toLocaleTimeString('fa-IR');
+            this.updatePill('online');
+            return true;
           } catch (err) {
             this.updatePill('error');
             this.scheduleRetry(mode);
@@ -8342,19 +9585,297 @@
         return task;
       },
 
+      async pushStudentLiveStatus(st) {
+        if (!this.isConfigured() || !st) return false;
+        try {
+          const payload = this.studentToPbPayload(st);
+          await this.pbUpsert('students', st.id, payload);
+          this.pbFingerprints.students[st.id] = this.fpOf(st);
+          this.lastDbFingerprint = computeDbFingerprint(DB);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      },
+
+      pushStudentOfflineKeepalive(st) {
+        if (!this.isConfigured() || !st) return;
+        const pbId = this.pbIdMap.students[st.id];
+        if (!pbId) return;
+        try {
+          fetch(`${this.getUrl()}/api/collections/students/records/${pbId}`, {
+            method: 'PATCH',
+            keepalive: true,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(this.studentToPbPayload(st))
+          }).catch(() => {});
+        } catch (e) {}
+      },
+
       async pushFull(silent = false) {
         const ok = await this.pushNow('full');
         if (!silent) {
-          if (ok) showToast('☁️ کل دیتابیس با موفقیت روی گوگل شیت ذخیره شد!');
-          else showToast('🔁 ارسال ناموفق بود — سیستم به صورت خودکار دوباره تلاش می‌کند.');
+          if (ok) showToast('⚡ کل اطلاعات کلاس‌ها با موفقیت روی PocketBase ذخیره شد!');
+          else showToast('🔁 ارسال ناموفق بود — اتصال سرور و ایمپورت pb_schema.json را بررسی کنید.');
         }
         return ok;
+      },
+
+      // --- TRUE REALTIME SSE SUBSCRIPTION (SUB-SECOND INSTANT SYNC!) ---
+      buildRealtimeTopics() {
+        if (!currentSession) return [];
+        let classId = '';
+        let isAdmin = false;
+        if (currentSession.role === 'student') {
+          const st = getCurrentStudent();
+          classId = st ? st.classId : '';
+        } else if (currentSession.role === 'teacher') {
+          const t = getCurrentTeacher();
+          classId = currentSession.id;
+          isAdmin = !!(t && t.isAdmin);
+        }
+        if (!classId) return [];
+
+        const makeTopic = (col, filterStr) => {
+          if (!filterStr) return { col, topic: col };
+          const opts = JSON.stringify({ query: { filter: filterStr } });
+          return { col, topic: `${col}?options=${encodeURIComponent(opts)}` };
+        };
+
+        const list = [
+          makeTopic('classes', isAdmin ? '' : `app_id=${this.pbQuote(classId)}`),
+          makeTopic('students', `class_id=${this.pbQuote(classId)}`),
+          makeTopic('exam_submissions', `class_id=${this.pbQuote(classId)}`),
+          makeTopic('appeals', `class_id=${this.pbQuote(classId)}`)
+        ];
+        return list;
+      },
+
+      startRealtime() {
+        if (!this.isConfigured() || !currentSession || typeof EventSource === 'undefined') return;
+        const myClassId = currentSession.role === 'student' ? (getCurrentStudent()?.classId || '') : currentSession.id;
+        const scopeKey = `${this.getUrl()}|${currentSession.role}|${currentSession.id}|${myClassId}`;
+        if (this.eventSource && this.eventSource.readyState !== 2 && this.activeSubScopeKey === scopeKey) {
+          return;
+        }
+        this.stopRealtime();
+        this.activeSubScopeKey = scopeKey;
+
+        const filteredEntries = this.buildRealtimeTopics();
+        if (!filteredEntries.length) return;
+
+        const es = new EventSource(`${this.getUrl()}/api/realtime`);
+        this.eventSource = es;
+
+        const attachHandlers = (entries) => {
+          entries.forEach(({ col, topic }) => {
+            es.addEventListener(topic, (ev) => {
+              try {
+                const payload = JSON.parse(ev.data);
+                this.handleRealtimeEvent(col, payload);
+              } catch (e) {}
+            });
+          });
+        };
+
+        es.addEventListener('PB_CONNECT', async (ev) => {
+          try {
+            const info = JSON.parse(ev.data || '{}');
+            const clientId = info.clientId;
+            if (!clientId) return;
+
+            // Try server-side filtered subscription first (best for 2,000+ users!)
+            let subscribed = false;
+            try {
+              const res = await fetchWithTimeout(`${this.getUrl()}/api/realtime`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ clientId, subscriptions: filteredEntries.map(x => x.topic) })
+              }, 8000);
+              if (res.ok) {
+                attachHandlers(filteredEntries);
+                subscribed = true;
+              }
+            } catch (e) {}
+
+            // Fallback to plain collection topics with client-side class filtering
+            if (!subscribed) {
+              const plainEntries = ['classes', 'students', 'exam_submissions', 'appeals'].map(c => ({ col: c, topic: c }));
+              const res2 = await fetchWithTimeout(`${this.getUrl()}/api/realtime`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ clientId, subscriptions: plainEntries.map(x => x.topic) })
+              }, 8000);
+              if (res2.ok) {
+                attachHandlers(plainEntries);
+                subscribed = true;
+              }
+            }
+
+            if (subscribed) {
+              const wasReconnect = this.reconnectAttempt > 0;
+              this.reconnectAttempt = 0;
+              this.realtimeConnected = true;
+              this.updatePill('online');
+              if (wasReconnect) this.pull(true, true);
+            }
+          } catch (e) {}
+        });
+
+        es.onerror = () => {
+          if (this.eventSource !== es) return;
+          this.realtimeConnected = false;
+          try { es.close(); } catch (e) {}
+          this.eventSource = null;
+          this.updatePill(navigator.onLine === false ? 'offline' : 'error');
+          if (!currentSession || !this.isConfigured()) return;
+          const delays = [2000, 4000, 8000, 15000];
+          const wait = delays[Math.min(this.reconnectAttempt, delays.length - 1)];
+          this.reconnectAttempt++;
+          clearTimeout(this.reconnectTimer);
+          this.reconnectTimer = setTimeout(() => {
+            this.reconnectTimer = null;
+            if (currentSession && navigator.onLine !== false) this.startRealtime();
+          }, wait);
+        };
+
+        // Light 45s safety-net poll in case mobile carrier drops idle SSE silently
+        clearInterval(this.safetyPollTimer);
+        this.safetyPollTimer = setInterval(() => {
+          if (!document.hidden && currentSession && this.isConfigured()) {
+            this.ensureRealtime();
+            this.pull(true, false);
+          }
+        }, 45000);
+      },
+
+      ensureRealtime() {
+        if (!this.isConfigured() || !currentSession) return;
+        if (!this.eventSource || this.eventSource.readyState === 2) {
+          this.startRealtime();
+        }
+      },
+
+      stopRealtime() {
+        this.realtimeConnected = false;
+        this.activeSubScopeKey = '';
+        clearTimeout(this.reconnectTimer); this.reconnectTimer = null;
+        clearInterval(this.safetyPollTimer); this.safetyPollTimer = null;
+        if (this.eventSource) {
+          try { this.eventSource.close(); } catch (e) {}
+          this.eventSource = null;
+        }
+      },
+
+      handleRealtimeEvent(collection, payload) {
+        if (!payload || !payload.record || !currentSession) return;
+        const { action, record } = payload;
+        const myClassId = currentSession.role === 'student' ? (getCurrentStudent()?.classId || '') : currentSession.id;
+        const isAdmin = currentSession.role === 'teacher' && !!getCurrentTeacher()?.isAdmin;
+
+        // Client-side class scope guard (in case fallback unfiltered subscription is used)
+        if (collection === 'classes' && !isAdmin && record.app_id !== myClassId) return;
+        if (collection !== 'classes' && !isAdmin && record.class_id !== myClassId) return;
+
+        let changed = false;
+        let toastMsg = '';
+        let shouldCheckAnnouncement = false;
+        let onlyLivePresenceChanged = false;
+
+        if (collection === 'classes') {
+          if (action === 'delete') {
+            const idx = DB.teachers.findIndex(t => t.id === record.app_id);
+            if (idx !== -1) { DB.teachers.splice(idx, 1); changed = true; }
+          } else {
+            const prevTeacher = DB.teachers.find(t => t.id === record.app_id);
+            const prevAnnId = prevTeacher?.announcement?.id || '';
+            changed = this.mergeClassRecord(record);
+            if (changed && currentSession.role === 'student' && record.app_id === myClassId) {
+              const newTeacher = DB.teachers.find(t => t.id === record.app_id);
+              if (newTeacher?.announcement?.id && newTeacher.announcement.id !== prevAnnId && newTeacher.announcement.text) {
+                shouldCheckAnnouncement = true;
+              } else {
+                toastMsg = '🔔 تغییر جدید از طرف معلم دریافت شد!';
+              }
+            }
+          }
+        } else if (collection === 'students') {
+          if (action === 'delete') {
+            const idx = DB.students.findIndex(s => s.id === record.app_id);
+            if (idx !== -1) {
+              DB.students.splice(idx, 1);
+              changed = true;
+              if (currentSession.role === 'student' && currentSession.id === record.app_id) {
+                logout();
+                return;
+              }
+            }
+          } else {
+            const prevSt = DB.students.find(s => s.id === record.app_id);
+            const prevCore = prevSt ? JSON.stringify({ ...prevSt, liveStatus: null }) : '';
+            changed = this.mergeStudentRecord(record, true);
+            if (changed) {
+              const newSt = DB.students.find(s => s.id === record.app_id);
+              const newCore = newSt ? JSON.stringify({ ...newSt, liveStatus: null }) : '';
+              if (prevCore && prevCore === newCore) onlyLivePresenceChanged = true;
+            }
+          }
+        } else if (collection === 'exam_submissions') {
+          if (action !== 'delete') {
+            changed = this.mergeSubmissionRecord(record);
+            if (changed && currentSession.role === 'teacher' && record.class_id === myClassId) {
+              const st = DB.students.find(s => s.id === record.student_id);
+              toastMsg = `📝 ${st ? st.name : 'یک دانش‌آموز'} آزمون را تحویل داد!`;
+            }
+          }
+        } else if (collection === 'appeals') {
+          if (action !== 'delete') {
+            const prevT = DB.teachers.find(t => t.id === record.class_id);
+            const prevAp = [...(prevT?.appeals || []), ...(prevT?.questionAppeals || [])].find(a => a.id === record.app_id);
+            changed = this.mergeAppealRecord(record);
+            if (changed) {
+              if (currentSession.role === 'teacher' && action === 'create') {
+                toastMsg = '📩 اعتراض جدیدی از طرف دانش‌آموز ثبت شد!';
+              } else if (currentSession.role === 'student' && record.student_id === currentSession.id && prevAp && prevAp.status !== record.status) {
+                toastMsg = '💬 معلم به اعتراض تو پاسخ داد!';
+              }
+            }
+          }
+        }
+
+        if (!changed) return;
+
+        DB = DataService.normalize(DB);
+        localStorage.setItem(DB_KEY, JSON.stringify(DB));
+        this.lastDbFingerprint = computeDbFingerprint(DB);
+        this.lastSyncAt = new Date().toLocaleTimeString('fa-IR');
+
+        if (onlyLivePresenceChanged) {
+          if (currentSession.role === 'teacher' && typeof LivePresence !== 'undefined') {
+            LivePresence.patchTeacherOnlineDom();
+          }
+          return;
+        }
+
+        if (toastMsg) showToast(toastMsg);
+
+        if (isSafeToRerenderBackground()) {
+          if (currentSession.role === 'student') {
+            renderStudentView();
+            if (shouldCheckAnnouncement) maybeShowAnnouncementPopup(getCurrentStudent(), getCurrentTeacher());
+          } else {
+            renderTeacherView();
+          }
+        } else if (currentSession.role === 'teacher' && typeof LivePresence !== 'undefined') {
+          LivePresence.patchTeacherOnlineDom();
+        }
       },
 
       smartSync(force = false) {
         if (!this.isConfigured() || !currentSession) return;
         if (typeof onboardingActive !== 'undefined' && onboardingActive) return;
         if (activeStage && activeStage.mode === 'main_exam_run' && !activeStage.finished) return;
+        this.ensureRealtime();
         if (this.dirtyPushMode || this.pushTimer) {
           const m = this.dirtyPushMode || 'auto';
           clearTimeout(this.pushTimer); this.pushTimer = null;
@@ -8362,10 +9883,9 @@
           this.pushNow(m);
           return;
         }
-        this.pull(true, force);
+        if (force) this.pull(true, true);
       }
     };
-
 
     /* =====================================================================
        CLASS BULLETIN BOARD + REAL-TIME LIVE ONLINE PRESENCE ENGINE
@@ -8487,6 +10007,8 @@
           return { icon: '🔥', category: 'browse', text: 'در صفحه زنجیره تمرین روزانه' };
         }
         if (s.mode === 'games_hub' || s.mode === 'game_play') {
+          if (s.gameId === 'amirza') return { icon: '🔮', category: 'browse', text: 'در حال بازی آمیرزای پله‌پله (فارسی)' };
+          if (s.gameId === 'crossword') return { icon: '🧩', category: 'browse', text: 'در حال حل جدول کلمات کتاب فارسی' };
           return { icon: '🎮', category: 'browse', text: 'در زنگ تفریح و بازی‌های آموزشی' };
         }
         if (s.mode === 'report_q_review') {
@@ -8538,6 +10060,7 @@
       start() {
         this.stop();
         if (!currentSession) return;
+        if (CloudSync.isConfigured()) CloudSync.startRealtime();
         if (currentSession.role === 'student') {
           this.reportStudentActivity(true);
           this.studentTimer = setInterval(() => {
@@ -8548,9 +10071,9 @@
         } else if (currentSession.role === 'teacher') {
           this.teacherTimer = setInterval(() => {
             if (!document.hidden && currentSession?.role === 'teacher' && (teacherTab === 'overview' || teacherTab === 'online')) {
-              this.refreshTeacherOnline(true);
+              this.patchTeacherOnlineDom();
             }
-          }, 12000);
+          }, 15000);
         }
       },
 
@@ -8578,24 +10101,14 @@
         const elapsed = now - this.lastSentAt;
         if (!CloudSync.isConfigured() || navigator.onLine === false) return;
         if (!forceImmediate && !textChanged && elapsed < 22000) return;
-        if (textChanged && elapsed < 3500 && !forceImmediate) return;
+        if (textChanged && elapsed < 2500 && !forceImmediate) return;
         if (this.inFlightBeat || CloudSync.inFlightPush || CloudSync.pushTimer) return;
 
         this.lastSentAt = now;
         this.lastSentText = act.text;
         this.inFlightBeat = true;
 
-        fetchWithTimeout(CloudSync.getUrl(), {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'sync_student',
-            student: st,
-            teacherId: st.classId
-          })
-        }, 8000).then(r => r.json()).then(d => {
-          if (d && d.ok) CloudSync.lastDbFingerprint = computeDbFingerprint(DB);
-        }).catch(() => {}).finally(() => {
+        CloudSync.pushStudentLiveStatus(st).finally(() => {
           this.inFlightBeat = false;
         });
       },
@@ -8613,12 +10126,7 @@
           offline: true
         };
         try { localStorage.setItem(DB_KEY, JSON.stringify(DB)); } catch (e) {}
-        if (CloudSync.isConfigured() && navigator.sendBeacon) {
-          try {
-            const payload = JSON.stringify({ action: 'sync_student', student: st, teacherId: st.classId });
-            navigator.sendBeacon(CloudSync.getUrl(), new Blob([payload], { type: 'text/plain;charset=utf-8' }));
-          } catch (e) {}
-        }
+        CloudSync.pushStudentOfflineKeepalive(st);
       },
 
       async refreshTeacherOnline(silent = false) {
@@ -8657,7 +10165,7 @@
     function buildOnlineCardsHtml(onlineStudents, compact = false) {
       if (!onlineStudents.length) {
         return `<div style="text-align:center; padding:16px 8px; color:var(--text-muted); font-size:0.83rem; font-weight:700;">
-          در حال حاضر هیچ دانش‌آموزی از این کلاس آنلاین نیست. (لیست هر ۱۲ ثانیه خودکار بروزرسانی می‌شود)
+          در حال حاضر هیچ دانش‌آموزی از این کلاس آنلاین نیست. (لیست به‌صورت لحظه‌ای و زنده بروزرسانی می‌شود ⚡)
         </div>`;
       }
       const list = compact ? onlineStudents.slice(0, 6) : onlineStudents;
@@ -9218,12 +10726,12 @@
         showToast(DEFAULT_CLOUD_API_URL ? 'لینک سفارشی پاک شد و به لینک پیش‌فرض سایت بازگشت.' : 'اتصال ابری غیرفعال شد (حالت محلی).');
         return;
       }
-      if (!/^https:\/\/script\.google\.com\/macros\/s\//.test(url)) {
+      if (!/^https?:\/\/.+/i.test(url)) {
         SoundFX.error();
-        showToast('⚠️ آدرس باید با https://script.google.com/macros/s/ شروع شود!');
+        showToast('⚠️ آدرس سرور PocketBase باید با https:// شروع شود!');
         return;
       }
-      setBtnLoading(btn, true, 'در حال تست اتصال...');
+      setBtnLoading(btn, true, 'در حال تست سرور PocketBase...');
       try {
         const test = await CloudSync.ping(url);
         if (!test || !test.ok) {
@@ -9235,8 +10743,9 @@
         SoundFX.unlock();
         setBtnLoading(btn, true, 'در حال همگام‌سازی...');
         await CloudSync.pull(true, true);
+        CloudSync.startRealtime();
         renderTeacherView();
-        showToast('✅ اتصال ابری به گوگل شیت با موفقیت وصل و همگام شد!');
+        showToast('⚡ سرور PocketBase متصل و همگام‌سازی لحظه‌ای فعال شد!');
       } finally {
         if (btn && document.body.contains(btn)) setBtnLoading(btn, false);
       }
@@ -9283,22 +10792,22 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <div class="card-title">☁️ اتصال ابری به گوگل شیت (Google Sheets + Apps Script)</div>
-              <div class="section-sub">با ثبت لینک Web App، اطلاعات همه دانش‌آموزان، کارنامه‌ها، اتاق‌های آزمون و اعتراضات به‌صورت زنده بین گوشی‌ها همگام می‌شود.</div>
+              <div class="card-title">⚡ سرور اختصاصی زنده (PocketBase روی لیارا)</div>
+              <div class="section-sub">همگام‌سازی لحظه‌ای واقعی (Realtime زیر نیم ثانیه) بدون نیاز به فیلترشکن — مناسب ۲٬۰۰۰+ دانش‌آموز هم‌زمان بدون تداخل.</div>
             </div>
-            <span class="badge-tag ${connected ? 'badge-open' : 'badge-lock'}">${connected ? '🟢 متصل' : '🟡 آفلاین (محلی)'}</span>
+            <span class="badge-tag ${connected ? 'badge-open' : 'badge-lock'}">${connected ? (CloudSync.realtimeConnected ? '⚡ زنده (Realtime)' : '🟢 متصل') : '🟡 آفلاین (محلی)'}</span>
           </div>
 
           <form onsubmit="handleSaveCloudUrl(event)">
             <div class="form-group">
-              <label class="form-label">آدرس Web App گوگل اپس اسکریپت:</label>
-              <input type="url" id="adminCloudUrlInput" class="input-field" style="direction:ltr; text-align:left; font-size:0.84rem;" placeholder="https://script.google.com/macros/s/....../exec" value="${escapeHtml(curUrl)}" />
+              <label class="form-label">آدرس سرور PocketBase (لیارا یا دامنه‌ی اختصاصی .ir):</label>
+              <input type="url" id="adminCloudUrlInput" class="input-field" style="direction:ltr; text-align:left; font-size:0.84rem;" placeholder="https://pelle-api-vxdamptovg.liara.run" value="${escapeHtml(curUrl)}" />
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="submit" id="saveCloudUrlBtn" class="btn-primary btn-teacher" style="flex:1.2;">🔗 تست و ذخیره اتصال ابری</button>
+              <button type="submit" id="saveCloudUrlBtn" class="btn-primary btn-teacher" style="flex:1.2;">🔗 تست و ذخیره سرور PocketBase</button>
               ${connected ? `
-                <button type="button" class="btn-outline" onclick="runWithBtnLoader(this, 'در حال دریافت...', async () => { await CloudSync.pull(false, true); renderTeacherView(); })">⬇️ دریافت از شیت</button>
-                <button type="button" class="btn-outline" onclick="runWithBtnLoader(this, 'در حال ارسال...', () => CloudSync.pushFull(false))">⬆️ ارسال کامل به شیت</button>
+                <button type="button" class="btn-outline" onclick="runWithBtnLoader(this, 'در حال دریافت...', async () => { await CloudSync.pull(false, true); renderTeacherView(); })">⬇️ دریافت از سرور</button>
+                <button type="button" class="btn-outline" onclick="runWithBtnLoader(this, 'در حال ارسال...', () => CloudSync.pushFull(false))">⬆️ ارسال کامل به PocketBase</button>
               ` : ''}
             </div>
           </form>
@@ -9319,11 +10828,11 @@
         </div>
 
         <div class="card">
-          <div class="card-header"><div class="card-title">📖 راهنمای ۴ مرحله‌ای اتصال به گیت‌هاب و گوگل شیت</div></div>
-          <div class="note-point"><span class="note-bullet">۱</span><span>یک Google Sheet جدید بسازید و از منوی بالا <strong>Extensions ← Apps Script</strong> را باز کنید.</span></div>
-          <div class="note-point"><span class="note-bullet">۲</span><span>محتوای فایل <strong>Code.gs</strong> را جایگزین کد قبلی کرده و ذخیره کنید.</span></div>
-          <div class="note-point"><span class="note-bullet">۳</span><span>روی <strong>Deploy ← New deployment ← Web app</strong> بزنید و دسترسی (Who has access) را روی <strong>Anyone</strong> قرار دهید.</span></div>
-          <div class="note-point"><span class="note-bullet">۴</span><span>لینک ساخته‌شده را در کادر بالا (و برای دائمی شدن برای کل کلاس، در خط <code>DEFAULT_CLOUD_API_URL</code> داخل فایل HTML قبل از آپلود در GitHub Pages) قرار دهید.</span></div>
+          <div class="card-header"><div class="card-title">📖 راهنمای راه‌اندازی و انتقال به PocketBase</div></div>
+          <div class="note-point"><span class="note-bullet">۱</span><span>وارد پنل مدیریت PocketBase شوید (<code>${escapeHtml(curUrl || DEFAULT_CLOUD_API_URL)}/_/</code>) و از منوی بالا به بخش <strong>Settings ← Import collections</strong> بروید.</span></div>
+          <div class="note-point"><span class="note-bullet">۲</span><span>فایل <strong>pb_schema.json</strong> را انتخاب کنید (تیک <em>Delete missing collections</em> خاموش باشد) و روی <strong>Review ← Confirm and import</strong> بزنید تا ۴ جدول <code>classes</code>، <code>students</code>، <code>exam_submissions</code> و <code>appeals</code> ساخته شوند.</span></div>
+          <div class="note-point"><span class="note-bullet">۳</span><span>دکمه‌ی <strong>«⬆️ ارسال کامل به PocketBase»</strong> در بالا را یک‌بار بزنید تا همه‌ی کلاس‌ها، دانش‌آموزان و تنظیمات فعلی روی سرور جدید ذخیره شوند.</span></div>
+          <div class="note-point"><span class="note-bullet">۴</span><span>از این لحظه هر تغییری در پنل معلم (قفل فصل، اطلاعیه، تکلیف یا اتاق آزمون) در کمتر از نیم ثانیه و بدون رفرش روی گوشی همه‌ی دانش‌آموزان اعمال می‌شود!</span></div>
         </div>
 
         <div class="card">
@@ -11920,10 +13429,12 @@
       setBtnLoading(btn, true, 'در حال ورود به کلاس...');
       try {
         
-        let student = DB.students.find(s => s.code === rawCode);
-        if (!student && CloudSync.isConfigured()) {
-          setBtnLoading(btn, true, 'در حال بررسی آنلاین...');
-          await CloudSync.pull(true, true);
+        let student = null;
+        if (CloudSync.isConfigured()) {
+          setBtnLoading(btn, true, 'در حال اتصال سریع به سرور...');
+          student = await CloudSync.findStudentByCode(rawCode);
+        }
+        if (!student) {
           student = DB.students.find(s => s.code === rawCode);
         }
         if (!student) {
@@ -11969,10 +13480,12 @@
       setBtnLoading(btn, true, 'در حال ورود به داشبورد...');
       try {
         
-        let teacher = DB.teachers.find(t => t.code === rawCode);
-        if (!teacher && CloudSync.isConfigured()) {
-          setBtnLoading(btn, true, 'در حال بررسی آنلاین...');
-          await CloudSync.pull(true, true);
+        let teacher = null;
+        if (CloudSync.isConfigured()) {
+          setBtnLoading(btn, true, 'در حال اتصال سریع به سرور...');
+          teacher = await CloudSync.findTeacherByCode(rawCode);
+        }
+        if (!teacher) {
           teacher = DB.teachers.find(t => t.code === rawCode);
         }
         if (!teacher) { SoundFX.error(); showAuthAlert('رمز ورود معلم اشتباه است. لطفاً دوباره بررسی کنید.', 'danger'); return; }
@@ -11993,8 +13506,11 @@
         if (currentSession?.role === 'student') LivePresence.markStudentOfflineBeacon();
         LivePresence.stop();
       }
-      if (typeof CloudSync !== 'undefined' && CloudSync.pushTimer) {
-        clearTimeout(CloudSync.pushTimer); CloudSync.pushTimer = null; CloudSync.pushNow('auto');
+      if (typeof CloudSync !== 'undefined') {
+        if (CloudSync.pushTimer) {
+          clearTimeout(CloudSync.pushTimer); CloudSync.pushTimer = null; CloudSync.pushNow('auto');
+        }
+        CloudSync.stopRealtime();
       }
       if (typeof onboardingActive !== 'undefined' && onboardingActive) closeOnboardingGuide(true);
       if (simTimerInterval) { clearInterval(simTimerInterval); simTimerInterval = null; }
@@ -12007,7 +13523,7 @@
       SoundFX.whoosh();
       currentSession = null; editingBio = false;
       localStorage.removeItem(SESSION_KEY);
-      document.body.classList.remove('teacher-mode');
+      document.body.classList.remove('teacher-mode', 'games-fantasy-mode');
       document.body.classList.add('auth-mode');
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('authView').classList.remove('hidden');
@@ -12033,7 +13549,7 @@
       document.getElementById('appShell').classList.remove('hidden');
       if (typeof CloudSync !== 'undefined') CloudSync.updatePill(CloudSync.status);
       if (currentSession.role === 'student') {
-        document.body.classList.remove('teacher-mode');
+        document.body.classList.remove('teacher-mode', 'games-fantasy-mode');
         document.getElementById('studentBottomNav').classList.remove('hidden');
         document.getElementById('studentTopStats').classList.remove('hidden');
         document.getElementById('teacherTopActions').classList.add('hidden');
@@ -12064,7 +13580,8 @@
       } else {
         teacherTab = 'overview';
         savedTabScrolls['teacher-nav'] = 0;
-        document.body.classList.add('teacher-mode');
+        document.body.classList.remove('games-fantasy-mode');
+      document.body.classList.add('teacher-mode');
         document.getElementById('studentBottomNav').classList.add('hidden');
         document.getElementById('studentTopStats').classList.add('hidden');
         document.getElementById('teacherTopActions').classList.remove('hidden');
@@ -12124,7 +13641,19 @@
       ensureStudentPhase2Fields(student);
       captureTabScrolls();
       const container = document.getElementById('mainContent');
-      if (activeStage) container.innerHTML = renderActiveStage(student, teacher);
+      const inGamesZone = !!(activeStage && (activeStage.mode === 'games_hub' || activeStage.mode === 'game_play'));
+      document.body.classList.toggle('games-fantasy-mode', inGamesZone);
+      const _mtc = document.getElementById('metaThemeColor');
+      if (_mtc) {
+        if (inGamesZone) _mtc.setAttribute('content', '#9333ea');
+        else _mtc.setAttribute('content', document.documentElement.getAttribute('data-theme') === 'dark' ? '#0d1117' : '#edf4fb');
+      }
+      if (activeStage) {
+        container.innerHTML = renderActiveStage(student, teacher);
+        if (activeStage.mode === 'game_play' && activeStage.gameId === 'amirza' && !activeStage.lobby && !activeStage.stageCleared && !activeStage.finished) {
+          bindAmirzaWheelEvents();
+        }
+      }
       else if (studentTab === 'home') container.innerHTML = renderStudentHome(student, teacher);
       else if (studentTab === 'exam') container.innerHTML = renderStudentExamTab(student, teacher);
       else if (studentTab === 'report') container.innerHTML = renderStudentReportTab(student, teacher);
@@ -13494,6 +15023,26 @@
 
     const GAMES_CATALOG = [
       {
+        id: 'amirza',
+        name: 'آمیرزای پله‌پله',
+        badge: '🔮 جدید • فارسی پایه',
+        desc: 'حروف روی دایره جادویی را به هم وصل کن و کلمات مهم کتاب فارسی پایه‌ی خودت را کشف کن! با مراحل جذاب و کلمات اضافه.',
+        btnColor: 'background:#9333ea; border-bottom-color:#6b21a8;',
+        btnText: '🔮 شروع آمیرزا',
+        unit: 'امتیاز',
+        lowerIsBetter: false
+      },
+      {
+        id: 'crossword',
+        name: 'جدول کلمات فارسی',
+        badge: '🧩 جدید • کتاب فارسی',
+        desc: 'جدول کلمات متقاطع اختصاصی از درس‌های کتاب فارسی پایه‌ی خودت را با سرنخ‌های جذاب و کیبورد فارسی حل کن!',
+        btnColor: 'background:#059669; border-bottom-color:#047857;',
+        btnText: '🧩 حل جدول',
+        unit: 'امتیاز',
+        lowerIsBetter: false
+      },
+      {
         id: 'climb',
         name: 'پرش پله‌پله',
         badge: '🏆 محبوب‌ترین',
@@ -13536,6 +15085,51 @@
     ];
 
     function getGameCoverSvg(gameId) {
+      if (gameId === 'amirza') {
+        return uniquifySvg(`<svg viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gc_am" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4c1d95"/><stop offset="52%" stop-color="#9333ea"/><stop offset="100%" stop-color="#ec4899"/></linearGradient>
+          </defs>
+          <rect width="360" height="160" fill="url(#gc_am)"/>
+          <circle cx="52" cy="34" r="36" fill="rgba(253,224,71,0.16)"/><circle cx="318" cy="128" r="46" fill="rgba(255,255,255,0.12)"/>
+          <circle cx="248" cy="84" r="56" fill="#fef3c7" stroke="#f59e0b" stroke-width="5"/>
+          <polyline points="248,46 280,68 248,120 216,68" fill="none" stroke="#ec4899" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="248" cy="46" r="15" fill="#ec4899" stroke="#ffffff" stroke-width="2.5"/><text x="248" y="52" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900" font-family="Vazirmatn,sans-serif">م</text>
+          <circle cx="280" cy="68" r="15" fill="#ffffff" stroke="#9333ea" stroke-width="2.5"/><text x="280" y="74" text-anchor="middle" fill="#4c1d95" font-size="16" font-weight="900" font-family="Vazirmatn,sans-serif">ع</text>
+          <circle cx="248" cy="120" r="15" fill="#ec4899" stroke="#ffffff" stroke-width="2.5"/><text x="248" y="126" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900" font-family="Vazirmatn,sans-serif">ر</text>
+          <circle cx="216" cy="68" r="15" fill="#ffffff" stroke="#9333ea" stroke-width="2.5"/><text x="216" y="74" text-anchor="middle" fill="#4c1d95" font-size="16" font-weight="900" font-family="Vazirmatn,sans-serif">ف</text>
+          <circle cx="216" cy="102" r="14" fill="#ffffff" stroke="#9333ea" stroke-width="2.2"/><text x="216" y="108" text-anchor="middle" fill="#4c1d95" font-size="15" font-weight="900" font-family="Vazirmatn,sans-serif">ت</text>
+          <g transform="translate(30,44)">
+            <rect x="0" y="0" width="28" height="30" rx="7" fill="#22c55e" stroke="#fff" stroke-width="2"/><text x="14" y="21" text-anchor="middle" fill="#fff" font-size="15" font-weight="900" font-family="Vazirmatn,sans-serif">ت</text>
+            <rect x="32" y="0" width="28" height="30" rx="7" fill="#22c55e" stroke="#fff" stroke-width="2"/><text x="46" y="21" text-anchor="middle" fill="#fff" font-size="15" font-weight="900" font-family="Vazirmatn,sans-serif">ف</text>
+            <rect x="64" y="0" width="28" height="30" rx="7" fill="#22c55e" stroke="#fff" stroke-width="2"/><text x="78" y="21" text-anchor="middle" fill="#fff" font-size="15" font-weight="900" font-family="Vazirmatn,sans-serif">ر</text>
+            <rect x="96" y="0" width="28" height="30" rx="7" fill="#22c55e" stroke="#fff" stroke-width="2"/><text x="110" y="21" text-anchor="middle" fill="#fff" font-size="15" font-weight="900" font-family="Vazirmatn,sans-serif">ع</text>
+            <rect x="128" y="0" width="28" height="30" rx="7" fill="#22c55e" stroke="#fff" stroke-width="2"/><text x="142" y="21" text-anchor="middle" fill="#fff" font-size="15" font-weight="900" font-family="Vazirmatn,sans-serif">م</text>
+          </g>
+          <path d="M56 106 L59 97 L62 106 L71 109 L62 112 L59 121 L56 112 L47 109 Z" fill="#fef08a"/>
+          <path d="M150 96 L152 90 L154 96 L160 98 L154 100 L152 106 L150 100 L144 98 Z" fill="#ffffff"/>
+        </svg>`);
+      }
+      if (gameId === 'crossword') {
+        return uniquifySvg(`<svg viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gc_cw" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#065f46"/><stop offset="50%" stop-color="#059669"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient>
+          </defs>
+          <rect width="360" height="160" fill="url(#gc_cw)"/>
+          <circle cx="315" cy="36" r="36" fill="rgba(253,224,71,0.18)"/>
+          <g transform="translate(86,20)">
+            <rect x="96" y="0" width="32" height="32" rx="7" fill="#fef08a" stroke="#f59e0b" stroke-width="2.5"/><text x="112" y="22" text-anchor="middle" fill="#78350f" font-size="17" font-weight="900" font-family="Vazirmatn,sans-serif">د</text>
+            <rect x="96" y="36" width="32" height="32" rx="7" fill="#ffffff" stroke="#a855f7" stroke-width="2.5"/><text x="112" y="58" text-anchor="middle" fill="#4c1d95" font-size="17" font-weight="900" font-family="Vazirmatn,sans-serif">ا</text>
+            <rect x="96" y="72" width="32" height="32" rx="7" fill="#fef08a" stroke="#f59e0b" stroke-width="2.5"/><text x="112" y="94" text-anchor="middle" fill="#78350f" font-size="17" font-weight="900" font-family="Vazirmatn,sans-serif">ن</text>
+            <rect x="96" y="108" width="32" height="32" rx="7" fill="#ffffff" stroke="#a855f7" stroke-width="2.5"/><text x="112" y="130" text-anchor="middle" fill="#4c1d95" font-size="17" font-weight="900" font-family="Vazirmatn,sans-serif">ش</text>
+            <rect x="132" y="36" width="32" height="32" rx="7" fill="#ffffff" stroke="#a855f7" stroke-width="2.5"/><text x="148" y="58" text-anchor="middle" fill="#4c1d95" font-size="17" font-weight="900" font-family="Vazirmatn,sans-serif">ی</text>
+            <rect x="60" y="36" width="32" height="32" rx="7" fill="#ec4899" stroke="#ffffff" stroke-width="2.5"/><text x="76" y="58" text-anchor="middle" fill="#ffffff" font-size="17" font-weight="900" font-family="Vazirmatn,sans-serif">ر</text>
+            <rect x="24" y="36" width="32" height="32" rx="7" fill="#ffffff" stroke="#a855f7" stroke-width="2.5"/><text x="40" y="58" text-anchor="middle" fill="#4c1d95" font-size="17" font-weight="900" font-family="Vazirmatn,sans-serif">؟</text>
+          </g>
+          <path d="M52 44 L55 36 L58 44 L66 47 L58 50 L55 58 L52 50 L44 47 Z" fill="#fef08a"/>
+          <path d="M306 96 L308 90 L310 96 L316 98 L310 100 L308 106 L306 100 L300 98 Z" fill="#ffffff"/>
+        </svg>`);
+      }
       if (gameId === 'climb') {
         return uniquifySvg(`<svg viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -13739,6 +15333,7 @@
       if (gameLoopRaf) { cancelAnimationFrame(gameLoopRaf); gameLoopRaf = null; }
       if (gameCountdownTimer) { clearInterval(gameCountdownTimer); gameCountdownTimer = null; }
       climbInputState = { left: false, right: false, pointerX: null };
+      if (typeof amirzaDragState !== 'undefined') amirzaDragState = { active: false, moved: false, path: [], pointer: null };
     }
 
     function ensureStudentGameFields(st) {
@@ -13750,8 +15345,13 @@
         st.gameTicketDate = today;
       }
       if (!st.gameRecords || typeof st.gameRecords !== 'object') {
-        st.gameRecords = { climb: 0, math: 0, words: 0, memory: 0 };
+        st.gameRecords = { amirza: 0, crossword: 0, climb: 0, math: 0, words: 0, memory: 0 };
+      } else {
+        if (typeof st.gameRecords.amirza !== 'number') st.gameRecords.amirza = 0;
+        if (typeof st.gameRecords.crossword !== 'number') st.gameRecords.crossword = 0;
       }
+      if (typeof st.amirzaStageIdx !== 'number') st.amirzaStageIdx = 0;
+      if (typeof st.crosswordStageIdx !== 'number') st.crosswordStageIdx = 0;
       if (!st.gameDailyCoins || st.gameDailyCoins.date !== today) {
         st.gameDailyCoins = { date: today, earned: 0 };
       }
@@ -13965,6 +15565,18 @@
           cards: buildMemoryDeck(), flippedIdxs: [], moves: 0, matchedPairs: 0, lock: false,
           finished: false, result: null
         };
+        renderStudentView();
+      } else if (gameId === 'amirza') {
+        const gKey = getGradeKey(teacher.grade);
+        const stages = AMIRZA_STAGES_BY_GRADE[gKey] || AMIRZA_STAGES_BY_GRADE['ششم'];
+        const startIdx = (st.amirzaStageIdx || 0) % stages.length;
+        activeStage = createAmirzaStageState(gKey, startIdx, 0, []);
+        renderStudentView();
+      } else if (gameId === 'crossword') {
+        const gKey = getGradeKey(teacher.grade);
+        const puzzles = CROSSWORD_PUZZLES_BY_GRADE[gKey] || CROSSWORD_PUZZLES_BY_GRADE['ششم'];
+        const startIdx = (st.crosswordStageIdx || 0) % puzzles.length;
+        activeStage = createCrosswordStageState(gKey, startIdx, 0, []);
         renderStudentView();
       } else if (gameId === 'wheel') {
         activeStage = {
@@ -14705,6 +16317,632 @@
       }
     }
 
+
+    /* =====================================================================
+       MINI-GAME 6: AMIRZA PELLE-PELLE (آمیرزای کتاب فارسی همان پایه)
+       ===================================================================== */
+    const AMIRZA_STAGES_BY_GRADE = {"ششم": [{"id": "g6_a1", "title": "معرفت و آفرینش", "lesson": "فارسی ششم • درس ۱ و ۲ (معرفت آفریدگار)", "letters": ["م", "ع", "ر", "ف", "ت", "ن"], "targets": [{"w": "معرفت", "h": "شناخت و آگاهی عمیق (درس ۱)"}, {"w": "نعمت", "h": "بخشش و داده‌ی خداوند"}, {"w": "عمر", "h": "مدت زندگی انسان"}, {"w": "نرم", "h": "متضاد زبر و سفت"}, {"w": "متر", "h": "واحد اندازه‌گیری طول"}, {"w": "تن", "h": "بدن و پیکر"}], "bonus": ["نفر", "فرم", "عفت", "مفت", "نعم", "فن", "من", "نم", "تر"]}, {"id": "g6_a2", "title": "هفت خان رستم", "lesson": "فارسی ششم • درس ۵ (هفت خان رستم)", "letters": ["ر", "س", "ت", "م", "ه", "ن"], "targets": [{"w": "رستم", "h": "پهلوان بزرگ شاهنامه"}, {"w": "هنر", "h": "استعداد و مهارت زیبا (درس ۱۵)"}, {"w": "سهم", "h": "بهره و نصیب"}, {"w": "نهر", "h": "جوی آب روان"}, {"w": "مهر", "h": "محبت و دوستی"}, {"w": "سر", "h": "بالای بدن"}], "bonus": ["تنه", "سنت", "رسم", "سمت", "نرم", "متر", "ترس", "ستر", "نست"]}, {"id": "g6_a3", "title": "ای وطن و دریاقلی", "lesson": "فارسی ششم • درس ۶ و ۸ (ای وطن و دریاقلی)", "letters": ["د", "ر", "ی", "ا", "و", "ن"], "targets": [{"w": "دریا", "h": "آغاز نام پهلوان آبادان (دریاقلی)"}, {"w": "دوران", "h": "روزگار و زمانه"}, {"w": "دیوار", "h": "حائل و پناهگاه خانه"}, {"w": "یار", "h": "دوست و همراه"}, {"w": "نور", "h": "روشنایی و تابش"}, {"w": "یاد", "h": "خاطره و ذهن"}], "bonus": ["دور", "رود", "دار", "راد", "دین", "وان", "نار", "روی", "دیر", "راوی"]}, {"id": "g6_a4", "title": "هوشیاری و دانایی", "lesson": "فارسی ششم • درس ۳ (هوشیاری)", "letters": ["ه", "و", "ش", "ی", "ا", "ر"], "targets": [{"w": "هوشیار", "h": "بیدار، آگاه و زیرک (درس ۳)"}, {"w": "هوش", "h": "ذکاوت و تیزفهمی"}, {"w": "شیر", "h": "حیوان شجاع جنگل"}, {"w": "شور", "h": "هیجان و اشتیاق"}, {"w": "شهر", "h": "مکان زندگی پرجمعیت"}, {"w": "یار", "h": "دوست و یاور"}], "bonus": ["هوا", "شورا", "ریش", "روی", "راه", "شار", "شوی"]}, {"id": "g6_a5", "title": "شهدا خورشیدند", "lesson": "فارسی ششم • درس ۱۱ (شهدا خورشیدند)", "letters": ["خ", "و", "ر", "ش", "ی", "د"], "targets": [{"w": "خورشید", "h": "ستاره‌ی درخشان روز (درس ۱۱)"}, {"w": "خوش", "h": "شاد و دل‌پذیر"}, {"w": "دوش", "h": "شانه؛ شب گذشته"}, {"w": "شور", "h": "شوق و هیجان"}, {"w": "شیر", "h": "سلطان جنگل"}, {"w": "در", "h": "ورودی خانه"}], "bonus": ["خود", "خرد", "دور", "رود", "روی", "ریش", "دیر", "شید", "خور"]}, {"id": "g6_a6", "title": "دوستی و مشاوره", "lesson": "فارسی ششم • درس ۱۲ (دوستی و مشاوره)", "letters": ["د", "و", "س", "ت", "ی", "م"], "targets": [{"w": "دوستی", "h": "رفاقت و مهربانی (درس ۱۲)"}, {"w": "دوست", "h": "یار و همراه نیکو"}, {"w": "سود", "h": "فایده و بهره"}, {"w": "دست", "h": "عضوی برای کار و کمک"}, {"w": "سمت", "h": "سو و جهت"}, {"w": "تیم", "h": "گروه همکار"}], "bonus": ["سوت", "توس", "مست", "دیو", "سیم", "دوم", "سی"]}, {"id": "g6_a7", "title": "ستاره‌ی روشن", "lesson": "فارسی ششم • درس ۱۷ (ستاره‌ی روشن)", "letters": ["س", "ت", "ا", "ر", "ه", "ن"], "targets": [{"w": "ستاره", "h": "جرم درخشان آسمان شب (درس ۱۷)"}, {"w": "راست", "h": "درست و متضاد دروغ"}, {"w": "ترانه", "h": "آواز و سرود شاد"}, {"w": "تاس", "h": "کاسه یا مکعب شماره‌دار"}, {"w": "سار", "h": "پرنده‌ای خوش‌صدا"}, {"w": "تار", "h": "رشته یا ساز ایرانی"}], "bonus": ["است", "سرت", "نار", "تنه", "سنت", "نهر", "راه", "رسا", "سر"]}, {"id": "g6_a8", "title": "راز زندگی و مطالعه", "lesson": "فارسی ششم • درس ۱۴ تا ۱۶ (راز زندگی و آداب مطالعه)", "letters": ["د", "ا", "ن", "ش", "م", "ر"], "targets": [{"w": "دانش", "h": "علم و آگاهی (آداب مطالعه)"}, {"w": "مادر", "h": "مهربان‌ترین عضو خانواده"}, {"w": "دشمن", "h": "متضاد دوست و یاور"}, {"w": "دامن", "h": "کناره و بخش پایینی کوه یا لباس"}, {"w": "شاد", "h": "خوشحال و خرسند"}, {"w": "نام", "h": "اسم و شهرت"}], "bonus": ["مرد", "دار", "نار", "شام", "شرم", "نرم", "مار", "رام", "مان", "نمد"]}], "چهارم": [{"id": "g4_a1", "title": "کوچ پرستوها", "lesson": "فارسی چهارم • درس ۲ (کوچ پرستوها)", "letters": ["پ", "ر", "س", "ت", "و", "ا"], "targets": [{"w": "پرستو", "h": "پرنده‌ی مهاجر بهاری (درس ۲)"}, {"w": "روستا", "h": "دهکده‌ی باصفا و سرسبز"}, {"w": "راست", "h": "درست و مستقیم"}, {"w": "پوست", "h": "پوشش بیرونی میوه یا بدن"}, {"w": "سوت", "h": "صدای تیز و سوت زدن"}, {"w": "پارو", "h": "وسیله‌ی حرکت قایق"}], "bonus": ["سار", "سرا", "تور", "پسر", "تاس", "پرتو", "است", "پتو", "سوپ", "پارس", "تار"]}, {"id": "g4_a2", "title": "آرش کمانگیر", "lesson": "فارسی چهارم • درس ۶ (آرش کمانگیر)", "letters": ["ک", "م", "ا", "ن", "گ", "ر"], "targets": [{"w": "کمان", "h": "ابزار تیراندازی آرش (درس ۶)"}, {"w": "مکان", "h": "جا و محل"}, {"w": "کنار", "h": "پهلو و گوشه"}, {"w": "گرما", "h": "حرارت خورشید"}, {"w": "نرم", "h": "لطیف و ملایم"}, {"w": "رنگ", "h": "فام و زیبایی نقاشی"}], "bonus": ["کام", "نام", "مار", "گرم", "مگر", "نار", "کار", "کرم", "کمر", "رام"]}, {"id": "g4_a3", "title": "مهمان شهر ما", "lesson": "فارسی چهارم • درس ۷ (مهمان شهر ما)", "letters": ["م", "ه", "م", "ا", "ن", "ر"], "targets": [{"w": "مهمان", "h": "کسی که به خانه‌ی ما می‌آید (درس ۷)"}, {"w": "نامه", "h": "نوشته‌ای که برای کسی می‌فرستیم"}, {"w": "مهم", "h": "باارزش و ضروری"}, {"w": "ماه", "h": "قمر درخشان شب"}, {"w": "مهر", "h": "مهربانی و عشق"}, {"w": "نرم", "h": "متضاد سفت"}], "bonus": ["نام", "مار", "نار", "راه", "نهر", "رام", "مان", "هام"]}, {"id": "g4_a4", "title": "باغچه‌ی اطفال", "lesson": "فارسی چهارم • درس ۱۰ (باغچه‌ی اطفال)", "letters": ["ب", "ا", "غ", "چ", "ه", "ر"], "targets": [{"w": "باغچه", "h": "باغ کوچک حیاط (درس ۱۰)"}, {"w": "باغ", "h": "جای پر از درخت و گل"}, {"w": "بهار", "h": "فصل شکوفه‌ها و سرسبزی"}, {"w": "ابر", "h": "بخار آب در آسمان"}, {"w": "چاه", "h": "گودال عمیق آب"}, {"w": "راه", "h": "مسیر و جاده"}], "bonus": ["بهر", "غار", "چار", "بر"]}, {"id": "g4_a5", "title": "شیر و موش", "lesson": "فارسی چهارم • درس ۱۵ (شیر و موش)", "letters": ["ش", "ی", "ر", "م", "و", "ه"], "targets": [{"w": "شیر", "h": "حیوان قوی داستان درس ۱۵"}, {"w": "موش", "h": "حیوان کوچک و زرنگ داستان"}, {"w": "هوش", "h": "زیرکی و دانایی"}, {"w": "شهر", "h": "محل زندگی بزرگ‌تر از روستا"}, {"w": "مهر", "h": "دوستی و محبت"}, {"w": "شور", "h": "هیجان و نشاط"}], "bonus": ["شوم", "مور", "روی", "ریش", "شوی", "میر", "رویش", "شیره"]}, {"id": "g4_a6", "title": "فرمانده دل‌ها", "lesson": "فارسی چهارم • درس ۱۱ (فرمانده دل‌ها)", "letters": ["ف", "ر", "م", "ا", "ن", "د"], "targets": [{"w": "فرمان", "h": "دستور و حکم (درس ۱۱)"}, {"w": "مادر", "h": "نخستین معلم مهربان ما"}, {"w": "درمان", "h": "بهبودی و شفا"}, {"w": "فردا", "h": "روز بعد از امروز"}, {"w": "مرد", "h": "انسان شجاع"}, {"w": "نام", "h": "اسم"}], "bonus": ["نرم", "دام", "دامن", "فرم", "نفر", "مار", "نار", "دار", "رام", "مدار", "مراد"]}, {"id": "g4_a7", "title": "مدرسه‌ی هوشمند", "lesson": "فارسی چهارم • درس ۱۷ (مدرسه‌ی هوشمند)", "letters": ["م", "د", "ر", "س", "ه", "ن"], "targets": [{"w": "مدرسه", "h": "خانه‌ی یادگیری و دوستی (درس ۱۷)"}, {"w": "درس", "h": "مطلبی که در کلاس می‌آموزیم"}, {"w": "سرد", "h": "متضاد گرم"}, {"w": "مرد", "h": "انسان بزرگسال"}, {"w": "نرم", "h": "لطیف و آرام"}, {"w": "نهر", "h": "رود کوچک"}], "bonus": ["نمد", "رسم", "سهم", "سند", "مهر", "در", "سر", "سده", "سمند", "مهد"]}, {"id": "g4_a8", "title": "ارزش علم و ادب", "lesson": "فارسی چهارم • درس ۴ و ۱۴ (ارزش علم و ادب)", "letters": ["ا", "د", "ب", "ع", "ل", "م"], "targets": [{"w": "ادب", "h": "احترام و رفتار نیکو (درس ۱۴)"}, {"w": "علم", "h": "دانش و آگاهی (درس ۴)"}, {"w": "عالم", "h": "فرد دانا و دانشمند"}, {"w": "مدال", "h": "نشان افتخار و قهرمانی"}, {"w": "باد", "h": "جریان هوا در طبیعت"}, {"w": "لب", "h": "کناره و لبه"}], "bonus": ["عمل", "عمد", "بدل", "بلد", "دام", "مال", "لام", "مد", "دل", "بام", "بال", "عابد"]}]};
+    let amirzaDragState = { active: false, moved: false, path: [], pointer: null };
+
+    function createAmirzaStageState(gradeKey, stageIdx, totalScore = 0, completedStages = []) {
+      const stages = AMIRZA_STAGES_BY_GRADE[gradeKey] || AMIRZA_STAGES_BY_GRADE['ششم'];
+      const safeIdx = ((stageIdx % stages.length) + stages.length) % stages.length;
+      const stg = stages[safeIdx];
+      return {
+        mode: 'game_play',
+        gameId: 'amirza',
+        lobby: false,
+        gradeKey,
+        stageIdx: safeIdx,
+        stage: stg,
+        wheelLetters: stg.letters.slice(),
+        foundWords: [],
+        bonusFound: [],
+        revealedHints: {},
+        selectedIdxs: [],
+        freeHintsLeft: 3,
+        score: totalScore,
+        completedStages: completedStages.slice(),
+        stageCleared: false,
+        feedback: '',
+        finished: false,
+        result: null
+      };
+    }
+
+    function switchAmirzaStage(newIdx) {
+      if (!activeStage || activeStage.gameId !== 'amirza') return;
+      SoundFX.whoosh();
+      const st = getCurrentStudent();
+      const gKey = activeStage.gradeKey;
+      const scoreKeep = activeStage.score || 0;
+      const doneKeep = activeStage.completedStages || [];
+      if (st) { st.amirzaStageIdx = newIdx; DataService.save(DB); }
+      activeStage = createAmirzaStageState(gKey, newIdx, scoreKeep, doneKeep);
+      renderStudentView();
+    }
+
+    function getAmirzaNodeCoords(count) {
+      const cx = 124, cy = 124, r = 84;
+      const pts = [];
+      for (let i = 0; i < count; i++) {
+        const ang = (-Math.PI / 2) + (i * 2 * Math.PI / count);
+        pts.push({ x: cx + r * Math.cos(ang), y: cy + r * Math.sin(ang) });
+      }
+      return pts;
+    }
+
+    function updateAmirzaWheelDom(activePath, pointerPos = null) {
+      if (!activeStage || activeStage.gameId !== 'amirza') return;
+      const wheel = document.getElementById('amirzaWheel');
+      const svg = document.getElementById('amirzaWheelSvg');
+      const preview = document.getElementById('amirzaPreviewPill');
+      if (!wheel || !svg) return;
+
+      const letters = activeStage.wheelLetters || [];
+      const coords = getAmirzaNodeCoords(letters.length);
+
+      wheel.querySelectorAll('.amirza-node').forEach(el => {
+        const idx = Number(el.dataset.idx);
+        el.classList.toggle('selected', activePath.includes(idx));
+      });
+
+      if (activePath.length > 0) {
+        const pts = activePath.map(i => `${coords[i].x.toFixed(1)},${coords[i].y.toFixed(1)}`);
+        if (pointerPos) pts.push(`${pointerPos.x.toFixed(1)},${pointerPos.y.toFixed(1)}`);
+        svg.innerHTML = `<polyline points="${pts.join(' ')}" fill="none" stroke="#ec4899" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+                         <polyline points="${pts.join(' ')}" fill="none" stroke="#fef08a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+      } else {
+        svg.innerHTML = '';
+      }
+
+      if (preview) {
+        const word = activePath.map(i => letters[i]).join('');
+        preview.textContent = word || 'حروف را بکش یا لمس کن ✨';
+        preview.classList.toggle('empty', !word);
+      }
+    }
+
+    function bindAmirzaWheelEvents() {
+      const wheel = document.getElementById('amirzaWheel');
+      if (!wheel || wheel.dataset.bound === '1') return;
+      wheel.dataset.bound = '1';
+
+      if (activeStage && activeStage.gameId === 'amirza' && activeStage.selectedIdxs && activeStage.selectedIdxs.length) {
+        updateAmirzaWheelDom(activeStage.selectedIdxs, null);
+      }
+
+      const getLocalPoint = (ev) => {
+        const rect = wheel.getBoundingClientRect();
+        const scaleX = 248 / Math.max(1, rect.width);
+        const scaleY = 248 / Math.max(1, rect.height);
+        return {
+          x: (ev.clientX - rect.left) * scaleX,
+          y: (ev.clientY - rect.top) * scaleY
+        };
+      };
+
+      const hitTestNode = (pt) => {
+        if (!activeStage || activeStage.gameId !== 'amirza') return -1;
+        const coords = getAmirzaNodeCoords((activeStage.wheelLetters || []).length);
+        for (let i = 0; i < coords.length; i++) {
+          const dx = pt.x - coords[i].x;
+          const dy = pt.y - coords[i].y;
+          if (dx * dx + dy * dy <= 32 * 32) return i;
+        }
+        return -1;
+      };
+
+      wheel.addEventListener('pointerdown', (ev) => {
+        if (!activeStage || activeStage.gameId !== 'amirza' || activeStage.stageCleared || activeStage.finished) return;
+        if (ev.target && ev.target.closest && ev.target.closest('.amirza-wheel-center-btn')) return;
+        const pt = getLocalPoint(ev);
+        const idx = hitTestNode(pt);
+        if (idx === -1) return;
+        ev.preventDefault();
+        try { wheel.setPointerCapture(ev.pointerId); } catch (e) {}
+        amirzaDragState = { active: true, moved: false, path: [idx], pointer: pt };
+        SoundFX.click();
+        updateAmirzaWheelDom([idx], pt);
+      });
+
+      wheel.addEventListener('pointermove', (ev) => {
+        if (!amirzaDragState.active) return;
+        ev.preventDefault();
+        const pt = getLocalPoint(ev);
+        amirzaDragState.pointer = pt;
+        const idx = hitTestNode(pt);
+        const p = amirzaDragState.path;
+        if (idx !== -1) {
+          if (p.length >= 2 && p[p.length - 2] === idx) {
+            p.pop();
+            amirzaDragState.moved = true;
+            SoundFX.click();
+          } else if (!p.includes(idx)) {
+            p.push(idx);
+            amirzaDragState.moved = true;
+            SoundFX.click();
+          }
+        }
+        updateAmirzaWheelDom(p, pt);
+      });
+
+      const finishPointer = () => {
+        if (!amirzaDragState.active) return;
+        const stateSnap = { ...amirzaDragState, path: amirzaDragState.path.slice() };
+        amirzaDragState = { active: false, moved: false, path: [], pointer: null };
+        if (stateSnap.moved && stateSnap.path.length >= 2) {
+          activeStage.selectedIdxs = [];
+          submitAmirzaWordByIndices(stateSnap.path);
+        } else if (stateSnap.path.length === 1) {
+          const tappedIdx = stateSnap.path[0];
+          const cur = activeStage.selectedIdxs || [];
+          if (cur.length && cur[cur.length - 1] === tappedIdx) {
+            cur.pop();
+            activeStage.selectedIdxs = cur;
+          } else if (!cur.includes(tappedIdx)) {
+            cur.push(tappedIdx);
+            activeStage.selectedIdxs = cur;
+          }
+          updateAmirzaWheelDom(cur, null);
+          const tapBtns = document.getElementById('amirzaTapBtns');
+          if (tapBtns) tapBtns.classList.toggle('hidden', cur.length === 0);
+        }
+      };
+
+      wheel.addEventListener('pointerup', finishPointer);
+      wheel.addEventListener('pointercancel', finishPointer);
+    }
+
+    function submitAmirzaTapWord() {
+      if (!activeStage || activeStage.gameId !== 'amirza') return;
+      const idxs = (activeStage.selectedIdxs || []).slice();
+      activeStage.selectedIdxs = [];
+      if (idxs.length < 2) {
+        SoundFX.error();
+        activeStage.feedback = 'حداقل ۲ حرف را انتخاب کن یا انگشتت را روی حروف بکش!';
+        renderStudentView();
+        return;
+      }
+      submitAmirzaWordByIndices(idxs);
+    }
+
+    function clearAmirzaSelection() {
+      if (!activeStage || activeStage.gameId !== 'amirza') return;
+      SoundFX.click();
+      activeStage.selectedIdxs = [];
+      updateAmirzaWheelDom([], null);
+      const tapBtns = document.getElementById('amirzaTapBtns');
+      if (tapBtns) tapBtns.classList.add('hidden');
+    }
+
+    function shuffleAmirzaLetters() {
+      if (!activeStage || activeStage.gameId !== 'amirza') return;
+      SoundFX.whoosh();
+      const arr = activeStage.wheelLetters.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      activeStage.wheelLetters = arr;
+      activeStage.selectedIdxs = [];
+      renderStudentView();
+    }
+
+    function useAmirzaHint(targetIdxOverride = null) {
+      if (!activeStage || activeStage.gameId !== 'amirza' || activeStage.stageCleared) return;
+      const s = activeStage;
+      const targets = s.stage.targets || [];
+      let tIdx = -1;
+      if (typeof targetIdxOverride === 'number' && targets[targetIdxOverride] && !s.foundWords.includes(targets[targetIdxOverride].w)) {
+        tIdx = targetIdxOverride;
+      } else {
+        tIdx = targets.findIndex(t => !s.foundWords.includes(t.w));
+      }
+      if (tIdx === -1) return;
+
+      const word = targets[tIdx].w;
+      const rev = s.revealedHints[tIdx] || [];
+      let nextCharIdx = -1;
+      for (let i = 0; i < word.length; i++) {
+        if (!rev.includes(i)) { nextCharIdx = i; break; }
+      }
+      if (nextCharIdx === -1) return;
+
+      if (s.freeHintsLeft > 0) {
+        s.freeHintsLeft -= 1;
+      } else if (s.score >= 15) {
+        s.score -= 15;
+      } else {
+        SoundFX.error();
+        showToast('💡 راهنمای رایگان این مرحله تمام شده (برای راهنمای بیشتر ۱۵ امتیاز لازم است).');
+        return;
+      }
+
+      rev.push(nextCharIdx);
+      s.revealedHints[tIdx] = rev;
+      SoundFX.unlock();
+      s.feedback = `💡 راهنما: حرف ${toFaNum(nextCharIdx + 1)} کلمه «${targets[tIdx].h}» آشکار شد!`;
+
+      if (rev.length >= word.length) {
+        s.foundWords.push(word);
+        checkAmirzaStageCleared();
+      }
+      renderStudentView();
+    }
+
+    function checkAmirzaStageCleared() {
+      const s = activeStage;
+      if (!s || s.gameId !== 'amirza') return;
+      if (s.foundWords.length >= s.stage.targets.length && !s.stageCleared) {
+        s.stageCleared = true;
+        s.score += 60;
+        if (!s.completedStages.includes(s.stageIdx)) s.completedStages.push(s.stageIdx);
+        const st = getCurrentStudent();
+        const stages = AMIRZA_STAGES_BY_GRADE[s.gradeKey] || AMIRZA_STAGES_BY_GRADE['ششم'];
+        if (st) {
+          st.amirzaStageIdx = (s.stageIdx + 1) % stages.length;
+          DataService.save(DB);
+        }
+        SoundFX.buy();
+        s.feedback = '🎉 فوق‌العاده! تمام کلمات این مرحله را پیدا کردی (+۶۰ امتیاز جایزه مرحله)!';
+      }
+    }
+
+    function submitAmirzaWordByIndices(idxs) {
+      if (!activeStage || activeStage.gameId !== 'amirza' || activeStage.stageCleared) return;
+      const s = activeStage;
+      const word = idxs.map(i => s.wheelLetters[i]).join('');
+      const targets = s.stage.targets || [];
+      const bonusList = s.stage.bonus || [];
+
+      const matchTarget = targets.find(t => t.w === word);
+      if (matchTarget) {
+        if (s.foundWords.includes(word)) {
+          SoundFX.click();
+          s.feedback = `قبلاً کلمه «${word}» را پیدا کرده‌ای!`;
+        } else {
+          s.foundWords.push(word);
+          const pts = word.length * 12;
+          s.score += pts;
+          SoundFX.unlock();
+          s.feedback = `✨ آفرین! «${word}» درست بود (+${toFaNum(pts)} امتیاز)`;
+          checkAmirzaStageCleared();
+        }
+      } else if (bonusList.includes(word)) {
+        if (s.bonusFound.includes(word)) {
+          SoundFX.click();
+          s.feedback = `کلمه اضافی «${word}» قبلاً ثبت شده!`;
+        } else {
+          s.bonusFound.push(word);
+          s.score += 15;
+          SoundFX.buy();
+          s.feedback = `🌟 ایول! کلمه اضافه «${word}» پیدا کردی (+۱۵ امتیاز جایزه)!`;
+        }
+      } else {
+        SoundFX.error();
+        s.feedback = `«${word}» در کلمات این مرحله نیست — دوباره امتحان کن!`;
+      }
+      renderStudentView();
+    }
+
+    function finishAmirzaGame() {
+      if (!activeStage || activeStage.gameId !== 'amirza' || activeStage.finished) return;
+      const st = getCurrentStudent();
+      const s = activeStage;
+      const finalScore = Math.max(0, s.score || 0);
+      const coins = Math.min(80, Math.max(5, Math.floor(finalScore / 5)));
+      const xp = Math.min(110, Math.max(10, Math.floor(finalScore / 4)));
+      const rew = awardGameReward(st, 'farsi', coins, xp, 'amirza', finalScore, false);
+      s.finished = true;
+      s.result = { score: finalScore, coins: rew.finalCoins, xp: rew.finalXp, newRecord: rew.newRecord, capReached: rew.capReached };
+      SoundFX.buy();
+      renderStudentView();
+    }
+
+
+    /* =====================================================================
+       MINI-GAME 7: PERSIAN CROSSWORD (جدول کلمات فارسی کتاب همان پایه)
+       ===================================================================== */
+    const CROSSWORD_PUZZLES_BY_GRADE = {"ششم": [{"id": "g6_cw1", "title": "جدول ۱: معرفت، شناخت و هوشیاری", "subtitle": "درس‌های ۱ تا ۴ فارسی ششم", "rows": 7, "cols": 8, "words": [{"r": 0, "c": 1, "dir": "across", "word": "هوشیاری", "clue": "بیداری، زیرکی و آگاهی در برابر فریب", "lesson": "درس ۳", "num": 1}, {"r": 0, "c": 3, "dir": "down", "word": "شناخت", "clue": "پنجره‌های ... (عنوان درس ۲ فارسی ششم)", "lesson": "درس ۲", "num": 2}, {"r": 2, "c": 0, "dir": "down", "word": "معرفت", "clue": "شناخت و آگاهی عمیق از آفریدگار", "lesson": "درس ۱", "num": 3}, {"r": 2, "c": 2, "dir": "across", "word": "داستان", "clue": "حکایت و قصه (... من و شما، درس ۴)", "lesson": "درس ۴", "num": 4}, {"r": 4, "c": 0, "dir": "across", "word": "راستی", "clue": "درستکاری و سخن راست گفتن", "lesson": "درس ۳", "num": 5}, {"r": 6, "c": 0, "dir": "across", "word": "تفکر", "clue": "اندیشیدن و ژرف‌نگری در نشانه‌های آفرینش", "lesson": "درس ۱", "num": 6}]}, {"id": "g6_cw2", "title": "جدول ۲: حماسه، وطن و دریاقلی", "subtitle": "درس‌های ۵ تا ۸ فارسی ششم", "rows": 6, "cols": 8, "words": [{"r": 0, "c": 1, "dir": "down", "word": "فردوسی", "clue": "شاعر بزرگ حماسه‌سرای شاهنامه", "lesson": "درس ۵", "num": 1}, {"r": 0, "c": 4, "dir": "down", "word": "دفاع", "clue": "ایستادگی و پاسداری از میهن در برابر دشمن", "lesson": "درس ۸", "num": 2}, {"r": 1, "c": 7, "dir": "down", "word": "ایران", "clue": "نام میهن عزیز و سرافراز ما", "lesson": "درس ۶", "num": 3}, {"r": 2, "c": 1, "dir": "across", "word": "دریاقلی", "clue": "قهرمان فداکار آبادان در دفاع مقدس", "lesson": "درس ۸", "num": 4}, {"r": 4, "c": 0, "dir": "across", "word": "رستم", "clue": "پهلوان نامدار شاهنامه در هفت خان", "lesson": "درس ۵", "num": 5}, {"r": 5, "c": 5, "dir": "across", "word": "وطن", "clue": "میهن و سرزمین مادری (ای ...، درس ۶)", "lesson": "درس ۶", "num": 6}]}, {"id": "g6_cw3", "title": "جدول ۳: شاعران و خورشیدهای میهن", "subtitle": "درس‌های ۹ تا ۱۲ فارسی ششم", "rows": 10, "cols": 7, "words": [{"r": 0, "c": 1, "dir": "across", "word": "خورشید", "clue": "شهدا ...ند (عنوان درس ۱۱ فارسی ششم)", "lesson": "درس ۱۱", "num": 1}, {"r": 0, "c": 3, "dir": "down", "word": "رنج", "clue": "سختی و مشقت (...‌هایی کشیده‌ام، درس ۹)", "lesson": "درس ۹", "num": 2}, {"r": 0, "c": 6, "dir": "down", "word": "دوستی", "clue": "رفاقت، همدلی و محبت میان انسان‌ها", "lesson": "درس ۱۲", "num": 3}, {"r": 4, "c": 2, "dir": "across", "word": "مولوی", "clue": "جلال‌الدین محمد بلخی، شاعر بزرگ ایران", "lesson": "درس ۱۰", "num": 4}, {"r": 4, "c": 2, "dir": "down", "word": "مشاوره", "clue": "هم‌فکری و نظرخواهی از دیگران در تصمیم‌گیری", "lesson": "درس ۱۲", "num": 4}, {"r": 6, "c": 0, "dir": "across", "word": "عطار", "clue": "شاعر بزرگ نیشابوری در درس ۱۰", "lesson": "درس ۱۰", "num": 5}]}, {"id": "g6_cw4", "title": "جدول ۴: راز زندگی، هنر و مطالعه", "subtitle": "درس‌های ۱۴ تا ۱۷ فارسی ششم", "rows": 8, "cols": 8, "words": [{"r": 0, "c": 2, "dir": "down", "word": "ستاره", "clue": "...‌ی روشن (عنوان درس ۱۷ فارسی ششم)", "lesson": "درس ۱۷", "num": 1}, {"r": 2, "c": 0, "dir": "across", "word": "مطالعه", "clue": "خواندن کتاب با دقت و یادگیری (درس ۱۶)", "lesson": "درس ۱۶", "num": 2}, {"r": 2, "c": 0, "dir": "down", "word": "میوه", "clue": "حاصل درخت و نام درس ۱۵ (...‌ی هنر)", "lesson": "درس ۱۵", "num": 2}, {"r": 4, "c": 2, "dir": "across", "word": "هنر", "clue": "میوه‌ی ... (عنوان درس ۱۵ فارسی ششم)", "lesson": "درس ۱۵", "num": 3}, {"r": 4, "c": 4, "dir": "down", "word": "روشن", "clue": "تابناک و نورانی؛ متضاد تاریک", "lesson": "درس ۱۷", "num": 4}, {"r": 7, "c": 3, "dir": "across", "word": "زندگی", "clue": "راز ... (عنوان درس ۱۴ فارسی ششم)", "lesson": "درس ۱۴", "num": 5}]}, {"id": "g6_cw5", "title": "جدول ۵: گنجینه‌ی واژگان فارسی ششم", "subtitle": "مرور واژه‌ها و آرایه‌های کل کتاب ششم", "rows": 7, "cols": 7, "words": [{"r": 0, "c": 0, "dir": "across", "word": "تشبیه", "clue": "آرایه مانند کردن چیزی به چیز دیگر", "lesson": "آرایه‌ها", "num": 1}, {"r": 0, "c": 2, "dir": "down", "word": "بیت", "clue": "هر دو مصراع در شعر فارسی یک ... است", "lesson": "دانش زبانی", "num": 2}, {"r": 2, "c": 2, "dir": "across", "word": "تلاش", "clue": "کوشش و پشتکار برای رسیدن به موفقیت", "lesson": "درس ۱۴", "num": 3}, {"r": 2, "c": 5, "dir": "down", "word": "شجاعت", "clue": "دلاوری و نترسیدن در راه حق", "lesson": "درس ۵ و ۸", "num": 4}, {"r": 4, "c": 2, "dir": "across", "word": "ایثار", "clue": "فداکاری و مقدم داشتن دیگران بر خود", "lesson": "درس ۱۱", "num": 5}, {"r": 6, "c": 1, "dir": "across", "word": "حکایت", "clue": "داستان کوتاه و پندآموز ادبیات فارسی", "lesson": "کل کتاب", "num": 6}]}], "چهارم": [{"id": "g4_cw1", "title": "جدول ۱: زیبایی، پرستو و دانش", "subtitle": "درس‌های ۱ تا ۴ فارسی چهارم", "rows": 6, "cols": 9, "words": [{"r": 0, "c": 1, "dir": "across", "word": "نشانه", "clue": "اثر و علامت (راز ...‌ها، درس ۳)", "lesson": "درس ۳", "num": 1}, {"r": 0, "c": 3, "dir": "down", "word": "ارزش", "clue": "بها و اهمیت (... علم، درس ۴)", "lesson": "درس ۴", "num": 2}, {"r": 2, "c": 3, "dir": "across", "word": "زیبایی", "clue": "آفریدگار ... (عنوان درس ۱ فارسی چهارم)", "lesson": "درس ۱", "num": 3}, {"r": 2, "c": 5, "dir": "down", "word": "بهار", "clue": "فصل بازگشت پرستوها و شکوفه زدن درختان", "lesson": "درس ۲", "num": 4}, {"r": 3, "c": 0, "dir": "across", "word": "دانش", "clue": "ارزش علم و ... در زندگی انسان", "lesson": "درس ۴", "num": 5}, {"r": 5, "c": 4, "dir": "across", "word": "پرستو", "clue": "پرنده‌ی مهاجر و زیبا (کوچ ...ها، درس ۲)", "lesson": "درس ۲", "num": 6}]}, {"id": "g4_cw2", "title": "جدول ۲: رهایی، آرش و مهمان", "subtitle": "درس‌های ۵ تا ۷ فارسی چهارم", "rows": 5, "cols": 9, "words": [{"r": 0, "c": 2, "dir": "down", "word": "مهمان", "clue": "... شهر ما (عنوان درس ۷ فارسی چهارم)", "lesson": "درس ۷", "num": 1}, {"r": 1, "c": 1, "dir": "across", "word": "رهایی", "clue": "آزاد شدن از بند و قفس (درس ۵)", "lesson": "درس ۵", "num": 2}, {"r": 2, "c": 6, "dir": "down", "word": "آرش", "clue": "قهرمان مرزهای ایران در داستان درس ۶", "lesson": "درس ۶", "num": 3}, {"r": 2, "c": 8, "dir": "down", "word": "تیر", "clue": "وسیله‌ای که آرش از کمان رها کرد", "lesson": "درس ۶", "num": 4}, {"r": 3, "c": 0, "dir": "across", "word": "کمانگیر", "clue": "لقب پهلوان تیرانداز ایران، آرش ...", "lesson": "درس ۶", "num": 5}, {"r": 4, "c": 6, "dir": "across", "word": "شهر", "clue": "مهمان ... ما (درس ۷)", "lesson": "درس ۷", "num": 6}]}, {"id": "g4_cw3", "title": "جدول ۳: باغچه، فرمانده و ادب", "subtitle": "درس‌های ۱۰ تا ۱۴ فارسی چهارم", "rows": 7, "cols": 7, "words": [{"r": 0, "c": 1, "dir": "across", "word": "ساده", "clue": "اتفاق ... (عنوان درس ۱۲ فارسی چهارم)", "lesson": "درس ۱۲", "num": 1}, {"r": 0, "c": 2, "dir": "down", "word": "ادب", "clue": "... از که آموختی؟ (عنوان درس ۱۴)", "lesson": "درس ۱۴", "num": 2}, {"r": 2, "c": 2, "dir": "across", "word": "باغچه", "clue": "...‌ی اطفال (عنوان درس ۱۰ فارسی چهارم)", "lesson": "درس ۱۰", "num": 3}, {"r": 2, "c": 3, "dir": "down", "word": "اطفال", "clue": "جمع طفل به معنای کودکان", "lesson": "درس ۱۰", "num": 4}, {"r": 3, "c": 0, "dir": "down", "word": "لطف", "clue": "مهربانی و بخشش (... حق، درس ۱۳)", "lesson": "درس ۱۳", "num": 5}, {"r": 5, "c": 0, "dir": "across", "word": "فرمانده", "clue": "... دل‌ها (عنوان درس ۱۱ فارسی چهارم)", "lesson": "درس ۱۱", "num": 6}]}, {"id": "g4_cw4", "title": "جدول ۴: شیر و موش تا مدرسه‌ی هوشمند", "subtitle": "درس‌های ۱۵ تا ۱۷ فارسی چهارم", "rows": 7, "cols": 7, "words": [{"r": 0, "c": 1, "dir": "across", "word": "موش", "clue": "حیوان کوچکی که جان شیر را نجات داد", "lesson": "درس ۱۵", "num": 1}, {"r": 0, "c": 1, "dir": "down", "word": "مدرسه", "clue": "جای یادگیری علم، ادب و دوستی", "lesson": "درس ۱۷", "num": 1}, {"r": 2, "c": 0, "dir": "across", "word": "پرسش", "clue": "سوال کردن برای کشف حقیقت (درس ۱۶)", "lesson": "درس ۱۶", "num": 2}, {"r": 4, "c": 1, "dir": "across", "word": "هوشمند", "clue": "مدرسه‌ی ... (عنوان درس ۱۷ فارسی چهارم)", "lesson": "درس ۱۷", "num": 3}, {"r": 4, "c": 3, "dir": "down", "word": "شیر", "clue": "حیوان قوی داستان «... و موش»", "lesson": "درس ۱۵", "num": 4}, {"r": 6, "c": 1, "dir": "across", "word": "تور", "clue": "دام شکارچی که موش آن را جوید", "lesson": "درس ۱۵", "num": 5}]}, {"id": "g4_cw5", "title": "جدول ۵: مرور واژگان فارسی چهارم", "subtitle": "واژه‌های کلیدی و دوست‌داشتنی فارسی چهارم", "rows": 7, "cols": 8, "words": [{"r": 0, "c": 2, "dir": "across", "word": "باغبان", "clue": "کسی که از گل‌ها و درختان مراقبت می‌کند", "lesson": "درس ۱۰", "num": 1}, {"r": 0, "c": 2, "dir": "down", "word": "بهار", "clue": "فصل شکوفه زدن درختان و بازگشت پرستوها", "lesson": "درس ۲", "num": 1}, {"r": 2, "c": 0, "dir": "down", "word": "همدلی", "clue": "همراهی و درک کردن دوستان", "lesson": "درس ۱۵", "num": 2}, {"r": 2, "c": 6, "dir": "down", "word": "ایران", "clue": "نام سرزمین زیبا و سربلند ما", "lesson": "درس ۶", "num": 3}, {"r": 3, "c": 0, "dir": "across", "word": "مهربانی", "clue": "نیکی و محبت کردن به دیگران", "lesson": "کل کتاب", "num": 4}, {"r": 5, "c": 4, "dir": "across", "word": "کتاب", "clue": "منبع دانایی و داستان‌های آموزنده", "lesson": "درس ۴", "num": 5}]}]};
+    const PERSIAN_CW_KEYBOARD = [
+      ['ض','ص','ث','ق','ف','غ','ع','ه','خ','ح','ج'],
+      ['ش','س','ی','ب','ل','ا','آ','ت','ن','م','ک'],
+      ['گ','ظ','ط','ز','ر','ذ','د','پ','و','چ','ژ']
+    ];
+
+    function normCwChar(ch) {
+      const s = String(ch || '').trim();
+      if (s === 'آ' || s === 'أ' || s === 'إ') return 'ا';
+      if (s === 'ي' || s === 'ئ') return 'ی';
+      if (s === 'ك') return 'ک';
+      if (s === 'ة') return 'ه';
+      return s;
+    }
+
+    function createCrosswordStageState(gradeKey, puzzleIdx, totalScore = 0, solvedIds = []) {
+      const list = CROSSWORD_PUZZLES_BY_GRADE[gradeKey] || CROSSWORD_PUZZLES_BY_GRADE['ششم'];
+      const safeIdx = ((puzzleIdx % list.length) + list.length) % list.length;
+      const pz = list[safeIdx];
+      const cellMap = {};
+      const startNums = {};
+      pz.words.forEach((wd, wIdx) => {
+        const dr = wd.dir === 'down' ? 1 : 0;
+        const dc = wd.dir === 'across' ? 1 : 0;
+        startNums[`${wd.r}_${wd.c}`] = wd.num;
+        for (let i = 0; i < wd.word.length; i++) {
+          const key = `${wd.r + dr * i}_${wd.c + dc * i}`;
+          if (!cellMap[key]) cellMap[key] = { r: wd.r + dr * i, c: wd.c + dc * i, ans: wd.word[i], words: [] };
+          cellMap[key].words.push(wIdx);
+        }
+      });
+      const firstWord = pz.words[0];
+      return {
+        mode: 'game_play',
+        gameId: 'crossword',
+        lobby: false,
+        gradeKey,
+        puzzleIdx: safeIdx,
+        puzzle: pz,
+        cellMap,
+        startNums,
+        entries: {},
+        lockedCells: {},
+        wrongCells: {},
+        activeWordIdx: 0,
+        cursor: { r: firstWord.r, c: firstWord.c },
+        freeHintsLeft: 4,
+        score: totalScore,
+        solvedIds: solvedIds.slice(),
+        puzzleCleared: false,
+        feedback: '',
+        finished: false,
+        result: null
+      };
+    }
+
+    function switchCrosswordPuzzle(newIdx) {
+      if (!activeStage || activeStage.gameId !== 'crossword') return;
+      SoundFX.whoosh();
+      const st = getCurrentStudent();
+      if (st) { st.crosswordStageIdx = newIdx; DataService.save(DB); }
+      activeStage = createCrosswordStageState(activeStage.gradeKey, newIdx, activeStage.score || 0, activeStage.solvedIds || []);
+      renderStudentView();
+    }
+
+    function getCwWordCells(wd) {
+      const dr = wd.dir === 'down' ? 1 : 0;
+      const dc = wd.dir === 'across' ? 1 : 0;
+      const cells = [];
+      for (let i = 0; i < wd.word.length; i++) {
+        cells.push({ r: wd.r + dr * i, c: wd.c + dc * i, key: `${wd.r + dr * i}_${wd.c + dc * i}`, ans: wd.word[i] });
+      }
+      return cells;
+    }
+
+    function isCwWordSolved(s, wIdx) {
+      const wd = s.puzzle.words[wIdx];
+      if (!wd) return false;
+      const cells = getCwWordCells(wd);
+      return cells.every(c => normCwChar(s.entries[c.key] || '') === normCwChar(c.ans));
+    }
+
+    function selectCwCell(r, c) {
+      if (!activeStage || activeStage.gameId !== 'crossword' || activeStage.puzzleCleared) return;
+      const s = activeStage;
+      const key = `${r}_${c}`;
+      const meta = s.cellMap[key];
+      if (!meta) return;
+      SoundFX.click();
+      const sameCell = s.cursor && s.cursor.r === r && s.cursor.c === c;
+      if (meta.words.length > 1 && sameCell) {
+        const other = meta.words.find(w => w !== s.activeWordIdx);
+        if (other !== undefined) s.activeWordIdx = other;
+      } else if (!meta.words.includes(s.activeWordIdx)) {
+        s.activeWordIdx = meta.words[0];
+      }
+      s.cursor = { r, c };
+      s.wrongCells = {};
+      renderStudentView();
+    }
+
+    function selectCwWord(wIdx) {
+      if (!activeStage || activeStage.gameId !== 'crossword' || activeStage.puzzleCleared) return;
+      const s = activeStage;
+      const wd = s.puzzle.words[wIdx];
+      if (!wd) return;
+      SoundFX.click();
+      s.activeWordIdx = wIdx;
+      const cells = getCwWordCells(wd);
+      const firstEmpty = cells.find(c => !s.entries[c.key]) || cells[0];
+      s.cursor = { r: firstEmpty.r, c: firstEmpty.c };
+      s.wrongCells = {};
+      renderStudentView();
+    }
+
+    function typeCwLetter(ch) {
+      if (!activeStage || activeStage.gameId !== 'crossword' || activeStage.puzzleCleared || activeStage.finished) return;
+      const s = activeStage;
+      const wd = s.puzzle.words[s.activeWordIdx];
+      if (!wd || !s.cursor) return;
+      const key = `${s.cursor.r}_${s.cursor.c}`;
+      if (!s.cellMap[key]) return;
+
+      SoundFX.click();
+      s.wrongCells = {};
+      if (!s.lockedCells[key]) {
+        const ansCh = s.cellMap[key].ans;
+        s.entries[key] = (normCwChar(ch) === normCwChar(ansCh)) ? ansCh : ch;
+      }
+
+      const cells = getCwWordCells(wd);
+      const curPos = cells.findIndex(c => c.key === key);
+      let moved = false;
+      for (let i = curPos + 1; i < cells.length; i++) {
+        if (!s.lockedCells[cells[i].key]) {
+          s.cursor = { r: cells[i].r, c: cells[i].c };
+          moved = true;
+          break;
+        }
+      }
+      if (!moved && curPos + 1 < cells.length) {
+        s.cursor = { r: cells[curPos + 1].r, c: cells[curPos + 1].c };
+      }
+
+      checkCrosswordCompletion();
+      renderStudentView();
+    }
+
+    function backspaceCwLetter() {
+      if (!activeStage || activeStage.gameId !== 'crossword' || activeStage.puzzleCleared || activeStage.finished) return;
+      const s = activeStage;
+      const wd = s.puzzle.words[s.activeWordIdx];
+      if (!wd || !s.cursor) return;
+      const key = `${s.cursor.r}_${s.cursor.c}`;
+      SoundFX.click();
+      s.wrongCells = {};
+      if (s.entries[key] && !s.lockedCells[key]) {
+        delete s.entries[key];
+      } else {
+        const cells = getCwWordCells(wd);
+        const curPos = cells.findIndex(c => c.key === key);
+        for (let i = curPos - 1; i >= 0; i--) {
+          s.cursor = { r: cells[i].r, c: cells[i].c };
+          if (!s.lockedCells[cells[i].key]) {
+            delete s.entries[cells[i].key];
+            break;
+          }
+        }
+      }
+      renderStudentView();
+    }
+
+    function useCwHint() {
+      if (!activeStage || activeStage.gameId !== 'crossword' || activeStage.puzzleCleared) return;
+      const s = activeStage;
+      const wd = s.puzzle.words[s.activeWordIdx];
+      if (!wd) return;
+      const cells = getCwWordCells(wd);
+      let target = cells.find(c => s.cursor && c.r === s.cursor.r && c.c === s.cursor.c && normCwChar(s.entries[c.key] || '') !== normCwChar(c.ans));
+      if (!target) target = cells.find(c => normCwChar(s.entries[c.key] || '') !== normCwChar(c.ans));
+      if (!target) {
+        const allKeys = Object.keys(s.cellMap);
+        const anyK = allKeys.find(k => normCwChar(s.entries[k] || '') !== normCwChar(s.cellMap[k].ans));
+        if (!anyK) return;
+        target = { r: s.cellMap[anyK].r, c: s.cellMap[anyK].c, key: anyK, ans: s.cellMap[anyK].ans };
+      }
+
+      if (s.freeHintsLeft > 0) {
+        s.freeHintsLeft -= 1;
+      } else if (s.score >= 15) {
+        s.score -= 15;
+      } else {
+        SoundFX.error();
+        showToast('💡 راهنمای رایگان تمام شد!');
+        return;
+      }
+
+      s.entries[target.key] = target.ans;
+      s.lockedCells[target.key] = true;
+      s.cursor = { r: target.r, c: target.c };
+      s.wrongCells = {};
+      SoundFX.unlock();
+      s.feedback = `💡 حرف «${target.ans}» در خانه راهنمایی شد!`;
+      checkCrosswordCompletion();
+      renderStudentView();
+    }
+
+    function checkCrosswordErrors() {
+      if (!activeStage || activeStage.gameId !== 'crossword' || activeStage.puzzleCleared) return;
+      const s = activeStage;
+      const wrongs = {};
+      let wrongCount = 0;
+      let filledCount = 0;
+      Object.keys(s.cellMap).forEach(k => {
+        const val = s.entries[k] || '';
+        if (val) {
+          filledCount++;
+          if (normCwChar(val) !== normCwChar(s.cellMap[k].ans)) {
+            wrongs[k] = true;
+            wrongCount++;
+          }
+        }
+      });
+      s.wrongCells = wrongs;
+      if (filledCount === 0) {
+        SoundFX.click();
+        s.feedback = 'اول چند حرف داخل جدول بنویس تا بررسی کنم!';
+      } else if (wrongCount === 0) {
+        SoundFX.unlock();
+        s.feedback = '✅ عالیه! تمام حروفی که تا الان نوشتی کاملاً درست هستند!';
+      } else {
+        SoundFX.error();
+        s.feedback = `⚠️ ${toFaNum(wrongCount)} خانه قرمز اشتباه است — اصلاحش کن!`;
+      }
+      renderStudentView();
+    }
+
+    function checkCrosswordCompletion() {
+      const s = activeStage;
+      if (!s || s.gameId !== 'crossword' || s.puzzleCleared) return;
+      const allKeys = Object.keys(s.cellMap);
+      const allRight = allKeys.every(k => normCwChar(s.entries[k] || '') === normCwChar(s.cellMap[k].ans));
+      if (allRight) {
+        s.puzzleCleared = true;
+        const pzPoints = 120 + (s.freeHintsLeft * 15);
+        s.score += pzPoints;
+        if (!s.solvedIds.includes(s.puzzle.id)) s.solvedIds.push(s.puzzle.id);
+        const st = getCurrentStudent();
+        const list = CROSSWORD_PUZZLES_BY_GRADE[s.gradeKey] || CROSSWORD_PUZZLES_BY_GRADE['ششم'];
+        if (st) {
+          st.crosswordStageIdx = (s.puzzleIdx + 1) % list.length;
+          DataService.save(DB);
+        }
+        SoundFX.buy();
+        s.feedback = `🏆 تبریک! کل جدول را درست حل کردی (+${toFaNum(pzPoints)} امتیاز)!`;
+      }
+    }
+
+    function finishCrosswordGame() {
+      if (!activeStage || activeStage.gameId !== 'crossword' || activeStage.finished) return;
+      const st = getCurrentStudent();
+      const s = activeStage;
+      let partialPts = 0;
+      if (!s.puzzleCleared) {
+        s.puzzle.words.forEach((_, wi) => { if (isCwWordSolved(s, wi)) partialPts += 20; });
+      }
+      const finalScore = Math.max(0, (s.score || 0) + partialPts);
+      const coins = Math.min(85, Math.max(5, Math.floor(finalScore / 4)));
+      const xp = Math.min(120, Math.max(10, Math.floor(finalScore / 3)));
+      const rew = awardGameReward(st, 'farsi', coins, xp, 'crossword', finalScore, false);
+      s.finished = true;
+      s.result = { score: finalScore, coins: rew.finalCoins, xp: rew.finalXp, newRecord: rew.newRecord, capReached: rew.capReached };
+      SoundFX.buy();
+      renderStudentView();
+    }
+
+    document.addEventListener('keydown', (ev) => {
+      if (!activeStage || activeStage.mode !== 'game_play' || activeStage.gameId !== 'crossword' || activeStage.lobby || activeStage.puzzleCleared || activeStage.finished) return;
+      if (ev.target && (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA')) return;
+      if (ev.key === 'Backspace') {
+        ev.preventDefault();
+        backspaceCwLetter();
+      } else if (['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown'].includes(ev.key)) {
+        const s = activeStage;
+        if (!s.cursor) return;
+        const dr = ev.key === 'ArrowDown' ? 1 : (ev.key === 'ArrowUp' ? -1 : 0);
+        const dc = ev.key === 'ArrowLeft' ? 1 : (ev.key === 'ArrowRight' ? -1 : 0);
+        const nr = s.cursor.r + dr, nc = s.cursor.c + dc;
+        if (s.cellMap[`${nr}_${nc}`]) {
+          ev.preventDefault();
+          selectCwCell(nr, nc);
+        }
+      } else if (/^[\u0621-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC]$/.test(ev.key)) {
+        ev.preventDefault();
+        typeCwLetter(ev.key);
+      }
+    });
+
     /* --- MINI-GAME 5: DAILY LUCKY WHEEL (چرخ شانس روزانه) --- */
     const WHEEL_SLICES = [
       { label: '+۴۰ 🪙', color: '#0ea5e9', type: 'coins', val: 40 },
@@ -14969,6 +17207,220 @@
             ${s.feedback ? `<div style="text-align:center; margin-top:12px; font-size:0.84rem; font-weight:900; color:var(--sky);">${s.feedback}</div>` : ''}
           </div>
           ${renderPerGameLeaderboard('words', student, teacher)}
+        `;
+      }
+
+      if (s.gameId === 'amirza') {
+        const stages = AMIRZA_STAGES_BY_GRADE[s.gradeKey] || AMIRZA_STAGES_BY_GRADE['ششم'];
+        const targets = s.stage.targets || [];
+        const coords = getAmirzaNodeCoords((s.wheelLetters || []).length);
+        const sel = s.selectedIdxs || [];
+        const previewWord = sel.map(i => s.wheelLetters[i]).join('');
+        const progPct = Math.round((s.foundWords.length / Math.max(1, targets.length)) * 100);
+        const nextStageIdx = (s.stageIdx + 1) % stages.length;
+
+        return `
+          ${backBar}
+          <div class="game-stage-card">
+            <div class="game-hud">
+              <span>🔮 امتیاز: <strong>${toFaNum(s.score)}</strong></span>
+              <span>📖 فارسی پایه ${escapeHtml(s.gradeKey)}</span>
+              <span>🌟 اضافه: <strong>${toFaNum(s.bonusFound.length)}</strong></span>
+              <button type="button" class="mini-btn" style="background:#fee2e2; color:#b91c1c; border-color:#fca5a5;" onclick="finishAmirzaGame()">ثبت و پایان</button>
+            </div>
+            <div class="game-time-bar"><div class="game-time-fill" style="width:${progPct}%"></div></div>
+
+            <div class="amirza-stage-strip">
+              ${stages.map((stItem, si) => `
+                <button type="button" class="amirza-stage-chip ${si === s.stageIdx ? 'active' : (s.completedStages.includes(si) ? 'done' : '')}" onclick="switchAmirzaStage(${si})">
+                  ${s.completedStages.includes(si) ? '✓ ' : ''}مرحله ${toFaNum(si + 1)}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="amirza-board-panel">
+              <div class="amirza-lesson-tag">✨ مرحله ${toFaNum(s.stageIdx + 1)}: ${escapeHtml(s.stage.title)} • ${escapeHtml(s.stage.lesson)}</div>
+              <div class="amirza-slots-grid">
+                ${targets.map((t, ti) => {
+                  const isSolved = s.foundWords.includes(t.w);
+                  const rev = s.revealedHints[ti] || [];
+                  return `
+                    <div class="amirza-word-box ${isSolved ? 'solved' : ''}" onclick="${isSolved ? '' : `useAmirzaHint(${ti})`}" title="${isSolved ? 'پیدا شد!' : 'برای گرفتن راهنمایی همین کلمه بزن'}">
+                      <div class="amirza-word-letters">
+                        ${Array.from(t.w).map((ch, ci) => {
+                          const showCh = isSolved || rev.includes(ci);
+                          return `<span class="amirza-slot-cell ${showCh ? 'revealed' : ''}">${showCh ? escapeHtml(ch) : ''}</span>`;
+                        }).join('')}
+                      </div>
+                      <div class="amirza-word-hint-mini">${escapeHtml(t.h)}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            ${s.feedback ? `<div style="text-align:center; margin-bottom:8px; font-size:0.86rem; font-weight:900; color:#7e22ce;">${escapeHtml(s.feedback)}</div>` : ''}
+
+            ${s.stageCleared ? `
+              <div style="text-align:center; padding:12px 10px; background:#ecfdf5; border:2.5px solid #4ade80; border-radius:20px; margin-bottom:10px;">
+                <div style="font-size:36px; margin-bottom:4px;">🏆✨</div>
+                <h3 style="font-size:1.05rem; font-weight:900; color:#15803d; margin-bottom:8px;">مرحله ${toFaNum(s.stageIdx + 1)} با موفقیت کامل شد!</h3>
+                <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                  <button type="button" class="btn-primary" style="width:auto; background:#9333ea; border-bottom-color:#6b21a8;" onclick="switchAmirzaStage(${nextStageIdx})">➡️ مرحله بعدی (رایگان در همین دور!)</button>
+                  <button type="button" class="btn-primary" style="width:auto;" onclick="finishAmirzaGame()">🏁 پایان و دریافت جایزه</button>
+                </div>
+              </div>
+            ` : `
+              <div class="amirza-preview-row">
+                <div id="amirzaPreviewPill" class="amirza-preview-pill ${previewWord ? '' : 'empty'}">${escapeHtml(previewWord || 'حروف را بکش یا لمس کن ✨')}</div>
+                <div id="amirzaTapBtns" class="${sel.length ? '' : 'hidden'}" style="display:inline-flex; gap:6px;">
+                  <button type="button" class="mini-btn green" onclick="submitAmirzaTapWord()">✅ بررسی</button>
+                  <button type="button" class="mini-btn" style="background:#fee2e2; color:#b91c1c;" onclick="clearAmirzaSelection()">⌫ پاک</button>
+                </div>
+              </div>
+
+              <div id="amirzaWheel" class="amirza-wheel-container">
+                <svg id="amirzaWheelSvg" class="amirza-wheel-svg" viewBox="0 0 248 248"></svg>
+                <button type="button" class="amirza-wheel-center-btn" onclick="shuffleAmirzaLetters()" title="به‌هم زدن ترتیب حروف">🔀</button>
+                ${s.wheelLetters.map((ch, idx) => `
+                  <div class="amirza-node ${sel.includes(idx) ? 'selected' : ''}" data-idx="${idx}" style="left:${coords[idx].x.toFixed(1)}px; top:${coords[idx].y.toFixed(1)}px;">${escapeHtml(ch)}</div>
+                `).join('')}
+              </div>
+
+              <div class="amirza-tools">
+                <button type="button" class="mini-btn" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;" onclick="useAmirzaHint()">💡 راهنما (${s.freeHintsLeft > 0 ? `${toFaNum(s.freeHintsLeft)} رایگان` : '۱۵ امتیاز'})</button>
+                <button type="button" class="mini-btn" style="background:#f3e8ff; color:#7e22ce; border-color:#d8b4fe;" onclick="shuffleAmirzaLetters()">🔀 چرخش حروف</button>
+                ${s.bonusFound.length ? `<span class="badge-tag" style="background:#fef9c3; color:#854d0e; border:1.5px solid #fde047;">🌟 کلمات اضافه: ${s.bonusFound.map(w => escapeHtml(w)).join('، ')}</span>` : ''}
+              </div>
+            `}
+          </div>
+          ${renderPerGameLeaderboard('amirza', student, teacher)}
+        `;
+      }
+
+      if (s.gameId === 'crossword') {
+        const list = CROSSWORD_PUZZLES_BY_GRADE[s.gradeKey] || CROSSWORD_PUZZLES_BY_GRADE['ششم'];
+        const pz = s.puzzle;
+        const activeWd = pz.words[s.activeWordIdx] || pz.words[0];
+        const activeCellsSet = new Set(getCwWordCells(activeWd).map(c => c.key));
+        const solvedWordFlags = pz.words.map((_, wi) => isCwWordSolved(s, wi));
+        const solvedWordsCnt = solvedWordFlags.filter(Boolean).length;
+        const progPct = Math.round((solvedWordsCnt / Math.max(1, pz.words.length)) * 100);
+        const solvedCellSet = new Set();
+        pz.words.forEach((wd, wi) => {
+          if (solvedWordFlags[wi]) getCwWordCells(wd).forEach(c => solvedCellSet.add(c.key));
+        });
+        const nextPzIdx = (s.puzzleIdx + 1) % list.length;
+
+        const cellsHtml = [];
+        for (let r = 0; r < pz.rows; r++) {
+          for (let c = 0; c < pz.cols; c++) {
+            const key = `${r}_${c}`;
+            const meta = s.cellMap[key];
+            if (!meta) {
+              cellsHtml.push(`<div class="cw-cell blocked"></div>`);
+            } else {
+              const isCur = s.cursor && s.cursor.r === r && s.cursor.c === c;
+              const isInWd = activeCellsSet.has(key);
+              const isSolvedC = solvedCellSet.has(key) || !!s.lockedCells[key];
+              const isWrongC = !!s.wrongCells[key];
+              const num = s.startNums[key];
+              const val = s.entries[key] || '';
+              cellsHtml.push(`
+                <div class="cw-cell ${isInWd ? 'in-word' : ''} ${isSolvedC ? 'solved-cell' : ''} ${isCur ? 'active-cell' : ''} ${isWrongC ? 'wrong-cell' : ''}" onclick="selectCwCell(${r}, ${c})">
+                  ${num ? `<span class="cw-cell-num">${toFaNum(num)}</span>` : ''}
+                  <span>${escapeHtml(val)}</span>
+                </div>
+              `);
+            }
+          }
+        }
+
+        const acrossWords = pz.words.map((w, i) => ({ ...w, idx: i })).filter(w => w.dir === 'across');
+        const downWords = pz.words.map((w, i) => ({ ...w, idx: i })).filter(w => w.dir === 'down');
+
+        return `
+          ${backBar}
+          <div class="game-stage-card">
+            <div class="game-hud">
+              <span>🧩 امتیاز: <strong>${toFaNum(s.score)}</strong></span>
+              <span>📖 فارسی ${escapeHtml(s.gradeKey)} (${toFaNum(solvedWordsCnt)}/${toFaNum(pz.words.length)} کلمه)</span>
+              <button type="button" class="mini-btn" style="background:#fee2e2; color:#b91c1c; border-color:#fca5a5;" onclick="finishCrosswordGame()">ثبت و پایان</button>
+            </div>
+            <div class="game-time-bar"><div class="game-time-fill" style="width:${progPct}%"></div></div>
+
+            <div class="amirza-stage-strip">
+              ${list.map((pItem, pi) => `
+                <button type="button" class="amirza-stage-chip ${pi === s.puzzleIdx ? 'active' : (s.solvedIds.includes(pItem.id) ? 'done' : '')}" onclick="switchCrosswordPuzzle(${pi})">
+                  ${s.solvedIds.includes(pItem.id) ? '✓ ' : ''}جدول ${toFaNum(pi + 1)}
+                </button>
+              `).join('')}
+            </div>
+
+            <div style="text-align:center; margin-bottom:8px;">
+              <strong style="font-size:0.94rem; color:#4c1d95;">${escapeHtml(pz.title)}</strong>
+              <span class="section-sub" style="display:block;">${escapeHtml(pz.subtitle)}</span>
+            </div>
+
+            <div class="cw-clue-banner">
+              <span class="cw-clue-dir">${activeWd.dir === 'across' ? '↔️ افقی' : '↕️ عمودی'} ${toFaNum(activeWd.num)} (${escapeHtml(activeWd.lesson)})</span>
+              <div class="cw-clue-text">${escapeHtml(activeWd.clue)} (${toFaNum(activeWd.word.length)} حرفی)</div>
+            </div>
+
+            ${s.feedback ? `<div style="text-align:center; margin-bottom:8px; font-size:0.84rem; font-weight:900; color:#7e22ce;">${escapeHtml(s.feedback)}</div>` : ''}
+
+            <div class="cw-grid-wrap">
+              <div class="cw-grid" style="grid-template-columns:repeat(${pz.cols}, auto);">
+                ${cellsHtml.join('')}
+              </div>
+            </div>
+
+            ${s.puzzleCleared ? `
+              <div style="text-align:center; padding:14px 10px; background:#ecfdf5; border:2.5px solid #4ade80; border-radius:20px; margin:10px 0;">
+                <div style="font-size:38px; margin-bottom:4px;">🏆🎉</div>
+                <h3 style="font-size:1.05rem; font-weight:900; color:#15803d; margin-bottom:8px;">آفرین! این جدول کامل حل شد!</h3>
+                <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                  <button type="button" class="btn-primary" style="width:auto; background:#059669; border-bottom-color:#047857;" onclick="switchCrosswordPuzzle(${nextPzIdx})">➡️ جدول بعدی (رایگان!)</button>
+                  <button type="button" class="btn-primary" style="width:auto;" onclick="finishCrosswordGame()">🏁 پایان و دریافت جایزه</button>
+                </div>
+              </div>
+            ` : `
+              <div class="cw-kbd">
+                ${PERSIAN_CW_KEYBOARD.map((row) => `
+                  <div class="cw-kbd-row">
+                    ${row.map(ch => `<button type="button" class="cw-key" onclick="typeCwLetter('${ch}')">${ch}</button>`).join('')}
+                  </div>
+                `).join('')}
+                <div class="cw-kbd-row" style="margin-top:3px;">
+                  <button type="button" class="cw-key key-hint" onclick="useCwHint()">💡 راهنما (${s.freeHintsLeft > 0 ? toFaNum(s.freeHintsLeft) : '۱۵'})</button>
+                  <button type="button" class="cw-key" style="flex:1.8; max-width:110px; background:#e0f2fe; border-color:#7dd3fc; border-bottom-color:#0284c7; color:#0369a1; font-size:0.78rem;" onclick="checkCrosswordErrors()">🔍 بررسی جدول</button>
+                  <button type="button" class="cw-key key-wide" onclick="backspaceCwLetter()">⌫ پاک کردن</button>
+                </div>
+              </div>
+            `}
+
+            <div class="cw-clues-grid">
+              <div class="cw-clues-col">
+                <h4>↔️ سرنخ‌های افقی (راست به چپ)</h4>
+                ${acrossWords.map(w => `
+                  <button type="button" class="cw-clue-item ${s.activeWordIdx === w.idx ? 'active' : ''} ${solvedWordFlags[w.idx] ? 'solved' : ''}" onclick="selectCwWord(${w.idx})">
+                    <strong>${toFaNum(w.num)}.</strong>
+                    <span>${escapeHtml(w.clue)} <small style="opacity:0.75;">(${escapeHtml(w.lesson)})</small></span>
+                  </button>
+                `).join('')}
+              </div>
+              <div class="cw-clues-col">
+                <h4>↕️ سرنخ‌های عمودی (بالا به پایین)</h4>
+                ${downWords.map(w => `
+                  <button type="button" class="cw-clue-item ${s.activeWordIdx === w.idx ? 'active' : ''} ${solvedWordFlags[w.idx] ? 'solved' : ''}" onclick="selectCwWord(${w.idx})">
+                    <strong>${toFaNum(w.num)}.</strong>
+                    <span>${escapeHtml(w.clue)} <small style="opacity:0.75;">(${escapeHtml(w.lesson)})</small></span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+          ${renderPerGameLeaderboard('crossword', student, teacher)}
         `;
       }
 
@@ -16207,6 +18659,7 @@
        11. BOOTSTRAP
        ===================================================================== */
     initTheme();
+    CloudSync.snapshotLocalFingerprints();
     CloudSync.lastDbFingerprint = computeDbFingerprint(DB);
     CloudSync.updatePill(CloudSync.isConfigured() ? 'online' : 'offline');
     (async function restoreSession() {
