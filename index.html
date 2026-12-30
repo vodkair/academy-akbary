@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://pelle-api-vxdamptovg.liara.run" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;700;900&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;700;900&amp;family=Lalezar&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;700;900&amp;display=swap" rel="stylesheet"></noscript>
   <style>
     /* =====================================================================
@@ -4989,6 +4989,317 @@
     .support-ticket-card.pending { border-color: rgba(245, 158, 11, 0.55); }
     .support-ticket-card.replied { border-color: rgba(22, 163, 74, 0.45); }
 
+    /* ===== QUESTION TYPE BREAKDOWN PICKER (EXAM BUILDER, ROOMS, ASSIGNMENTS) ===== */
+    .qtype-mix-box {
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      background: var(--bg-card-inner);
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+    .qtype-mix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .qtype-stepper-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 7px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 0.15s;
+    }
+    .qtype-stepper-card.has-val {
+      border-color: var(--teacher-accent);
+      background: var(--teacher-soft);
+    }
+    .qtype-stepper-lbl {
+      font-size: 0.75rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .qtype-stepper-ctrl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .qtype-step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-card-inner);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .qtype-step-btn:hover { border-color: var(--teacher-accent); color: var(--teacher-accent); }
+    .qtype-num-inp {
+      width: 44px;
+      text-align: center;
+      direction: ltr;
+      padding: 3px 4px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+
+    /* Mode Selector Radio Cards (Random vs Same Questions in Exam Room) */
+    .room-mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 520px) { .room-mode-grid { grid-template-columns: 1fr; } }
+    .room-mode-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 2px solid var(--border-soft);
+      background: var(--bg-card-inner);
+      cursor: pointer;
+      transition: border-color 0.16s, background 0.16s;
+    }
+    .room-mode-opt.selected {
+      border-color: var(--teacher-accent);
+      background: var(--teacher-soft);
+    }
+    .room-mode-opt input[type="radio"] {
+      width: 17px; height: 17px; margin-top: 2px;
+      accent-color: var(--teacher-accent); flex-shrink: 0;
+    }
+
+    /* ===== INTERACTIVE STUDENT RENDERERS FOR NEW QUESTION TYPES ===== */
+    .q-visual-frame {
+      margin: 8px auto 14px;
+      padding: 12px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 2px solid var(--border-soft);
+      max-width: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color-scheme: only light;
+    }
+    .q-visual-frame svg { max-width: 100%; height: auto; display: block; }
+    .tf-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .tf-choice-btn {
+      padding: 14px 12px;
+      border-radius: 16px;
+      border: 2px solid var(--border-soft);
+      border-bottom: 4px solid var(--border-lip);
+      background: var(--bg-card-inner);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.16s var(--spring);
+    }
+    .tf-choice-btn:hover:not(:disabled) { border-color: var(--sky); transform: translateY(-2px); }
+    .tf-choice-btn.selected { background: var(--sky-soft); border-color: var(--sky); border-bottom-color: var(--sky-lip); color: var(--sky); }
+    .tf-choice-btn.correct { background: var(--primary-soft); border-color: var(--primary); border-bottom-color: var(--primary-lip); color: var(--primary); }
+    .tf-choice-btn.wrong { background: var(--danger-soft); border-color: var(--danger); border-bottom-color: var(--danger-lip); color: var(--danger); }
+
+    .q-table-interactive {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px;
+      font-size: 0.86rem;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .q-table-interactive th, .q-table-interactive td {
+      border: 1.5px solid var(--border-soft);
+      padding: 8px 9px;
+      text-align: center;
+      white-space: normal;
+    }
+    .q-table-interactive th {
+      background: var(--sky-soft);
+      color: var(--text-main);
+      font-weight: 900;
+    }
+    .q-table-cell-inp {
+      width: 100%;
+      min-width: 72px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      border: 2px solid var(--sky);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-align: center;
+    }
+    .q-match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 8px 0 12px;
+    }
+    .q-match-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--bg-card-inner);
+      border: 1.5px solid var(--border-soft);
+    }
+    .q-match-left {
+      font-weight: 900;
+      font-size: 0.88rem;
+      flex: 1;
+      min-width: 130px;
+    }
+    .q-match-select {
+      min-width: 170px;
+      flex: 1.1;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 2px solid var(--border-soft);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.83rem;
+      font-weight: 800;
+    }
+
+    /* ===== DEDICATED EXAM BUILDER TAB (آزمون‌ساز و پیش‌نمایش زنده A4) ===== */
+    .eb-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: var(--bg-card-inner);
+      border: 1.5px solid var(--border-soft);
+    }
+    .eb-meta-row input[type="checkbox"] {
+      width: 17px; height: 17px; accent-color: var(--teacher-accent); flex-shrink: 0;
+    }
+    .eb-meta-row .input-field {
+      padding: 7px 10px; font-size: 0.83rem; flex: 1;
+    }
+    .eb-color-swatches {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .eb-swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+      transition: transform 0.16s var(--spring), border-color 0.16s;
+    }
+    .eb-swatch:hover { transform: scale(1.12); }
+    .eb-swatch.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 3px var(--text-main), 0 4px 12px rgba(0, 0, 0, 0.25);
+      transform: scale(1.14);
+    }
+    .eb-style-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .eb-style-chip {
+      border: 2px solid var(--border-soft);
+      border-bottom-width: 3.5px;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      padding: 6px 11px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .eb-style-chip:hover { border-color: var(--teacher-accent); }
+    .eb-style-chip.active {
+      background: var(--teacher-accent);
+      border-color: var(--teacher-accent);
+      border-bottom-color: var(--teacher-lip);
+      color: #ffffff;
+    }
+
+    /* Live A4 Preview Sheet Wrapper (Always Crisp White Paper!) */
+    .eb-preview-stage {
+      background: #cbd5e1;
+      border-radius: 22px;
+      padding: 14px 10px;
+      border: 2px solid var(--border-soft);
+      overflow-x: auto;
+      color-scheme: only light !important;
+      forced-color-adjust: none !important;
+    }
+    [data-theme="dark"] .eb-preview-stage {
+      background: #1e293b;
+    }
+    .eb-paper {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      background: #ffffff !important;
+      color: #0f172a !important;
+      padding: 20px 22px 18px;
+      border-radius: 10px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
+      position: relative;
+      direction: rtl;
+      text-align: right;
+      color-scheme: only light !important;
+    }
+    .eb-q-preview-tools {
+      display: inline-flex;
+      gap: 4px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .eb-q-tool-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 7px;
+      padding: 2px 7px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .eb-q-tool-btn:hover { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
+    .eb-q-tool-btn.del:hover { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+
     /* ===== ANTI-FLICKER OVERRIDE (ZERO TWITCH ON REFRESH / REALTIME / TOGGLES) ===== */
     .card, .student-hero, .tg-profile-card, .bulletin-banner,
     .q-box, .explain-box, .streak-hero, .report-acc-body {
@@ -6546,6 +6857,8 @@
           qSnapshot: {
             id: q.id, type: q.type, diff: q.diff || 'medium', gradingMode: q.gradingMode || '',
             topic: q.topic || '', stem: q.stem, options: q.options || null, ans: q.ans,
+            isTf: !!q.isTf, tfAns: q.tfAns, svgHtml: q.svgHtml || '',
+            tableData: q.tableData || null, pairs: q.pairs || null, shuffledRight: q.shuffledRight || null,
             accepted: q.accepted || null, conceptGroups: q.conceptGroups || null, minGroups: q.minGroups || 1,
             exp: q.exp || '', detailedExp: q.detailedExp || ''
           }
@@ -6962,6 +7275,1024 @@
         const okMonth = !month || month === 'all' || r.month === month;
         return okSubj && okMonth;
       });
+    }
+
+    /* =====================================================================
+       UNIFIED 7-TYPE QUESTION ENGINE (تستی، تشریحی، صحیح‌غلط، جای خالی، جدولی، وصل‌کردنی، شکلی)
+       ===================================================================== */
+    const QUESTION_TYPE_CATALOG = [
+      { id: 'mcq',    icon: '☑️', label: 'تستی (۴گزینه‌ای)' },
+      { id: 'desc',   icon: '✍️', label: 'تشریحی / کوتاه' },
+      { id: 'tf',     icon: '⚖️', label: 'صحیح و غلط' },
+      { id: 'fill',   icon: '🧩', label: 'جای خالی' },
+      { id: 'table',  icon: '📊', label: 'جدولی' },
+      { id: 'match',  icon: '🔗', label: 'وصل کنید' },
+      { id: 'visual', icon: '📐', label: 'شکلی / تصویری' }
+    ];
+
+    function getQuestionTypeBadgeLabel(q) {
+      if (!q) return 'سوال';
+      if (q.type === 'tf' || q.isTf) return '⚖️ صحیح و غلط';
+      if (q.type === 'fill') return '🧩 جای خالی';
+      if (q.type === 'table') return '📊 جدولی';
+      if (q.type === 'match') return '🔗 وصل کنید';
+      if (q.type === 'visual') return '📐 شکلی / تصویری';
+      if (q.type === 'desc') return '✍️ تشریحی';
+      if (q.type === 'mcq') return '☑️ چهارگزینه‌ای';
+      return '✏️ پاسخ کوتاه';
+    }
+
+    function sumTypeCounts(tc) {
+      if (!tc || typeof tc !== 'object') return 0;
+      return QUESTION_TYPE_CATALOG.reduce((s, item) => s + Math.max(0, Number(tc[item.id] || 0)), 0);
+    }
+
+    function formatTypeCountsSummary(tc) {
+      if (!tc || typeof tc !== 'object') return '';
+      const parts = QUESTION_TYPE_CATALOG
+        .filter(item => Number(tc[item.id] || 0) > 0)
+        .map(item => `${toFaNum(tc[item.id])} ${item.label.split(' ')[0]}`);
+      return parts.join(' • ');
+    }
+
+    function renderTypeCountsGridHtml(prefix, initialCounts = null, onChangeJs = '') {
+      const counts = initialCounts || { mcq: 0, desc: 0, tf: 0, fill: 0, table: 0, match: 0, visual: 0 };
+      return `
+        <div class="qtype-mix-grid" id="${prefix}TypeCountsGrid">
+          ${QUESTION_TYPE_CATALOG.map(t => {
+            const val = Math.max(0, Number(counts[t.id] || 0));
+            return `
+              <div class="qtype-stepper-card ${val > 0 ? 'has-val' : ''}" id="${prefix}_card_${t.id}">
+                <div class="qtype-stepper-lbl">${t.icon} ${t.label}</div>
+                <div class="qtype-stepper-ctrl">
+                  <button type="button" class="qtype-step-btn" onclick="stepQTypeCount('${prefix}', '${t.id}', -1, ${onChangeJs ? "'" + onChangeJs.replace(/'/g, "\'") + "'" : 'null'})">−</button>
+                  <input type="number" min="0" max="30" id="${prefix}_qt_${t.id}" class="qtype-num-inp" value="${val}" oninput="syncQTypeCardState('${prefix}', '${t.id}'); ${onChangeJs}" />
+                  <button type="button" class="qtype-step-btn" onclick="stepQTypeCount('${prefix}', '${t.id}', 1, ${onChangeJs ? "'" + onChangeJs.replace(/'/g, "\'") + "'" : 'null'})">+</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function stepQTypeCount(prefix, typeId, delta, callbackExpr = null) {
+      SoundFX.click();
+      const inp = document.getElementById(`${prefix}_qt_${typeId}`);
+      if (!inp) return;
+      const cur = Math.max(0, Math.min(30, (Number(inp.value) || 0) + delta));
+      inp.value = cur;
+      syncQTypeCardState(prefix, typeId);
+      if (callbackExpr) {
+        try { (new Function(callbackExpr))(); } catch (e) {}
+      }
+    }
+
+    function syncQTypeCardState(prefix, typeId) {
+      const inp = document.getElementById(`${prefix}_qt_${typeId}`);
+      const card = document.getElementById(`${prefix}_card_${typeId}`);
+      if (inp && card) card.classList.toggle('has-val', (Number(inp.value) || 0) > 0);
+      const totEl = document.getElementById(`${prefix}TypeTotalBadge`);
+      if (totEl) {
+        const sum = sumTypeCounts(readTypeCountsFromDom(prefix));
+        totEl.textContent = sum > 0 ? `جمع انتخابی: ${toFaNum(sum)} سوال` : 'حالت خودکار (بر اساس تعداد کل)';
+      }
+    }
+
+    function readTypeCountsFromDom(prefix) {
+      const out = {};
+      QUESTION_TYPE_CATALOG.forEach(t => {
+        const inp = document.getElementById(`${prefix}_qt_${t.id}`);
+        out[t.id] = Math.max(0, Math.min(30, Number(toEnDigits(inp ? inp.value : 0)) || 0));
+      });
+      return out;
+    }
+
+    function stripHtmlPlain(s) {
+      return String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function shuffleArrCopy(arr) {
+      const copy = (arr || []).slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildSmartTrueFalseQuestion(q, seedIdx) {
+      if (!q) return null;
+      const makeTrue = (seedIdx % 2 === 0);
+      if (q.type === 'mcq' && Array.isArray(q.options) && q.options.length >= 2) {
+        const plain = stripHtmlPlain(q.stem);
+        if (!/کدام[‌\s]*(گزینه|مورد|یک|جمله)|همه موارد|نیست/.test(plain)) {
+          const correctOpt = stripHtmlPlain(q.options[q.ans] || '');
+          const wrongIdx = q.options.findIndex((_, oi) => oi !== q.ans);
+          const wrongOpt = stripHtmlPlain(q.options[wrongIdx] || '');
+          if (correctOpt && wrongOpt && correctOpt.length <= 65 && wrongOpt.length <= 65) {
+            const picked = makeTrue ? correctOpt : wrongOpt;
+            const base = plain.replace(/[؟?]$/, '').trim();
+            let stmt = '';
+            if (/چیست$|کدام است$|چند است$|چه نام دارد$|چگونه است$/.test(base)) {
+              stmt = base
+                .replace(/چیست$/, `«${picked}» است.`)
+                .replace(/کدام است$/, `«${picked}» است.`)
+                .replace(/چند است$/, `برابر «${picked}» است.`)
+                .replace(/چه نام دارد$/, `«${picked}» نام دارد.`)
+                .replace(/چگونه است$/, `به صورت «${picked}» است.`);
+            } else {
+              stmt = `پاسخ پرسش «${base}» برابر با «${picked}» است.`;
+            }
+            return {
+              ...q,
+              id: (q.id || 'q') + '_tf_' + seedIdx,
+              type: 'tf',
+              isTf: true,
+              tfAns: makeTrue,
+              options: ['صحیح (درست)', 'غلط (نادرست)'],
+              ans: makeTrue ? 0 : 1,
+              accepted: makeTrue ? ['صحیح', 'درست'] : ['غلط', 'نادرست'],
+              stem: stmt,
+              exp: makeTrue
+                ? `این جمله صحیح است. ${q.exp || ''}`
+                : `این جمله غلط است؛ پاسخ درست «${correctOpt}» می‌باشد. ${q.exp || ''}`
+            };
+          }
+        }
+      }
+      if (q.accepted && q.accepted[0]) {
+        const plain = stripHtmlPlain(q.stem).replace(/[؟?:]$/, '').trim();
+        const ansVal = stripHtmlPlain(q.accepted[0]);
+        if (plain.length <= 120 && ansVal.length <= 50) {
+          return {
+            ...q,
+            id: (q.id || 'q') + '_tf_' + seedIdx,
+            type: 'tf',
+            isTf: true,
+            tfAns: true,
+            options: ['صحیح (درست)', 'غلط (نادرست)'],
+            ans: 0,
+            accepted: ['صحیح', 'درست'],
+            stem: `در پاسخ به «${plain}»، عبارت «${ansVal}» صحیح است.`,
+            exp: q.exp || `پاسخ درست «${ansVal}» است.`
+          };
+        }
+      }
+      return null;
+    }
+
+    function buildSmartFillQuestion(q, seedIdx) {
+      if (!q) return null;
+      let ans = '';
+      if (q.type === 'mcq' && Array.isArray(q.options) && q.options[q.ans] !== undefined) {
+        ans = stripHtmlPlain(q.options[q.ans]);
+      } else if (Array.isArray(q.accepted) && q.accepted[0]) {
+        ans = stripHtmlPlain(q.accepted[0]);
+      }
+      const plain = stripHtmlPlain(q.stem);
+      if (!ans || ans.length > 48 || /کدام[‌\s]*(گزینه|مورد|یک از)|همه موارد|نیست/.test(plain)) return null;
+      let base = plain.replace(/[؟?:]$/, '').trim();
+      let fillStem = '';
+      if (/چیست$|کدام است$|چند است$|چه نام دارد$|چند می‌شود$|کدام عدد است$/.test(base)) {
+        fillStem = base
+          .replace(/چیست$/, '.................. است.')
+          .replace(/کدام است$/, '.................. است.')
+          .replace(/چند است$/, 'برابر .................. است.')
+          .replace(/چند می‌شود$/, 'برابر .................. می‌شود.')
+          .replace(/کدام عدد است$/, 'عدد .................. است.')
+          .replace(/چه نام دارد$/, '.................. نام دارد.');
+      } else if (base.includes('....') || base.includes('___') || base.includes('□')) {
+        fillStem = base.replace(/□/g, '..................');
+      } else {
+        fillStem = `${base}: ..................`;
+      }
+      const acceptedArr = Array.isArray(q.accepted) && q.accepted.length ? q.accepted.slice() : [ans];
+      if (!acceptedArr.includes(ans)) acceptedArr.unshift(ans);
+      return {
+        ...q,
+        id: (q.id || 'q') + '_fill_' + seedIdx,
+        type: 'fill',
+        options: null,
+        ans: null,
+        accepted: acceptedArr,
+        stem: fillStem,
+        exp: q.exp || `پاسخ جای خالی: ${ans}`
+      };
+    }
+
+    function generateVisualQuestion(subjectId, chapterIdx, seedIdx, gradeStr = 'ششم') {
+      const s = seedIdx % 6;
+      if (subjectId === 'math') {
+        const templates = [
+          () => {
+            const parts = [4, 5, 6, 8][seedIdx % 4];
+            const shaded = Math.max(1, (seedIdx % (parts - 1)) + 1);
+            const cellW = Math.floor(240 / parts);
+            const rects = Array.from({ length: parts }, (_, i) =>
+              `<rect x="${12 + i * cellW}" y="18" width="${cellW}" height="52" fill="${i < shaded ? '#38bdf8' : '#f8fafc'}" stroke="#0f172a" stroke-width="2"/>`
+            ).join('');
+            const fracStr = `${toFaNum(shaded)}/${toFaNum(parts)}`;
+            const wrong1 = `${toFaNum(parts - shaded)}/${toFaNum(parts)}`;
+            const wrong2 = `${toFaNum(shaded)}/${toFaNum(parts + 1)}`;
+            const wrong3 = `${toFaNum(parts)}/${toFaNum(shaded)}`;
+            return {
+              stem: 'با توجه به شکل زیر، بخش رنگ‌شده چه کسری از کل شکل را نشان می‌دهد؟',
+              svgHtml: `<svg viewBox="0 0 264 88" width="264" height="88" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`,
+              options: [fracStr, wrong1, wrong2, wrong3],
+              ans: 0,
+              accepted: [`${shaded}/${parts}`, fracStr],
+              exp: `شکل به ${toFaNum(parts)} قسمت مساوی تقسیم شده و ${toFaNum(shaded)} قسمت آن رنگ شده است؛ پس کسر برابر ${fracStr} است.`
+            };
+          },
+          () => {
+            const w = [6, 8, 9, 10][seedIdx % 4];
+            const h = [3, 4, 5, 4][(seedIdx + 1) % 4];
+            const askArea = seedIdx % 2 === 0;
+            const val = askArea ? (w * h) : (2 * (w + h));
+            const unit = askArea ? 'سانتی‌متر مربع' : 'سانتی‌متر';
+            return {
+              stem: `با توجه به اندازه‌های روی مستطیل زیر، <strong>${askArea ? 'مساحت' : 'محیط'}</strong> این مستطیل چند ${unit} است؟`,
+              svgHtml: `<svg viewBox="0 0 250 118" width="250" height="118" xmlns="http://www.w3.org/2000/svg">
+                <rect x="44" y="24" width="156" height="72" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+                <text x="122" y="17" text-anchor="middle" font-size="14" font-weight="900" fill="#0f172a">${toFaNum(w)} cm</text>
+                <text x="220" y="65" text-anchor="middle" font-size="14" font-weight="900" fill="#0f172a">${toFaNum(h)} cm</text>
+                <rect x="44" y="84" width="12" height="12" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+              </svg>`,
+              options: [toFaNum(val), toFaNum(val + 4), toFaNum(askArea ? 2 * (w + h) : w * h), toFaNum(Math.max(2, val - 2))],
+              ans: 0,
+              accepted: [String(val), toFaNum(val)],
+              exp: askArea
+                ? `مساحت مستطیل = طول × عرض = ${toFaNum(w)} × ${toFaNum(h)} = ${toFaNum(val)} سانتی‌متر مربع.`
+                : `محیط مستطیل = (طول + عرض) × ۲ = (${toFaNum(w)} + ${toFaNum(h)}) × ۲ = ${toFaNum(val)} سانتی‌متر.`
+            };
+          },
+          () => {
+            const types = [
+              { deg: 90, name: 'راست (قائمه)', x2: 110, y2: 20, arc: '<rect x="110" y="76" width="14" height="14" fill="none" stroke="#ef4444" stroke-width="2"/>' },
+              { deg: 45, name: 'تند (حاده)', x2: 168, y2: 32, arc: '<path d="M 142 90 A 32 32 0 0 0 133 67" fill="none" stroke="#16a34a" stroke-width="2.5"/>' },
+              { deg: 135, name: 'باز (منفرجه)', x2: 52, y2: 32, arc: '<path d="M 142 90 A 32 32 0 0 0 87 67" fill="none" stroke="#f59e0b" stroke-width="2.5"/>' }
+            ];
+            const t = types[seedIdx % types.length];
+            const opts = ['تند (حاده)', 'راست (قائمه)', 'باز (منفرجه)', 'نیم‌صفحه (۱۸۰ درجه)'];
+            return {
+              stem: 'زاویه‌ای که در شکل زیر رسم شده است چه نوع زاویه‌ای می‌باشد؟',
+              svgHtml: `<svg viewBox="0 0 220 112" width="220" height="112" xmlns="http://www.w3.org/2000/svg">
+                <line x1="110" y1="90" x2="195" y2="90" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="110" y1="90" x2="${t.x2}" y2="${t.y2}" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+                ${t.arc}
+                <circle cx="110" cy="90" r="4.5" fill="#ef4444"/>
+              </svg>`,
+              options: opts,
+              ans: opts.indexOf(t.name),
+              accepted: [t.name],
+              exp: `زاویه نشان‌داده‌شده در شکل برابر ${toFaNum(t.deg)} درجه و از نوع «${t.name}» است.`
+            };
+          },
+          () => {
+            const b = [6, 8, 10][seedIdx % 3];
+            const h = [4, 5, 6][(seedIdx + 1) % 3];
+            const area = (b * h) / 2;
+            return {
+              stem: `با توجه به مثلث زیر (قاعده ${toFaNum(b)} و ارتفاع ${toFaNum(h)} سانتی‌متر)، مساحت مثلث چقدر است؟`,
+              svgHtml: `<svg viewBox="0 0 240 120" width="240" height="120" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="35,95 205,95 120,22" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/>
+                <line x1="120" y1="22" x2="120" y2="95" stroke="#ef4444" stroke-width="2.2" stroke-dasharray="5,4"/>
+                <text x="120" y="113" text-anchor="middle" font-size="13" font-weight="900" fill="#0f172a">قاعده = ${toFaNum(b)}</text>
+                <text x="155" y="64" text-anchor="middle" font-size="13" font-weight="900" fill="#dc2626">ارتفاع = ${toFaNum(h)}</text>
+              </svg>`,
+              options: [toFaNum(area), toFaNum(b * h), toFaNum(area + b), toFaNum(b + h)],
+              ans: 0,
+              accepted: [String(area), toFaNum(area)],
+              exp: `مساحت مثلث = (قاعده × ارتفاع) ÷ ۲ = (${toFaNum(b)} × ${toFaNum(h)}) ÷ ۲ = ${toFaNum(area)}.`
+            };
+          }
+        ];
+        const t = templates[s % templates.length]();
+        return { id: `vis_m_${chapterIdx}_${seedIdx}_${Date.now()}`, type: 'visual', diff: 'medium', subjectId, chapterIdx, ...t };
+      }
+
+      if (subjectId === 'science') {
+        const sciTemplates = [
+          () => ({
+            stem: 'در مدار الکتریکی زیر کلید باز است. با بسته شدن کلید چه اتفاقی می‌افتد و چرا؟',
+            svgHtml: `<svg viewBox="0 0 260 118" width="260" height="118" xmlns="http://www.w3.org/2000/svg">
+              <rect x="24" y="20" width="212" height="78" rx="12" fill="none" stroke="#334155" stroke-width="3"/>
+              <rect x="16" y="42" width="16" height="34" rx="3" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+              <text x="44" y="64" font-size="11" font-weight="900" fill="#92400e">باتری</text>
+              <circle cx="130" cy="20" r="15" fill="#fef08a" stroke="#ca8a04" stroke-width="2.5"/>
+              <text x="130" y="24" text-anchor="middle" font-size="11" font-weight="900" fill="#854d0e">لامپ</text>
+              <rect x="108" y="92" width="44" height="12" fill="#ffffff"/>
+              <line x1="110" y1="98" x2="144" y2="82" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="110" cy="98" r="3.5" fill="#0f172a"/><circle cx="150" cy="98" r="3.5" fill="#0f172a"/>
+              <text x="130" y="114" text-anchor="middle" font-size="11" font-weight="900" fill="#dc2626">کلید</text>
+            </svg>`,
+            options: ['لامپ روشن می‌شود زیرا مدار بسته و جریان برق برقرار می‌شود', 'لامپ خاموش می‌ماند چون باتری قطع می‌شود', 'سیم‌ها ذوب می‌شوند', 'هیچ تغییری رخ نمی‌دهد'],
+            ans: 0,
+            accepted: ['لامپ روشن میشود', 'روشن میشود'],
+            exp: 'با بستن کلید، مدار الکتریکی کامل (بسته) می‌شود و جریان الکتریکی از باتری به لامپ می‌رسد.'
+          }),
+          () => ({
+            stem: 'با توجه به شکل دو آهن‌ربای زیر که قطب‌های هم‌نام (N و N) روبه‌روی هم قرار گرفته‌اند، چه نیرویی بین آن‌ها ایجاد می‌شود؟',
+            svgHtml: `<svg viewBox="0 0 260 80" width="260" height="80" xmlns="http://www.w3.org/2000/svg">
+              <rect x="18" y="22" width="48" height="34" fill="#2563eb" stroke="#0f172a" stroke-width="2"/>
+              <rect x="66" y="22" width="48" height="34" fill="#ef4444" stroke="#0f172a" stroke-width="2"/>
+              <text x="42" y="44" text-anchor="middle" fill="#fff" font-weight="900" font-size="15">S</text>
+              <text x="90" y="44" text-anchor="middle" fill="#fff" font-weight="900" font-size="15">N</text>
+              <rect x="146" y="22" width="48" height="34" fill="#ef4444" stroke="#0f172a" stroke-width="2"/>
+              <rect x="194" y="22" width="48" height="34" fill="#2563eb" stroke="#0f172a" stroke-width="2"/>
+              <text x="170" y="44" text-anchor="middle" fill="#fff" font-weight="900" font-size="15">N</text>
+              <text x="218" y="44" text-anchor="middle" fill="#fff" font-weight="900" font-size="15">S</text>
+              <text x="130" y="45" text-anchor="middle" fill="#0f172a" font-weight="900" font-size="18">↔</text>
+            </svg>`,
+            options: ['نیروی دافعه (یکدیگر را دفع می‌کنند)', 'نیروی جاذبه (یکدیگر را جذب می‌کنند)', 'هیچ نیرویی وارد نمی‌شود', 'آهن‌رباها بی‌خاصیت می‌شوند'],
+            ans: 0,
+            accepted: ['دافعه', 'یکدیگر را دفع میکنند'],
+            exp: 'قطب‌های هم‌نام آهن‌ربا (N و N یا S و S) یکدیگر را دفع می‌کنند.'
+          }),
+          () => ({
+            stem: 'در چرخه آب زیر، مرحله‌ای که با علامت «؟» نشان داده شده (تبدیل آب دریا به بخار بر اثر گرمای خورشید) چه نام دارد؟',
+            svgHtml: `<svg viewBox="0 0 260 116" width="260" height="116" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="42" cy="30" r="18" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+              <path d="M168 38 Q160 22 178 22 Q188 12 204 20 Q222 20 220 38 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+              <rect x="14" y="84" width="232" height="24" rx="8" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+              <text x="130" y="100" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">آب دریا</text>
+              <path d="M115 78 L115 44" stroke="#ef4444" stroke-width="3" marker-end="url(#arr)"/>
+              <polygon points="115,36 109,47 121,47" fill="#ef4444"/>
+              <circle cx="136" cy="60" r="13" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+              <text x="136" y="65" text-anchor="middle" fill="#dc2626" font-size="14" font-weight="900">؟</text>
+            </svg>`,
+            options: ['تبخیر', 'میعان', 'انجماد', 'ذوب'],
+            ans: 0,
+            accepted: ['تبخیر'],
+            exp: 'تبدیل مایع به بخار بر اثر گرمای خورشید در چرخه آب، «تبخیر» نام دارد.'
+          })
+        ];
+        const t = sciTemplates[s % sciTemplates.length]();
+        return { id: `vis_s_${chapterIdx}_${seedIdx}_${Date.now()}`, type: 'visual', diff: 'medium', subjectId, chapterIdx, ...t };
+      }
+
+      // Social, Hedyeh, Farsi visual diagrams
+      const otherTemplates = [
+        () => ({
+          stem: 'با توجه به قطب‌نمای جغرافیایی زیر، جهتی که با علامت «؟» مشخص شده کدام جهت اصلی است؟',
+          svgHtml: `<svg viewBox="0 0 220 120" width="220" height="120" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="110" cy="60" r="44" fill="#f0f9ff" stroke="#0284c7" stroke-width="2.5"/>
+            <line x1="110" y1="22" x2="110" y2="98" stroke="#334155" stroke-width="2"/>
+            <line x1="72" y1="60" x2="148" y2="60" stroke="#334155" stroke-width="2"/>
+            <polygon points="110,20 104,34 116,34" fill="#ef4444"/>
+            <text x="110" y="14" text-anchor="middle" font-size="13" font-weight="900" fill="#dc2626">شمال</text>
+            <text x="110" y="116" text-anchor="middle" font-size="13" font-weight="900" fill="#0f172a">جنوب</text>
+            <text x="172" y="65" text-anchor="middle" font-size="13" font-weight="900" fill="#0f172a">شرق</text>
+            <circle cx="48" cy="60" r="13" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="48" y="65" text-anchor="middle" font-size="14" font-weight="900" fill="#b45309">؟</text>
+          </svg>`,
+          options: ['غرب (مغرب)', 'شرق (مشرق)', 'شمال شرقی', 'جنوب شرقی'],
+          ans: 0,
+          accepted: ['غرب', 'مغرب'],
+          exp: 'در نقشه و قطب‌نما، جهت مقابل شرق (سمت چپ) «غرب» نام دارد.'
+        }),
+        () => ({
+          stem: 'در نمودار زیر سهم دو نوع منبع انرژی نشان داده شده است. کدام گزینه نمونه‌ای از «انرژی تجدیدپذیر» (بخش سبز) است؟',
+          svgHtml: `<svg viewBox="0 0 250 100" width="250" height="100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="24" width="95" height="52" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+            <text x="67" y="47" text-anchor="middle" font-size="12" font-weight="900" fill="#15803d">تجدیدپذیر</text>
+            <text x="67" y="65" text-anchor="middle" font-size="12" font-weight="900" fill="#15803d">☀️ 🌬️ 💧</text>
+            <rect x="135" y="24" width="95" height="52" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+            <text x="182" y="47" text-anchor="middle" font-size="12" font-weight="900" fill="#b91c1c">تجدیدناپذیر</text>
+            <text x="182" y="65" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">نفت، گاز، زغال</text>
+          </svg>`,
+          options: ['انرژی خورشیدی و بادی', 'نفت خام', 'زغال‌سنگ', 'گاز طبیعی'],
+          ans: 0,
+          accepted: ['خورشید', 'باد', 'انرژی خورشیدی'],
+          exp: 'انرژی خورشید، باد و آب تمام‌نشدنی و تجدیدپذیر هستند.'
+        })
+      ];
+      const t = otherTemplates[s % otherTemplates.length]();
+      return { id: `vis_o_${chapterIdx}_${seedIdx}_${Date.now()}`, type: 'visual', diff: 'easy', subjectId, chapterIdx, ...t };
+    }
+
+    function generateTableQuestion(subjectId, chapterIdx, seedIdx, chapterCards = []) {
+      if (subjectId === 'math') {
+        const kind = seedIdx % 3;
+        if (kind === 0) {
+          const factor = [2, 3, 4, 5][seedIdx % 4];
+          const a1 = 2, a2 = 4, a3 = 6;
+          return {
+            id: `tbl_m_${chapterIdx}_${seedIdx}_${Date.now()}`,
+            type: 'table', diff: 'medium', subjectId, chapterIdx,
+            stem: 'جدول تناسب زیر را با دقت کامل کنید:',
+            tableData: {
+              headers: ['تعداد دفتر', toFaNum(a1), toFaNum(a2), toFaNum(a3)],
+              rows: [
+                ['قیمت (هزار تومان)', toFaNum(a1 * factor), null, null]
+              ],
+              answers: { '0_2': String(a2 * factor), '0_3': String(a3 * factor) }
+            },
+            accepted: [`${a2 * factor} و ${a3 * factor}`],
+            exp: `در این جدول تناسب هر عدد ردیف بالا در ${toFaNum(factor)} ضرب می‌شود: ${toFaNum(a2 * factor)} و ${toFaNum(a3 * factor)}.`
+          };
+        }
+        if (kind === 1) {
+          return {
+            id: `tbl_m_${chapterIdx}_${seedIdx}_${Date.now()}`,
+            type: 'table', diff: 'medium', subjectId, chapterIdx,
+            stem: 'جدول تبدیل کسر و عدد اعشاری زیر را کامل کنید:',
+            tableData: {
+              headers: ['کسر', 'عدد اعشاری', 'درصد'],
+              rows: [
+                ['۱/۲', '۰/۵', null],
+                ['۱/۴', null, '۲۵٪']
+              ],
+              answers: { '0_2': '50%', '1_1': '0.25' },
+              altAnswers: { '0_2': ['50', '50%', '۵۰', '۵۰٪', '50 درصد'], '1_1': ['0.25', '۰/۲۵', '0/25'] }
+            },
+            accepted: ['۵۰٪ و ۰/۲۵'],
+            exp: '۱/۲ برابر ۵۰٪ و ۱/۴ برابر ۰/۲۵ (بیست‌وپنج صدم) است.'
+          };
+        }
+        return {
+          id: `tbl_m_${chapterIdx}_${seedIdx}_${Date.now()}`,
+          type: 'table', diff: 'easy', subjectId, chapterIdx,
+          stem: 'جدول محیط و مساحت مربع زیر را کامل کنید:',
+          tableData: {
+            headers: ['اندازه ضلع مربع', 'محیط مربع', 'مساحت مربع'],
+            rows: [
+              ['۳ سانتی‌متر', '۱۲', null],
+              ['۵ سانتی‌متر', null, '۲۵']
+            ],
+            answers: { '0_2': '9', '1_1': '20' },
+            altAnswers: { '0_2': ['9', '۹'], '1_1': ['20', '۲۰'] }
+          },
+          accepted: ['۹ و ۲۰'],
+          exp: 'مساحت مربع ضلع ۳ برابر ۳×۳=۹ و محیط مربع ضلع ۵ برابر ۵×۴=۲۰ است.'
+        };
+      }
+
+      if (subjectId === 'farsi') {
+        const sets = [
+          {
+            stem: 'جدول واژه‌آموزی (متضاد کلمات) زیر را کامل کنید:',
+            headers: ['کلمه', 'متضاد'],
+            rows: [['آشکار', null], ['روشنایی', null]],
+            answers: { '0_1': 'پنهان', '1_1': 'تاریکی' },
+            altAnswers: { '0_1': ['پنهان', 'نهان', 'مخفی'], '1_1': ['تاریکی', 'ظلمت', 'سیاهی'] },
+            exp: 'متضاد آشکار «پنهان/نهان» و متضاد روشنایی «تاریکی» است.'
+          },
+          {
+            stem: 'جدول هم‌معنی (مترادف) زیر را کامل کنید:',
+            headers: ['واژه', 'مترادف / معنی'],
+            rows: [['هوشیار', null], ['معرفت', null]],
+            answers: { '0_1': 'آگاه', '1_1': 'شناخت' },
+            altAnswers: { '0_1': ['آگاه', 'بیدار', 'زیرک'], '1_1': ['شناخت', 'آگاهی', 'دانایی'] },
+            exp: 'هوشیار به معنی «آگاه/زیرک» و معرفت به معنی «شناخت» است.'
+          }
+        ];
+        const chosen = sets[seedIdx % sets.length];
+        return {
+          id: `tbl_f_${chapterIdx}_${seedIdx}_${Date.now()}`,
+          type: 'table', diff: 'easy', subjectId, chapterIdx,
+          stem: chosen.stem,
+          tableData: { headers: chosen.headers, rows: chosen.rows, answers: chosen.answers, altAnswers: chosen.altAnswers },
+          accepted: [Object.values(chosen.answers).join('، ')],
+          exp: chosen.exp
+        };
+      }
+
+      // Science / Social / Hedyeh table
+      const generalTables = {
+        science: {
+          stem: 'جدول مقایسه تغییرات فیزیکی و شیمیایی زیر را کامل کنید (بنویسید «فیزیکی» یا «شیمیایی»):',
+          headers: ['پدیده / تغییر', 'نوع تغییر'],
+          rows: [['ذوب شدن یخ', null], ['سوختن کاغذ', null], ['زنگ زدن آهن', null]],
+          answers: { '0_1': 'فیزیکی', '1_1': 'شیمیایی', '2_1': 'شیمیایی' },
+          altAnswers: { '0_1': ['فیزیکی', 'تغییر فیزیکی'], '1_1': ['شیمیایی', 'تغییر شیمیایی'], '2_1': ['شیمیایی', 'تغییر شیمیایی'] },
+          exp: 'ذوب شدن یخ فیزیکی است، اما سوختن کاغذ و زنگ زدن آهن تغییر شیمیایی هستند.'
+        },
+        social: {
+          stem: 'جدول منابع انرژی زیر را کامل کنید (بنویسید «تجدیدپذیر» یا «تجدیدناپذیر»):',
+          headers: ['منبع انرژی', 'نوع منبع'],
+          rows: [['انرژی خورشیدی', null], ['نفت خام', null], ['انرژی بادی', null]],
+          answers: { '0_1': 'تجدیدپذیر', '1_1': 'تجدیدناپذیر', '2_1': 'تجدیدپذیر' },
+          altAnswers: { '0_1': ['تجدیدپذیر', 'تجدید پذیر'], '1_1': ['تجدیدناپذیر', 'تجدید ناپذیر'], '2_1': ['تجدیدپذیر', 'تجدید پذیر'] },
+          exp: 'خورشید و باد تجدیدپذیر هستند و نفت خام تجدیدناپذیر است.'
+        },
+        hedyeh: {
+          stem: 'جدول مفاهیم دینی و اخلاقی زیر را با کلمات مناسب کامل کنید:',
+          headers: ['توضیح', 'مفهوم مناسب'],
+          rows: [['مقدم داشتن نیاز دیگران بر خود', null], ['کتاب آسمانی مسلمانان', null]],
+          answers: { '0_1': 'ایثار', '1_1': 'قرآن' },
+          altAnswers: { '0_1': ['ایثار', 'فداکاری', 'گذشت'], '1_1': ['قرآن', 'قران', 'قرآن کریم'] },
+          exp: 'مقدم داشتن نیاز دیگران بر خود «ایثار» و کتاب آسمانی مسلمانان «قرآن» است.'
+        }
+      };
+      const gt = generalTables[subjectId] || generalTables.science;
+      return {
+        id: `tbl_g_${chapterIdx}_${seedIdx}_${Date.now()}`,
+        type: 'table', diff: 'medium', subjectId, chapterIdx,
+        stem: gt.stem,
+        tableData: { headers: gt.headers, rows: gt.rows, answers: gt.answers, altAnswers: gt.altAnswers },
+        accepted: [Object.values(gt.answers).join('، ')],
+        exp: gt.exp
+      };
+    }
+
+    function generateMatchQuestion(subjectId, chapterIdx, seedIdx, poolQs = [], chapterCards = []) {
+      const pairs = [];
+      const seenL = new Set();
+      // 1. Try flashcards first (cleanest short Q -> A pairs!)
+      (chapterCards || []).forEach(c => {
+        if (pairs.length >= 4) return;
+        const l = stripHtmlPlain(c.q).replace(/[؟?]$/, '');
+        const r = stripHtmlPlain(c.a);
+        if (l.length >= 4 && l.length <= 60 && r.length >= 2 && r.length <= 60 && !seenL.has(l)) {
+          seenL.add(l);
+          pairs.push({ left: l, right: r });
+        }
+      });
+      // 2. Supplement from short MCQ/text questions in the pool
+      if (pairs.length < 3) {
+        for (const q of (poolQs || [])) {
+          if (pairs.length >= 4) break;
+          const l = stripHtmlPlain(q.stem).replace(/[؟?]$/, '');
+          const r = q.type === 'mcq' && Array.isArray(q.options) ? stripHtmlPlain(q.options[q.ans] || '') : stripHtmlPlain((q.accepted || [])[0] || '');
+          if (l.length >= 5 && l.length <= 62 && r.length >= 1 && r.length <= 52 && !/کدام گزینه/.test(l) && !seenL.has(l)) {
+            seenL.add(l);
+            pairs.push({ left: l, right: r });
+          }
+        }
+      }
+      // 3. Fallback curriculum-specific crisp pairs if pool was tiny
+      if (pairs.length < 3) {
+        const defaults = {
+          math: [
+            { left: 'معکوس کسر ۳/۵', right: '۵/۳' },
+            { left: 'شرط بخش‌پذیری بر ۵', right: 'یکان ۰ یا ۵ باشد' },
+            { left: 'مساحت مستطیل', right: 'طول × عرض' },
+            { left: 'عدد پنجم الگوی مربعی', right: '۲۵' }
+          ],
+          farsi: [
+            { left: 'معنی واژه «معرفت»', right: 'شناخت و آگاهی' },
+            { left: 'متضاد «آشکار»', right: 'پنهان' },
+            { left: 'مترادف «هوشیار»', right: 'آگاه و زیرک' }
+          ],
+          science: [
+            { left: 'ذوب شدن یخ', right: 'تغییر فیزیکی' },
+            { left: 'سوختن کاغذ', right: 'تغییر شیمیایی' },
+            { left: 'اولین مرحله روش علمی', right: 'مشاهده دقیق' }
+          ],
+          hedyeh: [
+            { left: 'مقدم داشتن نیاز دیگران', right: 'ایثار' },
+            { left: 'شرط لمس خط قرآن', right: 'داشتن وضو' },
+            { left: 'کتاب هدایت مسلمانان', right: 'قرآن کریم' }
+          ],
+          social: [
+            { left: 'انرژی خورشیدی', right: 'تجدیدپذیر' },
+            { left: 'کشاورزی وابسته به باران', right: 'کشاورزی دیمی' },
+            { left: 'کمک گرفتن از تجربه دیگران', right: 'مشورت' }
+          ]
+        };
+        const fb = defaults[subjectId] || defaults.science;
+        for (const p of fb) {
+          if (pairs.length >= 3) break;
+          if (!seenL.has(p.left)) { seenL.add(p.left); pairs.push(p); }
+        }
+      }
+      const finalPairs = pairs.slice(0, 4);
+      const shuffledRight = shuffleArrCopy(finalPairs.map(p => p.right));
+      return {
+        id: `mtc_${subjectId}_${chapterIdx}_${seedIdx}_${Date.now()}`,
+        type: 'match',
+        diff: 'medium',
+        subjectId,
+        chapterIdx,
+        stem: 'هر مورد از ستون سمت راست را به پاسخ مناسب آن در ستون سمت چپ وصل کنید:',
+        pairs: finalPairs,
+        shuffledRight,
+        accepted: [finalPairs.map(p => `${p.left} ← ${p.right}`).join(' | ')],
+        exp: finalPairs.map(p => `• ${p.left} ⟵ ${p.right}`).join('  |  ')
+      };
+    }
+
+    function generateTypedQuestionsForSelection(teacher, subjectId, chapterIdxs, diff, typeCounts, fallbackTotal = 10, seedTag = '') {
+      const chList = Array.isArray(chapterIdxs) && chapterIdxs.length ? chapterIdxs.map(Number) : [0];
+      const chNums = chList.map(i => i + 1);
+      const tcSum = sumTypeCounts(typeCounts);
+      const totalWanted = tcSum > 0 ? tcSum : Math.min(50, Math.max(1, Number(fallbackTotal) || 10));
+
+      const bank = getCurrentInfiniteBank(teacher?.grade);
+      const poolSize = Math.max(totalWanted * 3, 45);
+      let rawPool = [];
+      if (bank) {
+        rawPool = bank.generateForChapters(subjectId, chNums, poolSize, diff || 'all', seedTag || '');
+      }
+      if (!rawPool.length) {
+        chList.forEach(ci => {
+          const c = getChapterContent(subjectId, ci);
+          (c.questions || []).forEach(q => rawPool.push({ ...q, subjectId, chapterIdx: ci }));
+        });
+      }
+      rawPool = applyOverridesToList(rawPool, teacher);
+
+      // Deduplicate raw pool
+      const seen = new Set();
+      const uniquePool = [];
+      rawPool.forEach(q => {
+        if (!q || !q.stem) return;
+        const k = normalizeQuestionStemKey(q.stem);
+        if (!seen.has(k)) { seen.add(k); uniquePool.push(q); }
+      });
+
+      // If no custom type breakdown was requested, return standard shuffled pool!
+      if (tcSum <= 0) {
+        return shuffleArrCopy(uniquePool).slice(0, totalWanted);
+      }
+
+      // Collect flashcards from selected chapters for Match/Table helpers
+      const chapterCards = [];
+      chList.forEach(ci => {
+        const c = getChapterContent(subjectId, ci);
+        (c.flashcards || []).forEach(fc => chapterCards.push(fc));
+      });
+
+      const usedKeys = new Set();
+      const takeKey = (q) => normalizeQuestionStemKey(q.origStem || q.stem || q.id);
+      const result = [];
+
+      const nativeMcq = shuffleArrCopy(uniquePool.filter(q => q.type === 'mcq'));
+      const nativeDesc = shuffleArrCopy(uniquePool.filter(q => q.type === 'desc' || q.type === 'text'));
+
+      // 1. MCQ
+      const needMcq = Math.max(0, Number(typeCounts.mcq || 0));
+      for (let i = 0; i < nativeMcq.length && result.filter(x => x.type === 'mcq').length < needMcq; i++) {
+        const q = nativeMcq[i];
+        const k = takeKey(q);
+        if (usedKeys.has(k)) continue;
+        usedKeys.add(k);
+        result.push({ ...q, type: 'mcq' });
+      }
+
+      // 2. Descriptive / Short-answer
+      const needDesc = Math.max(0, Number(typeCounts.desc || 0));
+      let gotDesc = 0;
+      for (const q of nativeDesc) {
+        if (gotDesc >= needDesc) break;
+        const k = takeKey(q);
+        if (usedKeys.has(k)) continue;
+        usedKeys.add(k);
+        result.push({ ...q, type: q.type === 'desc' ? 'desc' : 'text', pdfLines: q.type === 'desc' ? 3 : 2 });
+        gotDesc++;
+      }
+      if (gotDesc < needDesc) {
+        for (const q of nativeMcq) {
+          if (gotDesc >= needDesc) break;
+          const k = takeKey(q);
+          if (usedKeys.has(k)) continue;
+          const conv = convertMcqToStandardOpenQuestion(q, subjectId);
+          if (conv) {
+            usedKeys.add(k);
+            result.push(conv);
+            gotDesc++;
+          }
+        }
+      }
+
+      // 3. True / False
+      const needTf = Math.max(0, Number(typeCounts.tf || 0));
+      let gotTf = 0, tfSeed = 0;
+      for (const q of [...nativeMcq, ...nativeDesc]) {
+        if (gotTf >= needTf) break;
+        const k = takeKey(q);
+        if (usedKeys.has(k)) continue;
+        const tf = buildSmartTrueFalseQuestion(q, tfSeed++);
+        if (tf) {
+          usedKeys.add(k);
+          result.push(tf);
+          gotTf++;
+        }
+      }
+
+      // 4. Fill in the blank
+      const needFill = Math.max(0, Number(typeCounts.fill || 0));
+      let gotFill = 0, fillSeed = 0;
+      for (const q of [...nativeDesc, ...nativeMcq]) {
+        if (gotFill >= needFill) break;
+        const k = takeKey(q);
+        if (usedKeys.has(k)) continue;
+        const fl = buildSmartFillQuestion(q, fillSeed++);
+        if (fl) {
+          usedKeys.add(k);
+          result.push(fl);
+          gotFill++;
+        }
+      }
+
+      // 5. Table questions
+      const needTable = Math.max(0, Number(typeCounts.table || 0));
+      for (let i = 0; i < needTable; i++) {
+        result.push(generateTableQuestion(subjectId, chList[i % chList.length], i, chapterCards));
+      }
+
+      // 6. Matching questions
+      const needMatch = Math.max(0, Number(typeCounts.match || 0));
+      for (let i = 0; i < needMatch; i++) {
+        const subPool = uniquePool.slice(i * 4);
+        result.push(generateMatchQuestion(subjectId, chList[i % chList.length], i, subPool.length ? subPool : uniquePool, chapterCards.slice(i * 3)));
+      }
+
+      // 7. Visual / Diagram SVG questions
+      const needVisual = Math.max(0, Number(typeCounts.visual || 0));
+      for (let i = 0; i < needVisual; i++) {
+        result.push(generateVisualQuestion(subjectId, chList[i % chList.length], i, teacher?.grade || 'ششم'));
+      }
+
+      return result;
+    }
+
+    function isQuestionAnswerFilled(q, ans) {
+      if (ans === null || ans === undefined) return false;
+      if (q.type === 'mcq' || q.type === 'tf' || (q.type === 'visual' && Array.isArray(q.options))) {
+        return typeof ans === 'number' && !isNaN(ans);
+      }
+      if (q.type === 'table') {
+        if (!ans || typeof ans !== 'object') return false;
+        const keys = Object.keys(q.tableData?.answers || {});
+        return keys.length > 0 && keys.some(k => String(ans[k] || '').trim() !== '');
+      }
+      if (q.type === 'match') {
+        if (!ans || typeof ans !== 'object') return false;
+        return (q.pairs || []).some((_, i) => String(ans[i] || '').trim() !== '');
+      }
+      return String(ans).trim() !== '';
+    }
+
+    function evaluateQuestionAnswer(q, userAns) {
+      if (!q) return { ok: false, typoForgiven: false, userAnsText: 'بی‌پاسخ', correctAnsText: '' };
+
+      if (q.type === 'tf' || q.isTf) {
+        const opts = q.options || ['صحیح (درست)', 'غلط (نادرست)'];
+        const correctIdx = typeof q.ans === 'number' ? q.ans : (q.tfAns === false ? 1 : 0);
+        const ok = (userAns === correctIdx);
+        return {
+          ok, typoForgiven: false,
+          userAnsText: typeof userAns === 'number' ? (opts[userAns] || 'بی‌پاسخ') : 'بی‌پاسخ',
+          correctAnsText: opts[correctIdx]
+        };
+      }
+
+      if (q.type === 'mcq' || (q.type === 'visual' && Array.isArray(q.options))) {
+        const ok = userAns === q.ans;
+        return {
+          ok, typoForgiven: false,
+          userAnsText: typeof userAns === 'number' ? stripHtmlPlain(q.options[userAns] || 'بی‌پاسخ') : 'بی‌پاسخ',
+          correctAnsText: stripHtmlPlain(q.options[q.ans] || '')
+        };
+      }
+
+      if (q.type === 'table' && q.tableData && q.tableData.answers) {
+        const ansObj = (userAns && typeof userAns === 'object') ? userAns : {};
+        const keys = Object.keys(q.tableData.answers);
+        let allOk = keys.length > 0;
+        const userParts = [];
+        const corrParts = [];
+        keys.forEach(k => {
+          const uVal = String(ansObj[k] || '').trim();
+          const expVal = q.tableData.answers[k];
+          const altList = (q.tableData.altAnswers && q.tableData.altAnswers[k]) || [expVal];
+          const g = gradePersianAnswer(uVal, { type: 'text', accepted: altList, stem: q.stem });
+          if (!g.ok) allOk = false;
+          userParts.push(uVal || '—');
+          corrParts.push(expVal);
+        });
+        return {
+          ok: allOk, typoForgiven: false,
+          userAnsText: userParts.join(' ، '),
+          correctAnsText: corrParts.join(' ، ')
+        };
+      }
+
+      if (q.type === 'match' && Array.isArray(q.pairs)) {
+        const ansObj = (userAns && typeof userAns === 'object') ? userAns : {};
+        let allOk = q.pairs.length > 0;
+        const userParts = [];
+        const corrParts = [];
+        q.pairs.forEach((p, i) => {
+          const picked = String(ansObj[i] || '').trim();
+          if (normalizePersian(picked) !== normalizePersian(p.right)) allOk = false;
+          userParts.push(`${p.left}: ${picked || '—'}`);
+          corrParts.push(`${p.left}: ${p.right}`);
+        });
+        return {
+          ok: allOk, typoForgiven: false,
+          userAnsText: userParts.join(' | '),
+          correctAnsText: corrParts.join(' | ')
+        };
+      }
+
+      const g = gradePersianAnswer(String(userAns || ''), q);
+      return {
+        ok: g.ok,
+        typoForgiven: g.typoForgiven,
+        userAnsText: String(userAns || '').trim() || 'بی‌پاسخ',
+        correctAnsText: (q.accepted || [])[0] || ''
+      };
+    }
+
+    function submitPracticeComplex(e, kind) {
+      e.preventDefault();
+      if (!activeStage || activeStage.answered) return;
+      const q = activeStage.questions[activeStage.idx];
+      const st = getCurrentStudent();
+      let ansVal = {};
+      if (kind === 'table' && q.tableData && q.tableData.answers) {
+        Object.keys(q.tableData.answers).forEach(k => {
+          const el = document.getElementById('pracTbl_' + k);
+          ansVal[k] = el ? el.value.trim() : '';
+        });
+        if (!Object.values(ansVal).some(Boolean)) { SoundFX.error(); showToast('ابتدا خانه‌های خالی جدول را پر کن!'); return; }
+      } else if (kind === 'match' && Array.isArray(q.pairs)) {
+        q.pairs.forEach((_, i) => {
+          const el = document.getElementById('pracMatch_' + i);
+          ansVal[i] = el ? el.value : '';
+        });
+        if (!Object.values(ansVal).some(Boolean)) { SoundFX.error(); showToast('ابتدا گزینه‌های ستون روبه‌رو را انتخاب کن!'); return; }
+      }
+      const res = evaluateQuestionAnswer(q, ansVal);
+      activeStage.answered = true;
+      activeStage.typedVal = ansVal;
+      if (activeStage.mode === 'mistakes_drill') {
+        handleMistakeAnswer(res.ok, res.typoForgiven);
+        return;
+      }
+      activeStage.lastResult = res;
+      if (res.ok) {
+        activeStage.correctCount++;
+        SoundFX.unlock();
+      } else {
+        SoundFX.error();
+        addMistakeToNotebook(st, q, q.subjectId || activeStage.subjectId, q.chapterIdx || 0);
+        DataService.save(DB);
+      }
+      renderStudentView();
+    }
+
+    function setMainExamComplexCell(key, val) {
+      if (!activeStage || activeStage.mode !== 'main_exam_run' || activeStage.finished) return;
+      const cur = (activeStage.answers[activeStage.idx] && typeof activeStage.answers[activeStage.idx] === 'object')
+        ? { ...activeStage.answers[activeStage.idx] } : {};
+      cur[key] = val;
+      activeStage.answers[activeStage.idx] = cur;
+      savePersistedMainExam(activeStage);
+    }
+
+    function renderInteractiveQuestionBody(q, mode, curAns, answered = false, selectedOpt = null) {
+      const isMain = mode === 'main_exam';
+      const isMistake = mode === 'mistakes';
+      const visualTop = (q.type === 'visual' && q.svgHtml)
+        ? `<div class="q-visual-frame">${q.svgHtml}</div>` : '';
+
+      // 1. True / False
+      if (q.type === 'tf' || q.isTf) {
+        const opts = q.options || ['صحیح (درست)', 'غلط (نادرست)'];
+        const correctIdx = typeof q.ans === 'number' ? q.ans : (q.tfAns === false ? 1 : 0);
+        return `
+          ${visualTop}
+          <div class="tf-btn-row">
+            ${opts.map((opt, oi) => {
+              let cls = '';
+              if (isMain) { if (curAns === oi) cls = 'selected'; }
+              else if (answered) {
+                if (oi === correctIdx) cls = 'correct';
+                else if (oi === selectedOpt) cls = 'wrong';
+              }
+              const clickJs = isMain
+                ? `setMainExamAnswer(${oi}, true)`
+                : (isMistake ? `submitMistakeMcq(${oi})` : `submitPracticeMcq(${oi})`);
+              return `<button type="button" class="tf-choice-btn ${cls}" ${!isMain && answered ? 'disabled' : ''} onclick="${clickJs}">${oi === 0 ? '✅ ' : '❌ '}${escapeHtml(opt)}</button>`;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      // 2. MCQ (and Visual with MCQ options)
+      if ((q.type === 'mcq' || q.type === 'visual') && Array.isArray(q.options) && q.options.length) {
+        return `
+          ${visualTop}
+          <div class="mcq-list">
+            ${q.options.map((opt, oi) => {
+              let cls = '';
+              if (isMain) { if (curAns === oi) cls = 'selected'; }
+              else if (answered) {
+                if (oi === q.ans) cls = 'correct';
+                else if (oi === selectedOpt) cls = 'wrong';
+              }
+              const clickJs = isMain
+                ? `setMainExamAnswer(${oi}, true)`
+                : (isMistake ? `submitMistakeMcq(${oi})` : `submitPracticeMcq(${oi})`);
+              return `
+                <button type="button" class="mcq-opt ${cls}" ${!isMain && answered ? 'disabled' : ''} onclick="${clickJs}">
+                  <span class="opt-idx">${toFaNum(oi + 1)}</span>
+                  <span>${renderRichHtml(opt)}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      // 3. Table Question
+      if (q.type === 'table' && q.tableData) {
+        const ansObj = (curAns && typeof curAns === 'object') ? curAns : {};
+        const tableHtml = `
+          <div class="table-wrap">
+            <table class="q-table-interactive">
+              <thead><tr>${(q.tableData.headers || []).map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+              <tbody>
+                ${(q.tableData.rows || []).map((row, ri) => `
+                  <tr>
+                    ${row.map((cell, ci) => {
+                      if (cell !== null) return `<td><strong>${escapeHtml(cell)}</strong></td>`;
+                      const key = `${ri}_${ci}`;
+                      const v = ansObj[key] || '';
+                      if (isMain) {
+                        return `<td><input type="text" class="q-table-cell-inp" value="${escapeHtml(v)}" placeholder="؟" oninput="setMainExamComplexCell('${key}', this.value)" autocomplete="off" /></td>`;
+                      }
+                      return `<td><input type="text" id="pracTbl_${key}" class="q-table-cell-inp" value="${escapeHtml(v)}" placeholder="؟" ${answered ? 'disabled' : ''} autocomplete="off" /></td>`;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+        if (isMain) return tableHtml;
+        return `
+          <form onsubmit="submitPracticeComplex(event, 'table')">
+            ${tableHtml}
+            ${!answered ? `<button type="submit" class="btn-primary" style="margin-top:8px;">✅ بررسی پاسخ‌های جدول</button>` : ''}
+          </form>
+        `;
+      }
+
+      // 4. Matching Question
+      if (q.type === 'match' && Array.isArray(q.pairs)) {
+        const ansObj = (curAns && typeof curAns === 'object') ? curAns : {};
+        const rightOpts = Array.isArray(q.shuffledRight) && q.shuffledRight.length ? q.shuffledRight : q.pairs.map(p => p.right);
+        const rowsHtml = `
+          <div class="q-match-list">
+            ${q.pairs.map((p, i) => {
+              const selVal = ansObj[i] || '';
+              const selectCtrl = isMain
+                ? `<select class="q-match-select" onchange="setMainExamComplexCell('${i}', this.value)">
+                     <option value="">-- انتخاب پاسخ همتا --</option>
+                     ${rightOpts.map(ro => `<option value="${escapeHtml(ro)}" ${selVal === ro ? 'selected' : ''}>${escapeHtml(ro)}</option>`).join('')}
+                   </select>`
+                : `<select id="pracMatch_${i}" class="q-match-select" ${answered ? 'disabled' : ''}>
+                     <option value="">-- انتخاب پاسخ همتا --</option>
+                     ${rightOpts.map(ro => `<option value="${escapeHtml(ro)}" ${selVal === ro ? 'selected' : ''}>${escapeHtml(ro)}</option>`).join('')}
+                   </select>`;
+              return `
+                <div class="q-match-row">
+                  <div class="q-match-left">${toFaNum(i + 1)}) ${escapeHtml(p.left)}</div>
+                  ${selectCtrl}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+        if (isMain) return rowsHtml;
+        return `
+          <form onsubmit="submitPracticeComplex(event, 'match')">
+            ${rowsHtml}
+            ${!answered ? `<button type="submit" class="btn-primary" style="margin-top:8px;">✅ بررسی تطبیق و وصل کردن</button>` : ''}
+          </form>
+        `;
+      }
+
+      // 5. Fill-in-the-blank / Descriptive / Short Text
+      const ph = q.type === 'fill'
+        ? 'کلمه یا عدد جای خالی را بنویس...'
+        : (q.type === 'desc' ? 'پاسخ تشریحی خودت را به زبان ساده بنویس...' : 'پاسخ خودت را اینجا بنویس...');
+      const strVal = typeof curAns === 'string' ? curAns : '';
+      if (isMain) {
+        return `
+          ${visualTop}
+          ${q.type === 'desc'
+            ? `<textarea class="input-field" rows="3" placeholder="${ph}" oninput="setMainExamAnswer(this.value, false)">${escapeHtml(strVal)}</textarea>`
+            : `<input type="text" class="input-field" placeholder="${ph}" value="${escapeHtml(strVal)}" oninput="setMainExamAnswer(this.value, false)" autocomplete="off" />`}
+        `;
+      }
+      const inpId = isMistake ? 'mistakeTextInput' : 'practiceTextInput';
+      const subFn = isMistake ? 'submitMistakeText(event)' : 'submitPracticeText(event)';
+      return `
+        ${visualTop}
+        <form onsubmit="${subFn}">
+          ${q.type === 'desc'
+            ? `<textarea id="${inpId}" class="input-field" rows="3" placeholder="${ph}" ${answered ? 'disabled' : ''}>${escapeHtml(strVal)}</textarea>`
+            : `<input type="text" id="${inpId}" class="input-field" placeholder="${ph}" value="${escapeHtml(strVal)}" ${answered ? 'disabled' : ''} autocomplete="off" />`}
+          ${!answered ? `<button type="submit" class="btn-primary" style="margin-top:10px;">✅ بررسی پاسخ با تصحیح هوشمند</button>` : ''}
+        </form>
+      `;
     }
 
     /* ===== STANDARD A4 MULTI-PAGE PRINTABLE PDF ENGINE (PELLE PELLE) ===== */
@@ -7552,44 +8883,46 @@
     }
 
     function buildRoomQuestions(teacher, room) {
-      // Combine custom teacher questions (if any) + bank questions from room.subject
       const custom = (room.customQuestions || []).map((q, i) => ({
         ...q,
         id: q.id || ('cq_' + room.id + '_' + i),
         subjectId: room.subject,
         chapterIdx: 0
       }));
-      let bankQs = [];
-      const targetTotal = room.questionCount && room.questionCount > 0 ? room.questionCount : 10;
-      const needFromBank = Math.max(0, targetTotal - custom.length);
-      const locks = (teacher.chapterLocks && teacher.chapterLocks[room.subject]) || [];
-      const bank = getCurrentInfiniteBank(teacher?.grade);
-
-      if (needFromBank > 0) {
-        if (bank) {
-          let chNums = [];
-          if (Array.isArray(room.chapterIdxs) && room.chapterIdxs.length > 0) {
-            chNums = room.chapterIdxs.map(i => Number(i) + 1);
-          } else if (room.chapterIdx !== undefined && room.chapterIdx !== null && room.chapterIdx !== 'all') {
-            chNums = [Number(room.chapterIdx) + 1];
-          } else {
-            locks.forEach((open, i) => { if (open === true) chNums.push(i + 1); });
-            if (!chNums.length) chNums = [1, 2];
-          }
-          bankQs = bank.generateForChapters(room.subject, chNums, needFromBank, 'all', currentSession?.id || '');
-        } else {
-          const subjBank = LEARNING_BANK[room.subject] || {};
-          Object.keys(subjBank).forEach(k => {
-            const ci = Number(k);
-            if (locks[ci] === true) {
-              (subjBank[k].questions || []).forEach(q => bankQs.push({ ...q, subjectId: room.subject, chapterIdx: ci }));
-            }
-          });
-        }
+      // Same-questions mode: serve the teacher's locked fixedQuestions to every student!
+      if (room.sameQuestions && Array.isArray(room.fixedQuestions) && room.fixedQuestions.length > 0) {
+        const combinedFixed = [...custom, ...room.fixedQuestions.map(q => ({ ...q }))];
+        return applyOverridesToList(combinedFixed, teacher);
       }
 
+      const locks = (teacher.chapterLocks && teacher.chapterLocks[room.subject]) || [];
+      let chIdxs = [];
+      if (Array.isArray(room.chapterIdxs) && room.chapterIdxs.length > 0) {
+        chIdxs = room.chapterIdxs.map(Number);
+      } else if (room.chapterIdx !== undefined && room.chapterIdx !== null && room.chapterIdx !== 'all') {
+        chIdxs = [Number(room.chapterIdx)];
+      } else {
+        locks.forEach((open, i) => { if (open === true) chIdxs.push(i); });
+        if (!chIdxs.length) chIdxs = [0, 1];
+      }
+
+      const tcSum = sumTypeCounts(room.typeCounts);
+      const targetTotal = tcSum > 0 ? Math.max(tcSum, custom.length) : (room.questionCount && room.questionCount > 0 ? room.questionCount : 10);
+      const needFromBank = Math.max(0, targetTotal - custom.length);
+      let bankQs = [];
+      if (needFromBank > 0) {
+        bankQs = generateTypedQuestionsForSelection(
+          teacher,
+          room.subject,
+          chIdxs,
+          room.diff || 'all',
+          tcSum > 0 ? room.typeCounts : null,
+          needFromBank,
+          currentSession?.id || String(Date.now())
+        );
+      }
       const combined = [...custom, ...bankQs];
-      return applyOverridesToList(combined.slice(0, Math.max(1, targetTotal)), teacher);
+      return applyOverridesToList(tcSum > 0 ? combined : combined.slice(0, Math.max(1, targetTotal)), teacher);
     }
 
     function startMainExamSession(room, resumedState = null) {
@@ -7687,8 +9020,8 @@
 
     async function confirmSubmitMainExam(btn = null) {
       if (!activeStage || activeStage.mode !== 'main_exam_run' || activeStage.finished) return;
-      if (activeStage.answers.filter(a => a === null || String(a).trim() === '').length === 0 && btn) { setBtnLoading(btn, true, 'در حال ثبت نهایی آزمون...');  }
-      const unanswered = activeStage.answers.filter(a => a === null || String(a).trim() === '').length;
+      if (activeStage.questions.filter((q, i) => !isQuestionAnswerFilled(q, activeStage.answers[i])).length === 0 && btn) { setBtnLoading(btn, true, 'در حال ثبت نهایی آزمون...'); }
+      const unanswered = activeStage.questions.filter((q, i) => !isQuestionAnswerFilled(q, activeStage.answers[i])).length;
       if (unanswered > 0) {
         SoundFX.click();
         document.getElementById('actionModalContent').innerHTML = `
@@ -7728,13 +9061,8 @@
 
       const details = activeStage.questions.map((q, i) => {
         const userAns = activeStage.answers[i];
-        let ok = false, typoForgiven = false;
-        if (q.type === 'mcq') {
-          ok = userAns === q.ans;
-        } else {
-          const g = gradePersianAnswer(userAns || '', q);
-          ok = g.ok; typoForgiven = g.typoForgiven;
-        }
+        const ev = evaluateQuestionAnswer(q, userAns);
+        const ok = ev.ok, typoForgiven = ev.typoForgiven;
         if (ok) correct++;
         else addMistakeToNotebook(st, q, q.subjectId || activeStage.subjectId, q.chapterIdx || 0);
 
@@ -7743,9 +9071,9 @@
           stem: q.stem,
           options: q.options || null,
           ans: q.ans,
-          selectedOpt: q.type === 'mcq' ? userAns : null,
-          userAnsText: q.type === 'mcq' ? (userAns !== null ? q.options[userAns] : 'بی‌پاسخ') : (userAns || 'بی‌پاسخ'),
-          correctAnsText: q.type === 'mcq' ? q.options[q.ans] : ((q.accepted || [])[0] || ''),
+          selectedOpt: (q.type === 'mcq' || q.type === 'tf' || (q.type === 'visual' && Array.isArray(q.options))) ? userAns : null,
+          userAnsText: ev.userAnsText,
+          correctAnsText: ev.correctAnsText,
           ok,
           typoForgiven,
           qid: q.id,
@@ -7911,7 +9239,7 @@
       const remSec = Math.max(0, Math.ceil((s.endTimestamp - Date.now()) / 1000));
       const q = s.questions[s.idx];
       const curAns = s.answers[s.idx];
-      const answeredCount = s.answers.filter(a => a !== null && String(a).trim() !== '').length;
+      const answeredCount = s.questions.filter((qq, i) => isQuestionAnswerFilled(qq, s.answers[i])).length;
 
       return `
         <div class="exam-lock-banner">
@@ -7925,8 +9253,8 @@
         </div>
 
         <div class="q-nav-dots">
-          ${s.questions.map((_, i) => {
-            const isAns = s.answers[i] !== null && String(s.answers[i]).trim() !== '';
+          ${s.questions.map((qq, i) => {
+            const isAns = isQuestionAnswerFilled(qq, s.answers[i]);
             return `<button class="q-dot-btn ${i === s.idx ? 'current' : (isAns ? 'answered' : '')}" onclick="navMainExamQuestion(${i})">${toFaNum(i + 1)}</button>`;
           }).join('')}
         </div>
@@ -7935,6 +9263,7 @@
           <div class="q-meta">
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
               <span class="badge-tag badge-lock">سوال ${toFaNum(s.idx + 1)} از ${toFaNum(s.questions.length)}</span>
+              <span class="badge-tag badge-phase">${getQuestionTypeBadgeLabel(q)}</span>
               <span class="section-sub">پاسخ‌داده‌شده: ${toFaNum(answeredCount)} از ${toFaNum(s.questions.length)}</span>
               ${q.editedByTeacher ? '<span class="q-edited-pill">✏️ اصلاح‌شده</span>' : ''}
             </div>
@@ -7942,18 +9271,7 @@
           </div>
           <div class="q-stem">${renderRichHtml(q.stem)}</div>
 
-          ${q.type === 'mcq' ? `
-            <div class="mcq-list">
-              ${q.options.map((opt, oi) => `
-                <button class="mcq-opt ${curAns === oi ? 'selected' : ''}" onclick="setMainExamAnswer(${oi}, true)">
-                  <span class="opt-idx">${toFaNum(oi + 1)}</span>
-                  <span>${renderRichHtml(opt)}</span>
-                </button>
-              `).join('')}
-            </div>
-          ` : (q.type === 'desc'
-            ? `<textarea class="input-field" rows="3" placeholder="پاسخ تشریحی خودت را بنویس..." oninput="setMainExamAnswer(this.value, false)">${escapeHtml(curAns || '')}</textarea>`
-            : `<input type="text" class="input-field" placeholder="پاسخ کوتاه یا عددی را بنویس..." value="${escapeHtml(curAns || '')}" oninput="setMainExamAnswer(this.value, false)" autocomplete="off" />`)}
+          ${renderInteractiveQuestionBody(q, 'main_exam', curAns, false, null)}
 
           <div style="display:flex; justify-content:space-between; gap:10px; margin-top:18px; flex-wrap:wrap;">
             <button class="btn-outline" ${s.idx === 0 ? 'disabled' : ''} onclick="navMainExamQuestion(${s.idx - 1})">→ قبلی</button>
@@ -8838,6 +10156,10 @@
           </button>
           <button type="button" class="sidebar-item-btn ${teacherTab === 'exams' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('exams');">
             <span class="sidebar-item-main"><span class="sb-ico-badge ic-indigo">🎯</span><span>آزمون اصلی و تکالیف</span></span>
+            <span class="sb-chevron">‹</span>
+          </button>
+          <button type="button" class="sidebar-item-btn ${teacherTab === 'exam_builder' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('exam_builder');">
+            <span class="sidebar-item-main"><span class="sb-ico-badge ic-gold">🖨️</span><span>آزمون‌ساز (PDF)</span></span>
             <span class="sb-chevron">‹</span>
           </button>
           <button type="button" class="sidebar-item-btn ${teacherTab === 'reports' ? 'active' : ''}" onclick="closeSidebar(true); setTeacherTab('reports');">
@@ -12114,8 +13436,13 @@
       },
       {
         tab: 'exams', tabLabel: '🎯 آزمون و تکالیف', selector: '[data-tour="t-asg-form"]', ico: '📝',
-        title: 'ساخت آزمون زنده، تکالیف و PDF قبل از ارسال',
-        desc: 'در این تب می‌توانید اتاق آزمون قفل‌شده با کد ۳ رقمی بسازید و تکالیف دارای تاریخ تحویل دقیق و تایمر زنده تعریف کنید. قبل از ارسال تکلیف هم می‌توانید دکمه «پیش‌نمایش / خروجی PDF» را بزنید تا برگه‌ی A4 سوالات را ببینید.'
+        title: 'ساخت اتاق آزمون زنده و تکالیف با ترکیب نوع سوالات',
+        desc: 'در این تب می‌توانید اتاق آزمون با سوالات یکسان یا تصادفی بسازید، تکلیف زمان‌دار تعریف کنید و تعداد دقیق هر نوع سوال (تستی، تشریحی، صحیح‌غلط، جای خالی، جدولی، وصل‌کردنی و شکلی) را انتخاب کنید.'
+      },
+      {
+        tab: 'exam_builder', tabLabel: '🖨️ آزمون‌ساز', selector: '[data-tour="t-exam-builder"]', ico: '🖨️',
+        title: 'آزمون‌ساز حرفه‌ای با طراحی زنده برگه و خروجی PDF',
+        desc: 'در تب اختصاصی آزمون‌ساز می‌توانید کتاب، درس‌ها و تعداد هر نوع سوال را انتخاب کنید، نام معلم، مدرسه، تاریخ و فرصت امتحان را تنظیم کنید، فونت و کادر رنگی برگه را به‌صورت زنده تغییر دهید و خروجی PDF (A4) بگیرید.'
       },
       {
         tab: 'reports', tabLabel: '📊 کارنامه‌ها و پیشرفت', selector: '[data-tour="t-reports-card"]', ico: '🖨️',
@@ -12773,9 +14100,12 @@
     }
 
     // --- 2. PRACTICE MODE (IMMEDIATE DETAILED EXPLANATION + ANTI-FARMING) ---
-    function startPracticeSession(subjectId, chapterInput, assignmentId = null, diff = 'all', qCount = 10) {
+    function startPracticeSession(subjectId, chapterInput, assignmentId = null, diff = 'all', qCount = 10, typeCounts = null) {
       const chIdxs = Array.isArray(chapterInput) ? chapterInput.map(Number) : [Number(chapterInput || 0)];
-      const qs = getPracticeFilteredQuestions(subjectId, chIdxs, diff, qCount);
+      const teacher = getCurrentTeacher();
+      const qs = (typeCounts && sumTypeCounts(typeCounts) > 0)
+        ? generateTypedQuestionsForSelection(teacher, subjectId, chIdxs, diff, typeCounts, qCount, currentSession?.id || '')
+        : getPracticeFilteredQuestions(subjectId, chIdxs, diff, qCount);
       if (!qs.length) {
         SoundFX.error();
         showToast('سوالی برای درس‌های انتخابی ثبت نشده است.');
@@ -12802,11 +14132,20 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function startAssignmentById(asgId) {
+      const teacher = getCurrentTeacher();
+      const a = (teacher?.assignments || []).find(x => x.id === asgId);
+      if (!a) return;
+      const chIdxs = Array.isArray(a.chapterIdxs) && a.chapterIdxs.length ? a.chapterIdxs : [typeof a.chapterIdx === 'number' ? a.chapterIdx : 0];
+      startPracticeSession(a.subject || 'math', chIdxs, a.id, a.diff || 'all', Number(a.qCount || 10), a.typeCounts || null);
+    }
+
     function submitPracticeMcq(optIdx) {
       if (!activeStage || activeStage.answered) return;
       const q = activeStage.questions[activeStage.idx];
       const st = getCurrentStudent();
-      const ok = optIdx === q.ans;
+      const correctIdx = (q.type === 'tf' || q.isTf) ? (typeof q.ans === 'number' ? q.ans : (q.tfAns === false ? 1 : 0)) : q.ans;
+      const ok = optIdx === correctIdx;
       activeStage.answered = true;
       activeStage.selectedOpt = optIdx;
       activeStage.lastResult = { ok, typoForgiven: false };
@@ -13222,9 +14561,10 @@
     function submitMistakeMcq(optIdx) {
       if (!activeStage || activeStage.answered) return;
       const q = activeStage.questions[activeStage.idx];
+      const correctIdx = (q.type === 'tf' || q.isTf) ? (typeof q.ans === 'number' ? q.ans : (q.tfAns === false ? 1 : 0)) : q.ans;
       activeStage.answered = true;
       activeStage.selectedOpt = optIdx;
-      handleMistakeAnswer(optIdx === q.ans, false);
+      handleMistakeAnswer(optIdx === correctIdx, false);
     }
 
     function submitMistakeText(e) {
@@ -13550,37 +14890,14 @@
             <div class="q-meta">
               <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                 <span class="badge-tag badge-phase">${diffLabel}</span>
-                <span class="badge-tag badge-lock">${q.type === 'mcq' ? (q.isTf ? 'صحیح و غلط' : 'چهارگزینه‌ای') : (q.type === 'desc' ? 'تشریحی هوشمند' : 'جای‌خالی / پاسخ کوتاه')}</span>
+                <span class="badge-tag badge-lock">${getQuestionTypeBadgeLabel(q)}</span>
                 ${q.editedByTeacher ? '<span class="q-edited-pill">✏️ اصلاح‌شده</span>' : ''}
               </div>
               <button type="button" class="q-appeal-btn" onclick="openQuestionAppealModal(event, 'تمرین')">🚩 اعتراض به سوال</button>
             </div>
             <div class="q-stem">${renderRichHtml(q.stem)}</div>
 
-            ${q.type === 'mcq' ? `
-              <div class="mcq-list">
-                ${q.options.map((opt, oi) => {
-                  let cls = '';
-                  if (s.answered) {
-                    if (oi === q.ans) cls = 'correct';
-                    else if (oi === s.selectedOpt) cls = 'wrong';
-                  }
-                  return `
-                    <button class="mcq-opt ${cls}" ${s.answered ? 'disabled' : ''} onclick="submitPracticeMcq(${oi})">
-                      <span class="opt-idx">${toFaNum(oi + 1)}</span>
-                      <span>${renderRichHtml(opt)}</span>
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-            ` : `
-              <form onsubmit="submitPracticeText(event)">
-                ${q.type === 'desc'
-                  ? `<textarea id="practiceTextInput" class="input-field" rows="3" placeholder="پاسخ تشریحی خودت را به زبان ساده بنویس..." ${s.answered ? 'disabled' : ''}>${escapeHtml(s.typedVal)}</textarea>`
-                  : `<input type="text" id="practiceTextInput" class="input-field" placeholder="پاسخ خودت را اینجا بنویس..." value="${escapeHtml(s.typedVal)}" ${s.answered ? 'disabled' : ''} autocomplete="off" />`}
-                ${!s.answered ? `<button type="submit" class="btn-primary" style="margin-top:10px;">✅ بررسی پاسخ با تصحیح هوشمند</button>` : ''}
-              </form>
-            `}
+            ${renderInteractiveQuestionBody(q, 'practice', s.typedVal, s.answered, s.selectedOpt)}
 
             ${s.answered && s.lastResult ? `
               <div class="explain-box ${s.lastResult.ok ? 'ok' : 'bad'}">
@@ -13589,7 +14906,7 @@
                     ? (s.lastResult.typoForgiven ? '✅ آفرین! درست بود (یک غلط املایی کوچک بخشیده شد!)' : '✅ آفرین! کاملاً درست جواب دادی!')
                     : '❌ اشتباه بود — به دفترچه اشتباهات اضافه شد تا شب امتحان مرورش کنی!'}
                 </div>
-                ${!s.lastResult.ok && q.type !== 'mcq' ? `<div style="margin-bottom:4px;">پاسخ درست: <strong>${renderRichHtml((q.accepted || [])[0] || '')}</strong></div>` : ''}
+                ${!s.lastResult.ok && q.type !== 'mcq' && q.type !== 'tf' && !(q.type === 'visual' && Array.isArray(q.options)) ? `<div style="margin-bottom:4px;">پاسخ درست: <strong>${renderRichHtml(s.lastResult.correctAnsText || (q.accepted || [])[0] || '')}</strong></div>` : ''}
                 <div>💡 <strong>پاسخ کوتاه:</strong> ${renderRichHtml(q.exp)}</div>
                 ${q.detailedExp ? `
                   <div class="detailed-exp-box">
@@ -13902,30 +15219,7 @@
             </div>
             <div class="q-stem">${renderRichHtml(q.stem)}</div>
 
-            ${q.type === 'mcq' ? `
-              <div class="mcq-list">
-                ${q.options.map((opt, oi) => {
-                  let cls = '';
-                  if (s.answered) {
-                    if (oi === q.ans) cls = 'correct';
-                    else if (oi === s.selectedOpt) cls = 'wrong';
-                  }
-                  return `
-                    <button class="mcq-opt ${cls}" ${s.answered ? 'disabled' : ''} onclick="submitMistakeMcq(${oi})">
-                      <span class="opt-idx">${toFaNum(oi + 1)}</span>
-                      <span>${renderRichHtml(opt)}</span>
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-            ` : `
-              <form onsubmit="submitMistakeText(event)">
-                ${q.type === 'desc'
-                  ? `<textarea id="mistakeTextInput" class="input-field" rows="3" placeholder="پاسخ تشریحی درست را بنویس..." ${s.answered ? 'disabled' : ''}>${escapeHtml(s.typedVal)}</textarea>`
-                  : `<input type="text" id="mistakeTextInput" class="input-field" placeholder="پاسخ درست را بنویس..." value="${escapeHtml(s.typedVal)}" ${s.answered ? 'disabled' : ''} autocomplete="off" />`}
-                ${!s.answered ? `<button type="submit" class="btn-primary" style="margin-top:10px;">✅ بررسی پاسخ</button>` : ''}
-              </form>
-            `}
+            ${renderInteractiveQuestionBody(q, 'mistakes', s.typedVal, s.answered, s.selectedOpt)}
 
             ${s.answered && s.lastResult ? `
               <div class="explain-box ${s.lastResult.ok ? 'ok' : 'bad'}">
@@ -15017,7 +16311,7 @@
                       ? '<span class="badge-tag badge-open">تحویل شد ✓</span>'
                       : (expired
                           ? '<span class="badge-tag grade-n">⏰ تایم تحویل گذشته</span>'
-                          : `<button class="mini-btn green" onclick="startPracticeSession('${a.subject || 'math'}', ${chArg}, '${a.id}', '${a.diff || 'all'}', ${Number(a.qCount || 10)})">شروع</button>`)}
+                          : `<button class="mini-btn green" onclick="startAssignmentById('${a.id}')">شروع</button>`)}
                   </div>
                 `;
               }).join('')
@@ -18962,6 +20256,7 @@
           <button class="pill-tab ${teacherTab === 'students' ? 'active' : ''}" onclick="setTeacherTab('students')">👥 دانش‌آموزان (${toFaNum(myStudents.length)})</button>
           <button class="pill-tab ${teacherTab === 'chapters' ? 'active' : ''}" onclick="setTeacherTab('chapters')">🔓 دسترسی فصل‌ها</button>
           <button class="pill-tab ${teacherTab === 'exams' ? 'active' : ''}" onclick="setTeacherTab('exams')">🎯 آزمون اصلی و تکالیف</button>
+          <button class="pill-tab ${teacherTab === 'exam_builder' ? 'active' : ''}" onclick="setTeacherTab('exam_builder')">🖨️ آزمون‌ساز</button>
           <button class="pill-tab ${teacherTab === 'reports' ? 'active' : ''}" onclick="setTeacherTab('reports')">📊 کارنامه‌ها و پیشرفت</button>
           ${teacher.isAdmin ? (() => {
             const qp = getAllAdminQuestionAppeals().filter(a => !a.closedByTeacher && a.status === 'pending').length;
@@ -18982,6 +20277,7 @@
       else if (teacherTab === 'students') bodyHtml = renderTeacherStudents(teacher, myStudents);
       else if (teacherTab === 'chapters') bodyHtml = renderTeacherChapters(teacher);
       else if (teacherTab === 'exams') bodyHtml = renderTeacherExams(teacher);
+      else if (teacherTab === 'exam_builder') bodyHtml = renderTeacherExamBuilder(teacher);
       else if (teacherTab === 'reports') bodyHtml = renderTeacherReports(teacher, myStudents);
       else if (teacherTab === 'admin_q_appeals' && teacher.isAdmin) bodyHtml = renderAdminQuestionAppealsTab(teacher);
       else if (teacherTab === 'admin_support' && teacher.isAdmin) bodyHtml = renderAdminSupportTab(teacher);
@@ -19650,6 +20946,12 @@
       buildAssignmentPdfAndOpen(teacher, { title, subject, chapterIdxs, diff, qCount, due });
     }
 
+    function toggleRoomModeRadio(isSame) {
+      SoundFX.click();
+      document.getElementById('roomModeOptRandom')?.classList.toggle('selected', !isSame);
+      document.getElementById('roomModeOptSame')?.classList.toggle('selected', !!isSame);
+    }
+
     function renderTeacherExams(teacher) {
       const rooms = teacher.examRooms || [];
       const asgs = teacher.assignments || [];
@@ -19661,7 +20963,7 @@
           <div class="card-header">
             <div>
               <div class="card-title">🎯 ساخت اتاق آزمون اصلی زنده (کد ۳ رقمی اختصاصی کلاس)</div>
-              <div class="section-sub">کتاب و فصل‌های دلخواه را تیک بزنید؛ دانش‌آموزان فقط ۱ بار و در حالت قفل ضدخروج شرکت می‌کنند.</div>
+              <div class="section-sub">کتاب، فصل‌ها، نحوه توزیع سوالات (یکسان یا تصادفی) و ترکیب انواع سوالات را انتخاب کنید؛ دانش‌آموزان فقط ۱ بار و در حالت قفل ضدخروج شرکت می‌کنند.</div>
             </div>
           </div>
           <form onsubmit="handleCreateExamRoom(event)">
@@ -19691,6 +20993,24 @@
               </div>
             </div>
 
+            <div class="form-label">🔀 نحوه توزیع سوالات بین دانش‌آموزان:</div>
+            <div class="room-mode-grid">
+              <label id="roomModeOptRandom" class="room-mode-opt selected">
+                <input type="radio" name="roomSameQuestions" value="random" checked onchange="toggleRoomModeRadio(false)" />
+                <div>
+                  <strong style="font-size:0.85rem; display:block;">🎲 سوالات تصادفی (متفاوت برای هر نفر)</strong>
+                  <span class="section-sub" style="font-size:0.73rem;">هر دانش‌آموز مجموعه سوالات تصادفی جداگانه می‌گیرد (ضدتقلب)</span>
+                </div>
+              </label>
+              <label id="roomModeOptSame" class="room-mode-opt">
+                <input type="radio" name="roomSameQuestions" value="same" onchange="toggleRoomModeRadio(true)" />
+                <div>
+                  <strong style="font-size:0.85rem; display:block;">📋 سوالات یکسان (ثابت برای همه)</strong>
+                  <span class="section-sub" style="font-size:0.73rem;">یک مجموعه سوال ثابت هنگام ساخت اتاق قفل می‌شود و همه دقیقاً همان را می‌بینند</span>
+                </div>
+              </label>
+            </div>
+
             <div class="grid-3" style="margin-bottom:11px;">
               <div>
                 <label class="form-label" for="roomCodeInput">🔑 کد ورود ۳ رقمی:</label>
@@ -19701,10 +21021,19 @@
                 <input type="number" min="1" max="120" id="roomDurationInput" class="input-field" value="15" placeholder="مثلاً ۱۵" required />
               </div>
               <div>
-                <label class="form-label" for="roomQCountInput">🔢 تعداد سوالات (۱ تا ۵۰):</label>
+                <label class="form-label" for="roomQCountInput">🔢 تعداد کل پیش‌فرض (۱ تا ۵۰):</label>
                 <input type="number" min="1" max="50" id="roomQCountInput" class="input-field" value="15" placeholder="مثلاً ۱۵" required />
               </div>
             </div>
+
+            <div class="qtype-mix-box">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                <span class="form-label" style="margin-bottom:0;">🎛️ انتخاب تعداد هر نوع سوال (اختیاری — اگر همه ۰ باشند خودکار از تعداد کل می‌سازد):</span>
+                <span id="roomTypeTotalBadge" class="badge-tag badge-lock">حالت خودکار (بر اساس تعداد کل)</span>
+              </div>
+              ${renderTypeCountsGridHtml('room')}
+            </div>
+
             <button type="submit" class="btn-primary btn-teacher">➕ ایجاد اتاق زنده آزمون اصلی</button>
           </form>
         </div>
@@ -19716,14 +21045,19 @@
             const subCount = Object.keys(r.submissions || {}).length;
             const customCnt = (r.customQuestions || []).length;
             const chInfo = Array.isArray(r.chapterIdxs) && r.chapterIdxs.length ? ` • ${escapeHtml(formatChaptersSummary(subj, r.chapterIdxs))}` : '';
+            const mixStr = formatTypeCountsSummary(r.typeCounts);
             return `
               <div class="room-card ${r.active ? 'active-room' : ''}">
                 <div class="room-card-top">
                   <div>
-                    <h4 style="font-size:0.94rem; font-weight:900;">${subj.icon} ${escapeHtml(r.title)}</h4>
+                    <h4 style="font-size:0.94rem; font-weight:900; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                      <span>${subj.icon} ${escapeHtml(r.title)}</span>
+                      <span class="badge-tag ${r.sameQuestions ? 'badge-phase' : 'badge-open'}" style="font-size:0.68rem;">${r.sameQuestions ? '📋 سوالات یکسان' : '🎲 سوالات تصادفی'}</span>
+                    </h4>
                     <div class="section-sub">
                       ${r.active ? '🟢 فعال' : '🔴 بسته'} • مدت: ${toFaNum(r.durationMin || 10)} دقیقه • ${toFaNum(r.questionCount || 10)} سوال${chInfo} • شرکت‌کنندگان: <strong>${toFaNum(subCount)} از ${toFaNum(myStudentsCount)}</strong>
                       ${customCnt > 0 ? `• ${toFaNum(customCnt)} سوال اختصاصی` : ''}
+                      ${mixStr ? `<br/>🎛️ ترکیب سوالات: <strong>${escapeHtml(mixStr)}</strong>` : ''}
                     </div>
                   </div>
                   <span class="code-pill">${escapeHtml(r.code)}</span>
@@ -19739,13 +21073,14 @@
           }).join('') : '<p class="section-sub">هنوز اتاق آزمونی ساخته نشده است.</p>'}
         </div>
 
-        <!-- Assignments Inside Main Exam Tab -->
+        <!-- Assignments Inside Main Exam Tab (PDF moved to dedicated Exam Builder tab!) -->
         <div class="card" data-tour="t-asg-form">
           <div class="card-header">
             <div>
               <div class="card-title">📝 تعریف تکلیف جدید برای کلاس ${escapeHtml(teacher.className)}</div>
-              <div class="section-sub">کتاب، چند درس/فصل دلخواه، سطح دشواری، تعداد سوالات (تا ۵۰) و تاریخ دقیق مهلت تحویل را انتخاب کنید</div>
+              <div class="section-sub">کتاب، چند درس/فصل دلخواه، سطح دشواری، ترکیب انواع سوالات و تاریخ دقیق مهلت تحویل را انتخاب کنید</div>
             </div>
+            <button type="button" class="mini-btn" onclick="setTeacherTab('exam_builder')">🖨️ خروجی PDF در تب آزمون‌ساز ←</button>
           </div>
           <form onsubmit="handleAddAssignment(event)">
             <div class="grid-2" style="margin-bottom:10px;">
@@ -19785,9 +21120,17 @@
                 </select>
               </div>
               <div>
-                <label class="form-label">🔢 تعداد سوالات (۱ تا ۵۰):</label>
+                <label class="form-label">🔢 تعداد کل پیش‌فرض (۱ تا ۵۰):</label>
                 <input type="number" min="1" max="50" id="asgCountInput" class="input-field" value="10" required />
               </div>
+            </div>
+
+            <div class="qtype-mix-box">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                <span class="form-label" style="margin-bottom:0;">🎛️ انتخاب تعداد هر نوع سوال تکلیف (اختیاری):</span>
+                <span id="asgTypeTotalBadge" class="badge-tag badge-lock">حالت خودکار (بر اساس تعداد کل)</span>
+              </div>
+              ${renderTypeCountsGridHtml('asg')}
             </div>
 
             <div class="ch-picker-box" style="margin-bottom:12px;">
@@ -19818,10 +21161,7 @@
               </div>
             </div>
 
-            <div style="display:flex; gap:9px; flex-wrap:wrap;">
-              <button type="button" class="btn-outline pdf-preview-btn" style="flex:1; min-width:190px; padding:12px 14px;" onclick="printDraftAssignmentPdf()">🖨️ پیش‌نمایش / خروجی PDF (A4) قبل از ارسال</button>
-              <button type="submit" class="btn-primary btn-teacher" style="flex:1.2; min-width:190px;">➕ ارسال تکلیف به کلاس</button>
-            </div>
+            <button type="submit" class="btn-primary btn-teacher">➕ ارسال تکلیف به کلاس</button>
           </form>
         </div>
 
@@ -19832,16 +21172,16 @@
             const chSummary = formatChaptersSummary(subObj, a.chapterIdxs, typeof a.chapterIdx === 'number' ? a.chapterIdx : 0);
             const diffLbl = a.diff === 'hard' ? 'چالشی' : a.diff === 'medium' ? 'متوسط' : a.diff === 'easy' ? 'آسان' : 'همه سطوح';
             const cntLbl = a.qCount && a.qCount > 0 ? `${toFaNum(a.qCount)} سوال` : '۱۰ سوال';
+            const mixStr = formatTypeCountsSummary(a.typeCounts);
             const expired = isAssignmentExpired(a);
             return `
               <div class="chapter-card" style="margin-bottom:8px;">
                 <div class="chapter-info">
                   <h4>${subObj.icon} ${escapeHtml(a.title)} ${expired ? '<span class="badge-tag grade-n" style="margin-right:4px;">⏰ مهلت گذشته</span>' : ''}</h4>
-                  <span>${subObj.name} (${escapeHtml(chSummary)}) • سطح: ${diffLbl} • ${cntLbl} • مهلت: ${escapeHtml(a.due)}</span>
+                  <span>${subObj.name} (${escapeHtml(chSummary)}) • سطح: ${diffLbl} • ${cntLbl} • مهلت: ${escapeHtml(a.due)}${mixStr ? ` • 🎛️ ${escapeHtml(mixStr)}` : ''}</span>
                   ${(() => { const cd = !expired ? formatAssignmentCountdown(a) : null; return cd ? `<div><span class="asg-timer-badge ${cd.cls}">${cd.text}</span></div>` : ''; })()}
                 </div>
                 <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                  <button class="mini-btn" onclick="printAssignmentPdf(${i})" title="چاپ کاربرگ PDF این تکلیف">🖨️ PDF</button>
                   <button class="tbl-act-btn del" title="حذف تکلیف" onclick="deleteAssignment(${i})">🗑️</button>
                 </div>
               </div>
@@ -19859,13 +21199,27 @@
       const code = toEnDigits(document.getElementById('roomCodeInput').value);
       const rawDur = toEnDigits(document.getElementById('roomDurationInput').value);
       const durationMin = Math.max(1, Math.min(120, Number(rawDur) || 0));
-      const questionCount = Math.max(1, Math.min(50, Number(toEnDigits(document.getElementById('roomQCountInput')?.value)) || 15));
+      const rawCount = Math.max(1, Math.min(50, Number(toEnDigits(document.getElementById('roomQCountInput')?.value)) || 15));
       const chapterIdxs = getCheckedChapterIdxs('roomChaptersGrid');
+      const sameQuestions = document.querySelector('input[name="roomSameQuestions"]:checked')?.value === 'same';
+      const typeCounts = readTypeCountsFromDom('room');
+      const tcSum = sumTypeCounts(typeCounts);
+      const questionCount = tcSum > 0 ? Math.min(50, tcSum) : rawCount;
 
       if (!rawDur || durationMin < 1) { SoundFX.error(); showToast('⚠️ لطفاً مدت زمان آزمون را وارد کنید.'); return; }
       if (!chapterIdxs.length) { SoundFX.error(); showToast('⚠️ حداقل یک فصل یا درس را برای آزمون تیک بزنید.'); return; }
       if (!/^\d{3}$/.test(code)) { SoundFX.error(); showToast('⚠️ کد اتاق باید ۳ رقم عددی باشد.'); return; }
       if ((teacher.examRooms || []).some(r => r.code === code && r.active)) { SoundFX.error(); showToast('⚠️ این کد در کلاس شما فعال است.'); return; }
+
+      let fixedQuestions = null;
+      if (sameQuestions) {
+        fixedQuestions = generateTypedQuestionsForSelection(
+          teacher, subject, chapterIdxs, 'all',
+          tcSum > 0 ? typeCounts : null,
+          questionCount,
+          'fixed_' + Date.now()
+        );
+      }
 
       teacher.examRooms.unshift({
         id: 'room_' + Date.now(),
@@ -19873,7 +21227,10 @@
         title,
         subject,
         chapterIdxs,
-        questionCount,
+        questionCount: fixedQuestions ? fixedQuestions.length : questionCount,
+        typeCounts: tcSum > 0 ? typeCounts : null,
+        sameQuestions,
+        fixedQuestions,
         durationMin,
         active: true,
         createdAt: getCurrentJalaliDateStr(),
@@ -19881,7 +21238,7 @@
         submissions: {}
       });
       DataService.save(DB); SoundFX.unlock(); renderTeacherView();
-      showToast(`اتاق آزمون زنده با کد ${code} (${toFaNum(questionCount)} سوال) ساخته شد 🎯`);
+      showToast(`اتاق آزمون زنده با کد ${code} (${sameQuestions ? 'سوالات یکسان برای همه' : 'سوالات تصادفی'}) ساخته شد 🎯`);
     }
 
     function toggleExamRoom(idx) {
@@ -19897,7 +21254,10 @@
       const subject = document.getElementById('asgSubjectInput').value;
       const chapterIdxs = getCheckedChapterIdxs('asgChaptersGrid');
       const diff = document.getElementById('asgDiffInput')?.value || 'all';
-      const qCount = Math.max(1, Math.min(50, Number(toEnDigits(document.getElementById('asgCountInput')?.value)) || 10));
+      const rawCount = Math.max(1, Math.min(50, Number(toEnDigits(document.getElementById('asgCountInput')?.value)) || 10));
+      const typeCounts = readTypeCountsFromDom('asg');
+      const tcSum = sumTypeCounts(typeCounts);
+      const qCount = tcSum > 0 ? Math.min(50, tcSum) : rawCount;
 
       if (!chapterIdxs.length) { SoundFX.error(); showToast('⚠️ لطفاً حداقل یک فصل یا درس را برای تکلیف انتخاب کنید.'); return; }
 
@@ -19919,10 +21279,13 @@
         title, subject,
         chapterIdx: chapterIdxs[0],
         chapterIdxs,
-        diff, qCount, due, dueTimestamp
+        diff,
+        qCount,
+        typeCounts: tcSum > 0 ? typeCounts : null,
+        due, dueTimestamp
       });
       DataService.save(DB); SoundFX.unlock(); renderTeacherView();
-      showToast('تکلیف با تاریخ تحویل دقیق و قابلیت PDF ثبت شد ✅');
+      showToast('تکلیف با ترکیب سوالات و تاریخ تحویل دقیق ثبت شد ✅');
     }
 
     function deleteAssignment(idx) {
@@ -19930,6 +21293,966 @@
       teacher.assignments.splice(idx, 1);
       DataService.save(DB); SoundFX.click(); renderTeacherView();
       showToast('تکلیف حذف شد 🗑️');
+    }
+
+    /* =====================================================================
+       TEACHER DEDICATED EXAM BUILDER TAB (آزمون‌ساز حرفه‌ای با پیش‌نمایش زنده A4)
+       ===================================================================== */
+    const EB_COLOR_THEMES = [
+      { id: 'navy',    name: 'سرمه‌ای رسمی',     primary: '#1e3a8a', soft: '#eff6ff', border: '#93c5fd', dark: '#172554' },
+      { id: 'sky',     name: 'آبی آسمانی',       primary: '#0284c7', soft: '#f0f9ff', border: '#7dd3fc', dark: '#0369a1' },
+      { id: 'emerald', name: 'سبز زمردی',        primary: '#0f766e', soft: '#f0fdfa', border: '#5eead4', dark: '#115e59' },
+      { id: 'purple',  name: 'بنفش فانتزی',      primary: '#7c3aed', soft: '#f5f3ff', border: '#c4b5fd', dark: '#5b21b6' },
+      { id: 'rose',    name: 'زرشکی و گلی',      primary: '#be123c', soft: '#fff1f2', border: '#fda4af', dark: '#881337' },
+      { id: 'orange',  name: 'نارنجی شاد',       primary: '#ea580c', soft: '#fff7ed', border: '#fdba74', dark: '#9a3412' },
+      { id: 'bw',      name: 'سیاه‌وسفید پرینتر', primary: '#1f2937', soft: '#f8fafc', border: '#94a3b8', dark: '#0f172a' }
+    ];
+
+    const EB_BORDER_STYLES = [
+      { id: 'classic', label: '🏛️ کادر دولایه رسمی' },
+      { id: 'fantasy', label: '🌟 فانتزی و ستاره‌ای' },
+      { id: 'ornate',  label: '📜 گوشه‌آرایی مدرسه‌ای' },
+      { id: 'modern',  label: '🎨 مدرن با نوار بالا' },
+      { id: 'minimal', label: '📄 ساده بدون کادر' }
+    ];
+
+    const EB_FONT_STYLES = [
+      { id: 'standard',  label: '📝 رسمی خوانا (وزیرمتن)' },
+      { id: 'fantasy',   label: '🎈 فانتزی و کودکانه' },
+      { id: 'classic',   label: '📖 کلاسیک کتابی' },
+      { id: 'bold_kids', label: '🔎 درشت و پررنگ ابتدایی' }
+    ];
+
+    const EB_HEADER_STYLES = [
+      { id: 'boxed',  label: '📋 جدول رسمی مدرسه‌ای' },
+      { id: 'banner', label: '🏷️ بنر رنگی مدرن' },
+      { id: 'simple', label: '➖ ساده و خلوت' }
+    ];
+
+    let examBuilderState = null;
+
+    function ensureExamBuilderState(teacher) {
+      if (examBuilderState && examBuilderState.teacherId === teacher.id) {
+        // Make sure current subject exists in active grade's SUBJECTS
+        if (!SUBJECTS.some(s => s.id === examBuilderState.subjectId)) {
+          examBuilderState.subjectId = SUBJECTS[0].id;
+          examBuilderState.chapterIdxs = [0];
+          examBuilderState.questions = [];
+        }
+        return examBuilderState;
+      }
+      const defSubj = SUBJECTS[0];
+      examBuilderState = {
+        teacherId: teacher.id,
+        subjectId: defSubj.id,
+        chapterIdxs: [0, 1].filter(i => i < defSubj.chapters.length && !defSubj.chapters[i].includes('درس آزاد')),
+        diff: 'all',
+        typeCounts: { mcq: 2, desc: 2, tf: 2, fill: 2, table: 1, match: 1, visual: 1 },
+        // Optional header metadata
+        showBasmala: true,
+        basmalaText: 'باسمه تعالی',
+        examTitle: `آزمون ارزشیابی ${defSubj.name}`,
+        showTeacherName: true,
+        teacherName: teacher.name || '',
+        showSchoolName: true,
+        schoolName: teacher.school || '',
+        showClassInfo: true,
+        classInfo: `پایه ${teacher.grade || 'ششم'} — کلاس ${teacher.className || ''}`,
+        showDate: true,
+        examDate: getCurrentJalaliDateStr(),
+        showAcademicYear: true,
+        academicYear: '۱۴۰۵ - ۱۴۰۶',
+        showDuration: true,
+        durationText: '۴۵ دقیقه',
+        showStudentBox: true,
+        showGradeScale: true,
+        includeAnswerKey: false,
+        footerNote: 'موفق و پیروز باشید 🌟',
+        // Visual appearance
+        colorId: 'navy',
+        borderStyle: 'classic',
+        fontStyle: 'standard',
+        headerStyle: 'boxed',
+        fontSize: 'md', // 'sm' | 'md' | 'lg'
+        questions: []
+      };
+      if (!examBuilderState.chapterIdxs.length) examBuilderState.chapterIdxs = [0];
+      ebRegenerateQuestions(teacher, true);
+      return examBuilderState;
+    }
+
+    function ebRegenerateQuestions(teacher = null, silent = false) {
+      const t = teacher || getCurrentTeacher();
+      if (!t) return;
+      const st = examBuilderState || ensureExamBuilderState(t);
+      const tcSum = sumTypeCounts(st.typeCounts);
+      st.questions = generateTypedQuestionsForSelection(
+        t,
+        st.subjectId,
+        st.chapterIdxs.length ? st.chapterIdxs : [0],
+        st.diff,
+        tcSum > 0 ? st.typeCounts : null,
+        tcSum > 0 ? tcSum : 10,
+        'eb_' + Date.now() + '_' + Math.random()
+      );
+      if (!silent) {
+        SoundFX.unlock();
+        ebRefreshPreviewDom();
+        showToast(`✨ ${toFaNum(st.questions.length)} سوال تازه برای برگه امتحان تولید شد!`);
+      }
+    }
+
+    function ebApplyPreset(presetId) {
+      const t = getCurrentTeacher();
+      if (!t) return;
+      const st = ensureExamBuilderState(t);
+      if (presetId === 'standard') {
+        st.typeCounts = { mcq: 2, desc: 3, tf: 2, fill: 2, table: 0, match: 1, visual: 0 };
+      } else if (presetId === 'full') {
+        st.typeCounts = { mcq: 3, desc: 3, tf: 2, fill: 2, table: 2, match: 1, visual: 2 };
+      } else {
+        st.typeCounts = { mcq: 2, desc: 1, tf: 1, fill: 1, table: 0, match: 0, visual: 1 };
+      }
+      ebRegenerateQuestions(t, true);
+      SoundFX.click();
+      renderTeacherView({ preserveScroll: true });
+      showToast('الگوی سوالات اعمال و پیش‌نمایش بروزرسانی شد ✨');
+    }
+
+    function ebChangeSubject(subjectId) {
+      const t = getCurrentTeacher();
+      if (!t) return;
+      const st = ensureExamBuilderState(t);
+      const subj = SUBJECTS.find(s => s.id === subjectId) || SUBJECTS[0];
+      st.subjectId = subj.id;
+      st.chapterIdxs = [0];
+      st.examTitle = `آزمون ارزشیابی ${subj.name}`;
+      ebRegenerateQuestions(t, true);
+      SoundFX.click();
+      renderTeacherView({ preserveScroll: true });
+    }
+
+    function ebToggleChapter(chIdx, checked) {
+      const t = getCurrentTeacher();
+      if (!t) return;
+      const st = ensureExamBuilderState(t);
+      const set = new Set(st.chapterIdxs);
+      if (checked) set.add(chIdx);
+      else set.delete(chIdx);
+      st.chapterIdxs = Array.from(set).sort((a, b) => a - b);
+      if (st.chapterIdxs.length) ebRegenerateQuestions(t, true);
+      ebRefreshPreviewDom();
+    }
+
+    function ebToggleAllChapters(allOn) {
+      const t = getCurrentTeacher();
+      if (!t) return;
+      const st = ensureExamBuilderState(t);
+      const subj = SUBJECTS.find(s => s.id === st.subjectId) || SUBJECTS[0];
+      st.chapterIdxs = allOn
+        ? subj.chapters.map((c, i) => (c.includes('درس آزاد') ? -1 : i)).filter(i => i >= 0)
+        : [];
+      if (st.chapterIdxs.length) ebRegenerateQuestions(t, true);
+      SoundFX.click();
+      renderTeacherView({ preserveScroll: true });
+    }
+
+    function ebSyncTypesFromDom() {
+      const t = getCurrentTeacher();
+      if (!t) return;
+      const st = ensureExamBuilderState(t);
+      st.typeCounts = readTypeCountsFromDom('eb');
+      ebRegenerateQuestions(t, true);
+      ebRefreshPreviewDom();
+    }
+
+    function ebUpdateField(key, val, rerenderFull = false) {
+      const t = getCurrentTeacher();
+      if (!t) return;
+      const st = ensureExamBuilderState(t);
+      st[key] = val;
+      if (rerenderFull) {
+        SoundFX.click();
+        renderTeacherView({ preserveScroll: true });
+      } else {
+        ebRefreshPreviewDom();
+      }
+    }
+
+    function ebSwapSingleQuestion(qIndex) {
+      const t = getCurrentTeacher();
+      if (!t) return;
+      const st = ensureExamBuilderState(t);
+      const cur = st.questions[qIndex];
+      if (!cur) return;
+      const singleCounts = { mcq: 0, desc: 0, tf: 0, fill: 0, table: 0, match: 0, visual: 0 };
+      const key = QUESTION_TYPE_CATALOG.some(x => x.id === cur.type) ? cur.type : 'desc';
+      singleCounts[key] = 3;
+      const candidates = generateTypedQuestionsForSelection(
+        t, st.subjectId, st.chapterIdxs.length ? st.chapterIdxs : [0], st.diff, singleCounts, 3, 'swap_' + Date.now()
+      );
+      const existingStems = new Set(st.questions.map(x => normalizeQuestionStemKey(x.stem)));
+      const fresh = candidates.find(c => !existingStems.has(normalizeQuestionStemKey(c.stem))) || candidates[0];
+      if (fresh) {
+        st.questions[qIndex] = fresh;
+        SoundFX.whoosh();
+        ebRefreshPreviewDom();
+        showToast(`🔄 سوال ${toFaNum(qIndex + 1)} تعویض شد!`);
+      }
+    }
+
+    function ebDeleteSingleQuestion(qIndex) {
+      const t = getCurrentTeacher();
+      if (!t) return;
+      const st = ensureExamBuilderState(t);
+      st.questions.splice(qIndex, 1);
+      SoundFX.click();
+      ebRefreshPreviewDom();
+    }
+
+    function buildExamSheetCss(st) {
+      const pal = EB_COLOR_THEMES.find(c => c.id === st.colorId) || EB_COLOR_THEMES[0];
+      const fontMap = {
+        standard: "'Vazirmatn', Tahoma, sans-serif",
+        fantasy:  "'Vazirmatn', Tahoma, sans-serif",
+        classic:  "'B Nazanin', 'Vazirmatn', Georgia, serif",
+        bold_kids:"'Vazirmatn', Tahoma, sans-serif"
+      };
+      const headFont = st.fontStyle === 'fantasy'
+        ? "'Lalezar', 'Vazirmatn', Tahoma, sans-serif"
+        : fontMap[st.fontStyle] || fontMap.standard;
+      const baseSize = st.fontSize === 'sm' ? '12px' : (st.fontSize === 'lg' ? '15px' : '13.4px');
+      const stemWeight = st.fontStyle === 'bold_kids' ? '900' : '800';
+      const lineGap = st.fontSize === 'sm' ? '18px' : (st.fontSize === 'lg' ? '26px' : '22px');
+
+      let frameCss = '';
+      if (st.borderStyle === 'classic') {
+        frameCss = `border: 3.5px double ${pal.primary}; outline: 1px solid ${pal.border}; outline-offset: -7px; border-radius: 6px;`;
+      } else if (st.borderStyle === 'fantasy') {
+        frameCss = `border: 3.5px dashed ${pal.primary}; border-radius: 24px; box-shadow: inset 0 0 0 6px ${pal.soft};`;
+      } else if (st.borderStyle === 'ornate') {
+        frameCss = `border: 2.5px solid ${pal.primary}; box-shadow: inset 0 0 0 4px #ffffff, inset 0 0 0 6px ${pal.border}; border-radius: 12px;`;
+      } else if (st.borderStyle === 'modern') {
+        frameCss = `border: 1.5px solid ${pal.border}; border-top: 10px solid ${pal.primary}; border-radius: 16px;`;
+      } else {
+        frameCss = `border: none; border-radius: 4px;`;
+      }
+
+      return `
+        .eb-sheet-root {
+          font-family: ${fontMap[st.fontStyle] || fontMap.standard};
+          font-size: ${baseSize};
+          color: #0f172a;
+          line-height: 1.75;
+          ${frameCss}
+          padding: 18px 20px 16px;
+          background: #ffffff;
+          position: relative;
+        }
+        .eb-corner-deco {
+          position: absolute;
+          font-size: 16px;
+          color: ${pal.primary};
+          opacity: 0.78;
+          pointer-events: none;
+        }
+        .eb-bismillah {
+          text-align: center;
+          font-family: ${headFont};
+          font-size: ${st.fontStyle === 'fantasy' ? '1.35em' : '1.08em'};
+          font-weight: 900;
+          color: ${pal.primary};
+          margin-bottom: 6px;
+        }
+        .eb-hdr-boxed {
+          border: 2px solid ${pal.primary};
+          border-radius: ${st.fontStyle === 'fantasy' ? '18px' : '10px'};
+          overflow: hidden;
+          margin-bottom: 12px;
+        }
+        .eb-hdr-boxed-top {
+          background: ${pal.soft};
+          border-bottom: 1.5px solid ${pal.border};
+          padding: 9px 13px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+        .eb-hdr-banner {
+          background: ${pal.primary};
+          color: #ffffff;
+          border-radius: ${st.fontStyle === 'fantasy' ? '20px' : '12px'};
+          padding: 12px 16px;
+          margin-bottom: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+        .eb-hdr-simple {
+          border-bottom: 2.5px solid ${pal.primary};
+          padding-bottom: 8px;
+          margin-bottom: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+        .eb-exam-title {
+          font-family: ${headFont};
+          font-size: ${st.fontStyle === 'fantasy' ? '1.45em' : '1.22em'};
+          font-weight: 900;
+          line-height: 1.35;
+        }
+        .eb-meta-strip {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px 14px;
+          padding: 8px 12px;
+          font-size: 0.88em;
+          font-weight: 800;
+          background: #ffffff;
+        }
+        .eb-stu-bar {
+          display: grid;
+          grid-template-columns: 1.5fr 1fr;
+          gap: 8px;
+          margin-bottom: 12px;
+          padding: 8px 11px;
+          border-radius: ${st.fontStyle === 'fantasy' ? '14px' : '8px'};
+          background: ${pal.soft};
+          border: 1.5px solid ${pal.border};
+          font-size: 0.9em;
+          font-weight: 800;
+        }
+        .eb-sec-hdr {
+          margin: 10px 0 8px;
+          padding: 5px 11px;
+          border-radius: ${st.fontStyle === 'fantasy' ? '999px' : '8px'};
+          background: ${pal.soft};
+          border: 1.5px solid ${pal.border};
+          border-right: 4.5px solid ${pal.primary};
+          color: ${pal.dark};
+          font-family: ${headFont};
+          font-weight: 900;
+          font-size: 0.96em;
+          page-break-after: avoid;
+          break-after: avoid;
+        }
+        .eb-q-item {
+          padding: 8px 10px;
+          margin-bottom: 8px;
+          border: 1.2px solid ${st.fontStyle === 'fantasy' ? pal.border : '#cbd5e1'};
+          border-radius: ${st.fontStyle === 'fantasy' ? '16px' : '8px'};
+          background: #ffffff;
+          page-break-inside: avoid;
+          break-inside: avoid;
+        }
+        .eb-q-num {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-width: 24px;
+          height: 24px;
+          padding: 0 6px;
+          margin-left: 6px;
+          border-radius: ${st.fontStyle === 'fantasy' ? '50%' : '6px'};
+          background: ${st.fontStyle === 'fantasy' ? pal.primary : pal.soft};
+          color: ${st.fontStyle === 'fantasy' ? '#ffffff' : pal.dark};
+          border: 1.2px solid ${pal.primary};
+          font-weight: 900;
+          font-size: 0.88em;
+        }
+        .eb-q-stem {
+          font-weight: ${stemWeight};
+          font-size: 1em;
+          margin-bottom: 6px;
+        }
+        .eb-q-opts {
+          display: grid;
+          gap: 5px 14px;
+          font-size: 0.92em;
+          font-weight: 700;
+          margin-top: 4px;
+        }
+        .eb-q-line {
+          border-bottom: 1.3px dotted #64748b;
+          height: ${lineGap};
+          margin-bottom: 3px;
+        }
+        .eb-tbl {
+          width: 100%;
+          border-collapse: collapse;
+          margin: 6px 0 4px;
+          font-size: 0.9em;
+        }
+        .eb-tbl th, .eb-tbl td {
+          border: 1.4px solid ${pal.primary};
+          padding: 6px 8px;
+          text-align: center;
+        }
+        .eb-tbl th {
+          background: ${pal.soft};
+          color: ${pal.dark};
+          font-weight: 900;
+        }
+        .eb-match-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 6px 26px;
+          margin-top: 6px;
+          font-size: 0.9em;
+          font-weight: 700;
+        }
+        .eb-match-box {
+          padding: 5px 9px;
+          border: 1.3px solid ${pal.border};
+          border-radius: 8px;
+          background: ${pal.soft};
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 6px;
+        }
+        .eb-visual-box {
+          margin: 6px auto 8px;
+          text-align: center;
+        }
+        .eb-visual-box svg { max-width: 260px; max-height: 115px; height: auto; }
+        .eb-grade-scale {
+          margin-top: 12px;
+          padding: 8px 12px;
+          border-radius: 10px;
+          border: 1.5px solid ${pal.border};
+          background: ${pal.soft};
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+          flex-wrap: wrap;
+          font-size: 0.88em;
+          font-weight: 900;
+          page-break-inside: avoid;
+        }
+        .eb-footer-row {
+          margin-top: 12px;
+          padding-top: 8px;
+          border-top: 1.5px dashed ${pal.border};
+          display: flex;
+          justify-content: space-between;
+          gap: 10px;
+          flex-wrap: wrap;
+          font-size: 0.86em;
+          font-weight: 800;
+          color: #334155;
+          page-break-inside: avoid;
+        }
+      `;
+    }
+
+    function buildExamSheetInnerHtml(st, teacher, forPrint = false) {
+      const subj = SUBJECTS.find(s => s.id === st.subjectId) || SUBJECTS[0];
+      const chSummary = formatChaptersSummary(subj, st.chapterIdxs);
+      const isFan = st.fontStyle === 'fantasy';
+
+      // Corner ornaments for fantasy / ornate borders
+      let cornersHtml = '';
+      if (st.borderStyle === 'fantasy') {
+        cornersHtml = `
+          <span class="eb-corner-deco" style="top:6px; right:10px;">⭐</span>
+          <span class="eb-corner-deco" style="top:6px; left:10px;">🌟</span>
+          <span class="eb-corner-deco" style="bottom:6px; right:10px;">✏️</span>
+          <span class="eb-corner-deco" style="bottom:6px; left:10px;">📚</span>
+        `;
+      } else if (st.borderStyle === 'ornate') {
+        cornersHtml = `
+          <span class="eb-corner-deco" style="top:4px; right:8px;">✦</span>
+          <span class="eb-corner-deco" style="top:4px; left:8px;">✦</span>
+          <span class="eb-corner-deco" style="bottom:4px; right:8px;">✦</span>
+          <span class="eb-corner-deco" style="bottom:4px; left:8px;">✦</span>
+        `;
+      }
+
+      const metaBits = [];
+      if (st.showSchoolName && st.schoolName.trim()) metaBits.push(`🏫 آموزشگاه: <strong>${escapeHtml(st.schoolName)}</strong>`);
+      if (st.showTeacherName && st.teacherName.trim()) metaBits.push(`👨‍🏫 آموزگار: <strong>${escapeHtml(st.teacherName)}</strong>`);
+      if (st.showClassInfo && st.classInfo.trim()) metaBits.push(`🎓 ${escapeHtml(st.classInfo)}`);
+      if (st.showDate && st.examDate.trim()) metaBits.push(`📅 تاریخ: <strong>${escapeHtml(st.examDate)}</strong>`);
+      if (st.showAcademicYear && st.academicYear.trim()) metaBits.push(`🗓️ سال تحصیلی: <strong>${escapeHtml(st.academicYear)}</strong>`);
+      if (st.showDuration && st.durationText.trim()) metaBits.push(`⏱️ فرصت امتحان: <strong>${escapeHtml(st.durationText)}</strong>`);
+
+      let headerBlock = '';
+      if (st.headerStyle === 'banner') {
+        headerBlock = `
+          <div class="eb-hdr-banner">
+            <div>
+              <div class="eb-exam-title">${isFan ? '✨ ' : ''}${escapeHtml(st.examTitle || subj.name)}</div>
+              <div style="font-size:0.84em; opacity:0.92;">کتاب ${escapeHtml(subj.name)} • ${escapeHtml(chSummary)}</div>
+            </div>
+            <div style="text-align:left; font-size:0.82em; line-height:1.65;">
+              ${st.showSchoolName && st.schoolName ? `<div>${escapeHtml(st.schoolName)}</div>` : ''}
+              ${st.showTeacherName && st.teacherName ? `<div>آموزگار: ${escapeHtml(st.teacherName)}</div>` : ''}
+              ${st.showDate && st.examDate ? `<div>تاریخ: ${escapeHtml(st.examDate)}</div>` : ''}
+            </div>
+          </div>
+          ${metaBits.length ? `<div class="eb-meta-strip" style="padding:0 4px 8px;">${metaBits.join(' &nbsp;|&nbsp; ')}</div>` : ''}
+        `;
+      } else if (st.headerStyle === 'simple') {
+        headerBlock = `
+          <div class="eb-hdr-simple">
+            <div>
+              <div class="eb-exam-title">${escapeHtml(st.examTitle || subj.name)}</div>
+              <div style="font-size:0.84em; color:#475569;">کتاب ${escapeHtml(subj.name)} (${escapeHtml(chSummary)})</div>
+            </div>
+            <div style="font-size:0.82em; color:#334155; text-align:left;">
+              ${metaBits.slice(0, 3).join('<br/>')}
+            </div>
+          </div>
+          ${metaBits.length > 3 ? `<div class="eb-meta-strip" style="padding:0 2px 8px;">${metaBits.slice(3).join(' &nbsp;|&nbsp; ')}</div>` : ''}
+        `;
+      } else {
+        headerBlock = `
+          <div class="eb-hdr-boxed">
+            <div class="eb-hdr-boxed-top">
+              <div>
+                <div class="eb-exam-title">${isFan ? '🌟 ' : ''}${escapeHtml(st.examTitle || subj.name)}</div>
+                <div style="font-size:0.83em; color:#475569;">درس: ${escapeHtml(subj.name)} • ${escapeHtml(chSummary)}</div>
+              </div>
+              <div style="text-align:left; font-size:0.84em; font-weight:800;">
+                تعداد کل سوالات: ${toFaNum(st.questions.length)}
+              </div>
+            </div>
+            ${metaBits.length ? `<div class="eb-meta-strip">${metaBits.map(m => `<span>${m}</span>`).join('')}</div>` : ''}
+          </div>
+        `;
+      }
+
+      const stuBar = st.showStudentBox ? `
+        <div class="eb-stu-bar">
+          <div>نام و نام خانوادگی دانش‌آموز: ............................................</div>
+          <div>شماره / کلاس: ........................</div>
+        </div>
+      ` : '';
+
+      const letters = ['الف', 'ب', 'ج', 'د'];
+      const qsHtml = st.questions.length
+        ? st.questions.map((q, idx) => {
+            const tools = forPrint ? '' : `
+              <span class="eb-q-preview-tools">
+                <button type="button" class="eb-q-tool-btn" onclick="ebSwapSingleQuestion(${idx})" title="تعویض این سوال">🔄</button>
+                <button type="button" class="eb-q-tool-btn del" onclick="ebDeleteSingleQuestion(${idx})" title="حذف از برگه">🗑️</button>
+              </span>
+            `;
+            const numSpan = `<span class="eb-q-num">${toFaNum(idx + 1)}</span>`;
+
+            if (q.type === 'tf' || q.isTf) {
+              return `
+                <div class="eb-q-item" style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+                  <div class="eb-q-stem" style="margin-bottom:0; flex:1;">${numSpan}${renderRichHtml(q.stem)}${tools}</div>
+                  <div style="white-space:nowrap; font-size:0.9em; font-weight:900;">صحیح ☐ &nbsp;&nbsp; غلط ☐</div>
+                </div>
+              `;
+            }
+
+            if (q.type === 'visual') {
+              const optsPart = Array.isArray(q.options) && q.options.length
+                ? `<div class="eb-q-opts" style="grid-template-columns:1fr 1fr;">${q.options.map((o, oi) => `<div>☐ <strong>${letters[oi] || toFaNum(oi + 1)})</strong> ${renderRichHtml(o)}</div>`).join('')}</div>`
+                : `<div class="eb-q-line"></div><div class="eb-q-line"></div>`;
+              return `
+                <div class="eb-q-item">
+                  <div class="eb-q-stem">${numSpan}${renderRichHtml(q.stem)}${tools}</div>
+                  ${q.svgHtml ? `<div class="eb-visual-box">${q.svgHtml}</div>` : ''}
+                  ${optsPart}
+                </div>
+              `;
+            }
+
+            if (q.type === 'table' && q.tableData) {
+              return `
+                <div class="eb-q-item">
+                  <div class="eb-q-stem">${numSpan}${renderRichHtml(q.stem)}${tools}</div>
+                  <table class="eb-tbl">
+                    <thead><tr>${(q.tableData.headers || []).map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+                    <tbody>
+                      ${(q.tableData.rows || []).map(row => `<tr>${row.map(c => `<td>${c !== null ? escapeHtml(c) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'}</td>`).join('')}</tr>`).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              `;
+            }
+
+            if (q.type === 'match' && Array.isArray(q.pairs)) {
+              const rightCol = Array.isArray(q.shuffledRight) && q.shuffledRight.length ? q.shuffledRight : q.pairs.map(p => p.right);
+              return `
+                <div class="eb-q-item">
+                  <div class="eb-q-stem">${numSpan}${renderRichHtml(q.stem)}${tools}</div>
+                  <div class="eb-match-grid">
+                    <div style="display:flex; flex-direction:column; gap:5px;">
+                      ${q.pairs.map((p, pi) => `<div class="eb-match-box"><span>${toFaNum(pi + 1)}) ${escapeHtml(p.left)}</span><span>●</span></div>`).join('')}
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:5px;">
+                      ${rightCol.map((r, ri) => `<div class="eb-match-box"><span>○</span><span>${letters[ri] || toFaNum(ri + 1)}) ${escapeHtml(r)}</span></div>`).join('')}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }
+
+            if (q.type === 'mcq' && Array.isArray(q.options)) {
+              const maxLen = q.options.reduce((mx, o) => Math.max(mx, stripHtmlPlain(o).length), 0);
+              const cols = maxLen > 38 ? '1fr' : '1fr 1fr';
+              return `
+                <div class="eb-q-item">
+                  <div class="eb-q-stem">${numSpan}${renderRichHtml(q.stem)}${tools}</div>
+                  <div class="eb-q-opts" style="grid-template-columns:${cols};">
+                    ${q.options.map((o, oi) => `<div>☐ <strong>${letters[oi] || toFaNum(oi + 1)})</strong> ${renderRichHtml(o)}</div>`).join('')}
+                  </div>
+                </div>
+              `;
+            }
+
+            if (q.type === 'fill') {
+              return `
+                <div class="eb-q-item">
+                  <div class="eb-q-stem" style="margin-bottom:2px;">${numSpan}${renderRichHtml(q.stem)}${tools}</div>
+                </div>
+              `;
+            }
+
+            const linesCnt = q.pdfLines || (q.type === 'desc' ? 3 : 2);
+            return `
+              <div class="eb-q-item">
+                <div class="eb-q-stem">${numSpan}${renderRichHtml(q.stem)}${tools}</div>
+                ${Array.from({ length: linesCnt }).map(() => `<div class="eb-q-line"></div>`).join('')}
+              </div>
+            `;
+          }).join('')
+        : '<div style="text-align:center; padding:26px; color:#64748b; font-weight:800;">هنوز سوالی انتخاب نشده است؛ حداقل یک نوع سوال را افزایش دهید و «تولید سوالات» را بزنید.</div>';
+
+      const gradeScaleHtml = st.showGradeScale ? `
+        <div class="eb-grade-scale">
+          <span>ارزیابی کیفی معلم:</span>
+          <span>☐ خیلی خوب</span>
+          <span>☐ خوب</span>
+          <span>☐ قابل قبول</span>
+          <span>☐ نیاز به تلاش بیشتر</span>
+        </div>
+      ` : '';
+
+      const footerHtml = `
+        <div class="eb-footer-row">
+          <span>${escapeHtml(st.footerNote || 'موفق باشید 🌟')}</span>
+          ${st.showTeacherName && st.teacherName ? `<span>امضای آموزگار: ${escapeHtml(st.teacherName)}</span>` : ''}
+          <span>امضای ولی دانش‌آموز</span>
+        </div>
+      `;
+
+      return `
+        <style id="${forPrint ? 'ebPrintStyle' : 'ebLivePreviewStyle'}">${buildExamSheetCss(st)}</style>
+        <div class="eb-sheet-root">
+          ${cornersHtml}
+          ${st.showBasmala && st.basmalaText.trim() ? `<div class="eb-bismillah">${escapeHtml(st.basmalaText)}</div>` : ''}
+          ${headerBlock}
+          ${stuBar}
+          <div>${qsHtml}</div>
+          ${gradeScaleHtml}
+          ${footerHtml}
+        </div>
+      `;
+    }
+
+    function ebRefreshPreviewDom() {
+      const t = getCurrentTeacher();
+      const box = document.getElementById('ebLivePreviewPaper');
+      if (!t || !box) return;
+      const st = ensureExamBuilderState(t);
+      box.innerHTML = buildExamSheetInnerHtml(st, t, false);
+      const cntBadge = document.getElementById('ebPreviewCountBadge');
+      if (cntBadge) cntBadge.textContent = `${toFaNum(st.questions.length)} سوال آماده چاپ`;
+    }
+
+    function ebExportPdf() {
+      const t = getCurrentTeacher();
+      if (!t) return;
+      const st = ensureExamBuilderState(t);
+      if (!st.questions.length) {
+        SoundFX.error();
+        showToast('⚠️ هیچ سوالی در برگه وجود ندارد! ابتدا سوالات را تولید کنید.');
+        return;
+      }
+      SoundFX.unlock();
+      const win = window.open('', '_blank');
+      if (!win) { SoundFX.error(); showToast('لطفاً اجازه باز شدن پنجره چاپ (Popup) را در مرورگر بدهید.'); return; }
+
+      const sheetHtml = buildExamSheetInnerHtml(st, t, true);
+      let ansKeyHtml = '';
+      if (st.includeAnswerKey) {
+        const keyRows = st.questions.map((q, idx) => {
+          const ev = evaluateQuestionAnswer(q, null);
+          return `<tr><td style="width:45px; font-weight:900;">${toFaNum(idx + 1)}</td><td style="text-align:right;"><strong>${escapeHtml(ev.correctAnsText || '—')}</strong>${q.exp ? `<div style="font-size:0.84em; color:#475569; margin-top:2px;">${escapeHtml(stripHtmlPlain(q.exp))}</div>` : ''}</td></tr>`;
+        }).join('');
+        ansKeyHtml = `
+          <div style="page-break-before: always; break-before: page; margin-top: 16px;">
+            <div class="eb-sheet-root">
+              <div class="eb-bismillah">🔑 کلید پاسخ‌نامه معلم — ${escapeHtml(st.examTitle || '')}</div>
+              <table class="eb-tbl" style="margin-top:10px;">
+                <thead><tr><th>شماره</th><th>پاسخ صحیح و راهنمای تصحیح</th></tr></thead>
+                <tbody>${keyRows}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      const printDoc = `<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>${escapeHtml(st.examTitle || 'برگه آزمون')} - پله پله</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;700;900&family=Lalezar&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4 portrait; margin: 10mm 11mm; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
+    body { margin: 0; padding: 14px; background: #e2e8f0; font-family: 'Vazirmatn', Tahoma, sans-serif; color: #0f172a; }
+    .print-bar { max-width: 210mm; margin: 0 auto 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #ffffff; padding: 10px 14px; border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .p-btn { border: none; border-radius: 10px; padding: 9px 18px; background: #0f766e; color: #fff; font-family: inherit; font-weight: 900; font-size: 0.88rem; cursor: pointer; }
+    .print-sheet-wrap { max-width: 210mm; margin: 0 auto; background: #ffffff; padding: 10mm; border-radius: 10px; box-shadow: 0 12px 32px rgba(15,23,42,0.16); }
+    .math { direction: ltr; unicode-bidi: isolate; display: inline-block; font-weight: 900; }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; line-height: 1.1; font-weight: 900; direction: ltr; }
+    .frac .num { border-bottom: 1.5px solid #0f172a; padding: 0 4px; font-size: 0.9em; }
+    .frac .den { padding: 0 4px; font-size: 0.9em; }
+    .poem-box { display: block; margin: 6px auto; padding: 7px 11px; border-radius: 9px; background: #f8fafc; border: 1px solid #cbd5e1; text-align: center; font-weight: 800; }
+    @media print {
+      body { background: #ffffff !important; padding: 0 !important; }
+      .print-bar { display: none !important; }
+      .print-sheet-wrap { max-width: 100% !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <span style="font-size:0.84rem; font-weight:800;">🖨️ برگه A4 آماده چاپ و ذخیره PDF (تیک Background graphics را در پنجره چاپ روشن نگه دارید)</span>
+    <button class="p-btn" onclick="window.print()">🖨️ چاپ / ذخیره PDF</button>
+  </div>
+  <div class="print-sheet-wrap">
+    ${sheetHtml}
+    ${ansKeyHtml}
+  </div>
+</body>
+</html>`;
+      win.document.open();
+      win.document.write(printDoc);
+      win.document.close();
+      setTimeout(() => { try { win.focus(); win.print(); } catch (e) {} }, 550);
+    }
+
+    function renderTeacherExamBuilder(teacher) {
+      const st = ensureExamBuilderState(teacher);
+      const subj = SUBJECTS.find(s => s.id === st.subjectId) || SUBJECTS[0];
+      const chSet = new Set(st.chapterIdxs);
+
+      return `
+        <div class="card" data-tour="t-exam-builder">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🖨️ آزمون‌ساز حرفه‌ای و طراحی زنده برگه امتحان (PDF)</div>
+              <div class="section-sub">کتاب، فصل‌ها، ترکیب انواع سوالات، مشخصات سربرگ و ظاهر برگه (فونت، کادر و رنگ) را انتخاب کنید و در لحظه نتیجه را پایین صفحه ببینید!</div>
+            </div>
+            <button type="button" class="btn-primary btn-teacher" style="width:auto; padding:10px 18px;" onclick="ebExportPdf()">🖨️ خروجی PDF / چاپ A4</button>
+          </div>
+
+          <!-- ۱. کتاب، درس‌ها و سطح -->
+          <div class="grid-2" style="margin-bottom:10px;">
+            <div>
+              <label class="form-label" for="ebSubjectSel">📚 انتخاب کتاب درسی:</label>
+              <select id="ebSubjectSel" class="input-field book-select-highlight" onchange="ebChangeSubject(this.value)">
+                ${SUBJECTS.map(s => `<option value="${s.id}" ${s.id === st.subjectId ? 'selected' : ''}>${s.icon} ${s.name}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="ebDiffSel">⚡ سطح دشواری سوالات:</label>
+              <select id="ebDiffSel" class="input-field" onchange="ebUpdateField('diff', this.value, false); ebRegenerateQuestions(null, true); ebRefreshPreviewDom();">
+                <option value="all" ${st.diff === 'all' ? 'selected' : ''}>🌟 همه سطوح (متعادل)</option>
+                <option value="easy" ${st.diff === 'easy' ? 'selected' : ''}>🌱 آسان</option>
+                <option value="medium" ${st.diff === 'medium' ? 'selected' : ''}>⚡ متوسط</option>
+                <option value="hard" ${st.diff === 'hard' ? 'selected' : ''}>🔥 چالشی و تیزهوشان</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ch-picker-box">
+            <div class="ch-picker-head">
+              <span class="form-label" style="margin-bottom:0;">📖 انتخاب فصل‌ها / درس‌های آزمون:</span>
+              <div style="display:flex; gap:5px;">
+                <button type="button" class="mini-btn" onclick="ebToggleAllChapters(true)">انتخاب همه</button>
+                <button type="button" class="mini-btn" style="background:var(--bg-surface-2); color:var(--text-muted);" onclick="ebToggleAllChapters(false)">هیچ‌کدام</button>
+              </div>
+            </div>
+            <div class="ch-picker-grid">
+              ${subj.chapters.map((ch, idx) => {
+                const isFree = ch.includes('درس آزاد');
+                const checked = !isFree && chSet.has(idx);
+                return `
+                  <label class="ch-check-item ${checked ? 'checked' : ''}" style="${isFree ? 'opacity:0.5;' : ''}">
+                    <input type="checkbox" value="${idx}" ${checked ? 'checked' : ''} ${isFree ? 'disabled' : ''} onchange="this.closest('.ch-check-item').classList.toggle('checked', this.checked); ebToggleChapter(${idx}, this.checked);" />
+                    <span>${escapeHtml(ch)}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- ۲. ترکیب دقیق انواع سوالات -->
+          <div class="qtype-mix-box">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <span class="form-label" style="margin-bottom:0;">🎛️ انتخاب دقیق تعداد هر نوع سوال در برگه امتحان:</span>
+              <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+                <button type="button" class="mini-btn" onclick="ebApplyPreset('quiz')">⚡ کوئیز ۶ سوال</button>
+                <button type="button" class="mini-btn" onclick="ebApplyPreset('standard')">📄 استاندارد ۱۰ سوال</button>
+                <button type="button" class="mini-btn green" onclick="ebApplyPreset('full')">🌟 جامع ۱۵ سوال همه‌نوع</button>
+              </div>
+            </div>
+            ${renderTypeCountsGridHtml('eb', st.typeCounts, 'ebSyncTypesFromDom()')}
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:10px;">
+              <span id="ebTypeTotalBadge" class="badge-tag badge-open">جمع انتخابی: ${toFaNum(sumTypeCounts(st.typeCounts))} سوال</span>
+              <button type="button" class="btn-outline" onclick="ebRegenerateQuestions()">🔄 تولید سوالات جدید و تصادفی</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ۳. مشخصات سربرگ و طراحی زنده ظاهر برگه -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🎨 تنظیمات سربرگ و طراحی ظاهر برگه امتحان (تغییر زنده روی برگه)</div>
+              <div class="section-sub">هر گزینه را که نمی‌خواهید تیکش را بردارید؛ تغییر فونت، رنگ و کادر بلافاصله در پیش‌نمایش پایین اعمال می‌شود.</div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="gap:8px; margin-bottom:12px;">
+            <div class="eb-meta-row">
+              <input type="checkbox" ${st.showBasmala ? 'checked' : ''} onchange="ebUpdateField('showBasmala', this.checked)" title="نمایش سرآغاز" />
+              <input type="text" class="input-field" value="${escapeHtml(st.basmalaText)}" placeholder="باسمه تعالی / به نام خدا" oninput="ebUpdateField('basmalaText', this.value)" />
+            </div>
+            <div class="eb-meta-row">
+              <span style="font-size:0.78rem; font-weight:900; white-space:nowrap;">عنوان:</span>
+              <input type="text" class="input-field" value="${escapeHtml(st.examTitle)}" placeholder="عنوان آزمون" oninput="ebUpdateField('examTitle', this.value)" />
+            </div>
+            <div class="eb-meta-row">
+              <input type="checkbox" ${st.showTeacherName ? 'checked' : ''} onchange="ebUpdateField('showTeacherName', this.checked)" title="نمایش نام معلم" />
+              <input type="text" class="input-field" value="${escapeHtml(st.teacherName)}" placeholder="نام معلم (اختیاری)" oninput="ebUpdateField('teacherName', this.value)" />
+            </div>
+            <div class="eb-meta-row">
+              <input type="checkbox" ${st.showSchoolName ? 'checked' : ''} onchange="ebUpdateField('showSchoolName', this.checked)" title="نمایش نام مدرسه" />
+              <input type="text" class="input-field" value="${escapeHtml(st.schoolName)}" placeholder="نام مدرسه (اختیاری)" oninput="ebUpdateField('schoolName', this.value)" />
+            </div>
+            <div class="eb-meta-row">
+              <input type="checkbox" ${st.showDate ? 'checked' : ''} onchange="ebUpdateField('showDate', this.checked)" title="نمایش تاریخ" />
+              <input type="text" class="input-field" value="${escapeHtml(st.examDate)}" placeholder="تاریخ امتحان" oninput="ebUpdateField('examDate', this.value)" />
+            </div>
+            <div class="eb-meta-row">
+              <input type="checkbox" ${st.showAcademicYear ? 'checked' : ''} onchange="ebUpdateField('showAcademicYear', this.checked)" title="نمایش سال تحصیلی" />
+              <input type="text" class="input-field" value="${escapeHtml(st.academicYear)}" placeholder="سال تحصیلی (مثلاً ۱۴۰۵ - ۱۴۰۶)" oninput="ebUpdateField('academicYear', this.value)" />
+            </div>
+            <div class="eb-meta-row">
+              <input type="checkbox" ${st.showDuration ? 'checked' : ''} onchange="ebUpdateField('showDuration', this.checked)" title="نمایش فرصت امتحان" />
+              <input type="text" class="input-field" value="${escapeHtml(st.durationText)}" placeholder="فرصت امتحان (مثلاً ۴۵ دقیقه)" oninput="ebUpdateField('durationText', this.value)" />
+            </div>
+            <div class="eb-meta-row">
+              <input type="checkbox" ${st.showClassInfo ? 'checked' : ''} onchange="ebUpdateField('showClassInfo', this.checked)" title="نمایش پایه و کلاس" />
+              <input type="text" class="input-field" value="${escapeHtml(st.classInfo)}" placeholder="پایه و کلاس" oninput="ebUpdateField('classInfo', this.value)" />
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:14px; font-size:0.82rem; font-weight:800;">
+            <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" style="width:17px; height:17px; accent-color:var(--teacher-accent);" ${st.showStudentBox ? 'checked' : ''} onchange="ebUpdateField('showStudentBox', this.checked)" />
+              <span>کادر نام و نام خانوادگی دانش‌آموز</span>
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" style="width:17px; height:17px; accent-color:var(--teacher-accent);" ${st.showGradeScale ? 'checked' : ''} onchange="ebUpdateField('showGradeScale', this.checked)" />
+              <span>جدول ارزیابی توصیفی پایین برگه</span>
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" style="width:17px; height:17px; accent-color:var(--teacher-accent);" ${st.includeAnswerKey ? 'checked' : ''} onchange="ebUpdateField('includeAnswerKey', this.checked)" />
+              <span>🔑 چاپ کلید پاسخ‌نامه معلم در صفحه جدا</span>
+            </label>
+          </div>
+
+          <div style="border-top:2px dashed var(--border-soft); padding-top:12px; display:flex; flex-direction:column; gap:11px;">
+            <div>
+              <div class="form-label" style="margin-bottom:2px;">🎨 رنگ‌بندی کادر و سربرگ برگه:</div>
+              <div class="eb-color-swatches">
+                ${EB_COLOR_THEMES.map(c => `
+                  <button type="button" class="eb-swatch ${st.colorId === c.id ? 'active' : ''}" style="background:${c.primary};" title="${c.name}" onclick="ebUpdateField('colorId', '${c.id}', true)"></button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="form-label" style="margin-bottom:2px;">🖼️ مدل حاشیه و کادر دور برگه:</div>
+              <div class="eb-style-chips">
+                ${EB_BORDER_STYLES.map(b => `
+                  <button type="button" class="eb-style-chip ${st.borderStyle === b.id ? 'active' : ''}" onclick="ebUpdateField('borderStyle', '${b.id}', true)">${b.label}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="form-label" style="margin-bottom:2px;">🔤 سبک فونت و حال‌وهوای برگه:</div>
+              <div class="eb-style-chips">
+                ${EB_FONT_STYLES.map(f => `
+                  <button type="button" class="eb-style-chip ${st.fontStyle === f.id ? 'active' : ''}" onclick="ebUpdateField('fontStyle', '${f.id}', true)">${f.label}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <div class="form-label" style="margin-bottom:2px;">🏷️ چیدمان سربرگ:</div>
+                <div class="eb-style-chips">
+                  ${EB_HEADER_STYLES.map(h => `
+                    <button type="button" class="eb-style-chip ${st.headerStyle === h.id ? 'active' : ''}" onclick="ebUpdateField('headerStyle', '${h.id}', true)">${h.label}</button>
+                  `).join('')}
+                </div>
+              </div>
+              <div>
+                <div class="form-label" style="margin-bottom:2px;">🔎 اندازه خط و فاصله خطوط:</div>
+                <div class="eb-style-chips">
+                  <button type="button" class="eb-style-chip ${st.fontSize === 'sm' ? 'active' : ''}" onclick="ebUpdateField('fontSize', 'sm', true)">فشرده (کوچک)</button>
+                  <button type="button" class="eb-style-chip ${st.fontSize === 'md' ? 'active' : ''}" onclick="ebUpdateField('fontSize', 'md', true)">استاندارد</button>
+                  <button type="button" class="eb-style-chip ${st.fontSize === 'lg' ? 'active' : ''}" onclick="ebUpdateField('fontSize', 'lg', true)">درشت و راحت</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ۴. پیش‌نمایش زنده و لحظه‌ای برگه امتحان (A4) -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">👁️ پیش‌نمایش زنده برگه امتحان (دقیقاً مطابق خروجی PDF)</div>
+              <div class="section-sub">روی دکمه‌ی 🔄 کنار هر سوال بزنید تا فقط همان سوال عوض شود، یا 🗑️ را بزنید تا حذف شود (این دکمه‌ها در چاپ PDF نمایش داده نمی‌شوند)</div>
+            </div>
+            <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+              <span id="ebPreviewCountBadge" class="badge-tag badge-open">${toFaNum(st.questions.length)} سوال آماده چاپ</span>
+              <button type="button" class="mini-btn" onclick="ebRegenerateQuestions()">🔄 تعویض کل سوالات</button>
+              <button type="button" class="btn-primary btn-teacher" style="width:auto; padding:9px 16px; font-size:0.86rem;" onclick="ebExportPdf()">🖨️ ذخیره PDF / چاپ</button>
+            </div>
+          </div>
+
+          <div class="eb-preview-stage">
+            <div id="ebLivePreviewPaper" class="eb-paper">
+              ${buildExamSheetInnerHtml(st, teacher, false)}
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     /* ===== TEACHER DEDICATED REPORTS, PDF PRINTING & PROGRESS CHARTS TAB ===== */
