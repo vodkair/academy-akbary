@@ -1244,7 +1244,8 @@
   
     /* ===== PHASE 4: CLOUD SYNC STATUS INDICATOR ===== */
     .sync-pill {
-      display: inline-flex; align-items: center; gap: 5px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      min-width: 88px;
       padding: 5px 9px; border-radius: 12px;
       background: var(--bg-card-inner); border: 2px solid var(--border-soft);
       font-size: 0.72rem; font-weight: 900; cursor: pointer; white-space: nowrap;
@@ -1272,10 +1273,7 @@
     }
     .btn-loading { pointer-events: none !important; opacity: 0.82 !important; cursor: wait !important; }
 
-    .lb-card, .report-acc-card, .shop-item, .chapter-card, .appeal-card {
-      content-visibility: auto;
-      contain-intrinsic-size: 96px;
-    }
+    /* Disabled content-visibility:auto to prevent layout height-jump twitching on re-render */
     .lb-card .shield-wrap, table .shield-wrap { animation: none !important; filter: none !important; }
     .lb-card .font-gold, .lb-card .font-fire, .lb-card .font-ice, .lb-card .font-glow { animation: none !important; }
 
@@ -4857,6 +4855,12 @@
       text-decoration: line-through;
     }
 
+
+    /* ===== ANTI-FLICKER OVERRIDE (ZERO TWITCH ON REFRESH / REALTIME / TOGGLES) ===== */
+    .card, .student-hero, .tg-profile-card, .bulletin-banner,
+    .q-box, .explain-box, .streak-hero, .report-acc-body {
+      animation: none !important;
+    }
   </style>
 </head>
 <body class="auth-mode">
@@ -8758,8 +8762,21 @@
       }
     }
 
+    function stableJsonStringify(val) {
+      const canonical = (x) => {
+        if (x === null || typeof x !== 'object') return x;
+        if (Array.isArray(x)) return x.map(canonical);
+        const out = {};
+        Object.keys(x).sort().forEach(k => {
+          if (x[k] !== undefined) out[k] = canonical(x[k]);
+        });
+        return out;
+      };
+      try { return JSON.stringify(canonical(val)); } catch (e) { return String(Date.now()); }
+    }
+
     function computeDbFingerprint(dbObj) {
-      try { return JSON.stringify(dbObj); } catch (e) { return String(Date.now()); }
+      return stableJsonStringify(dbObj);
     }
 
     function isSafeToRerenderBackground() {
@@ -8800,6 +8817,8 @@
       pbFingerprints: { classes: {}, students: {}, exam_submissions: {}, appeals: {} },
       pbKnownClassStudents: {},
       pbKnownClasses: new Set(),
+      serverStudentCounts: {},
+      autoSeedAttempted: false,
 
       getUrl() {
         const saved = (localStorage.getItem(CLOUD_URL_KEY) || '').trim();
@@ -8813,6 +8832,10 @@
         else localStorage.removeItem(CLOUD_URL_KEY);
         this.pbIdMap = { classes: {}, students: {}, exam_submissions: {}, appeals: {} };
         this.pbFingerprints = { classes: {}, students: {}, exam_submissions: {}, appeals: {} };
+        this.pbKnownClassStudents = {};
+        this.pbKnownClasses = new Set();
+        this.serverStudentCounts = {};
+        this.autoSeedAttempted = false;
         this.stopRealtime();
         this.updatePill(this.isConfigured() ? 'online' : 'offline');
         if (this.isConfigured() && currentSession) this.startRealtime();
@@ -8823,7 +8846,11 @@
         return /^https?:\/\/.+/i.test(u) && !/script\.google\.com/i.test(u);
       },
 
-      updatePill(state) {
+      updatePill(state, forceText = false) {
+        if (state === 'syncing' && !forceText && this.realtimeConnected) {
+          this.status = state;
+          return; // Keep header calm during silent background syncs when SSE is already live
+        }
         this.status = state;
         const pill = document.getElementById('cloudSyncPill');
         if (!pill) return;
@@ -8832,12 +8859,14 @@
           pill.classList.add('hidden');
           return;
         }
+        let nextCls = state;
+        let nextTxt = '☁️ آفلاین';
+        if (state === 'syncing') nextTxt = '🔄 همگام‌سازی...';
+        else if (state === 'online') nextTxt = this.realtimeConnected ? '⚡ زنده' : '🟢 آنلاین';
+        else if (state === 'error') nextTxt = '🔁 تلاش مجدد...';
         pill.classList.remove('hidden', 'online', 'syncing', 'offline', 'error');
-        pill.classList.add(state);
-        if (state === 'syncing') pill.textContent = '🔄 همگام‌سازی...';
-        else if (state === 'online') pill.textContent = this.realtimeConnected ? '⚡ زنده' : '🟢 آنلاین';
-        else if (state === 'error') pill.textContent = '🔁 تلاش مجدد...';
-        else pill.textContent = '☁️ آفلاین';
+        pill.classList.add(nextCls);
+        if (pill.textContent !== nextTxt) pill.textContent = nextTxt;
       },
 
       pbQuote(val) {
@@ -8890,26 +8919,38 @@
         return null;
       },
 
-      async pbUpsert(collection, appId, payload) {
+      async pbUpsert(collection, appId, payload, attempt = 0) {
+        const retryOrThrow = async (err) => {
+          const isTransient = !err.status || err.status === 429 || err.status >= 500 || /locked|busy|timeout/i.test(String(err.message || ''));
+          if (isTransient && attempt < 2) {
+            await new Promise(r => setTimeout(r, attempt === 0 ? 280 : 700));
+            return this.pbUpsert(collection, appId, payload, attempt + 1);
+          }
+          throw err;
+        };
+
         const knownId = this.pbIdMap[collection][appId];
         if (knownId) {
           try {
             const updated = await this.pbFetch(`/api/collections/${collection}/records/${knownId}`, {
               method: 'PATCH',
               body: JSON.stringify(payload)
-            }, 10000);
+            }, 12000);
             if (updated && updated.id) this.pbIdMap[collection][appId] = updated.id;
             return updated;
           } catch (err) {
-            if (err.status !== 404) throw err;
-            delete this.pbIdMap[collection][appId];
+            if (err.status === 404) {
+              delete this.pbIdMap[collection][appId];
+            } else {
+              return retryOrThrow(err);
+            }
           }
         }
         try {
           const created = await this.pbFetch(`/api/collections/${collection}/records`, {
             method: 'POST',
             body: JSON.stringify(payload)
-          }, 10000);
+          }, 12000);
           if (created && created.id) this.pbIdMap[collection][appId] = created.id;
           return created;
         } catch (err) {
@@ -8919,11 +8960,11 @@
               const patched = await this.pbFetch(`/api/collections/${collection}/records/${existing.id}`, {
                 method: 'PATCH',
                 body: JSON.stringify(payload)
-              }, 10000);
+              }, 12000);
               return patched;
             }
           }
-          throw err;
+          return retryOrThrow(err);
         }
       },
 
@@ -9020,32 +9061,21 @@
         };
       },
 
+      stableStringify(val) {
+        return stableJsonStringify(val);
+      },
+
       fpOf(obj) {
-        try { return JSON.stringify(obj); } catch (e) { return String(Date.now()); }
+        return stableJsonStringify(obj);
       },
 
       snapshotLocalFingerprints() {
-        (DB.teachers || []).forEach(t => {
-          this.pbKnownClasses.add(t.id);
-          this.pbFingerprints.classes[t.id] = this.fpOf(this.serializeClassData(t));
-          (t.examRooms || []).forEach(rm => {
-            Object.entries(rm.submissions || {}).forEach(([sid, sub]) => {
-              this.pbFingerprints.exam_submissions[`${rm.id}__${sid}`] = this.fpOf(sub);
-            });
-          });
-          (t.appeals || []).forEach(ap => {
-            this.pbFingerprints.appeals[ap.id] = this.fpOf({ ...ap, appealKind: 'grade' });
-          });
-          (t.questionAppeals || []).forEach(ap => {
-            this.pbFingerprints.appeals[ap.id] = this.fpOf({ ...ap, appealKind: 'question' });
-          });
-        });
-        this.pbKnownClassStudents = {};
-        (DB.students || []).forEach(st => {
-          if (!this.pbKnownClassStudents[st.classId]) this.pbKnownClassStudents[st.classId] = new Set();
-          this.pbKnownClassStudents[st.classId].add(st.id);
-          this.pbFingerprints.students[st.id] = this.fpOf(st);
-        });
+        // Intentionally do NOT mark localStorage records as server-confirmed here!
+        // pbKnownClasses, pbKnownClassStudents & pbFingerprints must ONLY reflect
+        // records confirmed from PocketBase responses, so partial/empty server states
+        // can NEVER wipe local/default students or suppress uploading missing records.
+        if (!this.pbKnownClasses) this.pbKnownClasses = new Set();
+        if (!this.pbKnownClassStudents) this.pbKnownClassStudents = {};
       },
 
       mergeClassRecord(rec) {
@@ -9218,21 +9248,40 @@
           this.pbListAll('appeals', apFilter)
         ]);
 
-        if (clsList.length === 0 && stuList.length === 0) {
-          return { empty: true, changed: false };
+        const classStuCountOnServer = stuList.filter(r => r.class_id === classId).length;
+        this.serverStudentCounts[classId] = classStuCountOnServer;
+
+        // Treat as unseeded if the class record itself is missing from PocketBase
+        // (even if 1 stray student heartbeat wrote a record into `students`).
+        const hasClassOnServer = clsList.some(r => r.app_id === classId);
+        if (clsList.length === 0 || !hasClassOnServer) {
+          let partialChanged = false;
+          clsList.forEach(r => { if (this.mergeClassRecord(r)) partialChanged = true; });
+          stuList.forEach(r => { if (this.mergeStudentRecord(r, true)) partialChanged = true; });
+          subList.forEach(r => { if (this.mergeSubmissionRecord(r)) partialChanged = true; });
+          apList.forEach(r => { if (this.mergeAppealRecord(r)) partialChanged = true; });
+          if (partialChanged) {
+            DB = DataService.normalize(DB);
+            localStorage.setItem(DB_KEY, JSON.stringify(DB));
+            this.lastDbFingerprint = computeDbFingerprint(DB);
+          }
+          return { empty: true, changed: partialChanged, serverStudentCount: classStuCountOnServer };
         }
 
         let changed = false;
+        const prevKnownClasses = new Set(this.pbKnownClasses);
         const seenClassIds = new Set();
         clsList.forEach(r => {
           seenClassIds.add(r.app_id);
           if (this.mergeClassRecord(r)) changed = true;
         });
-        if (isAdmin && seenClassIds.size > 0) {
+        // Prune ONLY classes that were previously confirmed on server (never unsynced local ones!)
+        if (isAdmin && prevKnownClasses.size > 0 && seenClassIds.size > 0) {
           const prevLen = DB.teachers.length;
-          DB.teachers = DB.teachers.filter(t => seenClassIds.has(t.id));
+          DB.teachers = DB.teachers.filter(t => !prevKnownClasses.has(t.id) || seenClassIds.has(t.id));
           if (DB.teachers.length !== prevLen) changed = true;
         }
+        seenClassIds.forEach(cid => this.pbKnownClasses.add(cid));
 
         const seenStuByClass = {};
         stuList.forEach(r => {
@@ -9241,21 +9290,26 @@
           if (this.mergeStudentRecord(r, true)) changed = true;
         });
 
-        // Remove students deleted by teacher from this class
-        if (seenStuByClass[classId] && seenStuByClass[classId].size > 0) {
+        // Prune ONLY students that were previously confirmed on server for this class!
+        const prevKnownStus = this.pbKnownClassStudents[classId] || new Set();
+        if (prevKnownStus.size > 0 && seenStuByClass[classId] && seenStuByClass[classId].size > 0) {
           const prevLen = DB.students.length;
-          DB.students = DB.students.filter(s => s.classId !== classId || seenStuByClass[classId].has(s.id));
+          DB.students = DB.students.filter(s => s.classId !== classId || !prevKnownStus.has(s.id) || seenStuByClass[classId].has(s.id));
           if (DB.students.length !== prevLen) changed = true;
-          this.pbKnownClassStudents[classId] = seenStuByClass[classId];
+        }
+        if (seenStuByClass[classId]) {
+          this.pbKnownClassStudents[classId] = new Set(seenStuByClass[classId]);
         }
 
         subList.forEach(r => { if (this.mergeSubmissionRecord(r)) changed = true; });
         apList.forEach(r => { if (this.mergeAppealRecord(r)) changed = true; });
 
-        DB = DataService.normalize(DB);
-        localStorage.setItem(DB_KEY, JSON.stringify(DB));
-        this.lastDbFingerprint = computeDbFingerprint(DB);
-        return { empty: false, changed };
+        if (changed) {
+          DB = DataService.normalize(DB);
+          localStorage.setItem(DB_KEY, JSON.stringify(DB));
+          this.lastDbFingerprint = computeDbFingerprint(DB);
+        }
+        return { empty: false, changed, serverStudentCount: classStuCountOnServer };
       },
 
       scheduleRetry(mode = 'auto') {
@@ -9282,10 +9336,10 @@
           if (!hRes.ok) return { ok: false, error: `سرور پاسخ نامعتبر داد (کد ${hRes.status}).` };
           const cRes = await fetchWithTimeout(`${url}/api/collections/classes/records?perPage=1`, {}, 7000);
           if (cRes.status === 404) {
-            return { ok: false, error: 'سرور PocketBase وصل است اما فایل pb_schema.json هنوز ایمپورت نشده است! ابتدا در Settings ← Import collections ایمپورت کنید.' };
+            return { ok: false, error: 'سرور PocketBase وصل است اما فایل pb_schema_merged.json هنوز ایمپورت نشده است! ابتدا در Settings ← Import collections ایمپورت کنید.' };
           }
           if (!cRes.ok) {
-            return { ok: false, error: 'دسترسی API جدول classes باز نیست. لطفاً فایل pb_schema.json را ایمپورت کنید.' };
+            return { ok: false, error: 'دسترسی API جدول classes باز نیست. لطفاً فایل pb_schema_merged.json را ایمپورت کنید.' };
           }
           return { ok: true };
         } catch (err) {
@@ -9308,7 +9362,7 @@
             await this.inFlightPush;
           }
 
-          this.updatePill('syncing');
+          this.updatePill('syncing', !silent);
           try {
             let classId = null;
             let studentId = null;
@@ -9328,33 +9382,42 @@
               isAdmin = !!(t && t.isAdmin) || classId === 't_akbari';
             }
 
-            let res = { empty: false, changed: false };
+            let res = { empty: false, changed: false, serverStudentCount: null };
             if (classId) {
               res = await this.pullScopeForClass(classId, studentId, isAdmin);
             } else {
-              // Not logged in yet — just check server health lightly without downloading 2000 users!
               const clsCheck = await this.pbListAll('classes', '', 100);
               clsCheck.forEach(r => { if (this.mergeClassRecord(r)) res.changed = true; });
               res.empty = clsCheck.length === 0;
             }
 
-            // First-time auto-seed when Admin logs into a brand-new empty PocketBase!
-            if (res.empty && currentSession?.role === 'teacher' && isAdmin) {
-              await this.pushFull(true);
-              if (!silent) showToast('🚀 اطلاعات اولیه کلاس‌ها با موفقیت روی PocketBase ثبت شد!');
+            // First-time auto-seed OR automatic recovery if PocketBase only got 0–3 students previously!
+            const localClassStuCount = classId ? DB.students.filter(s => s.classId === classId).length : 0;
+            const needsAutoBackfill = currentSession?.role === 'teacher' && isAdmin && !this.autoSeedAttempted && (
+              res.empty || (typeof res.serverStudentCount === 'number' && res.serverStudentCount <= 3 && localClassStuCount > res.serverStudentCount)
+            );
+            if (needsAutoBackfill) {
+              this.autoSeedAttempted = true;
+              const seedOk = await this.pushFull(true);
+              if (seedOk) {
+                res.changed = true;
+                showToast(`🚀 ${toFaNum(DB.students.length)} دانش‌آموز و ${toFaNum(DB.teachers.length)} کلاس با موفقیت روی PocketBase تکمیل شدند!`);
+              }
             }
 
             this.lastPullTs = Date.now();
             this.lastSyncAt = new Date().toLocaleTimeString('fa-IR');
-            this.updatePill('online');
-            if (!silent && !res.empty) showToast('⚡ اطلاعات با سرور PocketBase همگام شد!');
+            this.updatePill('online', !silent);
+            const syncTimeEl = document.getElementById('adminCloudLastSync');
+            if (syncTimeEl) syncTimeEl.textContent = this.lastSyncAt;
+            if (!silent && !res.empty && !needsAutoBackfill) showToast('⚡ اطلاعات با سرور PocketBase همگام شد!');
 
             if (res.changed && isSafeToRerenderBackground()) {
               if (currentSession?.role === 'student') {
-                renderStudentView();
+                renderStudentView({ preserveScroll: true, fromBackground: true });
                 maybeShowAnnouncementPopup(getCurrentStudent(), getCurrentTeacher());
               } else if (currentSession?.role === 'teacher') {
-                renderTeacherView();
+                renderTeacherView({ preserveScroll: true, fromBackground: true });
               }
             } else if (currentSession?.role === 'teacher' && typeof LivePresence !== 'undefined') {
               LivePresence.patchTeacherOnlineDom();
@@ -9373,6 +9436,7 @@
 
       schedulePush(mode = 'auto') {
         if (!this.isConfigured()) return;
+        if (mode !== 'full' && !currentSession) return;
         this.dirtyPushMode = (this.dirtyPushMode === 'full' || mode === 'full') ? 'full' : mode;
         this.retryCount = 0;
         clearTimeout(this.retryTimer); this.retryTimer = null;
@@ -9385,12 +9449,17 @@
 
       async pushNow(mode = 'auto') {
         if (!this.isConfigured()) return false;
+        // Resolve mode BEFORE setting inFlightPush to prevent self-deadlock on admin_classes!
+        if (mode !== 'full' && currentSession?.role === 'teacher') {
+          const _t = getCurrentTeacher();
+          if (_t && _t.isAdmin && teacherTab === 'admin_classes') mode = 'full';
+        }
         if (this.inFlightPush) {
           this.dirtyPushMode = (this.dirtyPushMode === 'full' || mode === 'full') ? 'full' : mode;
           return this.inFlightPush;
         }
         if (this.pushTimer) { clearTimeout(this.pushTimer); this.pushTimer = null; }
-        this.updatePill('syncing');
+        this.updatePill('syncing', mode === 'full');
 
         const task = (async () => {
           try {
@@ -9399,21 +9468,29 @@
               const allStudents = DB.students || [];
               const curClassIds = new Set(allTeachers.map(t => t.id));
               const deletedClasses = Array.from(this.pbKnownClasses).filter(cid => !curClassIds.has(cid));
+              let okCount = 0;
+              let failCount = 0;
+              let lastErrMsg = '';
+              const safeRun = async (fn) => {
+                try { await fn(); okCount++; }
+                catch (e) { failCount++; lastErrMsg = e?.message || 'خطا'; }
+              };
 
-              await this.runPool(allTeachers, async (t) => {
+              // Concurrency 2 avoids SQLite write-lock contention on compact plans (e.g. Liara زمین)
+              await this.runPool(allTeachers, (t) => safeRun(async () => {
                 const payload = this.classToPbPayload(t);
                 await this.pbUpsert('classes', t.id, payload);
                 this.pbFingerprints.classes[t.id] = this.fpOf(payload.data);
                 this.pbKnownClasses.add(t.id);
-              }, 6);
+              }), 2);
 
-              await this.runPool(allStudents, async (st) => {
+              await this.runPool(allStudents, (st) => safeRun(async () => {
                 const payload = this.studentToPbPayload(st);
                 await this.pbUpsert('students', st.id, payload);
                 this.pbFingerprints.students[st.id] = this.fpOf(st);
                 if (!this.pbKnownClassStudents[st.classId]) this.pbKnownClassStudents[st.classId] = new Set();
                 this.pbKnownClassStudents[st.classId].add(st.id);
-              }, 6);
+              }), 2);
 
               const allSubs = [];
               const allAppeals = [];
@@ -9427,24 +9504,33 @@
                 (t.questionAppeals || []).forEach(ap => allAppeals.push({ classId: t.id, ap, kind: 'question' }));
               });
 
-              await this.runPool(allSubs, async (x) => {
+              await this.runPool(allSubs, (x) => safeRun(async () => {
                 const p = this.submissionToPbPayload(x.classId, x.roomId, x.studentId, x.sub);
                 await this.pbUpsert('exam_submissions', p.app_id, p);
                 this.pbFingerprints.exam_submissions[p.app_id] = this.fpOf(x.sub);
-              }, 6);
+              }), 2);
 
-              await this.runPool(allAppeals, async (x) => {
+              await this.runPool(allAppeals, (x) => safeRun(async () => {
                 const p = this.appealToPbPayload(x.classId, x.ap, x.kind);
                 await this.pbUpsert('appeals', p.app_id, p);
                 this.pbFingerprints.appeals[p.app_id] = this.fpOf(p.data);
-              }, 6);
+              }), 2);
 
               for (const delCid of deletedClasses) {
                 const staleStus = await this.pbListAll('students', `class_id=${this.pbQuote(delCid)}`);
-                await this.runPool(staleStus, async (r) => this.pbDelete('students', r.app_id), 6);
-                await this.pbDelete('classes', delCid);
+                await this.runPool(staleStus, (r) => safeRun(() => this.pbDelete('students', r.app_id)), 2);
+                await safeRun(() => this.pbDelete('classes', delCid));
                 this.pbKnownClasses.delete(delCid);
                 delete this.pbKnownClassStudents[delCid];
+              }
+
+              allTeachers.forEach(t => {
+                const knownSet = this.pbKnownClassStudents[t.id];
+                if (knownSet) this.serverStudentCounts[t.id] = knownSet.size;
+              });
+              this.lastFullStats = { okCount, failCount, lastErrMsg };
+              if (failCount > 0 && okCount === 0) {
+                throw new Error(lastErrMsg || 'ارسال کامل ناموفق بود');
               }
             } else if (!currentSession) {
               this.dirtyPushMode = null;
@@ -9485,10 +9571,6 @@
               const t = getCurrentTeacher();
               if (!t) return false;
 
-              if (t.isAdmin && teacherTab === 'admin_classes') {
-                return await this.pushNow('full');
-              }
-
               const ops = [];
               // 1. Class settings (chapterLocks, announcement, assignments, examRooms metadata, gameSettings, questionOverrides)
               const clsData = this.serializeClassData(t);
@@ -9509,7 +9591,7 @@
                   const fp = this.fpOf(st);
                   await this.pbUpsert('students', st.id, this.studentToPbPayload(st));
                   this.pbFingerprints.students[st.id] = fp;
-                }, 6));
+                }, 2));
               }
 
               // 3. Deleted students in this class
@@ -9614,9 +9696,18 @@
 
       async pushFull(silent = false) {
         const ok = await this.pushNow('full');
+        const st = this.lastFullStats || { okCount: 0, failCount: 0, lastErrMsg: '' };
         if (!silent) {
-          if (ok) showToast('⚡ کل اطلاعات کلاس‌ها با موفقیت روی PocketBase ذخیره شد!');
-          else showToast('🔁 ارسال ناموفق بود — اتصال سرور و ایمپورت pb_schema.json را بررسی کنید.');
+          if (ok && st.failCount === 0) {
+            showToast(`⚡ ${toFaNum(DB.teachers.length)} کلاس و ${toFaNum(DB.students.length)} دانش‌آموز با موفقیت روی PocketBase ذخیره شدند!`);
+          } else if (ok && st.failCount > 0) {
+            showToast(`⚠️ ${toFaNum(st.okCount)} مورد ثبت شد اما ${toFaNum(st.failCount)} مورد خطا داد: ${st.lastErrMsg}`);
+          } else {
+            showToast('🔁 ارسال ناموفق بود — اتصال سرور و ایمپورت pb_schema_merged.json را بررسی کنید.');
+          }
+        }
+        if (ok && currentSession?.role === 'teacher' && teacherTab === 'admin_cloud') {
+          renderTeacherView({ preserveScroll: true, fromBackground: true });
         }
         return ok;
       },
@@ -9812,11 +9903,11 @@
             }
           } else {
             const prevSt = DB.students.find(s => s.id === record.app_id);
-            const prevCore = prevSt ? JSON.stringify({ ...prevSt, liveStatus: null }) : '';
+            const prevCore = prevSt ? this.stableStringify({ ...prevSt, liveStatus: null }) : '';
             changed = this.mergeStudentRecord(record, true);
             if (changed) {
               const newSt = DB.students.find(s => s.id === record.app_id);
-              const newCore = newSt ? JSON.stringify({ ...newSt, liveStatus: null }) : '';
+              const newCore = newSt ? this.stableStringify({ ...newSt, liveStatus: null }) : '';
               if (prevCore && prevCore === newCore) onlyLivePresenceChanged = true;
             }
           }
@@ -9861,10 +9952,10 @@
 
         if (isSafeToRerenderBackground()) {
           if (currentSession.role === 'student') {
-            renderStudentView();
+            renderStudentView({ preserveScroll: true, fromBackground: true });
             if (shouldCheckAnnouncement) maybeShowAnnouncementPopup(getCurrentStudent(), getCurrentTeacher());
           } else {
-            renderTeacherView();
+            renderTeacherView({ preserveScroll: true, fromBackground: true });
           }
         } else if (currentSession.role === 'teacher' && typeof LivePresence !== 'undefined') {
           LivePresence.patchTeacherOnlineDom();
@@ -9911,7 +10002,7 @@
       };
       DataService.save(DB);
       SoundFX.unlock();
-      renderTeacherView();
+      renderTeacherView({ preserveScroll: true });
       showToast('📢 اطلاعیه روی صفحه خانه همه دانش‌آموزان کلاس منتشر شد!');
     }
 
@@ -10151,10 +10242,22 @@
         if (ovCount) ovCount.textContent = `${toFaNum(onlineList.length)} نفر آنلاین`;
 
         const ovBody = document.getElementById('liveOnlineOverviewBody');
-        if (ovBody) ovBody.innerHTML = buildOnlineCardsHtml(onlineList, true);
+        if (ovBody) {
+          const nextOv = buildOnlineCardsHtml(onlineList, true);
+          if (ovBody.dataset.lastHtml !== nextOv) {
+            ovBody.innerHTML = nextOv;
+            ovBody.dataset.lastHtml = nextOv;
+          }
+        }
 
         const tabBody = document.getElementById('liveOnlineTabBody');
-        if (tabBody) tabBody.innerHTML = buildTeacherOnlineFullBody(myStudents);
+        if (tabBody) {
+          const nextTab = buildTeacherOnlineFullBody(myStudents);
+          if (tabBody.dataset.lastHtml !== nextTab) {
+            tabBody.innerHTML = nextTab;
+            tabBody.dataset.lastHtml = nextTab;
+          }
+        }
       }
     };
 
@@ -10278,11 +10381,7 @@
 
     async function manualCloudRefresh() {
       SoundFX.click();
-      const ok = await CloudSync.pull(false, true);
-      if (ok && currentSession) {
-        if (currentSession.role === 'student') renderStudentView();
-        else renderTeacherView();
-      }
+      await CloudSync.pull(false, true);
     }
 
 
@@ -10806,13 +10905,21 @@
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="submit" id="saveCloudUrlBtn" class="btn-primary btn-teacher" style="flex:1.2;">🔗 تست و ذخیره سرور PocketBase</button>
               ${connected ? `
-                <button type="button" class="btn-outline" onclick="runWithBtnLoader(this, 'در حال دریافت...', async () => { await CloudSync.pull(false, true); renderTeacherView(); })">⬇️ دریافت از سرور</button>
+                <button type="button" class="btn-outline" onclick="runWithBtnLoader(this, 'در حال دریافت...', async () => { await CloudSync.pull(false, true); })">⬇️ دریافت از سرور</button>
                 <button type="button" class="btn-outline" onclick="runWithBtnLoader(this, 'در حال ارسال...', () => CloudSync.pushFull(false))">⬆️ ارسال کامل به PocketBase</button>
               ` : ''}
             </div>
           </form>
 
-          ${CloudSync.lastSyncAt ? `<p class="section-sub" style="margin-top:10px;">🕒 آخرین همگام‌سازی موفق: <strong>${CloudSync.lastSyncAt}</strong></p>` : ''}
+          ${CloudSync.lastSyncAt ? `<p class="section-sub" style="margin-top:10px;">🕒 آخرین همگام‌سازی موفق: <strong id="adminCloudLastSync">${CloudSync.lastSyncAt}</strong></p>` : ''}
+          <p class="section-sub" style="margin-top:6px;">
+            👥 آمار دانش‌آموزان این مرورگر: <strong>${toFaNum(DB.students.length)} نفر</strong>
+            (کلاس ۶/۱: <strong>${toFaNum(DB.students.filter(s => s.classId === 't_akbari').length)}</strong> •
+            کلاس ۴/۲: <strong>${toFaNum(DB.students.filter(s => s.classId === 't_demo4').length)}</strong>)
+            ${typeof CloudSync.serverStudentCounts['t_akbari'] === 'number'
+              ? ` | تأییدشده روی سرور (۶/۱): <strong>${toFaNum(CloudSync.serverStudentCounts['t_akbari'])} نفر</strong>`
+              : ''}
+          </p>
           <div class="alert-box" style="margin-top:12px; margin-bottom:8px; ${window.AKBARI_INFINITE_BANK ? 'background:var(--primary-soft); color:var(--primary);' : 'background:var(--danger-soft); color:var(--danger);'}">
             <span>${window.AKBARI_INFINITE_BANK ? '♾️' : '⚠️'}</span>
             <span>${window.AKBARI_INFINITE_BANK
@@ -10830,7 +10937,7 @@
         <div class="card">
           <div class="card-header"><div class="card-title">📖 راهنمای راه‌اندازی و انتقال به PocketBase</div></div>
           <div class="note-point"><span class="note-bullet">۱</span><span>وارد پنل مدیریت PocketBase شوید (<code>${escapeHtml(curUrl || DEFAULT_CLOUD_API_URL)}/_/</code>) و از منوی بالا به بخش <strong>Settings ← Import collections</strong> بروید.</span></div>
-          <div class="note-point"><span class="note-bullet">۲</span><span>فایل <strong>pb_schema.json</strong> را انتخاب کنید (تیک <em>Delete missing collections</em> خاموش باشد) و روی <strong>Review ← Confirm and import</strong> بزنید تا ۴ جدول <code>classes</code>، <code>students</code>، <code>exam_submissions</code> و <code>appeals</code> ساخته شوند.</span></div>
+          <div class="note-point"><span class="note-bullet">۲</span><span>فایل یکپارچه‌ی <strong>pb_schema_merged.json</strong> را انتخاب کنید (تا جدول‌های سیستمی دست‌نخورده بمانند) و روی <strong>Review ← Confirm and import</strong> بزنید تا ۴ جدول <code>classes</code>، <code>students</code>، <code>exam_submissions</code> و <code>appeals</code> ساخته شوند.</span></div>
           <div class="note-point"><span class="note-bullet">۳</span><span>دکمه‌ی <strong>«⬆️ ارسال کامل به PocketBase»</strong> در بالا را یک‌بار بزنید تا همه‌ی کلاس‌ها، دانش‌آموزان و تنظیمات فعلی روی سرور جدید ذخیره شوند.</span></div>
           <div class="note-point"><span class="note-bullet">۴</span><span>از این لحظه هر تغییری در پنل معلم (قفل فصل، اطلاعیه، تکلیف یا اتاق آزمون) در کمتر از نیم ثانیه و بدون رفرش روی گوشی همه‌ی دانش‌آموزان اعمال می‌شود!</span></div>
         </div>
@@ -13047,7 +13154,7 @@
             if (!Array.isArray(r.customQuestions)) r.customQuestions = [];
           });
         });
-        // Auto-upgrade legacy 3 demo students of Class 4/2 (4101..4103) to full 34-student roster
+        // Auto-upgrade legacy 3 demo students of Class 4/2 OR non-destructively restore if truncated
         const t4 = (db.teachers || []).find(t => t.id === 't_demo4');
         if (t4) {
           if (t4.name === 'خانم قاسمی (کلاس آزمایشی)') t4.name = 'خانم قاسمی';
@@ -13058,6 +13165,30 @@
             db.students = (db.students || []).filter(s => s.classId !== 't_demo4');
             CLASS_4_2_STUDENTS.forEach((st, i) => {
               db.students.push(createStudentRecord('s_42_' + st.row, 't_demo4', st.name, st.code, i));
+            });
+          } else if (cur42.length <= 3) {
+            const existingIds = new Set((db.students || []).map(s => s.id));
+            const existingCodes = new Set((db.students || []).map(s => String(s.code)));
+            CLASS_4_2_STUDENTS.forEach((st, i) => {
+              const sid = 's_42_' + st.row;
+              if (!existingIds.has(sid) && !existingCodes.has(String(st.code))) {
+                db.students.push(createStudentRecord(sid, 't_demo4', st.name, st.code, i));
+              }
+            });
+          }
+        }
+        // Non-destructively restore missing Class 6/1 roster if truncated by earlier partial sync
+        const t6 = (db.teachers || []).find(t => t.id === 't_akbari');
+        if (t6) {
+          const cur61 = (db.students || []).filter(s => s.classId === 't_akbari');
+          if (cur61.length <= 3) {
+            const existingIds = new Set((db.students || []).map(s => s.id));
+            const existingCodes = new Set((db.students || []).map(s => String(s.code)));
+            CLASS_6_1_STUDENTS.forEach((st, i) => {
+              const sid = 's_61_' + st.row;
+              if (!existingIds.has(sid) && !existingCodes.has(String(st.code))) {
+                db.students.push(createStudentRecord(sid, 't_akbari', st.name, st.code, i));
+              }
             });
           }
         }
@@ -13430,9 +13561,11 @@
       try {
         
         let student = null;
+        let fetchedFromServer = false;
         if (CloudSync.isConfigured()) {
           setBtnLoading(btn, true, 'در حال اتصال سریع به سرور...');
           student = await CloudSync.findStudentByCode(rawCode);
+          if (student) fetchedFromServer = true;
         }
         if (!student) {
           student = DB.students.find(s => s.code === rawCode);
@@ -13451,7 +13584,7 @@
         studentTab = 'home';
         enterApp();
         showToast(`خوش اومدی ${student.name}! 🎉`);
-        if (CloudSync.isConfigured()) CloudSync.pull(true, true);
+        if (CloudSync.isConfigured() && !fetchedFromServer) CloudSync.pull(true, true);
       } finally {
         if (Date.now() >= lockoutUntil) setBtnLoading(btn, false);
       }
@@ -13481,9 +13614,11 @@
       try {
         
         let teacher = null;
+        let fetchedFromServer = false;
         if (CloudSync.isConfigured()) {
           setBtnLoading(btn, true, 'در حال اتصال سریع به سرور...');
           teacher = await CloudSync.findTeacherByCode(rawCode);
+          if (teacher) fetchedFromServer = true;
         }
         if (!teacher) {
           teacher = DB.teachers.find(t => t.code === rawCode);
@@ -13495,7 +13630,7 @@
         teacherTab = 'overview';
         enterApp();
         showToast(`خوش آمدید ${teacher.name} 👋`);
-        if (CloudSync.isConfigured()) CloudSync.pull(true, true);
+        if (CloudSync.isConfigured() && !fetchedFromServer) CloudSync.pull(true, true);
       } finally {
         setBtnLoading(btn, false);
       }
@@ -13521,7 +13656,7 @@
       document.body.classList.remove('exam-locked-ui');
       activeStage = null;
       SoundFX.whoosh();
-      currentSession = null; editingBio = false;
+      currentSession = null; editingBio = false; _lastMainRenderedHtml = '';
       localStorage.removeItem(SESSION_KEY);
       document.body.classList.remove('teacher-mode', 'games-fantasy-mode');
       document.body.classList.add('auth-mode');
@@ -13616,11 +13751,13 @@
       CloudSync.smartSync();
     }
 
-    function renderStudentView() {
+    let _lastMainRenderedHtml = '';
+    function renderStudentView(opts = {}) {
       syncActiveCurriculum();
       const student = getCurrentStudent();
       const teacher = getCurrentTeacher();
       if (!student || !teacher) { logout(); return; }
+      const _prevScrollY = window.scrollY;
 
       const topTitleEl = document.getElementById('topTitle'); topTitleEl.textContent = 'پله پله'; topTitleEl.classList.remove('brand-fancy');
       document.getElementById('topSubtitle').textContent = `${teacher.school} • کلاس ${teacher.className}`;
@@ -13648,18 +13785,24 @@
         if (inGamesZone) _mtc.setAttribute('content', '#9333ea');
         else _mtc.setAttribute('content', document.documentElement.getAttribute('data-theme') === 'dark' ? '#0d1117' : '#edf4fb');
       }
-      if (activeStage) {
-        container.innerHTML = renderActiveStage(student, teacher);
-        if (activeStage.mode === 'game_play' && activeStage.gameId === 'amirza' && !activeStage.lobby && !activeStage.stageCleared && !activeStage.finished) {
-          bindAmirzaWheelEvents();
-        }
+      let _nextHtml = '';
+      if (activeStage) _nextHtml = renderActiveStage(student, teacher);
+      else if (studentTab === 'home') _nextHtml = renderStudentHome(student, teacher);
+      else if (studentTab === 'exam') _nextHtml = renderStudentExamTab(student, teacher);
+      else if (studentTab === 'report') _nextHtml = renderStudentReportTab(student, teacher);
+      else if (studentTab === 'leaderboard') _nextHtml = renderStudentLeaderboardTab(student, teacher);
+      else if (studentTab === 'profile') _nextHtml = renderStudentProfileTab(student, teacher);
+
+      if (opts && opts.fromBackground && _nextHtml === _lastMainRenderedHtml) {
+        return;
       }
-      else if (studentTab === 'home') container.innerHTML = renderStudentHome(student, teacher);
-      else if (studentTab === 'exam') container.innerHTML = renderStudentExamTab(student, teacher);
-      else if (studentTab === 'report') container.innerHTML = renderStudentReportTab(student, teacher);
-      else if (studentTab === 'leaderboard') container.innerHTML = renderStudentLeaderboardTab(student, teacher);
-      else if (studentTab === 'profile') container.innerHTML = renderStudentProfileTab(student, teacher);
+      container.innerHTML = _nextHtml;
+      _lastMainRenderedHtml = _nextHtml;
+      if (activeStage && activeStage.mode === 'game_play' && activeStage.gameId === 'amirza' && !activeStage.lobby && !activeStage.stageCleared && !activeStage.finished) {
+        bindAmirzaWheelEvents();
+      }
       restoreTabScrolls();
+      if (opts && opts.preserveScroll) window.scrollTo(0, _prevScrollY);
       if (typeof LivePresence !== 'undefined') LivePresence.reportStudentActivity(false);
     }
 
@@ -17519,10 +17662,11 @@
        ===================================================================== */
     function setTeacherTab(tab) { SoundFX.whoosh(); teacherTab = tab; renderTeacherView(); CloudSync.smartSync(); }
 
-    function renderTeacherView() {
+    function renderTeacherView(opts = {}) {
       syncActiveCurriculum();
       const teacher = getCurrentTeacher();
       if (!teacher) { logout(); return; }
+      const _prevScrollY = window.scrollY;
 
       const topTitleEl = document.getElementById('topTitle'); topTitleEl.textContent = `پله پله | ${teacher.name}`; topTitleEl.classList.remove('brand-fancy');
       document.getElementById('topSubtitle').textContent = `${teacher.school} • پایه ${teacher.grade} (کلاس ${teacher.className})`;
@@ -17554,8 +17698,15 @@
       else if (teacherTab === 'admin_classes' && teacher.isAdmin) bodyHtml = renderAdminClassesTab(teacher);
       else if (teacherTab === 'admin_cloud' && teacher.isAdmin) bodyHtml = renderAdminCloudTab(teacher);
 
-      document.getElementById('mainContent').innerHTML = navHtml + bodyHtml;
+      const _tContainer = document.getElementById('mainContent');
+      const _nextTeacherHtml = navHtml + bodyHtml;
+      if (opts && opts.fromBackground && _nextTeacherHtml === _lastMainRenderedHtml) {
+        return;
+      }
+      _tContainer.innerHTML = _nextTeacherHtml;
+      _lastMainRenderedHtml = _nextTeacherHtml;
       restoreTabScrolls();
+      if (opts && opts.preserveScroll) window.scrollTo(0, _prevScrollY);
     }
 
     function renderTeacherOverview(teacher, myStudents) {
@@ -18095,7 +18246,7 @@
       teacher.gameSettings[key] = !!val;
       DataService.save(DB);
       SoundFX.click();
-      renderTeacherView();
+      renderTeacherView({ preserveScroll: true });
       showToast(key === 'enabled' ? (val ? '🎮 بخش بازی‌ها برای کلاس فعال شد' : '🔒 بخش بازی‌ها برای کلاس غیرفعال شد') : (val ? '📌 شرط انجام تکلیف قبل از بازی روشن شد' : 'شرط انجام تکلیف قبل از بازی خاموش شد'));
     }
 
@@ -18105,7 +18256,7 @@
       teacher.chapterLocks[subjectId][chapterIdx] = isOpen;
       DataService.save(DB);
       SoundFX.click();
-      renderTeacherView();
+      renderTeacherView({ preserveScroll: true });
       showToast(isOpen ? 'فصل باز شد 🔓' : 'فصل قفل شد 🔒');
     }
 
@@ -18669,11 +18820,7 @@
           currentSession = saved;
           enterApp();
           if (CloudSync.isConfigured()) {
-            const ok = await CloudSync.pull(true);
-            if (ok && currentSession) {
-              if (currentSession.role === 'student') renderStudentView();
-              else renderTeacherView();
-            }
+            await CloudSync.pull(true, true); // pull() re-renders automatically ONLY if server data changed
           }
         } else if (CloudSync.isConfigured()) {
           CloudSync.pull(true);
