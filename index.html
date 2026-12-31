@@ -6680,7 +6680,6 @@ let teacherOnlineFilter = 'all';
 function handleSaveClassAnnouncement(e) {
 e.preventDefault();
 if (isGuestMode()) { openGuestLockedModal('انتشار اطلاعیه کلاسی'); return; }
-e.preventDefault();
 const teacher = getCurrentTeacher();
 if (!teacher) return;
 const inp = document.getElementById('classAnnouncementInput');
@@ -7604,7 +7603,6 @@ return list.map(q => applyQuestionOverride(q, teacherObj));
 function openQuestionAppealModal(ev, explicitSource = '') {
 if (ev && ev.stopPropagation) ev.stopPropagation();
 if (isGuestMode()) { openGuestLockedModal('ثبت اعتراض به سوال'); return; }
-if (ev && ev.stopPropagation) ev.stopPropagation();
 const s = activeStage;
 if (!s || !Array.isArray(s.questions) || !s.questions[s.idx]) {
 SoundFX.error(); showToast('اطلاعات این سوال در دسترس نیست.'); return;
@@ -10259,8 +10257,9 @@ students: [
 ...CLASS_4_2_STUDENTS.map((st, i) => createStudentRecord('s_42_' + st.row, 't_demo4', st.name, st.code, i))
 ]
 };
-this.save(initial);
-return initial;
+const seeded = this.normalize(initial);
+try { localStorage.setItem(DB_KEY, JSON.stringify(seeded)); } catch (e) {}
+return seeded;
 },
 normalize(db) {
 const validBgs = new Set(BANNER_THEMES.map(b => b.id));
@@ -10381,7 +10380,7 @@ if (!Array.isArray(st.rewardAlerts)) st.rewardAlerts = [];
 db.version = 9;
 return db;
 },
-save(db, syncMode = 'auto') { if (typeof isGuestMode === 'function' && isGuestMode()) return; localStorage.setItem(DB_KEY, JSON.stringify(db)); if (typeof CloudSync !== 'undefined') CloudSync.schedulePush(syncMode); },
+save(db, syncMode = 'auto') { if (typeof isGuestMode === 'function' && isGuestMode()) return; try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {} if (typeof CloudSync !== 'undefined') CloudSync.schedulePush(syncMode); },
 generateUniqueStudentCode(db) {
 const used = new Set([...db.students.map(s => s.code), ...db.teachers.map(t => t.code)]);
 for (let i = 0; i < 5000; i++) {
@@ -10392,8 +10391,10 @@ return String(Math.floor(1000 + Math.random() * 9000));
 }
 };
 
-let DB = DataService.load();
 let currentSession = null;
+let _realDbBackup = null;
+let guestActionsUsed = 0;
+let DB = DataService.load();
 let studentTab = 'home';
 let teacherTab = 'overview';
 let selectedSubject = 'math';
@@ -10912,10 +10913,8 @@ closeSidebar(true);
 }
 
 const GUEST_MAX_ACTIONS = 8;
-let _realDbBackup = null;
-let guestActionsUsed = 0;
 function isGuestMode() {
-return !!(currentSession && currentSession.isGuest);
+try { return !!(currentSession && currentSession.isGuest); } catch (e) { return false; }
 }
 function getGuestRemainingActions() {
 return Math.max(0, GUEST_MAX_ACTIONS - guestActionsUsed);
@@ -11467,7 +11466,6 @@ return gradeHtml + qHtml;
 async function handleJoinExamRoom(e, triggerBtn = null) {
 if (e && e.preventDefault) e.preventDefault();
 if (isGuestMode()) { openGuestLockedModal('شرکت در اتاق آزمون اصلی زنده'); return; }
-if (e && e.preventDefault) e.preventDefault();
 const btn = triggerBtn || document.getElementById('joinMainExamBtn');
 const code = toEnDigits(document.getElementById('examRoomCodeInput').value);
 if (!code) return;
@@ -12218,7 +12216,6 @@ showToast('بیوگرافی پروفایلت ذخیره شد ✨');
 async function handleStudentSaveCredentials(e) {
 e.preventDefault();
 if (isGuestMode()) { openGuestLockedModal('تغییر نام کاربری و رمز عبور'); return; }
-e.preventDefault();
 const student = getCurrentStudent();
 if (!student) return;
 const btn = document.getElementById('stuCredSaveBtn');
@@ -15018,7 +15015,6 @@ rsn.placeholder = mode === 'reward' ? 'مثلاً: مشارکت عالی در ک
 function handleTeacherAdjustStudentPoints(e, studentId) {
 e.preventDefault();
 if (isGuestMode()) { openGuestLockedModal('ثبت تشویق و تنبیه دانش‌آموز'); return; }
-e.preventDefault();
 const teacher = getCurrentTeacher();
 const st = DB.students.find(s => s.id === studentId);
 if (!teacher || !st) return;
@@ -15820,7 +15816,6 @@ return `
 function handleAddStudent(e) {
 e.preventDefault();
 if (isGuestMode()) { openGuestLockedModal('افزودن دانش‌آموز جدید'); return; }
-e.preventDefault();
 const teacher = getCurrentTeacher();
 const name = document.getElementById('newStudentName').value.trim();
 if (!name) return;
@@ -16477,7 +16472,6 @@ return `
 function handleCreateExamRoom(e) {
 e.preventDefault();
 if (isGuestMode()) { openGuestLockedModal('ساخت اتاق آزمون زنده'); return; }
-e.preventDefault();
 const teacher = getCurrentTeacher();
 const title = document.getElementById('roomTitleInput').value.trim();
 const subject = document.getElementById('roomSubjectInput').value;
@@ -16532,7 +16526,6 @@ DataService.save(DB); SoundFX.click(); renderTeacherView();
 function handleAddAssignment(e) {
 e.preventDefault();
 if (isGuestMode()) { openGuestLockedModal('تعریف تکلیف جدید'); return; }
-e.preventDefault();
 const teacher = getCurrentTeacher();
 const title = document.getElementById('asgTitleInput').value.trim();
 const subject = document.getElementById('asgSubjectInput').value;
