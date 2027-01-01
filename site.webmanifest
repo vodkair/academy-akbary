@@ -1,0 +1,36 @@
+{
+  "name": "آکادمی پله پله | آموزش و آزمون آنلاین ابتدایی",
+  "short_name": "پله پله",
+  "description": "سامانه هوشمند آکادمی پله پله برای آزمون آنلاین ابتدایی، تمرین تعاملی، درس‌نامه، فلش‌کارت، بازی آموزشی و پنل معلم (پایه‌های چهارم، پنجم و ششم).",
+  "lang": "fa-IR",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#edf4fb",
+  "theme_color": "#0284c7",
+  "icons": [
+    {
+      "src": "assets/icons/favicon-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/favicon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
