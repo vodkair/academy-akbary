@@ -1,0 +1,20 @@
+راهنمای ساخت کالکشن duels در PocketBase برای فعال‌سازی «دوئل مغزها» آنلاین (۳۰ ثانیه)
+========================================================================================
+⚠️ نکته مهم: از بخش Import collections استفاده نکنید تا جدول‌های قبلی (classes، students و...) تغییر نکنند!
+به‌جای آن، خیلی ساده و امن یک کالکشن جدید بسازید:
+
+۱. وارد پنل ادمین PocketBase خود شوید (https://pelle-api-vxdamptovg.liara.run/_/).
+۲. از منوی سمت چپ روی دکمه‌ی «+ New collection» کلیک کنید.
+۳. نام کالکشن (Name) را دقیقاً برابر: duels   (با حروف کوچک) و نوع آن را Base بگذارید.
+۴. این ۷ فیلد را با دکمه‌ی «+ New field» اضافه کنید:
+   - app_id        ← نوع: Plain text  (تیک Nonempty روشن)
+   - class_id      ← نوع: Plain text  (تیک Nonempty روشن)
+   - challenger_id ← نوع: Plain text  (تیک Nonempty روشن)
+   - opponent_id   ← نوع: Plain text
+   - status        ← نوع: Plain text
+   - data          ← نوع: JSON        (تیک Nonempty روشن)
+   - updated_at    ← نوع: Number
+۵. وارد تب «API Rules» در بالای همان پنجره شوید و هر ۵ قانون (List/Search, View, Create, Update, Delete) را باز (خالی / Unlocked) بگذارید — دقیقاً مشابه کالکشن‌های classes و students.
+۶. روی دکمه‌ی «Create» کلیک کنید.
+
+تمام! به محض ساخت این کالکشن، بازی «دوئل مغزها» به‌صورت خودکار به سرور آنلاین متصل می‌شود.
