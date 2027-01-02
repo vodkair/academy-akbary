@@ -2471,7 +2471,7 @@ const CURRICULUM_BY_GRADE = {
 ] }
 ]
 };
-const APP_ASSET_VER = '6.7';
+const APP_ASSET_VER = '7.2';
 const ModuleLoader = {
 promises: {},
 loaded: {},

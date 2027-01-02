@@ -1,4 +1,4 @@
-/* === PELEPELE ACADEMY MODULAR BUNDLE: games.js (v6.7 — Phase 1: Dual-Category Hub & Lazy-Load SDK) === */
+/* === PELEPELE ACADEMY MODULAR BUNDLE: games.js (v7.2 — All 6 Phases Complete: Badars + Fun & Competition Live) === */
 const GAMES_HUB_VERSION = 2;
 const GAME_DAILY_COIN_CAP = 220;
 
@@ -13,11 +13,11 @@ const _activeGameCleanups = [];
 const GAME_CATEGORIES = [
   {
     id: 'badars',
-    title: 'بادرس (بازی‌های آموزشی)',
+    title: 'بادرس (بازی با درس)',
     shortTitle: 'بادرس',
     icon: '📚',
-    badge: 'منطبق با کتاب درسی پایه‌های ۴ تا ۶',
-    subtitle: 'تمرین مفهومی ریاضی و فارسی با بازی‌های تعاملی، بصری و استاندارد',
+    badge: 'بازی با درس • پایه‌های ۴ تا ۶',
+    subtitle: 'بازی با درس؛ تمرین مفهومی ریاضی و فارسی منطبق با کتاب درسی به‌صورت تعاملی و جذاب',
     themeCls: 'gh-sec-badars'
   },
   {
@@ -41,8 +41,8 @@ const GAMES_CATALOG = [
     subjectId: 'math',
     subjectTag: 'ریاضی • پایه‌های ۴ تا ۶',
     badge: '⚖️ ریاضی مفهومی',
-    phaseTag: 'در حال ساخت • فاز ۲',
-    status: 'coming_soon',
+    phaseTag: 'آماده بازی • جدید',
+    status: 'ready',
     scriptPath: 'js/games/fraction-scale.js',
     desc: 'کسرها، عددهای مخلوط و اعداد اعشاری را روی ترازوی تعاملی هم‌وزن و مقایسه کن و استاد کسرها شو!',
     skills: ['کسرهای مساوی', 'مقایسه کسر و اعشار', 'عدد مخلوط'],
@@ -62,8 +62,8 @@ const GAMES_CATALOG = [
     subjectId: 'math',
     subjectTag: 'ریاضی • پایه‌های ۴ تا ۶',
     badge: '🔨 کارگاه محاسبات',
-    phaseTag: 'در حال ساخت • فاز ۲',
-    status: 'coming_soon',
+    phaseTag: 'آماده بازی • جدید',
+    status: 'ready',
     scriptPath: 'js/games/math-workshop.js',
     desc: 'تقسیم چکشی و ضرب چندرقمی را مرحله‌به‌مرحله روی تخته هوشمند حل کن و خطای هر رقم را همان لحظه ببین!',
     skills: ['تقسیم چکشی', 'ضرب چندرقمی', 'باقی‌مانده و تقریب'],
@@ -83,8 +83,8 @@ const GAMES_CATALOG = [
     subjectId: 'farsi',
     subjectTag: 'فارسی • پایه‌های ۴ تا ۶',
     badge: '✍️ استاد فارسی',
-    phaseTag: 'در حال ساخت • فاز ۳',
-    status: 'coming_soon',
+    phaseTag: 'آماده بازی • جدید',
+    status: 'ready',
     scriptPath: 'js/games/farsi-game.js',
     desc: 'واژه‌آموزی، شکار املای صحیح، هم‌معنی و متضاد و جمله‌سازی دقیقاً بر اساس کتاب فارسی پایه‌ی خودت!',
     skills: ['املای صحیح', 'هم‌معنی و متضاد', 'جمله‌سازی درسی'],
@@ -104,8 +104,8 @@ const GAMES_CATALOG = [
     subjectId: 'farsi',
     subjectTag: 'فکری • کلمه‌سازی',
     badge: '🔮 نسخه جدید',
-    phaseTag: 'در حال ارتقا • فاز ۴',
-    status: 'coming_soon',
+    phaseTag: 'آماده بازی • نسخه جدید',
+    status: 'ready',
     scriptPath: 'js/games/amirza.js',
     desc: 'بازطراحی کامل با گرافیک فانتزی تمیز، چرخ حروف فوق‌العاده روان در موبایل و دسکتاپ و مراحل استاندارد!',
     skills: ['چرخ حروف روان', 'مراحل استاندارد', 'کلمات جایزه'],
@@ -125,8 +125,8 @@ const GAMES_CATALOG = [
     subjectId: 'farsi',
     subjectTag: 'فکری • جدول فارسی',
     badge: '🧩 نسخه جدید',
-    phaseTag: 'در حال ارتقا • فاز ۵',
-    status: 'coming_soon',
+    phaseTag: 'آماده بازی • نسخه جدید',
+    status: 'ready',
     scriptPath: 'js/games/crossword.js',
     desc: 'جدول کلمات دسته‌بندی‌شده با کیبورد فارسی روان، حرکت هوشمند بین خانه‌ها و سرنخ‌های دقیق و جذاب!',
     skills: ['کیبورد فارسی روان', 'حرکت هوشمند', 'مراحل موضوعی'],
@@ -146,8 +146,8 @@ const GAMES_CATALOG = [
     subjectId: null,
     subjectTag: 'رقابت نوبتی کلاسی',
     badge: '⚔️ نبرد هم‌کلاسی‌ها',
-    phaseTag: 'در حال ساخت • فاز ۶',
-    status: 'coming_soon',
+    phaseTag: 'آماده رقابت • آنلاین نوبتی',
+    status: 'ready',
     scriptPath: 'js/games/brain-duel.js',
     desc: 'دوئل نوبتی با هم‌کلاسی‌ها! اول نفر اول سوالات را جواب می‌دهد، سپس نفر دوم همان سوالات یکسان را پاسخ می‌دهد تا برنده مشخص شود!',
     skills: ['رقابت نوبتی', 'سوالات یکسان', 'رتبه‌بندی دوئل'],
@@ -748,7 +748,7 @@ function renderGamesHub(student, teacher) {
         <div>
           <div class="gh-hero-eyebrow">✨ نسل جدید سالن بازی آکادمی پله‌پله • پایه ${escapeHtml(teacher.grade)}</div>
           <h2 class="gh-hero-title">🎮 زنگ تفریح و بازی‌های آموزشی</h2>
-          <p class="gh-hero-sub">بازی‌های باکیفیت و هدفمند در دو بخش «بادرس» و «سرگرمی و رقابت» — سبک، سریع و هماهنگ با امتیازهای کلاس!</p>
+          <p class="gh-hero-sub">بازی‌های باکیفیت و هدفمند در دو بخش «بادرس (بازی با درس)» و «سرگرمی و رقابت» — سبک، سریع و هماهنگ با امتیازهای کلاس!</p>
         </div>
         <div class="gh-hero-stats">
           <div class="gh-hero-stat">
