@@ -35,3 +35,35 @@
 
 /* === Masked Access-Code Input (Prevents Chrome/Google Password Breach Popup on School Codes) === */
 .pass-masked{-webkit-text-security:disc !important;text-security:disc}
+
+/* === v6.7: Site Zoom Lock + Mobile-Perfect Exam Builder (Steps 3, 4, 5) === */
+html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y;max-width:100%;overflow-x:clip !important}
+.eb-header-preview-shell{background:#cbd5e1;border-radius:18px;padding:10px;margin-bottom:14px;border:2px solid var(--border-soft);width:100%;max-width:100%;min-width:0;overflow:hidden;color-scheme:only light !important;forced-color-adjust:none !important}
+[data-theme="dark"] .eb-header-preview-shell{background:#1e293b}
+.eb-preview-bar-label{font-size:0.74rem;font-weight:900;color:#334155;margin-bottom:7px;text-align:center}
+[data-theme="dark"] .eb-preview-bar-label{color:#cbd5e1}
+.eb-scaled-viewport{position:relative;width:100%;max-width:720px;margin:0 auto;overflow:hidden;border-radius:10px;background:#ffffff !important;box-shadow:0 8px 22px rgba(15,23,42,0.18);direction:ltr}
+.eb-scaled-paper{position:absolute;top:0;left:0;width:720px;transform-origin:top left;transform:scale(0.42);direction:rtl;text-align:right;background:#ffffff !important;color:#0f172a !important;padding:10px;pointer-events:none;box-sizing:border-box}
+.eb-style-split{display:grid !important;grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr) !important;gap:14px;align-items:start;width:100%;max-width:100%;min-width:0}
+.eb-style-controls-col,.eb-mini-preview-col{min-width:0 !important;max-width:100% !important;width:100%;box-sizing:border-box}
+.eb-mini-preview-col{background:#cbd5e1;border-radius:18px;padding:10px;border:2px solid var(--border-soft);display:flex;flex-direction:column;align-items:center;overflow:hidden;position:sticky;top:96px;z-index:10;color-scheme:only light !important;forced-color-adjust:none !important}
+[data-theme="dark"] .eb-mini-preview-col{background:#1e293b}
+.eb-mini-preview-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+.eb-pin-btn{display:none;border:1.5px solid #94a3b8;background:#ffffff;color:#0f172a;border-radius:999px;padding:3px 9px;font-size:0.68rem;font-weight:900;cursor:pointer;white-space:nowrap}
+[data-theme="dark"] .eb-pin-btn{background:#0f172a;color:#e2e8f0;border-color:#475569}
+.eb-mini-viewport{position:relative !important;width:100% !important;max-width:360px;height:460px;overflow:hidden !important;border-radius:9px;background:#ffffff !important;box-shadow:0 10px 26px rgba(15,23,42,0.22);direction:ltr;margin:0 auto}
+.eb-mini-scaler{position:absolute !important;top:0;left:0;width:720px !important;transform-origin:top left !important;transform:scale(0.49);direction:rtl;text-align:right;background:#ffffff !important;color:#0f172a !important;padding:12px;pointer-events:none;box-sizing:border-box}
+.eb-preview-stage{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.eb-paper{width:100%;max-width:780px;min-width:0;box-sizing:border-box}
+@media (max-width:760px){
+.eb-style-split{grid-template-columns:minmax(0,1fr) !important;gap:12px !important}
+.eb-mini-preview-col{order:-1 !important;position:static !important;top:auto !important;z-index:10;padding:9px !important}
+.eb-mini-preview-col.is-pinned{position:sticky !important;top:66px !important;z-index:25;box-shadow:0 12px 28px rgba(15,23,42,0.28)}
+.eb-pin-btn{display:inline-flex;align-items:center;gap:4px}
+.eb-mini-viewport{max-width:310px !important;height:360px}
+.eb-mini-scaler{transform:scale(0.40)}
+.eb-header-preview-shell{padding:8px !important}
+.eb-paper{padding:12px 10px !important}
+.eb-paper .eb-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.eb-paper .eb-stu-bar{grid-template-columns:1fr !important;gap:6px !important}
+}
