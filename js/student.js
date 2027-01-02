@@ -1699,14 +1699,14 @@ return renderStreakHub(student);
 if (s.mode === 'games_hub') {
 if (typeof renderGamesHub !== 'function') {
 ModuleLoader.ensure('games.js').then(ok => { if (ok) renderStudentView({ preserveScroll: true }); });
-return '<div class="card" style="text-align:center; padding:34px 18px;"><div style="font-size:2.2rem; margin-bottom:10px;">🎮</div><h3>در حال بارگذاری زنگ تفریح و بازی‌ها...</h3></div>';
+return renderPeleLoaderCard('در حال بارگذاری زنگ تفریح و بازی‌ها...', 'یک لحظه صبر کن!');
 }
 return renderGamesHub(student, teacher);
 }
 if (s.mode === 'game_play') {
 if (typeof renderGamePlayStage !== 'function') {
 ModuleLoader.ensure('games.js').then(ok => { if (ok) renderStudentView({ preserveScroll: true }); });
-return '<div class="card" style="text-align:center; padding:34px 18px;"><div style="font-size:2.2rem; margin-bottom:10px;">🎮</div><h3>در حال بارگذاری بازی...</h3></div>';
+return renderPeleLoaderCard('در حال آماده‌سازی بازی...', 'یک لحظه صبر کن!');
 }
 return renderGamePlayStage(student, teacher);
 }
@@ -2341,7 +2341,7 @@ const inGamesZone = !!(activeStage && (activeStage.mode === 'games_hub' || activ
 document.body.classList.toggle('games-fantasy-mode', inGamesZone);
 const _mtc = document.getElementById('metaThemeColor');
 if (_mtc) {
-if (inGamesZone) _mtc.setAttribute('content', '#9333ea');
+if (inGamesZone) _mtc.setAttribute('content', document.documentElement.getAttribute('data-theme') === 'dark' ? '#0f172a' : '#4f46e5');
 else _mtc.setAttribute('content', document.documentElement.getAttribute('data-theme') === 'dark' ? '#0d1117' : '#edf4fb');
 }
 let _nextHtml = renderGuestBannerHtml();
@@ -2356,8 +2356,8 @@ return;
 }
 container.innerHTML = _nextHtml;
 _lastMainRenderedHtml = _nextHtml;
-if (activeStage && activeStage.mode === 'game_play' && activeStage.gameId === 'amirza' && !activeStage.lobby && !activeStage.stageCleared && !activeStage.finished) {
-if (typeof bindAmirzaWheelEvents === "function") bindAmirzaWheelEvents();
+if (activeStage && activeStage.mode === 'game_play' && typeof mountActiveGameStage === 'function') {
+mountActiveGameStage();
 }
 restoreTabScrolls();
 if (opts && opts.preserveScroll) window.scrollTo(0, _prevScrollY);
@@ -3756,14 +3756,21 @@ if (st.gameTicketDate !== today) {
 st.gameTickets = Math.max(st.gameTickets || 0, 2);
 st.gameTicketDate = today;
 }
-if (!st.gameRecords || typeof st.gameRecords !== 'object') {
-st.gameRecords = { amirza: 0, crossword: 0, climb: 0, math: 0, words: 0, memory: 0 };
+const v2Keys = ['fraction_scale', 'math_workshop', 'farsi_game', 'amirza', 'crossword', 'brain_duel'];
+if ((st.gamesHubVer || 0) < 2 || !st.gameRecords || typeof st.gameRecords !== 'object') {
+st.gameRecords = {};
+v2Keys.forEach(k => { st.gameRecords[k] = 0; });
+st.gameProgress = {};
+st.gameStats = { played: 0, wins: 0, totalGameScore: 0 };
+delete st.amirzaStageIdx;
+delete st.crosswordStageIdx;
+delete st.lastWheelDate;
+st.gamesHubVer = 2;
 } else {
-if (typeof st.gameRecords.amirza !== 'number') st.gameRecords.amirza = 0;
-if (typeof st.gameRecords.crossword !== 'number') st.gameRecords.crossword = 0;
+v2Keys.forEach(k => { if (typeof st.gameRecords[k] !== 'number') st.gameRecords[k] = 0; });
+if (!st.gameProgress || typeof st.gameProgress !== 'object') st.gameProgress = {};
+if (!st.gameStats || typeof st.gameStats !== 'object') st.gameStats = { played: 0, wins: 0, totalGameScore: 0 };
 }
-if (typeof st.amirzaStageIdx !== 'number') st.amirzaStageIdx = 0;
-if (typeof st.crosswordStageIdx !== 'number') st.crosswordStageIdx = 0;
 if (!st.gameDailyCoins || st.gameDailyCoins.date !== today) {
 st.gameDailyCoins = { date: today, earned: 0 };
 }
@@ -3781,12 +3788,16 @@ st.gameTickets = Math.min(8, (st.gameTickets || 0) + amount);
 async function openGamesHub() {
 if (activeStage && activeStage.mode === 'main_exam_run' && !activeStage.finished) return;
 if (!ModuleLoader.loaded['games.js']) {
-showToast('🎮 در حال بارگذاری زنگ تفریح و بازی‌ها...');
+AppLoader.show('در حال بارگذاری زنگ تفریح و بازی‌ها...');
+try {
 const ok = await ModuleLoader.ensure('games.js');
 if (!ok || typeof _openGamesHubImpl !== 'function') {
 SoundFX.error();
 showToast('⚠️ فایل js/games.js پیدا نشد!');
 return;
+}
+} finally {
+AppLoader.hide();
 }
 }
 _openGamesHubImpl();

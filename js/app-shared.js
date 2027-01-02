@@ -3008,9 +3008,11 @@ if (s.mode === 'streak_hub') {
 return { icon: '🔥', category: 'browse', text: 'در صفحه زنجیره تمرین روزانه' };
 }
 if (s.mode === 'games_hub' || s.mode === 'game_play') {
-if (s.gameId === 'amirza') return { icon: '🔮', category: 'browse', text: 'در حال بازی آمیرزای پله‌پله (فارسی)' };
-if (s.gameId === 'crossword') return { icon: '🧩', category: 'browse', text: 'در حال حل جدول کلمات کتاب فارسی' };
-return { icon: '🎮', category: 'browse', text: 'در زنگ تفریح و بازی‌های آموزشی' };
+if (s.gameId && typeof getGameMetaById === 'function') {
+const gm = getGameMetaById(s.gameId);
+if (gm) return { icon: gm.icon || '🎮', category: 'browse', text: `در حال بازی «${gm.name}»` };
+}
+return { icon: '🎮', category: 'browse', text: 'در سالن بازی‌های آموزشی پله‌پله' };
 }
 if (s.mode === 'report_q_review') {
 return { icon: '🔍', category: 'study', text: 'در حال بررسی سوالات کارنامه' };

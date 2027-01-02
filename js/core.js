@@ -2740,7 +2740,11 @@ ownedFonts: ['normal'],
 bio: '',
 subjectXp: { math: 0, farsi: 0, science: 0, hedyeh: 0, social: 0 },
 reports: [],
-mistakesCount: 0
+mistakesCount: 0,
+gamesHubVer: 2,
+gameRecords: { fraction_scale: 0, math_workshop: 0, farsi_game: 0, amirza: 0, crossword: 0, brain_duel: 0 },
+gameProgress: {},
+gameStats: { played: 0, wins: 0, totalGameScore: 0 }
 };
 }
 const DataService = {
@@ -2896,10 +2900,27 @@ db.students.push(createStudentRecord(sid, 't_akbari', st.name, st.code, i));
 if (!Array.isArray(db.adminQuestionAppeals)) db.adminQuestionAppeals = [];
 if (!Array.isArray(db.supportTickets)) db.supportTickets = [];
 if (!Array.isArray(db.auditLogs)) db.auditLogs = [];
+const V2_GAME_KEYS = ['fraction_scale', 'math_workshop', 'farsi_game', 'amirza', 'crossword', 'brain_duel'];
 (db.students || []).forEach(st => {
 if (!Array.isArray(st.rewardAlerts)) st.rewardAlerts = [];
+if ((st.gamesHubVer || 0) < 2) {
+st.gameRecords = {};
+V2_GAME_KEYS.forEach(k => { st.gameRecords[k] = 0; });
+st.gameProgress = {};
+st.gameStats = { played: 0, wins: 0, totalGameScore: 0 };
+st.gameDailyCoins = { date: getTodayKey(), earned: 0 };
+delete st.amirzaStageIdx;
+delete st.crosswordStageIdx;
+delete st.lastWheelDate;
+st.gamesHubVer = 2;
+} else {
+if (!st.gameRecords || typeof st.gameRecords !== 'object') st.gameRecords = {};
+V2_GAME_KEYS.forEach(k => { if (typeof st.gameRecords[k] !== 'number') st.gameRecords[k] = 0; });
+if (!st.gameProgress || typeof st.gameProgress !== 'object') st.gameProgress = {};
+if (!st.gameStats || typeof st.gameStats !== 'object') st.gameStats = { played: 0, wins: 0, totalGameScore: 0 };
+}
 });
-db.version = 9;
+db.version = 10;
 return db;
 },
 save(db, syncMode = 'auto') { if (typeof isGuestMode === 'function' && isGuestMode()) return; try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {} if (typeof CloudSync !== 'undefined') CloudSync.schedulePush(syncMode); },
@@ -2993,25 +3014,6 @@ const b1 = document.getElementById('authThemeBtn');
 const b2 = document.getElementById('teacherThemeBtn');
 if (b1 && b1.dataset.curIco !== icoKey) { b1.innerHTML = uiIcon(icoKey, 'sm'); b1.dataset.curIco = icoKey; }
 if (b2 && b2.dataset.curIco !== icoKey) { b2.innerHTML = uiIcon(icoKey, 'sm'); b2.dataset.curIco = icoKey; }
-(function lockSiteZoom(){
-if(window.__peleZoomLocked)return;
-window.__peleZoomLocked=true;
-['gesturestart','gesturechange','gestureend'].forEach(ev=>{
-document.addEventListener(ev,e=>{e.preventDefault();},{passive:false});
-});
-document.addEventListener('touchstart',e=>{
-if(e.touches&&e.touches.length>1)e.preventDefault();
-},{passive:false});
-document.addEventListener('touchmove',e=>{
-if(e.touches&&e.touches.length>1)e.preventDefault();
-},{passive:false});
-document.addEventListener('wheel',e=>{
-if(e.ctrlKey||e.metaKey)e.preventDefault();
-},{passive:false});
-document.addEventListener('keydown',e=>{
-if((e.ctrlKey||e.metaKey)&&(e.key==='+'||e.key==='-'||e.key==='='||e.key==='_'||e.key==='0'))e.preventDefault();
-});
-})();
 hydrateStaticUiIcons();
 if (typeof renderSidebarContent === 'function' && document.getElementById('appSidebar')?.classList.contains('open')) {
 if (typeof renderSidebarContent === 'function') renderSidebarContent();
@@ -3404,7 +3406,7 @@ createdAt: getCurrentJalaliDateStr()
 ],
 questionAppeals: [],
 questionOverrides: {},
-gameSettings: { enabled: true, climb: true, blitz: true, memory: true, word: true, amirza: true, crossword: true, wheel: true }
+gameSettings: { enabled: true, requireAssignment: false }
 };
 const makeGuestStu = (id, name, code, xp, coins, streak, banner, font, idx) => {
 const st = createStudentRecord(id, 't_guest_demo', name, code, idx);
