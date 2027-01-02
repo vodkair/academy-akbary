@@ -692,13 +692,49 @@ document.getElementById('sidebarBackdrop')?.classList.remove('open');
 const sb = document.getElementById('appSidebar');
 if (sb) { sb.classList.remove('open'); sb.setAttribute('aria-hidden', 'true'); }
 }
+const PELE_LOADER_SVG = `<svg class="pl-svg" viewBox="36 34 366 382" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="pp-step pp-step-0"><ellipse cx="0" cy="53" rx="38" ry="5.5" fill="#0f172a" opacity="0.12"/><rect x="-44" y="4" width="88" height="42" rx="14" fill="url(#ppSt0Body)" stroke="#7a1212" stroke-width="2.2"/><path d="M-32 41.5 Q0 44.8 32 41.5" fill="none" stroke="#fca5a5" stroke-opacity="0.38" stroke-width="2.4" stroke-linecap="round"/><rect x="-36" y="20" width="72" height="19" rx="7.5" fill="#000" opacity="0.13"/><rect x="-26" y="27" width="52" height="4.8" rx="2.4" fill="#fff" opacity="0.24"/><circle cx="-31" cy="29.4" r="2.1" fill="#fff" opacity="0.24"/><circle cx="31" cy="29.4" r="2.1" fill="#fff" opacity="0.24"/><rect x="-42" y="14.5" width="84" height="4.5" rx="2" fill="#000" opacity="0.18"/><rect x="-46" y="0" width="92" height="16.5" rx="8.2" fill="url(#ppSt0Top)" stroke="#7a1212" stroke-width="2.2"/><rect x="-36" y="3.2" width="62" height="4.2" rx="2.1" fill="#fee2e2" opacity="0.92"/><circle cx="33" cy="5.3" r="2.1" fill="#fee2e2" opacity="0.92"/></g><g class="pp-step pp-step-1"><ellipse cx="0" cy="53" rx="38" ry="5.5" fill="#0f172a" opacity="0.12"/><rect x="-44" y="4" width="88" height="42" rx="14" fill="url(#ppSt1Body)" stroke="#7c4304" stroke-width="2.2"/><path d="M-32 41.5 Q0 44.8 32 41.5" fill="none" stroke="#fde68a" stroke-opacity="0.38" stroke-width="2.4" stroke-linecap="round"/><rect x="-36" y="20" width="72" height="19" rx="7.5" fill="#000" opacity="0.13"/><rect x="-26" y="27" width="52" height="4.8" rx="2.4" fill="#fff" opacity="0.24"/><circle cx="-31" cy="29.4" r="2.1" fill="#fff" opacity="0.24"/><circle cx="31" cy="29.4" r="2.1" fill="#fff" opacity="0.24"/><rect x="-42" y="14.5" width="84" height="4.5" rx="2" fill="#000" opacity="0.18"/><rect x="-46" y="0" width="92" height="16.5" rx="8.2" fill="url(#ppSt1Top)" stroke="#7c4304" stroke-width="2.2"/><rect x="-36" y="3.2" width="62" height="4.2" rx="2.1" fill="#fef9c3" opacity="0.92"/><circle cx="33" cy="5.3" r="2.1" fill="#fef9c3" opacity="0.92"/></g><g class="pp-step pp-step-2"><ellipse cx="0" cy="53" rx="38" ry="5.5" fill="#0f172a" opacity="0.12"/><rect x="-44" y="4" width="88" height="42" rx="14" fill="url(#ppSt2Body)" stroke="#0a4d22" stroke-width="2.2"/><path d="M-32 41.5 Q0 44.8 32 41.5" fill="none" stroke="#86efac" stroke-opacity="0.38" stroke-width="2.4" stroke-linecap="round"/><rect x="-36" y="20" width="72" height="19" rx="7.5" fill="#000" opacity="0.13"/><rect x="-26" y="27" width="52" height="4.8" rx="2.4" fill="#fff" opacity="0.24"/><circle cx="-31" cy="29.4" r="2.1" fill="#fff" opacity="0.24"/><circle cx="31" cy="29.4" r="2.1" fill="#fff" opacity="0.24"/><rect x="-42" y="14.5" width="84" height="4.5" rx="2" fill="#000" opacity="0.18"/><rect x="-46" y="0" width="92" height="16.5" rx="8.2" fill="url(#ppSt2Top)" stroke="#0a4d22" stroke-width="2.2"/><rect x="-36" y="3.2" width="62" height="4.2" rx="2.1" fill="#dcfce7" opacity="0.92"/><circle cx="33" cy="5.3" r="2.1" fill="#dcfce7" opacity="0.92"/></g><g class="pp-step pp-step-3"><ellipse cx="0" cy="53" rx="38" ry="5.5" fill="#0f172a" opacity="0.12"/><rect x="-44" y="4" width="88" height="42" rx="14" fill="url(#ppSt3Body)" stroke="#074266" stroke-width="2.2"/><path d="M-32 41.5 Q0 44.8 32 41.5" fill="none" stroke="#7dd3fc" stroke-opacity="0.38" stroke-width="2.4" stroke-linecap="round"/><rect x="-36" y="20" width="72" height="19" rx="7.5" fill="#000" opacity="0.13"/><rect x="-26" y="27" width="52" height="4.8" rx="2.4" fill="#fff" opacity="0.24"/><circle cx="-31" cy="29.4" r="2.1" fill="#fff" opacity="0.24"/><circle cx="31" cy="29.4" r="2.1" fill="#fff" opacity="0.24"/><rect x="-42" y="14.5" width="84" height="4.5" rx="2" fill="#000" opacity="0.18"/><rect x="-46" y="0" width="92" height="16.5" rx="8.2" fill="url(#ppSt3Top)" stroke="#074266" stroke-width="2.2"/><rect x="-36" y="3.2" width="62" height="4.2" rx="2.1" fill="#e0f2fe" opacity="0.92"/><circle cx="33" cy="5.3" r="2.1" fill="#e0f2fe" opacity="0.92"/></g><g class="pp-boy-hip"><g class="pp-boy-torso"><g transform="translate(7,-41)"><g class="pp-armb-up"><path d="M-7 -2 C-7.6 7 -6.8 15 -6 23 C-3 26 3 26 6 23 C6.8 15 7.6 7 7 -2 C4 -7 -4 -7 -7 -2 Z" fill="url(#ppHoodieDark)" stroke="#1b3552" stroke-width="1.9"/><g transform="translate(0,21)"><g class="pp-armb-el"><path d="M-5.8 -1 C-6.2 6 -5.6 13 -5 17 L5 17 C5.6 13 6.2 6 5.8 -1 C3 -5 -3 -5 -5.8 -1 Z" fill="url(#ppHoodieDark)" stroke="#1b3552" stroke-width="1.9"/><circle cx="0" cy="0" r="4.9" fill="#254a73"/><rect x="-5.6" y="13.5" width="11.2" height="4.6" rx="2.2" fill="#193554" stroke="#1b3552" stroke-width="1.6"/><ellipse cx="1.2" cy="22" rx="5.4" ry="4.9" fill="url(#ppSkinHand)" stroke="#7a4c30" stroke-width="1.7"/><ellipse cx="4.6" cy="20" rx="2.5" ry="1.8" fill="url(#ppSkinHand)" stroke="#7a4c30" stroke-width="1.4"/></g></g></g></g></g><g class="pp-legb-th"><path d="M-10.5 -2 C-11.5 15 -10 31 -8.5 47.5 C-4 51.5 4 51.5 8.5 47.5 C10.5 29 11.5 13 10.5 -2 C7 -9 -7 -9 -10.5 -2 Z" fill="url(#ppPantsBack)" stroke="#594228" stroke-width="2" stroke-linejoin="round"/><g transform="translate(0,44.5)"><g class="pp-legb-kn"><path d="M-8.4 -1 C-9 13 -8.2 26 -7.6 37.5 L7.6 37.5 C8.5 25 9 13 8.4 -1 C4 -7 -4 -7 -8.4 -1 Z" fill="url(#ppPantsBack)" stroke="#594228" stroke-width="2" stroke-linejoin="round"/><circle cx="0" cy="0" r="7.4" fill="#9f7d52"/><rect x="-9.2" y="34" width="18.4" height="6.8" rx="3.2" fill="#c4a478" stroke="#594228" stroke-width="1.9"/><g transform="translate(0,43.5)"><g class="pp-legb-ft"><rect x="-5.5" y="-3.5" width="11" height="5.5" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/><path d="M-9 0 C-11 2 -11 7.5 -9.5 8.5 L14.5 8.5 C17 8.5 17.5 5.5 15.5 3.5 C12.2 1 8.5 -1 5.5 -2 C2.5 -2.5 0 -1.5 -3 -1.5 C-6 -1.5 -7.5 -1 -9 0 Z" fill="url(#ppShoeBack)" stroke="#1a324d" stroke-width="1.9" stroke-linejoin="round"/><path d="M10.2 3.2 C13.2 3.2 16.4 4.8 16.6 8.2 L10.8 8.2 Z" fill="#e8eef5" stroke="#1a324d" stroke-width="1.4" stroke-linejoin="round"/><line x1="2.2" y1="0.8" x2="6.4" y2="2.6" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><line x1="4.8" y1="2.4" x2="8.8" y2="4.2" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><rect x="-10.5" y="7.4" width="28" height="4.6" rx="2.2" fill="#e8eef5" stroke="#1a324d" stroke-width="1.8"/><line x1="-8.5" y1="11.2" x2="15.2" y2="11.2" stroke="#475569" stroke-width="1.3" stroke-linecap="round"/></g></g></g></g></g><ellipse cx="1" cy="0" rx="12.5" ry="9.5" fill="url(#ppPantsFront)" stroke="#594228" stroke-width="1.8"/><g class="pp-legf-th"><path d="M-10.5 -2 C-11.5 15 -10 31 -8.5 47.5 C-4 51.5 4 51.5 8.5 47.5 C10.5 29 11.5 13 10.5 -2 C7 -9 -7 -9 -10.5 -2 Z" fill="url(#ppPantsFront)" stroke="#594228" stroke-width="2" stroke-linejoin="round"/><rect x="-6.8" y="13" width="13.6" height="14.5" rx="3.2" fill="#b89262" stroke="#7d5e38" stroke-width="1.3"/><path d="M-6.8 16.8 Q0 18.8 6.8 16.8" fill="none" stroke="#6b4e2b" stroke-width="1.3"/><g transform="translate(0,44.5)"><g class="pp-legf-kn"><path d="M-8.4 -1 C-9 13 -8.2 26 -7.6 37.5 L7.6 37.5 C8.5 25 9 13 8.4 -1 C4 -7 -4 -7 -8.4 -1 Z" fill="url(#ppPantsFront)" stroke="#594228" stroke-width="2" stroke-linejoin="round"/><circle cx="0" cy="0" r="7.4" fill="#bc9868"/><rect x="-9.2" y="34" width="18.4" height="6.8" rx="3.2" fill="#e3c79e" stroke="#594228" stroke-width="1.9"/><g transform="translate(0,43.5)"><g class="pp-legf-ft"><rect x="-5.5" y="-3.5" width="11" height="5.5" rx="2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/><path d="M-9 0 C-11 2 -11 7.5 -9.5 8.5 L14.5 8.5 C17 8.5 17.5 5.5 15.5 3.5 C12.2 1 8.5 -1 5.5 -2 C2.5 -2.5 0 -1.5 -3 -1.5 C-6 -1.5 -7.5 -1 -9 0 Z" fill="url(#ppShoeBlue)" stroke="#1a324d" stroke-width="1.9" stroke-linejoin="round"/><path d="M10.2 3.2 C13.2 3.2 16.4 4.8 16.6 8.2 L10.8 8.2 Z" fill="#ffffff" stroke="#1a324d" stroke-width="1.4" stroke-linejoin="round"/><line x1="2.2" y1="0.8" x2="6.4" y2="2.6" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><line x1="4.8" y1="2.4" x2="8.8" y2="4.2" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/><rect x="-10.5" y="7.4" width="28" height="4.6" rx="2.2" fill="#ffffff" stroke="#1a324d" stroke-width="1.8"/><line x1="-8.5" y1="11.2" x2="15.2" y2="11.2" stroke="#475569" stroke-width="1.3" stroke-linecap="round"/></g></g></g></g></g><g class="pp-boy-torso"><g transform="translate(-15.5,-41)"><g class="pp-boy-pack"><path d="M-8 -2 Q-4 -9 1 -2" fill="none" stroke="url(#ppLeatherTan)" stroke-width="3.4" stroke-linecap="round"/><rect x="-21" y="-1" width="23" height="39" rx="10" fill="url(#ppPackBlue)" stroke="#1b3552" stroke-width="2"/><path d="M-20 27 L1 27 L1 30 C1 35 -3 38 -9.5 38 C-16 38 -20 35 -20 30 Z" fill="url(#ppLeatherTan)" stroke="#5e3412" stroke-width="1.8"/><line x1="-12" y1="0" x2="-12" y2="37" stroke="#df9652" stroke-width="2.6"/><rect x="-24" y="13" width="11" height="19" rx="4.5" fill="#2d5785" stroke="#1b3552" stroke-width="1.9"/><rect x="-24.5" y="13" width="11.5" height="6" rx="2.5" fill="url(#ppLeatherTan)" stroke="#5e3412" stroke-width="1.6"/><circle cx="-12" cy="8" r="2.2" fill="#fbbf24" stroke="#78350f" stroke-width="1.1"/></g></g><path d="M-13.5 -44 C-16 -32 -15 -14 -12 1 C-6 7 8 7 14 1 C17 -14 17 -32 14 -44 C9 -50 -8 -50 -13.5 -44 Z" fill="url(#ppHoodieMain)" stroke="#1b3552" stroke-width="2.1" stroke-linejoin="round"/><path d="M-12.5 -3.5 Q1 1.5 14 -3.5 L13.5 2.5 Q1 7.5 -12 2.5 Z" fill="#24486e" stroke="#1b3552" stroke-width="1.9"/><path d="M3 -19 C8 -19 13 -16 14.5 -10 L14 -4 L1 -4 C1 -10 1.5 -16 3 -19 Z" fill="#2c5785" stroke="#1b3552" stroke-width="1.6" stroke-linejoin="round"/><path d="M-15 -42 C-19 -48 -14 -55 -4 -53 C4 -52 12 -49 14 -44 C8 -41 -6 -39 -15 -42 Z" fill="#4276ad" stroke="#1b3552" stroke-width="2" stroke-linejoin="round"/><path d="M-6 -47 C0 -37 3 -25 -2 -14 C-5 -9 -11 -7 -14 -9" fill="none" stroke="#5e3412" stroke-width="7.2" stroke-linecap="round"/><path d="M-6 -47 C0 -37 3 -25 -2 -14 C-5 -9 -11 -7 -14 -9" fill="none" stroke="url(#ppLeatherTan)" stroke-width="4.2" stroke-linecap="round"/><path d="M8 -43 Q11 -35 10 -29" fill="none" stroke="#f1f5f9" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="-28.5" r="1.5" fill="#e2e8f0"/><rect x="-4.5" y="-56" width="11" height="10" rx="4" fill="#f0b68d" stroke="#7a4c30" stroke-width="1.6"/><g transform="translate(2,-55) scale(1.1)"><g class="pp-boy-head"><path d="M-18 -14 C-27 -16 -28 -31 -20 -39 C-12 -47 6 -49 16 -40 Z" fill="url(#ppHairMain)" stroke="#2e1608" stroke-width="2" stroke-linejoin="round"/><path d="M-14 -28 C-14 -42 4 -47 16 -40 C23 -36 25 -28 24.5 -21 C27.6 -18.5 27.6 -15 24 -14 C24 -8 21 -3 15 -0.5 C7 2.5 -4 2 -11 -3 C-16 -7 -16 -18 -14 -28 Z" fill="url(#ppSkinHead)" stroke="#7a4c30" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="14.5" cy="-12.5" rx="7.2" ry="4.6" fill="url(#ppCheekBlush)"/><path d="M15.2 -8.2 Q19.8 -5.8 22.5 -9" fill="none" stroke="#7c4427" stroke-width="2.1" stroke-linecap="round"/><g transform="translate(15.2,-21.2)"><ellipse cx="0" cy="0" rx="5.5" ry="6.8" fill="#fff" stroke="#472613" stroke-width="1.4"/><ellipse cx="1" cy="0.2" rx="4" ry="5.3" fill="#633719"/><ellipse cx="1.3" cy="0.4" rx="2.3" ry="3.3" fill="#1a0d05"/><circle cx="2.5" cy="-2.3" r="1.8" fill="#fff"/><circle cx="-0.4" cy="2.1" r="0.9" fill="#fff" opacity="0.92"/><path d="M-5.3 -2.7 Q0.5 -8 5.3 -2.5" fill="none" stroke="#2e1608" stroke-width="2.3" stroke-linecap="round"/></g><path d="M10.2 -30.8 Q16.5 -34.8 22.2 -30.5" fill="none" stroke="#42210d" stroke-width="3" stroke-linecap="round"/><g transform="translate(-8.5,-16)"><ellipse cx="0" cy="0" rx="5.2" ry="6.2" fill="#f7c49f" stroke="#7a4c30" stroke-width="1.7"/><path d="M-1.5 -2.2 Q1.5 -0.5 -1 2.2" fill="none" stroke="#bf815c" stroke-width="1.4" stroke-linecap="round"/></g><g class="pp-boy-hair"><path d="M-17 -19 C-24.5 -25 -24.5 -39 -15.5 -46 C-8 -52 6 -54 18.5 -47.5 C28 -43 33 -35 28.5 -29 C24 -32 20 -33 16 -32 C20 -36 16 -40 10 -38 C12 -33 6 -30 0 -32 C-2 -26 -5 -22 -9 -22 C-10 -27 -13 -28 -15 -24 C-16 -21 -16 -19 -17 -19 Z" fill="url(#ppHairMain)" stroke="#2e1608" stroke-width="2" stroke-linejoin="round"/><path d="M-11 -45.5 Q-4 -57 8.5 -50.5 Q3 -47 1 -44 Z" fill="url(#ppHairMain)" stroke="#2e1608" stroke-width="1.9" stroke-linejoin="round"/><path d="M4 -49.5 Q15.5 -57 24.5 -47.5 Q18.5 -45 14 -44 Z" fill="url(#ppHairMain)" stroke="#2e1608" stroke-width="1.9" stroke-linejoin="round"/><path d="M-12 -39.5 Q-2 -46.5 11 -43.5" fill="none" stroke="url(#ppHairHi)" stroke-width="3.2" stroke-linecap="round"/><path d="M-4 -33 Q6 -38 16.5 -35" fill="none" stroke="#a66436" stroke-width="2.4" stroke-linecap="round" opacity="0.88"/><path d="M-16 -29 Q-13 -36 -5 -39" fill="none" stroke="#a66436" stroke-width="2.2" stroke-linecap="round" opacity="0.78"/></g></g></g><g transform="translate(-1,-40)"><g class="pp-armf-up"><path d="M-7 -2 C-7.6 7 -6.8 15 -6 23 C-3 26 3 26 6 23 C6.8 15 7.6 7 7 -2 C4 -7 -4 -7 -7 -2 Z" fill="url(#ppHoodieMain)" stroke="#1b3552" stroke-width="1.9"/><g transform="translate(0,21)"><g class="pp-armf-el"><path d="M-5.8 -1 C-6.2 6 -5.6 13 -5 17 L5 17 C5.6 13 6.2 6 5.8 -1 C3 -5 -3 -5 -5.8 -1 Z" fill="url(#ppHoodieMain)" stroke="#1b3552" stroke-width="1.9"/><circle cx="0" cy="0" r="4.9" fill="#346293"/><rect x="-5.6" y="13.5" width="11.2" height="4.6" rx="2.2" fill="#244970" stroke="#1b3552" stroke-width="1.6"/><ellipse cx="1.2" cy="22" rx="5.4" ry="4.9" fill="url(#ppSkinHand)" stroke="#7a4c30" stroke-width="1.7"/><ellipse cx="4.6" cy="20" rx="2.5" ry="1.8" fill="url(#ppSkinHand)" stroke="#7a4c30" stroke-width="1.4"/></g></g></g></g></g></g></svg>`;
+function getPeleLoaderSvg(size = 'md') {
+return `<span class="pele-loader pele-loader-${size}" aria-hidden="true">${PELE_LOADER_SVG}</span>`;
+}
+function renderPeleLoaderCard(title = 'در حال بارگذاری...', sub = 'فقط یک لحظه صبر کنید') {
+return `<div class="card pele-loader-card-box">${getPeleLoaderSvg('lg')}<h3 style="font-size:1rem; font-weight:900;">${escapeHtml(title)}</h3>${sub ? `<p class="section-sub">${escapeHtml(sub)}</p>` : ''}</div>`;
+}
+const AppLoader = {
+setSplashMsg(text) {
+const el = document.getElementById('appSplashMsg');
+if (el && text) el.textContent = text;
+},
+hideSplash(immediate = false) {
+if (window.__peleSplashSlowT) { clearTimeout(window.__peleSplashSlowT); window.__peleSplashSlowT = null; }
+if (window.__peleSplashFailT) { clearTimeout(window.__peleSplashFailT); window.__peleSplashFailT = null; }
+const el = document.getElementById('appSplashLoader');
+if (!el || el.classList.contains('is-hidden') || el.dataset.hiding === '1') return;
+el.dataset.hiding = '1';
+const elapsed = Date.now() - (window.__peleBootAt || 0);
+const waitMs = immediate ? 0 : Math.max(0, 850 - elapsed);
+setTimeout(() => {
+el.classList.add('is-hidden');
+setTimeout(() => { if (el.classList.contains('is-hidden')) el.style.display = 'none'; }, 400);
+}, waitMs);
+},
+show(text = 'در حال بارگذاری...') {
+const el = document.getElementById('appOverlayLoader');
+const msg = document.getElementById('appOverlayLoaderMsg');
+if (msg && text) msg.textContent = text;
+if (el) el.classList.remove('hidden');
+},
+hide() {
+const el = document.getElementById('appOverlayLoader');
+if (el) el.classList.add('hidden');
+}
+};
 function setBtnLoading(btn, isLoading, text = 'لطفاً صبر کنید...') {
 if (!btn) return;
 if (isLoading) {
 if (!btn.dataset.origHtml) btn.dataset.origHtml = btn.innerHTML;
 btn.disabled = true;
 btn.classList.add('btn-loading');
-btn.innerHTML = `<span class="btn-spinner"></span><span>${escapeHtml(text)}</span>`;
+btn.innerHTML = `${getPeleLoaderSvg('btn')}<span>${escapeHtml(text)}</span>`;
 } else {
 if (btn.dataset.origHtml !== undefined) {
 btn.innerHTML = btn.dataset.origHtml;
@@ -2435,7 +2471,7 @@ const CURRICULUM_BY_GRADE = {
 ] }
 ]
 };
-const APP_ASSET_VER = '6.4';
+const APP_ASSET_VER = '6.7';
 const ModuleLoader = {
 promises: {},
 loaded: {},
@@ -2957,6 +2993,25 @@ const b1 = document.getElementById('authThemeBtn');
 const b2 = document.getElementById('teacherThemeBtn');
 if (b1 && b1.dataset.curIco !== icoKey) { b1.innerHTML = uiIcon(icoKey, 'sm'); b1.dataset.curIco = icoKey; }
 if (b2 && b2.dataset.curIco !== icoKey) { b2.innerHTML = uiIcon(icoKey, 'sm'); b2.dataset.curIco = icoKey; }
+(function lockSiteZoom(){
+if(window.__peleZoomLocked)return;
+window.__peleZoomLocked=true;
+['gesturestart','gesturechange','gestureend'].forEach(ev=>{
+document.addEventListener(ev,e=>{e.preventDefault();},{passive:false});
+});
+document.addEventListener('touchstart',e=>{
+if(e.touches&&e.touches.length>1)e.preventDefault();
+},{passive:false});
+document.addEventListener('touchmove',e=>{
+if(e.touches&&e.touches.length>1)e.preventDefault();
+},{passive:false});
+document.addEventListener('wheel',e=>{
+if(e.ctrlKey||e.metaKey)e.preventDefault();
+},{passive:false});
+document.addEventListener('keydown',e=>{
+if((e.ctrlKey||e.metaKey)&&(e.key==='+'||e.key==='-'||e.key==='='||e.key==='_'||e.key==='0'))e.preventDefault();
+});
+})();
 hydrateStaticUiIcons();
 if (typeof renderSidebarContent === 'function' && document.getElementById('appSidebar')?.classList.contains('open')) {
 if (typeof renderSidebarContent === 'function') renderSidebarContent();
@@ -3398,7 +3453,8 @@ teacherTab = 'overview';
 currentSession = { role: 'student', id: 's_guest_me', isGuest: true };
 studentTab = 'home';
 }
-showToast('⚡ در حال بارگذاری سریع محیط نمایشی...');
+AppLoader.show(role === 'teacher' ? 'در حال آماده‌سازی پنل معلم مهمان...' : 'در حال آماده‌سازی کلاس دانش‌آموز مهمان...');
+try {
 const [_okGS, _okGR] = await Promise.all([
 ModuleLoader.ensure('app-shared.js'),
 ModuleLoader.ensure(role === 'teacher' ? 'teacher.js' : 'student.js'),
@@ -3412,6 +3468,9 @@ currentSession = null;
 return;
 }
 enterApp();
+} finally {
+AppLoader.hide();
+}
 showToast(`👀 خوش آمدید! شما با حساب ${role === 'teacher' ? 'معلم مهمان' : 'دانش‌آموز مهمان'} وارد شدید (${toFaNum(GUEST_MAX_ACTIONS)} فعالیت نمایشی رایگان).`);
 }
 function getCurrentStudent() { return DB.students.find(s => s.id === currentSession?.id); }
@@ -3510,18 +3569,29 @@ if (saved && saved.role && saved.id) {
 currentSession = saved;
 const _restT = getCurrentTeacher();
 const _roleFile = saved.role === 'teacher' ? 'teacher.js' : 'student.js';
+AppLoader.setSplashMsg(saved.role === 'teacher'
+? `در حال بارگذاری پنل معلم و بانک پایه ${_restT?.grade || 'ششم'}...`
+: `در حال ورود به کلاس و کتاب‌های پایه ${_restT?.grade || 'ششم'}...`);
 const [_okRS, _okRR] = await Promise.all([
 ModuleLoader.ensure('app-shared.js'),
 ModuleLoader.ensure(_roleFile),
 BankLoader.ensure(_restT?.grade || 'ششم')
 ]);
-if (!_okRS || !_okRR) { currentSession = null; return; }
+if (!_okRS || !_okRR) { currentSession = null; AppLoader.hideSplash(); return; }
 enterApp();
+AppLoader.hideSplash();
 if (CloudSync.isConfigured()) {
 await CloudSync.pull(true, true);
 }
-} else if (CloudSync.isConfigured()) {
+} else {
+AppLoader.hideSplash();
+if (CloudSync.isConfigured()) {
 CloudSync.warmup();
 }
-} catch (e) {}
+}
+} catch (e) {
+AppLoader.hideSplash();
+} finally {
+AppLoader.hideSplash();
+}
 })();

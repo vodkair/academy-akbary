@@ -498,26 +498,81 @@ return `
           font-weight: 900;
           line-height: 1.35;
         }
+        .eb-sheet-root.eb-header-cut {
+          border-bottom: none !important;
+          border-bottom-left-radius: 0 !important;
+          border-bottom-right-radius: 0 !important;
+          padding: 16px 18px 14px !important;
+        }
+        .eb-header-cut-tail {
+          margin-top: 8px;
+          padding-top: 8px;
+          border-top: 1.5px dashed ${pal.border};
+          text-align: center;
+          font-size: 0.82em;
+          font-weight: 800;
+          color: #94a3b8;
+        }
+        .eb-meta-grid {
+          display: grid;
+          gap: 1.2px;
+          background: ${pal.border};
+        }
+        .eb-meta-cell {
+          padding: 7px 10px;
+          font-size: 0.86em;
+          font-weight: 800;
+          color: #1e293b;
+          background: #ffffff;
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          flex-wrap: wrap;
+          line-height: 1.55;
+        }
         .eb-meta-strip {
           display: flex;
           flex-wrap: wrap;
-          gap: 6px 14px;
-          padding: 8px 12px;
-          font-size: 0.88em;
+          gap: 6px 8px;
+          padding: 8px 10px;
+          font-size: 0.86em;
           font-weight: 800;
           background: #ffffff;
         }
+        .eb-meta-chip {
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          padding: 3px 9px;
+          border-radius: 7px;
+          background: ${pal.soft};
+          border: 1.1px solid ${pal.border};
+          color: #1e293b;
+        }
         .eb-stu-bar {
           display: grid;
-          grid-template-columns: 1.5fr 1fr;
-          gap: 8px;
+          grid-template-columns: 1.55fr 1fr;
+          gap: 12px;
           margin-bottom: 12px;
-          padding: 8px 11px;
+          padding: 9px 12px;
           border-radius: ${st.fontStyle === 'fantasy' ? '14px' : '8px'};
           background: ${pal.soft};
           border: 1.5px solid ${pal.border};
           font-size: 0.9em;
           font-weight: 800;
+        }
+        .eb-stu-field {
+          display: flex;
+          align-items: baseline;
+          gap: 6px;
+          min-width: 0;
+          white-space: nowrap;
+        }
+        .eb-dot-fill {
+          flex: 1;
+          min-width: 36px;
+          border-bottom: 1.6px dotted #475569;
+          transform: translateY(-2px);
         }
         .eb-q-item {
           padding: 8px 10px;
@@ -685,7 +740,7 @@ headerBlock = `
               ${st.showDate && st.examDate ? `<div>تاریخ: ${escapeHtml(st.examDate)}</div>` : ''}
             </div>
           </div>
-          ${metaBits.length ? `<div class="eb-meta-strip" style="padding:0 4px 8px;">${metaBits.join(' &nbsp;|&nbsp; ')}</div>` : ''}
+          ${metaBits.length ? `<div class="eb-meta-strip" style="padding:0 2px 10px;">${metaBits.map(m => `<span class="eb-meta-chip">${m}</span>`).join('')}</div>` : ''}
         `;
 } else if (st.headerStyle === 'simple') {
 headerBlock = `
@@ -694,13 +749,14 @@ headerBlock = `
               <div class="eb-exam-title">${escapeHtml(st.examTitle || subj.name)}</div>
               <div style="font-size:0.84em; color:#475569;">کتاب ${escapeHtml(subj.name)} (${escapeHtml(chSummary)})</div>
             </div>
-            <div style="font-size:0.82em; color:#334155; text-align:left;">
+            <div style="font-size:0.82em; color:#334155; text-align:left; line-height:1.7;">
               ${metaBits.slice(0, 3).join('<br/>')}
             </div>
           </div>
-          ${metaBits.length > 3 ? `<div class="eb-meta-strip" style="padding:0 2px 8px;">${metaBits.slice(3).join(' &nbsp;|&nbsp; ')}</div>` : ''}
+          ${metaBits.length > 3 ? `<div class="eb-meta-strip" style="padding:0 2px 10px;">${metaBits.slice(3).map(m => `<span class="eb-meta-chip">${m}</span>`).join('')}</div>` : ''}
         `;
 } else {
+const metaCols = metaBits.length <= 2 ? Math.max(1, metaBits.length) : (metaBits.length === 4 ? 2 : 3);
 headerBlock = `
           <div class="eb-hdr-boxed">
             <div class="eb-hdr-boxed-top">
@@ -708,18 +764,18 @@ headerBlock = `
                 <div class="eb-exam-title">${isFan ? '🌟 ' : ''}${escapeHtml(st.examTitle || subj.name)}</div>
                 <div style="font-size:0.83em; color:#475569;">درس: ${escapeHtml(subj.name)} • ${escapeHtml(chSummary)}</div>
               </div>
-              <div style="text-align:left; font-size:0.84em; font-weight:800;">
+              <div style="text-align:left; font-size:0.84em; font-weight:900; padding:4px 10px; border-radius:8px; background:#ffffff; border:1.2px solid rgba(15,23,42,0.14);">
                 تعداد سوالات: ${toFaNum(st.questions.length || st.totalCount)}
               </div>
             </div>
-            ${metaBits.length ? `<div class="eb-meta-strip">${metaBits.map(m => `<span>${m}</span>`).join('')}</div>` : ''}
+            ${metaBits.length ? `<div class="eb-meta-grid" style="grid-template-columns:repeat(${metaCols}, minmax(0, 1fr));">${metaBits.map((m, mi) => `<div class="eb-meta-cell"${metaBits.length === 5 && mi === 4 ? ' style="grid-column:span 2;"' : ''}>${m}</div>`).join('')}</div>` : ''}
           </div>
         `;
 }
 const stuBar = st.showStudentBox ? `
         <div class="eb-stu-bar">
-          <div>نام و نام خانوادگی دانش‌آموز: ............................................</div>
-          <div>شماره / کلاس: ........................</div>
+          <div class="eb-stu-field"><span>نام و نام خانوادگی دانش‌آموز:</span><span class="eb-dot-fill"></span></div>
+          <div class="eb-stu-field"><span>شماره / کلاس:</span><span class="eb-dot-fill"></span></div>
         </div>
       ` : '';
 return `
@@ -749,15 +805,21 @@ cornersHtml = `
         `;
 }
 if (mode === 'header_only') {
+const topCorners = st.borderStyle === 'fantasy'
+? '<span class="eb-corner-deco" style="top:6px; right:10px;">⭐</span><span class="eb-corner-deco" style="top:6px; left:10px;">🌟</span>'
+: (st.borderStyle === 'ornate'
+? '<span class="eb-corner-deco" style="top:4px; right:8px;">✦</span><span class="eb-corner-deco" style="top:4px; left:8px;">✦</span>'
+: '');
 return `
           <style id="ebHeaderOnlyStyle">${buildExamSheetCss(st)}</style>
-          <div class="eb-sheet-root" style="padding:14px 16px;">
-            ${cornersHtml}
+          <div class="eb-sheet-root eb-header-cut">
+            ${topCorners}
             ${buildExamHeaderBlockHtml(st, teacher)}
+            <div class="eb-header-cut-tail">⋯ ادامه سوالات آزمون در زیر این بخش چاپ می‌شود ⋯</div>
           </div>
         `;
 }
-const listToShow = isMini ? st.questions.slice(0, 5) : st.questions;
+const listToShow = isMini ? st.questions.slice(0, 3) : st.questions;
 const letters = ['الف', 'ب', 'ج', 'د'];
 const qsHtml = listToShow.length
 ? listToShow.map((q, idx) => {
@@ -870,7 +932,7 @@ return `
           ${cornersHtml}
           ${buildExamHeaderBlockHtml(st, teacher)}
           <div>${qsHtml}</div>
-          ${!isMini ? gradeScaleHtml + footerHtml : ''}
+          ${gradeScaleHtml + footerHtml}
         </div>
       `;
 }
@@ -954,6 +1016,60 @@ return `
         </div>
       `;
 }
+let ebMiniPinnedMobile = false;
+function ebToggleMiniPin() {
+ebMiniPinnedMobile = !ebMiniPinnedMobile;
+const col = document.getElementById('ebMiniPreviewCol');
+const btn = document.getElementById('ebMiniPinBtn');
+if (col) col.classList.toggle('is-pinned', ebMiniPinnedMobile);
+if (btn) btn.textContent = ebMiniPinnedMobile ? '📌 آزاد کردن پیش‌نمایش' : '📌 سنجاق به بالای صفحه';
+ebFitPreviewScales();
+}
+function ebFitPreviewScales() {
+const A4_W = 720;
+const isMobile = window.innerWidth <= 760;
+const hdrVp = document.getElementById('ebHeaderViewport');
+const hdrPaper = document.getElementById('ebHeaderLivePreview');
+if (hdrVp && hdrPaper) {
+const avail = hdrVp.clientWidth;
+if (avail > 40) {
+const sc = Math.min(1, avail / A4_W);
+hdrPaper.style.width = A4_W + 'px';
+hdrPaper.style.transform = `scale(${sc.toFixed(4)})`;
+const rawH = Math.max(hdrPaper.scrollHeight, hdrPaper.offsetHeight, 140);
+hdrVp.style.height = Math.ceil(rawH * sc) + 'px';
+}
+}
+const miniVp = document.getElementById('ebMiniViewport');
+const miniPaper = document.getElementById('ebMiniPage1Paper');
+if (miniVp && miniPaper) {
+const avail = miniVp.clientWidth;
+if (avail > 40) {
+const sc = Math.min(1, avail / A4_W);
+miniPaper.style.width = A4_W + 'px';
+miniPaper.style.transform = `scale(${sc.toFixed(4)})`;
+const rawH = Math.max(miniPaper.scrollHeight, miniPaper.offsetHeight, 360);
+const naturalH = Math.ceil(rawH * sc);
+const maxH = isMobile ? (ebMiniPinnedMobile ? 195 : Math.min(430, Math.round(avail * 1.44))) : 490;
+miniVp.style.height = Math.max(160, Math.min(naturalH, maxH)) + 'px';
+}
+}
+}
+function ebScheduleFit() {
+requestAnimationFrame(() => {
+ebFitPreviewScales();
+setTimeout(ebFitPreviewScales, 80);
+setTimeout(ebFitPreviewScales, 260);
+});
+}
+if (!window.__ebResizeBound) {
+window.__ebResizeBound = true;
+window.addEventListener('resize', () => {
+if (document.getElementById('ebHeaderViewport') || document.getElementById('ebMiniViewport')) {
+ebFitPreviewScales();
+}
+});
+}
 function ebRefreshPreviewDom() {
 const t = getCurrentTeacher();
 if (!t) return;
@@ -966,6 +1082,7 @@ const fullBox = document.getElementById('ebLivePreviewPaper');
 if (fullBox) fullBox.innerHTML = buildExamSheetInnerHtml(st, t, 'full_edit');
 const cntBadge = document.getElementById('ebPreviewCountBadge');
 if (cntBadge) cntBadge.textContent = `${toFaNum(st.questions.length)} سوال آماده چاپ`;
+ebScheduleFit();
 }
 function ebExportPdf(exportTarget = 'auto') {
 if (isGuestMode()) { openGuestLockedModal('خروجی و چاپ PDF آزمون‌ساز'); return; }
@@ -1176,8 +1293,11 @@ stepBody = `
           </div>
 
           <div class="eb-header-preview-shell">
-            <div id="ebHeaderLivePreview" class="eb-header-preview-paper">
-              ${buildExamSheetInnerHtml(st, teacher, 'header_only')}
+            <div class="eb-preview-bar-label">📄 پیش‌نمایش دقیق بالای برگه امتحان (مقیاس واقعی A4)</div>
+            <div id="ebHeaderViewport" class="eb-scaled-viewport eb-header-viewport">
+              <div id="ebHeaderLivePreview" class="eb-scaled-paper">
+                ${buildExamSheetInnerHtml(st, teacher, 'header_only')}
+              </div>
             </div>
           </div>
 
@@ -1293,9 +1413,12 @@ stepBody = `
               </div>
             </div>
 
-            <div class="eb-mini-preview-col">
-              <div style="font-size:0.75rem; font-weight:900; color:#334155; margin-bottom:6px;">📄 پیش‌نمایش زنده صفحه اول (مقیاس کوچک‌شده A4)</div>
-              <div class="eb-mini-viewport">
+            <div id="ebMiniPreviewCol" class="eb-mini-preview-col ${ebMiniPinnedMobile ? 'is-pinned' : ''}">
+              <div class="eb-mini-preview-head">
+                <span class="eb-preview-bar-label" style="margin-bottom:0;">📄 پیش‌نمایش کوچک‌شده برگه A4</span>
+                <button type="button" id="ebMiniPinBtn" class="eb-pin-btn" onclick="ebToggleMiniPin()">${ebMiniPinnedMobile ? '📌 آزاد کردن پیش‌نمایش' : '📌 سنجاق به بالای صفحه'}</button>
+              </div>
+              <div id="ebMiniViewport" class="eb-mini-viewport">
                 <div id="ebMiniPage1Paper" class="eb-mini-scaler">
                   ${buildExamSheetInnerHtml(st, teacher, 'mini_page1')}
                 </div>
@@ -1379,6 +1502,7 @@ stepBody = `
           </div>
         `;
 }
+if (st.step === 3 || st.step === 4) ebScheduleFit();
 return `
         <div class="card" data-tour="t-exam-builder">
           ${stepperHtml}
